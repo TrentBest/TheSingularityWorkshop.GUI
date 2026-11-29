@@ -2,6 +2,14 @@
 
 The Singularity Workshop GUI explores a portable semantic description of interface intent, with platform-specific manifestations kept at explicit boundaries. This gallery is an index of demonstrable capabilities in this repository—not a claim that every planned rendering or interaction capability is complete.
 
+## Interactive visualization proving ground
+
+**The next major demonstration target:** an explorable scene that visitors can manipulate rather than merely watch. The ambition is to compete with the presentation quality of modern real-time character showcases while proving the Workshop's additional strength: inspectable interaction, stable identity, multiple observers, and visible state changes.
+
+- [Interactive Visualization Showcase](docs/INTERACTIVE_VISUALIZATION_SHOWCASE.md) defines the engineering contract, evidence labels, and first interactive 2D slice.
+- [Issue #94](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94) tracks implementation.
+- GUI owns semantic interaction and hosted viewports; Visualize owns general scene representation and rendering backends. This gallery does not claim that a GPU-backed 3D showcase exists yet.
+
 ## Weekend invitation
 
 [It's the weekend. What are you building?](docs/articles/weekend-what-are-you-building.md) — a short invitation accompanied by a living SVG. The SVG is an authored illustration; the [GUI.SVG adapter](docs/SVG_GUIDE.md) shows how to manifest semantic GUI trees as SVG documents.
@@ -35,8 +43,8 @@ This constructs semantic data. It does not by itself create platform widgets, ru
 The repository separates several concerns:
 
 - **GUI.Core** — semantic GUI model and builders.
-- **GUI.Blazor** — browser-hosted manifestation.
-- **GUI.WPF** — WPF manifestation and deliberately WPF-specific native builder capabilities.
+- **GUI.Blazor** — Blazor renderer and browser-hosted manifestation.
+- **GUI.WPF** — WPF renderer and deliberately WPF-specific native builder capabilities.
 - **GUI.SVG** — SVG artifacts and visual documentation.
 
 These packages should be evaluated independently for API coverage, tests, supported scenarios, and package readiness. A capability in one renderer must not be assumed to exist in another.
