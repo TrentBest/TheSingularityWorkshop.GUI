@@ -1,0 +1,41 @@
+using System;
+
+namespace TheSingularityWorkshop.Workshop.Gui;
+
+/// <summary>
+/// A normalized quaternion describing orientation independently of a rendering platform.
+/// </summary>
+public readonly record struct GuiOrientation
+{
+    /// <summary>Creates a normalized quaternion orientation.</summary>
+    public GuiOrientation(double x, double y, double z, double w)
+    {
+        if (!double.IsFinite(x) || !double.IsFinite(y) ||
+            !double.IsFinite(z) || !double.IsFinite(w))
+            throw new ArgumentOutOfRangeException(nameof(x), "Orientation components must be finite.");
+
+        var lengthSquared = x * x + y * y + z * z + w * w;
+        if (!double.IsFinite(lengthSquared) || Math.Abs(lengthSquared - 1d) > 1e-6)
+            throw new ArgumentException("Orientation quaternion must have unit length.");
+
+        X = x;
+        Y = y;
+        Z = z;
+        W = w;
+    }
+
+    /// <summary>Gets the X component.</summary>
+    public double X { get; }
+
+    /// <summary>Gets the Y component.</summary>
+    public double Y { get; }
+
+    /// <summary>Gets the Z component.</summary>
+    public double Z { get; }
+
+    /// <summary>Gets the W component.</summary>
+    public double W { get; }
+
+    /// <summary>Gets the identity orientation.</summary>
+    public static GuiOrientation Identity { get; } = new(0d, 0d, 0d, 1d);
+}
