@@ -30,6 +30,18 @@ public static class ExecutionHubGuiBuilder
         root.Child("Text", "execution-owner", node => node
             .Text($"Execution owner: {snapshot.ExecutionOwner}"));
 
+        if (snapshot.SubmittedAt.HasValue)
+            root.Child("Text", "execution-submitted-at", node => node
+                .Text($"Submitted: {snapshot.SubmittedAt.Value.ToString("O", CultureInfo.InvariantCulture)}"));
+
+        if (snapshot.StartedAt.HasValue)
+            root.Child("Text", "execution-started-at", node => node
+                .Text($"Started: {snapshot.StartedAt.Value.ToString("O", CultureInfo.InvariantCulture)}"));
+
+        if (snapshot.CompletedAt.HasValue)
+            root.Child("Text", "execution-completed-at", node => node
+                .Text($"Completed: {snapshot.CompletedAt.Value.ToString("O", CultureInfo.InvariantCulture)}"));
+
         if (!string.IsNullOrWhiteSpace(snapshot.Summary))
             root.Child("Text", "execution-summary", node => node.Text(snapshot.Summary));
 
