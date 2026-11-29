@@ -33,23 +33,23 @@ GUI must not grow a second general-purpose scene engine merely to make a compell
 
 The existing Blazor `Viewport` delegation is a useful seam: the host supplies a presentation surface. It is not proof that GUI already owns camera, scene, hit-testing, or GPU behavior.
 
+## Existing proving asset to build on
+
+Visualize already contains [Soldier Field — Event Horizon Scaling Lab](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/SoldierField/WebGpuRunner): a procedural 3D exoskeleton rendered through browser WebGPU, instanced across populations, driven by a Renderer-generated horizon policy, and accompanied by per-part engineering data and an interactive research/damage tablet. This is a real starting point, not a blank canvas.
+
+The current soldier geometry is explicitly a silhouette blockout, not a finished character asset or a demonstrated HDRP-equivalent material/lighting pipeline. The page exposes useful workload and research controls, but inspection of its current markup found no pointer-driven orbit/pan/zoom camera controls. Those are gaps for the integrated experience, not reasons to duplicate the scene renderer in GUI.
+
 ## Experience progression
 
-### 1. Interactive 2D proving ground
+### 1. Host the existing 3D scene
 
-Start with a scene whose geometry and behavior are easy to inspect. It must support real interaction:
+The first proving slice should embed the real Visualize WebGPU scene in a GUI-owned viewport/panel composition. Preserve the independent Visualize runner as a runnable reference. The host must not replace it with a screenshot, SVG approximation, or fake canvas.
 
-- hover and select identifiable subjects;
-- drag a subject with stable pointer capture/continuity;
-- pan and zoom the observer;
-- reset the view;
-- toggle independently identified layers;
-- inspect the selected subject and current view values;
-- use keyboard controls as an alternative to pointer input.
+### 2. Add an interactive observer surface
 
-Every control must produce a visible and testable result. A decorative control that does nothing is a defect.
+Add real orbit, pan, zoom, reset, camera presets, and stable subject selection. Dragging must preserve pointer continuity. Camera movement must not mutate subject identity. Provide keyboard alternatives and reduced-motion behavior.
 
-### 2. Character / subject showcase
+### 3. Character / subject showcase
 
 Introduce a recognizable animated subject. The goal is not to imitate a particular Unity character asset. It is to demonstrate the capabilities that make a real-time scene compelling:
 
@@ -62,7 +62,7 @@ Introduce a recognizable animated subject. The goal is not to imitate a particul
 
 Use the actual Visualize rendering path when it supports the required scene. If a temporary SVG, CSS, or canvas fallback is used, label it as a fallback and do not imply HDRP or GPU parity.
 
-### 3. Multiple observers
+### 4. Multiple observers
 
 One subject should be observed simultaneously through distinct views:
 
@@ -72,7 +72,7 @@ One subject should be observed simultaneously through distinct views:
 
 Changing a camera must not change the identity of the subject. Selection synchronization should be explicit and tested rather than an accidental consequence of shared component state.
 
-### 4. Interaction instrumentation
+### 5. Interaction instrumentation
 
 Expose the system's own observable state:
 
@@ -86,7 +86,7 @@ Expose the system's own observable state:
 
 This instrumentation makes the showcase an engineering proof rather than a polished black box. Unknown or unavailable values must be shown as unavailable, not guessed.
 
-### 5. 3D and fidelity progression
+### 6. 3D and fidelity progression
 
 Progressively introduce depth, transforms, projection, visibility/occlusion, materials, lighting, and LOD. Capture repeatable scenes and record the renderer, device/runtime, resolution, settings, and measurement method before comparing performance.
 
@@ -138,18 +138,17 @@ A committed SVG animation proves that a compatible viewer can play that SVG. It 
 
 ## First proving slice
 
-The first implementation slice should be a working interactive 2D viewport with:
+The first implementation slice should host the actual Visualize Soldier Field WebGPU scene through a GUI-owned viewport and demonstrate:
 
-- at least three stable, selectable subjects;
-- hover and selection feedback;
-- drag with pointer continuity;
-- pan, zoom, and reset;
-- a separate inspector showing identity, position, and observer state;
-- a second view of the same subject;
-- keyboard-accessible equivalents;
-- deterministic tests for selection, dragging, view changes, and synchronized selection.
+- the live scene, not a static capture;
+- an independent GUI inspector for stable subject identity and observer state;
+- working orbit, pan, zoom, reset, and at least one camera preset;
+- selection that remains stable as the camera moves;
+- keyboard-accessible equivalents and reduced-motion handling;
+- explicit reporting when WebGPU or another capability is unavailable;
+- tests for semantic selection, observer changes, and interaction routing.
 
-This small scene will validate the interaction boundary before we spend effort on expensive 3D assets or renderer-specific effects.
+The next slice adds a second independently controlled view of the same subject. The goal is to prove the host/observer boundary using an existing 3D workload before creating more geometry or renderer-specific effects.
 
 ## Related implementation
 
