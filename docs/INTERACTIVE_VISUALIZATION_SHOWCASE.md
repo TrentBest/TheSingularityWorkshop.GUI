@@ -109,7 +109,9 @@ The exact order of rendering and GUI composition may vary by host, but authority
 
 ## Contract requirements
 
-Before claiming a portable spatial interaction contract, tests and documentation must settle:
+The first typed Core contracts now exist in [Semantic Interaction Intents](SEMANTIC_INTERACTION_INTENTS.md) and [Semantic Observers and Views](SEMANTIC_OBSERVERS.md). They establish immutable interaction lifecycle requests, explicit coordinate-space identity, and independent observer snapshots. They do not yet implement a camera controller, hit testing, pointer capture, or host routing.
+
+Before claiming a complete portable spatial interaction experience, tests and documentation must settle:
 
 1. stable subject identity independent of position and representation;
 2. coordinate spaces and transform direction/composition;
@@ -154,6 +156,8 @@ The next slice adds a second independently controlled view of the same subject. 
 
 - [Issue #94 — interactive visualization proving ground](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94)
 - [Issue #92 — living ADP ecosystem and machine-course visualization](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/92)
+- [Semantic observers and views](SEMANTIC_OBSERVERS.md)
+- [Semantic interaction intents](SEMANTIC_INTERACTION_INTENTS.md)
 - [Spatial GUI contracts](GUI_SPATIAL_CONTRACTS.md)
 - [GUI expressiveness](GUI_EXPRESSIVENESS.md)
 - [GUI architecture](ARCHITECTURE.md)
