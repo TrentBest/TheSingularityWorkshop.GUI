@@ -6,7 +6,8 @@ The Singularity Workshop GUI explores a portable semantic description of interfa
 
 **The next major demonstration target:** an explorable scene that visitors can manipulate rather than merely watch. The ambition is to compete with the presentation quality of modern real-time character showcases while proving the Workshop's additional strength: inspectable interaction, stable identity, multiple observers, and visible state changes.
 
-- [Interactive Visualization Showcase](docs/INTERACTIVE_VISUALIZATION_SHOWCASE.md) defines the engineering contract, evidence labels, and first interactive 2D slice.
+- [Interactive Visualization Showcase](docs/INTERACTIVE_VISUALIZATION_SHOWCASE.md) defines the engineering contract, evidence labels, and the plan to host Visualize's existing 3D Soldier Field scene.
+- [Semantic Interaction Intents](docs/SEMANTIC_INTERACTION_INTENTS.md) documents the first typed, platform-neutral interaction lifecycle contract.
 - [Issue #94](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94) tracks implementation.
 - GUI owns semantic interaction and hosted viewports; Visualize owns general scene representation and rendering backends. This gallery does not claim that a GPU-backed 3D showcase exists yet.
 
