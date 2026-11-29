@@ -92,4 +92,16 @@ public sealed class ExecutionHubGuiBuilderTests
     {
         Assert.Throws<ArgumentNullException>(() => ExecutionHubGuiBuilder.Build(null!));
     }
+    [Fact]
+    public void Build_preserves_execution_timeout_as_a_distinct_terminal_status()
+    {
+        var snapshot = new ExecutionHubSnapshot(
+            "run-timeout", "Experience build", "Foundry", ExecutionHubRunStatus.TimedOut,
+            summary: "The execution owner reported a timeout.");
+
+        var tree = ExecutionHubGuiBuilder.Build(snapshot);
+
+        Assert.Equal("TimedOut", tree.Find("execution-status").Text);
+        Assert.Equal("timedout", tree.Find("execution-status").Properties["data-status"]);
+    }
 }
