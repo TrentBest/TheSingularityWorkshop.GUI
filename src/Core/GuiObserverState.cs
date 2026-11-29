@@ -37,6 +37,10 @@ public sealed record GuiObserverState
         ArgumentException.ThrowIfNullOrWhiteSpace(observerId);
         ArgumentException.ThrowIfNullOrWhiteSpace(sceneId);
 
+        if (!position.IsValid)
+            throw new ArgumentException("Observer position must identify a coordinate space and contain finite coordinates.", nameof(position));
+        if (!orientation.IsValid)
+            throw new ArgumentException("Observer orientation must be a finite unit quaternion.", nameof(orientation));
         if (!Enum.IsDefined(projection))
             throw new ArgumentOutOfRangeException(nameof(projection), "Projection kind is not defined.");
         if (!double.IsFinite(nearClip) || nearClip <= 0d)
