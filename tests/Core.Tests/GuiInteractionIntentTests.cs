@@ -60,6 +60,10 @@ public sealed class GuiInteractionIntentTests
         Assert.Throws<ArgumentOutOfRangeException>(() => new GuiSpatialPoint("world", double.NaN, 0));
         Assert.Throws<ArgumentOutOfRangeException>(() => new GuiSpatialPoint("world", 0, double.PositiveInfinity));
         Assert.Throws<ArgumentOutOfRangeException>(() => new GuiSpatialPoint("world", 0, 0, double.NegativeInfinity));
+        Assert.False(default(GuiSpatialPoint).IsValid);
+        Assert.Throws<ArgumentException>(() => new GuiInteractionIntent(
+            "drag-19", "subject-1", GuiInteractionKind.Move,
+            GuiInteractionPhase.Begin, 0, default(GuiSpatialPoint)));
     }
 
     [Fact]
