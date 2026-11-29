@@ -33,6 +33,14 @@ Core/TheSingularityWorkshop-Workshop-Gui-CoordinateSystemUtilities-f821ba6eab.md
 Core/TheSingularityWorkshop-Workshop-Gui-CoordinateSystemUtilities-f821ba6eab.svg
 Core/TheSingularityWorkshop-Workshop-Gui-DataCard-aa6db0751e.md
 Core/TheSingularityWorkshop-Workshop-Gui-DataCard-aa6db0751e.svg
+Core/TheSingularityWorkshop-Workshop-Gui-ExecutionHubAction-908261c41b.md
+Core/TheSingularityWorkshop-Workshop-Gui-ExecutionHubAction-908261c41b.svg
+Core/TheSingularityWorkshop-Workshop-Gui-ExecutionHubGuiBuilder-3d8588cd7e.md
+Core/TheSingularityWorkshop-Workshop-Gui-ExecutionHubGuiBuilder-3d8588cd7e.svg
+Core/TheSingularityWorkshop-Workshop-Gui-ExecutionHubRunStatus-cb52ff825f.md
+Core/TheSingularityWorkshop-Workshop-Gui-ExecutionHubRunStatus-cb52ff825f.svg
+Core/TheSingularityWorkshop-Workshop-Gui-ExecutionHubSnapshot-faa5508e27.md
+Core/TheSingularityWorkshop-Workshop-Gui-ExecutionHubSnapshot-faa5508e27.svg
 Core/TheSingularityWorkshop-Workshop-Gui-GuiAssetReference-ExternalAsset-b2c5981199.md
 Core/TheSingularityWorkshop-Workshop-Gui-GuiAssetReference-ExternalAsset-b2c5981199.svg
 Core/TheSingularityWorkshop-Workshop-Gui-GuiAssetReference-RepositoryAsset-a0d0c08afc.md

@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`4fa33208ca046ee81f02d3dc3f244ffe960bcec8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/4fa33208ca046ee81f02d3dc3f244ffe960bcec8)
+- Revision: [`e1ac950cc31f6123c66721abfd9509259f872f51`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/e1ac950cc31f6123c66721abfd9509259f872f51)
 - Project: `src/SVG/TheSingularityWorkshop.GUI.SVG.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.SVG, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange`
 - Metadata name: `CoordinateRange`
@@ -19,25 +19,25 @@
 
 ## Source declarations
 
-- [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/4fa33208ca046ee81f02d3dc3f244ffe960bcec8/src/SVG/SvgGuiRenderer.cs#L631-631)
+- [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/e1ac950cc31f6123c66721abfd9509259f872f51/src/SVG/SvgGuiRenderer.cs#L631-631)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange.CoordinateRange(double, double, double)` | [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/4fa33208ca046ee81f02d3dc3f244ffe960bcec8/src/SVG/SvgGuiRenderer.cs#L631-631) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange.Maximum` | [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/4fa33208ca046ee81f02d3dc3f244ffe960bcec8/src/SVG/SvgGuiRenderer.cs#L631-631) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange.Minimum` | [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/4fa33208ca046ee81f02d3dc3f244ffe960bcec8/src/SVG/SvgGuiRenderer.cs#L631-631) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange.ViewHeight` | [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/4fa33208ca046ee81f02d3dc3f244ffe960bcec8/src/SVG/SvgGuiRenderer.cs#L631-631) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange.CoordinateRange(double, double, double)` | [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/e1ac950cc31f6123c66721abfd9509259f872f51/src/SVG/SvgGuiRenderer.cs#L631-631) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange.Maximum` | [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/e1ac950cc31f6123c66721abfd9509259f872f51/src/SVG/SvgGuiRenderer.cs#L631-631) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange.Minimum` | [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/e1ac950cc31f6123c66721abfd9509259f872f51/src/SVG/SvgGuiRenderer.cs#L631-631) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange.ViewHeight` | [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/e1ac950cc31f6123c66721abfd9509259f872f51/src/SVG/SvgGuiRenderer.cs#L631-631) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange>` | `External` | [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/4fa33208ca046ee81f02d3dc3f244ffe960bcec8/src/SVG/SvgGuiRenderer.cs#L631-631) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer` | `Resolved` | [`src/SVG/SvgGuiRenderer.cs:84-458`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/4fa33208ca046ee81f02d3dc3f244ffe960bcec8/src/SVG/SvgGuiRenderer.cs#L84-458) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer` | `Resolved` | [`src/SVG/SvgGuiRenderer.cs:460-512`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/4fa33208ca046ee81f02d3dc3f244ffe960bcec8/src/SVG/SvgGuiRenderer.cs#L460-512) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer` | `Resolved` | [`src/SVG/SvgGuiRenderer.cs:584-592`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/4fa33208ca046ee81f02d3dc3f244ffe960bcec8/src/SVG/SvgGuiRenderer.cs#L584-592) |
+| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer.CoordinateRange>` | `External` | [`src/SVG/SvgGuiRenderer.cs:631-631`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/e1ac950cc31f6123c66721abfd9509259f872f51/src/SVG/SvgGuiRenderer.cs#L631-631) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer` | `Resolved` | [`src/SVG/SvgGuiRenderer.cs:84-458`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/e1ac950cc31f6123c66721abfd9509259f872f51/src/SVG/SvgGuiRenderer.cs#L84-458) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer` | `Resolved` | [`src/SVG/SvgGuiRenderer.cs:460-512`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/e1ac950cc31f6123c66721abfd9509259f872f51/src/SVG/SvgGuiRenderer.cs#L460-512) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgGuiRenderer` | `Resolved` | [`src/SVG/SvgGuiRenderer.cs:584-592`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/e1ac950cc31f6123c66721abfd9509259f872f51/src/SVG/SvgGuiRenderer.cs#L584-592) |
 
 [Back to the generated type index](index.md)
 
