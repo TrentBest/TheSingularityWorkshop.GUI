@@ -68,6 +68,8 @@ public sealed record GuiInteractionIntent
             throw new ArgumentOutOfRangeException(nameof(phase), "Interaction phase is not defined.");
         if (sequence < 0)
             throw new ArgumentOutOfRangeException(nameof(sequence), "Interaction sequence cannot be negative.");
+        if (position is GuiSpatialPoint point && !point.IsValid)
+            throw new ArgumentException("The supplied spatial point is not valid.", nameof(position));
         if (kind is GuiInteractionKind.Move or GuiInteractionKind.Transform
             && phase is not GuiInteractionPhase.Cancel
             && position is null)
