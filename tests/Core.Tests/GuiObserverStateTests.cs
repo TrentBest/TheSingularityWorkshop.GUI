@@ -79,6 +79,12 @@ public sealed class GuiObserverStateTests
     [Fact]
     public void Orientation_requires_a_finite_unit_quaternion()
     {
+        Assert.Throws<ArgumentException>(() => new GuiObserverState(
+            "camera", "scene", default, GuiOrientation.Identity,
+            GuiProjectionKind.Perspective, 0.1, 100, verticalFieldOfViewDegrees: 60));
+        Assert.Throws<ArgumentException>(() => new GuiObserverState(
+            "camera", "scene", new GuiSpatialPoint("world", 0, 0, 1), default,
+            GuiProjectionKind.Perspective, 0.1, 100, verticalFieldOfViewDegrees: 60));
         Assert.Equal(new GuiOrientation(0, 0, 0, 1), GuiOrientation.Identity);
         Assert.Throws<ArgumentException>(() => new GuiOrientation(0, 0, 0, 0));
         Assert.Throws<ArgumentException>(() => new GuiOrientation(0, 0, 0, 2));
@@ -86,5 +92,6 @@ public sealed class GuiObserverStateTests
         Assert.Throws<ArgumentOutOfRangeException>(() => new GuiOrientation(0, double.NaN, 0, 1));
         Assert.Throws<ArgumentOutOfRangeException>(() => new GuiOrientation(0, 0, double.NaN, 1));
         Assert.Throws<ArgumentOutOfRangeException>(() => new GuiOrientation(0, 0, 0, double.NaN));
+        Assert.False(default(GuiOrientation).IsValid);
     }
 }
