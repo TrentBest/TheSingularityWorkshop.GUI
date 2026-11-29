@@ -1,0 +1,86 @@
+# Semantic Interaction Intents
+
+> Status: first platform-neutral interaction request contract implemented. This is not a complete input-device, hit-testing, gesture-recognition, or domain-command system.
+
+## Why the intent is separate from the event
+
+A mouse move, touch sample, controller ray, or gaze dwell is a physical/platform event. A GUI interaction intent describes what the user is asking to happen to a stable semantic target.
+
+The adapter translates device events into semantic interaction requests. The host resolves the target and coordinate context, checks policy, and decides whether to apply the requested operation. The GUI model and renderer do not become the authoritative world document.
+
+```text
+mouse / touch / keyboard / controller / gaze
+                 |
+          platform adapter
+                 |
+       semantic interaction intent
+                 |
+       host target + policy checks
+                 |
+        accepted domain operation
+                 |
+        updated authoritative state
+                 |
+       rebuilt semantic presentation
+```
+
+## Implemented contracts
+
+### `GuiSpatialPoint`
+
+A point contains finite X/Y/Z coordinates and a required coordinate-space identity. It deliberately does not define units, axis orientation, origin, projection, or transform conventions. The producer and host must agree on those semantics explicitly.
+
+### `GuiInteractionIntent`
+
+An immutable request contains:
+
+- `InteractionId` — stable across one interaction lifecycle;
+- `TargetId` — stable target identity (or containing target for placement);
+- `Kind` — Select, Move, Transform, Place, Remove, or Activate;
+- `Phase` — Begin, Update, Commit, or Cancel;
+- `Sequence` — non-negative producer sequence for stale/out-of-order detection;
+- optional `Position` — a `GuiSpatialPoint` with explicit coordinate-space identity.
+
+Move and Transform requests require a position except for cancellation. The contract validates identity, enum values, sequence sign, and finite coordinates.
+
+## Example: move a stable subject
+
+```csharp
+var start = new GuiSpatialPoint("world", 10, 20, 0);
+var next = new GuiSpatialPoint("world", 14, 25, 0);
+
+var begin = new GuiInteractionIntent(
+    "drag-17", "building-42",
+    GuiInteractionKind.Move, GuiInteractionPhase.Begin, 0, start);
+
+var update = new GuiInteractionIntent(
+    "drag-17", "building-42",
+    GuiInteractionKind.Move, GuiInteractionPhase.Update, 1, next);
+
+var commit = new GuiInteractionIntent(
+    "drag-17", "building-42",
+    GuiInteractionKind.Move, GuiInteractionPhase.Commit, 2, next);
+```
+
+All phases retain the same interaction and target identity. The host—not the renderer—must reject a stale target, out-of-order sequence, invalid transform, unauthorized edit, or unsupported operation. A cancellation ends the interaction without requiring a final position.
+
+## Deliberate non-goals
+
+This first contract does not yet define:
+
+- physical pointer IDs, buttons, touch contacts, controller poses, or gaze sensors;
+- hit-test algorithms, overlap ordering, pointer capture, or drag routing;
+- coordinate transforms or a universal unit system;
+- authorization, domain mutation, persistence, or undo/redo;
+- camera/view state or renderer-specific callbacks.
+
+Those concerns need separate contracts and tests. In particular, the contract does not make an arbitrary string target ID trusted or authorize a command.
+
+## Verification
+
+`tests/Core.Tests/GuiInteractionIntentTests.cs` verifies stable identity across a drag lifecycle, cancellation, required coordinate context, finite spatial values, enum validation, and non-negative sequence values.
+
+Related work:
+- [Issue #75 — semantic editor interactions](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/75)
+- [Issue #6 — observer/camera views and LOD](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/6)
+- [Issue #94 — interactive visualization proving ground](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94)
