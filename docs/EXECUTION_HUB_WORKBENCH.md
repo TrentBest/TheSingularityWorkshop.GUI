@@ -16,7 +16,7 @@ The Hub may host an interactive Experience surface, but it must not absorb game 
 
 ## First GUI contract slice
 
-`ExecutionHubSnapshot` is an immutable presentation observation containing a run identity, title, execution owner, lifecycle status, optional phase/progress/result/failure details, and the actions currently exposed by the execution owner.
+`ExecutionHubSnapshot` is an immutable presentation observation containing a run identity, title, execution owner, lifecycle status, optional submission/start/completion timestamps, phase/progress/result/failure details, and the actions currently exposed by the execution owner.
 
 `ExecutionHubGuiBuilder.Build(snapshot)` projects that observation into the existing renderer-neutral `GuiNode` tree. It does not retain a runner, scheduler, workflow handle, mutable state store, or callback into the execution engine.
 
