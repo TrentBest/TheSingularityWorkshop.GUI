@@ -1,3 +1,6 @@
+using Xunit;
+using TheSingularityWorkshop.GUI.SVG;
+
 using TheSingularityWorkshop.GUI.SVG;
 
 namespace TheSingularityWorkshop.GUI.SVG.Tests;
@@ -13,16 +16,16 @@ public sealed class SvgMachineCourseRendererTests
                 new SvgMachineCourseLane("build", "Build and test",
                 [
                     new SvgMachineCourseStage("gui", "GUI", "Renderer", "rendering", SvgMachineStageStatus.Passed),
-                    new SvgMachineCourseStage("c iai", "CiAi", "Observer", "coordinator", SvgMachineStageStatus.Gauntlet)
+                    new SvgMachineCourseStage("ciai", "CiAi", "Observer", "coordinator", SvgMachineStageStatus.Gauntlet)
                 ]),
                 new SvgMachineCourseLane("validation", "Validation",
                 [
                     new SvgMachineCourseStage("physics", "Physics", "Simulation", "compute", SvgMachineStageStatus.Pending)
                 ])
             ],
-            [new SvgMachineCourseTransition("c iai", "physics", "handoff")],
+            [new SvgMachineCourseTransition("ciai", "physics", "handoff")],
             SvgMachineCourseProgress.Active,
-            "c iai",
+            "ciai",
             "0123456789abcdef");
 
         var renderer = new SvgMachineCourseRenderer();
