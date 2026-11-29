@@ -53,7 +53,10 @@ public sealed class ExecutionHubSnapshot
         long? totalUnits = null,
         string? result = null,
         string? failure = null,
-        IEnumerable<ExecutionHubAction>? actions = null)
+        IEnumerable<ExecutionHubAction>? actions = null,
+        DateTimeOffset? submittedAt = null,
+        DateTimeOffset? startedAt = null,
+        DateTimeOffset? completedAt = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(runId);
         ArgumentException.ThrowIfNullOrWhiteSpace(title);
@@ -85,6 +88,9 @@ public sealed class ExecutionHubSnapshot
         TotalUnits = totalUnits;
         Result = result;
         Failure = failure;
+        SubmittedAt = submittedAt;
+        StartedAt = startedAt;
+        CompletedAt = completedAt;
         _actions = Array.AsReadOnly(actionSnapshot);
     }
 
@@ -98,5 +104,8 @@ public sealed class ExecutionHubSnapshot
     public long? TotalUnits { get; }
     public string? Result { get; }
     public string? Failure { get; }
+    public DateTimeOffset? SubmittedAt { get; }
+    public DateTimeOffset? StartedAt { get; }
+    public DateTimeOffset? CompletedAt { get; }
     public IReadOnlyList<ExecutionHubAction> Actions => _actions;
 }
