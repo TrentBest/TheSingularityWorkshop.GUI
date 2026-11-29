@@ -13,6 +13,7 @@ public enum ExecutionHubRunStatus
     Succeeded,
     Failed,
     Cancelled,
+    TimedOut,
     Invalid
 }
 
