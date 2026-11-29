@@ -258,6 +258,7 @@ public static class BlazorGuiRenderer
         "Image" => "img",
         "Text" => "span",
         "Warning" => "aside",
+        "Progress" => "progress",
         _ => "div"
     };
 }
