@@ -8,11 +8,12 @@
   "actual_branches": [
     "development",
     "feature/gui-90-deterministic-svg-graph",
+    "feature/gui-92-adp-course-visualization",
     "master"
   ],
-  "branch_count": 3,
+  "branch_count": 4,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-11-28T23:51:29Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/46203582103",
-  "triggering_commit": "d7488ebf945490e10fc572a54a691a9736ff0b5d"
+  "evaluated_at": "2026-11-29T13:28:51Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/46267641937",
+  "triggering_commit": "e99ce3101d7edda108967da015532c85104f9fdf"
 }
