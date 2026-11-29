@@ -104,4 +104,23 @@ public sealed class ExecutionHubGuiBuilderTests
         Assert.Equal("TimedOut", tree.Find("execution-status").Text);
         Assert.Equal("timedout", tree.Find("execution-status").Properties["data-status"]);
     }
+    [Fact]
+    public void Build_projects_execution_owner_timestamps_without_inventing_missing_values()
+    {
+        var submitted = new DateTimeOffset(2026, 11, 29, 20, 0, 0, TimeSpan.Zero);
+        var started = submitted.AddMinutes(1);
+        var snapshot = new ExecutionHubSnapshot(
+            "run-timestamps",
+            "Experience build",
+            "Foundry",
+            ExecutionHubRunStatus.Running,
+            submittedAt: submitted,
+            startedAt: started);
+
+        var tree = ExecutionHubGuiBuilder.Build(snapshot);
+
+        Assert.Equal($"Submitted: {submitted:O}", tree.Find("execution-submitted-at").Text);
+        Assert.Equal($"Started: {started:O}", tree.Find("execution-started-at").Text);
+        Assert.False(tree.TryFind("execution-completed-at", out _));
+    }
 }
