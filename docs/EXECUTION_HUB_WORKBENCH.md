@@ -22,7 +22,7 @@ The Hub may host an interactive Experience surface, but it must not absorb game 
 
 Action command identifiers are declarations, not authority. The Blazor renderer only dispatches a declared command when the host explicitly supplies a dispatcher. The host must still allow-list and authorize the command before calling the execution owner. Disabled actions are rendered without a command identity.
 
-The initial status vocabulary is `Accepted`, `Running`, `Succeeded`, `Failed`, `Cancelled`, and `Invalid`. Progress is optional and only valid when both completed and total units are present, non-negative, and completed does not exceed total. Failed snapshots require failure detail.
+The initial status vocabulary is `Accepted`, `Running`, `Succeeded`, `Failed`, `Cancelled`, `TimedOut`, and `Invalid`. Progress is optional and only valid when both completed and total units are present, non-negative, and completed does not exceed total. Failed snapshots require failure detail.
 
 ## Host adapter mapping
 
