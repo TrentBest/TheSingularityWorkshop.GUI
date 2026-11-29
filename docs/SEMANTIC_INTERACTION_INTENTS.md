@@ -64,6 +64,21 @@ var commit = new GuiInteractionIntent(
 
 All phases retain the same interaction and target identity. The host—not the renderer—must reject a stale target, out-of-order sequence, invalid transform, unauthorized edit, or unsupported operation. A cancellation ends the interaction without requiring a final position.
 
+## Optional lifecycle sequence guard
+
+`GuiInteractionSequenceValidator` is a thread-safe, platform-neutral helper for hosts that want a deterministic first line of defense against malformed interaction streams. It accepts only a Begin for an unseen interaction ID, then requires strictly increasing sequence values while preserving target and operation identity. Commit and Cancel are terminal; their IDs remain as tombstones so replayed Begin events cannot reopen a completed interaction.
+
+The validator is intentionally not an authorization boundary. Hosts must still validate the current target, permissions, coordinate context, and domain rules. Scope an instance to a bounded interaction session because terminal IDs are retained for replay protection; start a new validator when that host session ends.
+
+```csharp
+var validator = new GuiInteractionSequenceValidator();
+
+if (!validator.TryAccept(begin, out var rejection))
+{
+    // Reject and record the reason; do not apply the requested operation.
+}
+```
+
 ## Deliberate non-goals
 
 This first contract does not yet define:
@@ -78,7 +93,7 @@ Those concerns need separate contracts and tests. In particular, the contract do
 
 ## Verification
 
-`tests/Core.Tests/GuiInteractionIntentTests.cs` verifies stable identity across a drag lifecycle, cancellation, required coordinate context, finite spatial values, enum validation, and non-negative sequence values.
+`tests/Core.Tests/GuiInteractionIntentTests.cs` verifies the request contract. `tests/Core.Tests/GuiInteractionSequenceValidatorTests.cs` verifies accepted lifecycle order, strict sequence monotonicity, target/operation consistency, duplicate/replayed begins, and terminal-state rejection.
 
 Related work:
 - [Issue #75 — semantic editor interactions](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/75)
