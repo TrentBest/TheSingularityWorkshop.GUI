@@ -40,4 +40,9 @@ public readonly record struct GuiSpatialPoint
 
     /// <summary>Gets the depth coordinate in the declared coordinate space.</summary>
     public double Z { get; }
+
+    /// <summary>Gets whether this value contains a coordinate-space identity and finite coordinates.</summary>
+    public bool IsValid =>
+        !string.IsNullOrWhiteSpace(CoordinateSpaceId) &&
+        double.IsFinite(X) && double.IsFinite(Y) && double.IsFinite(Z);
 }
