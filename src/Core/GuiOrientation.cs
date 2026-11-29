@@ -10,9 +10,14 @@ public readonly record struct GuiOrientation
     /// <summary>Creates a normalized quaternion orientation.</summary>
     public GuiOrientation(double x, double y, double z, double w)
     {
-        if (!double.IsFinite(x) || !double.IsFinite(y) ||
-            !double.IsFinite(z) || !double.IsFinite(w))
+        if (!double.IsFinite(x))
             throw new ArgumentOutOfRangeException(nameof(x), "Orientation components must be finite.");
+        if (!double.IsFinite(y))
+            throw new ArgumentOutOfRangeException(nameof(y), "Orientation components must be finite.");
+        if (!double.IsFinite(z))
+            throw new ArgumentOutOfRangeException(nameof(z), "Orientation components must be finite.");
+        if (!double.IsFinite(w))
+            throw new ArgumentOutOfRangeException(nameof(w), "Orientation components must be finite.");
 
         var lengthSquared = x * x + y * y + z * z + w * w;
         if (!double.IsFinite(lengthSquared) || Math.Abs(lengthSquared - 1d) > 1e-6)
