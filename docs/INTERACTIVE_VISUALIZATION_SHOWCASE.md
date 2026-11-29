@@ -1,0 +1,162 @@
+# Interactive Visualization Showcase
+
+> Status: engineering direction and acceptance contract. This document does not claim that the proposed 3D showcase, GPU rendering, or complete interaction model is implemented.
+
+## The ambition
+
+The showcase should compete for attention with the character demonstrations people associate with modern real-time engines. Unity's HDRP demonstrations are a useful visual bar: a subject with a readable silhouette, convincing materials, intentional lighting, camera movement, motion, depth, and enough fidelity that visitors want to inspect it.
+
+Our proof should go further than a video. A visitor should be able to take control of the observation:
+
+- orbit, pan, zoom, and reset the camera;
+- select a subject and inspect its stable identity;
+- manipulate supported scene properties and see the result;
+- switch between overview, close-up, and diagnostic views;
+- inspect the input that was received, the target that was hit, and the state that changed;
+- compare visual quality and measured performance without fabricated numbers.
+
+The showcase is an interactive experiment, not a prerecorded claim.
+
+## Ownership boundaries
+
+The showcase crosses several repositories and must preserve their responsibilities.
+
+| Responsibility | Owner |
+|---|---|
+| Semantic GUI tree, interaction intent, view/viewport semantics, host-facing presentation slots, adapter contracts | GUI |
+| General visual-scene model, scene geometry, renderer backends, GPU-oriented rendering | Visualize |
+| Subject/domain state, commands, authorization, simulation policy | Consuming application / host |
+| Runtime transitions and deterministic state progression | Domain runtime (for example, FSM_API where the consumer chooses it) |
+| Browser/native input translation and platform lifecycle | GUI adapter / host |
+
+GUI must not grow a second general-purpose scene engine merely to make a compelling demonstration. GUI describes the interface and its interaction boundary; Visualize supplies the general scene representation and rendering mechanism. A host joins them explicitly.
+
+The existing Blazor `Viewport` delegation is a useful seam: the host supplies a presentation surface. It is not proof that GUI already owns camera, scene, hit-testing, or GPU behavior.
+
+## Experience progression
+
+### 1. Interactive 2D proving ground
+
+Start with a scene whose geometry and behavior are easy to inspect. It must support real interaction:
+
+- hover and select identifiable subjects;
+- drag a subject with stable pointer capture/continuity;
+- pan and zoom the observer;
+- reset the view;
+- toggle independently identified layers;
+- inspect the selected subject and current view values;
+- use keyboard controls as an alternative to pointer input.
+
+Every control must produce a visible and testable result. A decorative control that does nothing is a defect.
+
+### 2. Character / subject showcase
+
+Introduce a recognizable animated subject. The goal is not to imitate a particular Unity character asset. It is to demonstrate the capabilities that make a real-time scene compelling:
+
+- readable silhouette and pose;
+- material response and lighting presets;
+- camera orbit and framing;
+- animation or pose selection;
+- selectable detail levels;
+- close inspection without losing subject identity.
+
+Use the actual Visualize rendering path when it supports the required scene. If a temporary SVG, CSS, or canvas fallback is used, label it as a fallback and do not imply HDRP or GPU parity.
+
+### 3. Multiple observers
+
+One subject should be observed simultaneously through distinct views:
+
+- an overview camera;
+- a close-up camera;
+- a diagnostic view that exposes geometry, bounds, axes, or other truthful metadata.
+
+Changing a camera must not change the identity of the subject. Selection synchronization should be explicit and tested rather than an accidental consequence of shared component state.
+
+### 4. Interaction instrumentation
+
+Expose the system's own observable state:
+
+- input source and semantic intent;
+- pointer or gesture coordinates in the relevant coordinate space;
+- hit-test result and interaction target;
+- selected subject identity;
+- camera parameters;
+- active visual preset and LOD choice;
+- frame/update timing only when measured by the running host.
+
+This instrumentation makes the showcase an engineering proof rather than a polished black box. Unknown or unavailable values must be shown as unavailable, not guessed.
+
+### 5. 3D and fidelity progression
+
+Progressively introduce depth, transforms, projection, visibility/occlusion, materials, lighting, and LOD. Capture repeatable scenes and record the renderer, device/runtime, resolution, settings, and measurement method before comparing performance.
+
+Do not use polygon count or a single FPS number as a proxy for quality. Compare subject readability, silhouette, material response, lighting, camera behavior, motion, interaction latency, frame-time distribution, and memory/allocation behavior where those measurements are available.
+
+## Semantic and runtime flow
+
+```text
+physical input
+    -> platform adapter
+    -> semantic interaction intent
+    -> host hit-test / target resolution
+    -> authorized domain command or view operation
+    -> updated domain / observer state
+    -> Visualize scene representation and renderer
+    -> GUI host presents the surface and its controls
+```
+
+The exact order of rendering and GUI composition may vary by host, but authority must not move into a renderer. The renderer presents supplied state; the host decides what state changes are permitted.
+
+## Contract requirements
+
+Before claiming a portable spatial interaction contract, tests and documentation must settle:
+
+1. stable subject identity independent of position and representation;
+2. coordinate spaces and transform direction/composition;
+3. camera/view state independent of a panel or viewport;
+4. hit testing and overlap ordering;
+5. pointer capture and drag continuity;
+6. selection, hover, and input focus as distinct states;
+7. multi-view synchronization policy;
+8. unsupported-capability reporting and fallback behavior;
+9. keyboard and reduced-motion alternatives;
+10. deterministic test fixtures for state-to-visual output.
+
+Keep platform types out of GUI.Core. Browser pointer events, DOM elements, CSS, WPF controls, Unity objects, and graphics API resources belong in adapters or hosts.
+
+## Evidence labels
+
+Every showcase capability must be classified honestly:
+
+- **Implemented** — source and tests establish the behavior.
+- **Hosted** — an application connects existing contracts at runtime.
+- **Simulated** — a controlled demonstration substitutes for a live external system.
+- **Proposed** — design direction without implementation evidence.
+- **External** — owned by another repository or platform.
+
+A committed SVG animation proves that a compatible viewer can play that SVG. It does not prove a live simulation, a GUI-owned animation clock, or GPU rendering.
+
+## First proving slice
+
+The first implementation slice should be a working interactive 2D viewport with:
+
+- at least three stable, selectable subjects;
+- hover and selection feedback;
+- drag with pointer continuity;
+- pan, zoom, and reset;
+- a separate inspector showing identity, position, and observer state;
+- a second view of the same subject;
+- keyboard-accessible equivalents;
+- deterministic tests for selection, dragging, view changes, and synchronized selection.
+
+This small scene will validate the interaction boundary before we spend effort on expensive 3D assets or renderer-specific effects.
+
+## Related implementation
+
+- [Issue #94 — interactive visualization proving ground](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94)
+- [Issue #92 — living ADP ecosystem and machine-course visualization](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/92)
+- [Spatial GUI contracts](GUI_SPATIAL_CONTRACTS.md)
+- [GUI expressiveness](GUI_EXPRESSIVENESS.md)
+- [GUI architecture](ARCHITECTURE.md)
+- [Bot Studio hosted viewport example](../samples/BotStudioWebApp/Components/Pages/Home.razor)
+- [Animated SVG recipe and its evidence limits](../samples/demonstrations/recipes/04-animated-scene.md)
