@@ -83,5 +83,8 @@ public sealed class GuiObserverStateTests
         Assert.Throws<ArgumentException>(() => new GuiOrientation(0, 0, 0, 0));
         Assert.Throws<ArgumentException>(() => new GuiOrientation(0, 0, 0, 2));
         Assert.Throws<ArgumentOutOfRangeException>(() => new GuiOrientation(double.NaN, 0, 0, 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new GuiOrientation(0, double.NaN, 0, 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new GuiOrientation(0, 0, double.NaN, 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new GuiOrientation(0, 0, 0, double.NaN));
     }
 }
