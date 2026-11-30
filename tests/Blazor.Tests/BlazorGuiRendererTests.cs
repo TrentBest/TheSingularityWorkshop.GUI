@@ -133,7 +133,9 @@ public sealed class BlazorGuiRendererTests
     [Fact]
     public async Task Renderer_binds_pointer_lifecycle_to_host_component_callbacks()
     {
-        var node = new GuiNode("Viewport", "scene");
+        var node = new GuiNode(
+            "Viewport", "scene",
+            properties: new Dictionary<string, string> { ["onpointerdown"] = "untrusted-property-value" });
         var received = new List<string>();
         var receiver = new object();
         var builder = new RenderTreeBuilder();
@@ -149,6 +151,9 @@ public sealed class BlazorGuiRendererTests
         fragment(builder);
         var frames = builder.GetFrames().Array;
         var eventNames = new[] { "onpointerdown", "onpointermove", "onpointerup", "onpointercancel" };
+        Assert.DoesNotContain(frames, frame =>
+            frame.FrameType == RenderTreeFrameType.Attribute &&
+            Equals(frame.AttributeValue, "untrusted-property-value"));
         foreach (var eventName in eventNames)
         {
             var frame = Assert.Single(frames.Where(item =>
