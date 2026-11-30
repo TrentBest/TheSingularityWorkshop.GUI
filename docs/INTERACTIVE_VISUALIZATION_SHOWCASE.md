@@ -37,7 +37,17 @@ The existing Blazor `Viewport` delegation is a useful seam: the host supplies a 
 
 Visualize already contains [Soldier Field — Event Horizon Scaling Lab](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/SoldierField/WebGpuRunner): a procedural 3D exoskeleton rendered through browser WebGPU, instanced across populations, driven by a Renderer-generated horizon policy, and accompanied by per-part engineering data and an interactive research/damage tablet. This is a real starting point, not a blank canvas.
 
-The current soldier geometry is explicitly a silhouette blockout, not a finished character asset or a demonstrated HDRP-equivalent material/lighting pipeline. The page exposes useful workload and research controls, but inspection of its current markup found no pointer-driven orbit/pan/zoom camera controls. Those are gaps for the integrated experience, not reasons to duplicate the scene renderer in GUI.
+The current soldier geometry is explicitly a silhouette blockout, not a finished character asset or a demonstrated HDRP-equivalent material/lighting pipeline.
+
+### Integration inspection — 2026-11-30
+
+The Visualize Pages workflow assembles `samples/**` into its Pages artifact, including the Soldier Field runner and its local assets. The runner is a self-contained HTML entry point with local ES-module dependencies for soldier geometry, cut sheets, and the research simulation; it also loads the generated Renderer policy manifest and soldier part records. GUI should consume this existing scene rather than vendor or rewrite those files.
+
+The runner already exposes meaningful application controls: population scaling, observer-distance policy, minimum representation, all-horizon stress mode, stable part selection, cut-sheet download, and the research/damage tablet. These are real controls, but they are not camera controls.
+
+The camera is currently fixed in the WGSL vertex shader. The inspected runner does not expose a host-controlled observer API or implement orbit, pan, and zoom. An iframe-only mount would display the real scene but would not, by itself, connect GUI's semantic pointer lifecycle to the renderer or provide host-controlled observer state. It is therefore a useful temporary viewing route, not acceptance of the complete hosted-interaction slice.
+
+A cross-repository dependency has been recorded in [Visualize issue #52 — expose a host-controlled observer contract](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52). The requested seam keeps camera application and projection in Visualize, semantic observer/input state in GUI, and authorization in the consuming host. GUI will integrate against a documented, versioned contract; it will not reach into private shader variables or duplicate the renderer.
 
 ## Experience progression
 
@@ -45,9 +55,13 @@ The current soldier geometry is explicitly a silhouette blockout, not a finished
 
 The first proving slice should embed the real Visualize WebGPU scene in a GUI-owned viewport/panel composition. Preserve the independent Visualize runner as a runnable reference. The host must not replace it with a screenshot, SVG approximation, or fake canvas.
 
+The mount must use the actual runner and its required local assets. Do not describe an external link or a passive iframe as semantic input integration. The host contract in [Visualize issue #52](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52) is the dependency for camera and observer control.
+
 ### 2. Add an interactive observer surface
 
 Add real orbit, pan, zoom, reset, camera presets, and stable subject selection. Dragging must preserve pointer continuity. Camera movement must not mutate subject identity. Provide keyboard alternatives and reduced-motion behavior.
+
+Camera controls must update the Visualize-owned observer state through its public host contract; GUI must not reproduce the renderer's camera math.
 
 ### 3. Character / subject showcase
 
@@ -150,11 +164,12 @@ The first implementation slice should host the actual Visualize Soldier Field We
 - explicit reporting when WebGPU or another capability is unavailable;
 - tests for semantic selection, observer changes, and interaction routing.
 
-The next slice adds a second independently controlled view of the same subject. The goal is to prove the host/observer boundary using an existing 3D workload before creating more geometry or renderer-specific effects.
+The first mount can be developed independently, but the full interaction acceptance remains gated on Visualize issue #52's documented observer contract. The next slice adds a second independently controlled view of the same subject. The goal is to prove the host/observer boundary using an existing 3D workload before creating more geometry or renderer-specific effects.
 
 ## Related implementation
 
 - [Issue #94 — interactive visualization proving ground](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94)
+- [Visualize issue #52 — Soldier Field host-controlled observer contract](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52)
 - [Issue #92 — living ADP ecosystem and machine-course visualization](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/92)
 - [Semantic observers and views](SEMANTIC_OBSERVERS.md)
 - [Semantic interaction intents](SEMANTIC_INTERACTION_INTENTS.md)
