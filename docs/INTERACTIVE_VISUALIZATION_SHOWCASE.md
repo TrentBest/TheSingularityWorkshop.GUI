@@ -109,7 +109,7 @@ The exact order of rendering and GUI composition may vary by host, but authority
 
 ## Contract requirements
 
-The first typed Core contracts now exist in [Semantic Interaction Intents](SEMANTIC_INTERACTION_INTENTS.md) and [Semantic Observers and Views](SEMANTIC_OBSERVERS.md). They establish immutable interaction lifecycle requests, explicit coordinate-space identity, and independent observer snapshots. They do not yet implement a camera controller, hit testing, pointer capture, or host routing.
+The first typed Core contracts now exist in [Semantic Interaction Intents](SEMANTIC_INTERACTION_INTENTS.md) and [Semantic Observers and Views](SEMANTIC_OBSERVERS.md). They establish immutable interaction lifecycle requests, explicit coordinate-space identity, and independent observer snapshots. GUI.Blazor now also contains a tested [Viewport Pointer Adapter](BLAZOR_VIEWPORT_POINTER_ADAPTER.md) that translates host-resolved browser pointer events into those intents and enforces a stable target and increasing lifecycle sequence. It deliberately does not perform hit testing, browser pointer capture, camera control, or host authorization; those remain integration responsibilities.
 
 Before claiming a complete portable spatial interaction experience, tests and documentation must settle:
 
