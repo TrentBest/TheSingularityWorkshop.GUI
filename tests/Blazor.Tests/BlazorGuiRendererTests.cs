@@ -131,7 +131,7 @@ public sealed class BlazorGuiRendererTests
     }
 
     [Fact]
-    public async Task Renderer_binds_pointer_lifecycle_to_host_component_callbacks()
+    public void Renderer_binds_pointer_lifecycle_to_host_component_callbacks()
     {
         var node = new GuiNode(
             "Viewport", "scene",
@@ -159,8 +159,8 @@ public sealed class BlazorGuiRendererTests
             var frame = Assert.Single(frames.Where(item =>
                 item.FrameType == RenderTreeFrameType.Attribute &&
                 item.AttributeName == eventName));
-            var callback = Assert.IsType<EventCallback<PointerEventArgs>>(frame.AttributeValue);
-            await callback.InvokeAsync(new PointerEventArgs());
+            var callback = Assert.IsType<Action<PointerEventArgs>>(frame.AttributeValue);
+            callback(new PointerEventArgs());
         }
 
         Assert.Equal(new[] { "down", "move", "up", "cancel" }, received);
