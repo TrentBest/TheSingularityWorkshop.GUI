@@ -166,7 +166,11 @@ public static class BlazorGuiRenderer
                 if (string.Equals(property.Key, "id", StringComparison.OrdinalIgnoreCase)
                     || string.Equals(property.Key, "role", StringComparison.OrdinalIgnoreCase)
                     || string.Equals(property.Key, "aria-label", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(property.Key, "onClickCommand", StringComparison.Ordinal))
+                    || string.Equals(property.Key, "onClickCommand", StringComparison.Ordinal)
+                    || string.Equals(property.Key, "onpointerdown", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(property.Key, "onpointermove", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(property.Key, "onpointerup", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(property.Key, "onpointercancel", StringComparison.OrdinalIgnoreCase))
                     continue;
                 builder.AddAttribute(5, property.Key, property.Value);
             }
