@@ -10,6 +10,13 @@ namespace TheSingularityWorkshop.Workshop.Gui;
 /// <summary>Renders a semantic GUI node tree as a Blazor render fragment.</summary>
 public static class BlazorGuiRenderer
 {
+    private sealed record PointerHandlers(
+        object Receiver,
+        Action<PointerEventArgs> PointerDown,
+        Action<PointerEventArgs> PointerMove,
+        Action<PointerEventArgs> PointerUp,
+        Action<PointerEventArgs> PointerCancel);
+
     private const int MaximumTreeDepth = 256;
 
     /// <summary>Creates a Blazor render fragment for a semantic GUI node without dispatching host commands.</summary>
@@ -17,7 +24,7 @@ public static class BlazorGuiRenderer
     {
         ArgumentNullException.ThrowIfNull(node);
         ValidateUniqueIds(node);
-        return builder => RenderNode(builder, node, commandDispatcher: null, controlDispatcher: null, controlEventReceiver: null, hostedSurfaceRenderer: null);
+        return builder => RenderNode(builder, node, commandDispatcher: null, controlDispatcher: null, controlEventReceiver: null, hostedSurfaceRenderer: null, pointerHandlers: null);
     }
 
     /// <summary>
@@ -29,7 +36,7 @@ public static class BlazorGuiRenderer
         ArgumentNullException.ThrowIfNull(node);
         ArgumentNullException.ThrowIfNull(commandDispatcher);
         ValidateUniqueIds(node);
-        return builder => RenderNode(builder, node, commandDispatcher, controlDispatcher: null, controlEventReceiver: null, hostedSurfaceRenderer: null);
+        return builder => RenderNode(builder, node, commandDispatcher, controlDispatcher: null, controlEventReceiver: null, hostedSurfaceRenderer: null, pointerHandlers: null);
     }
 
     /// <summary>
@@ -42,7 +49,7 @@ public static class BlazorGuiRenderer
         ArgumentNullException.ThrowIfNull(node);
         ArgumentNullException.ThrowIfNull(controlDispatcher);
         ValidateUniqueIds(node);
-        return builder => RenderNode(builder, node, commandDispatcher: null, controlDispatcher: controlDispatcher, controlEventReceiver: controlDispatcher, hostedSurfaceRenderer: null);
+        return builder => RenderNode(builder, node, commandDispatcher: null, controlDispatcher: controlDispatcher, controlEventReceiver: controlDispatcher, hostedSurfaceRenderer: null, pointerHandlers: null);
     }
 
     /// <summary>
@@ -58,7 +65,7 @@ public static class BlazorGuiRenderer
         ArgumentNullException.ThrowIfNull(eventReceiver);
         ArgumentNullException.ThrowIfNull(controlDispatcher);
         ValidateUniqueIds(node);
-        return builder => RenderNode(builder, node, commandDispatcher: null, controlDispatcher: controlDispatcher, controlEventReceiver: eventReceiver, hostedSurfaceRenderer: null);
+        return builder => RenderNode(builder, node, commandDispatcher: null, controlDispatcher: controlDispatcher, controlEventReceiver: eventReceiver, hostedSurfaceRenderer: null, pointerHandlers: null);
     }
 
     /// <summary>
@@ -75,7 +82,39 @@ public static class BlazorGuiRenderer
         ValidateUniqueIds(node);
         return builder => RenderNode(
             builder, node, commandDispatcher: null, controlDispatcher: null,
-            controlEventReceiver: null, hostedSurfaceRenderer: hostedSurfaceRenderer);
+            controlEventReceiver: null, hostedSurfaceRenderer: hostedSurfaceRenderer,
+            pointerHandlers: null);
+    }
+
+    /// <summary>
+    /// Creates a hosted viewport fragment with Blazor pointer-event callbacks bound to the
+    /// supplied host component. The host owns pointer capture, hit testing, projection,
+    /// cancellation policy, and authorization.
+    /// </summary>
+    public static RenderFragment RenderWithHostedSurface(
+        GuiNode node,
+        Func<GuiNode, RenderFragment?> hostedSurfaceRenderer,
+        object eventReceiver,
+        Action<PointerEventArgs> pointerDown,
+        Action<PointerEventArgs> pointerMove,
+        Action<PointerEventArgs> pointerUp,
+        Action<PointerEventArgs> pointerCancel)
+    {
+        ArgumentNullException.ThrowIfNull(node);
+        ArgumentNullException.ThrowIfNull(hostedSurfaceRenderer);
+        ArgumentNullException.ThrowIfNull(eventReceiver);
+        ArgumentNullException.ThrowIfNull(pointerDown);
+        ArgumentNullException.ThrowIfNull(pointerMove);
+        ArgumentNullException.ThrowIfNull(pointerUp);
+        ArgumentNullException.ThrowIfNull(pointerCancel);
+        ValidateUniqueIds(node);
+
+        var handlers = new PointerHandlers(
+            eventReceiver, pointerDown, pointerMove, pointerUp, pointerCancel);
+        return builder => RenderNode(
+            builder, node, commandDispatcher: null, controlDispatcher: null,
+            controlEventReceiver: null, hostedSurfaceRenderer: hostedSurfaceRenderer,
+            pointerHandlers: handlers);
     }
 
     private static void ValidateUniqueIds(GuiNode root)
@@ -107,7 +146,8 @@ public static class BlazorGuiRenderer
         Action<string>? commandDispatcher,
         Action<string, string?>? controlDispatcher,
         object? controlEventReceiver,
-        Func<GuiNode, RenderFragment?>? hostedSurfaceRenderer)
+        Func<GuiNode, RenderFragment?>? hostedSurfaceRenderer,
+        PointerHandlers? pointerHandlers)
     {
         if (node.Kind == "Viewport" && hostedSurfaceRenderer is not null)
         {
@@ -130,7 +170,22 @@ public static class BlazorGuiRenderer
                     continue;
                 builder.AddAttribute(5, property.Key, property.Value);
             }
-            builder.AddContent(6, surface);
+            if (pointerHandlers is not null)
+            {
+                builder.AddAttribute(7, "onpointerdown",
+                    EventCallback.Factory.Create<PointerEventArgs>(
+                        pointerHandlers.Receiver, pointerHandlers.PointerDown));
+                builder.AddAttribute(8, "onpointermove",
+                    EventCallback.Factory.Create<PointerEventArgs>(
+                        pointerHandlers.Receiver, pointerHandlers.PointerMove));
+                builder.AddAttribute(9, "onpointerup",
+                    EventCallback.Factory.Create<PointerEventArgs>(
+                        pointerHandlers.Receiver, pointerHandlers.PointerUp));
+                builder.AddAttribute(10, "onpointercancel",
+                    EventCallback.Factory.Create<PointerEventArgs>(
+                        pointerHandlers.Receiver, pointerHandlers.PointerCancel));
+            }
+            builder.AddContent(11, surface);
             builder.CloseElement();
             return;
         }
@@ -174,7 +229,7 @@ public static class BlazorGuiRenderer
             builder.AddContent(4, node.Text);
 
         foreach (var child in node.Children)
-            RenderNode(builder, child, commandDispatcher, controlDispatcher, controlEventReceiver, hostedSurfaceRenderer);
+            RenderNode(builder, child, commandDispatcher, controlDispatcher, controlEventReceiver, hostedSurfaceRenderer, pointerHandlers);
         builder.CloseElement();
     }
 
