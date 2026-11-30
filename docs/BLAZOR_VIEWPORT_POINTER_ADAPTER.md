@@ -1,6 +1,6 @@
 # Blazor Viewport Pointer Adapter
 
-> Status: implemented and covered by Blazor adapter tests. Browser pointer capture, hit testing, camera math, and a live Visualize host remain host responsibilities.
+> Status: implemented and covered by Blazor adapter and renderer tests. Hosted viewport pointerdown/move/up/cancel callbacks are now bindable to a host component. Browser pointer capture, hit testing, camera math, and a live Visualize host remain host responsibilities.
 
 ## Purpose
 
@@ -13,6 +13,21 @@ The adapter deliberately requires the host to supply:
 - a dispatcher that routes accepted intents into host policy and application logic.
 
 This keeps DOM/browser types inside GUI.Blazor and leaves the meaning of coordinates, hit testing, and permitted domain operations outside GUI.
+
+The Blazor renderer also exposes a hosted-surface overload that binds the four pointer lifecycle events to callbacks on the host component:
+
+```csharp
+var fragment = BlazorGuiRenderer.RenderWithHostedSurface(
+    viewportNode,
+    renderVisualizeSurface,
+    eventReceiver: this,
+    pointerDown: HandlePointerDown,
+    pointerMove: HandlePointerMove,
+    pointerUp: HandlePointerUp,
+    pointerCancel: HandlePointerCancel);
+```
+
+The callbacks are Blazor `EventCallback<PointerEventArgs>` registrations on the viewport section. This wires browser events into the host's lifecycle; it does **not** itself capture the pointer or guarantee delivery after the pointer leaves the element. The host must implement pointer capture/release (typically with a small JS interop boundary) and release capture during cancellation and component disposal.
 
 ## Lifecycle
 
@@ -51,7 +66,7 @@ The sample names are illustrative host interfaces, not APIs shipped by GUI. The 
 
 | Concern | Owner |
 |---|---|
-| Browser pointer event translation | GUI.Blazor adapter |
+| Browser pointer event binding and translation | GUI.Blazor renderer + pointer adapter |
 | Stable interaction identity and lifecycle ordering | GUI.Core contracts / sequence validator |
 | Pointer capture and release | Browser host component |
 | Hit testing and target resolution | Host / scene implementation |
@@ -67,6 +82,6 @@ The adapter does not call JavaScript, capture pointers, infer a hit target, chan
 
 ## Next integration step
 
-Connect the adapter to the hosted Visualize Soldier Field viewport, add real pointer capture and host hit testing, and implement camera controls using the scene's explicitly documented coordinate convention. Until that host integration is present, orbit/pan/zoom are not claimed as implemented.
+Connect the bound callbacks and adapter to the hosted Visualize Soldier Field viewport, add real pointer capture and host hit testing, and implement camera controls using the scene's explicitly documented coordinate convention. Until that host integration is present, orbit/pan/zoom are not claimed as implemented.
 
 Related: [Interactive Visualization Showcase](INTERACTIVE_VISUALIZATION_SHOWCASE.md), [Semantic Interaction Intents](SEMANTIC_INTERACTION_INTENTS.md), [Semantic Observers and Views](SEMANTIC_OBSERVERS.md), [Issue #94](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94).
