@@ -130,6 +130,47 @@ public sealed class BlazorGuiRendererTests
     }
 
     [Fact]
+    public async Task Renderer_binds_pointer_lifecycle_to_host_component_callbacks()
+    {
+        var node = new GuiNode("Viewport", "scene");
+        var received = new List<string>();
+        var receiver = new object();
+        var builder = new RenderTreeBuilder();
+        var fragment = BlazorGuiRenderer.RenderWithHostedSurface(
+            node,
+            _ => surfaceBuilder => surfaceBuilder.AddContent(0, "host scene"),
+            receiver,
+            _ => received.Add("down"),
+            _ => received.Add("move"),
+            _ => received.Add("up"),
+            _ => received.Add("cancel"));
+
+        fragment(builder);
+        var frames = builder.GetFrames().Array;
+        var eventNames = new[] { "onpointerdown", "onpointermove", "onpointerup", "onpointercancel" };
+        foreach (var eventName in eventNames)
+        {
+            var frame = Assert.Single(frames.Where(item =>
+                item.FrameType == RenderTreeFrameType.Attribute &&
+                item.AttributeName == eventName));
+            var callback = Assert.IsType<EventCallback<PointerEventArgs>>(frame.AttributeValue);
+            await callback.InvokeAsync(new PointerEventArgs());
+        }
+
+        Assert.Equal(new[] { "down", "move", "up", "cancel" }, received);
+    }
+
+    [Fact]
+    public void Renderer_rejects_null_pointer_callbacks()
+    {
+        var node = new GuiNode("Viewport", "scene");
+        Assert.Throws<ArgumentNullException>(() =>
+            BlazorGuiRenderer.RenderWithHostedSurface(
+                node, _ => builder => { }, new object(),
+                _ => { }, _ => { }, null!, _ => { }));
+    }
+
+    [Fact]
     public void Renderer_requires_host_surface_for_each_delegated_viewport()
     {
         var node = new GuiNode("Viewport", "scene");
