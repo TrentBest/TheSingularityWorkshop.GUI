@@ -120,7 +120,7 @@ public sealed class BlazorViewportPointerAdapter
             return false;
 
         var position = ResolvePosition(pointer);
-        if (RequiresPosition(active.Kind) && position is null)
+        if (phase != GuiInteractionPhase.Cancel && RequiresPosition(active.Kind) && position is null)
             return false;
 
         var candidate = new GuiInteractionIntent(
