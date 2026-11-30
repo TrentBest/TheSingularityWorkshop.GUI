@@ -1,0 +1,72 @@
+# Blazor Viewport Pointer Adapter
+
+> Status: implemented and covered by Blazor adapter tests. Browser pointer capture, hit testing, camera math, and a live Visualize host remain host responsibilities.
+
+## Purpose
+
+`BlazorViewportPointerAdapter` translates Blazor `PointerEventArgs` into the platform-neutral `GuiInteractionIntent` lifecycle already defined in GUI.Core. It is the narrow bridge between browser input and semantic interaction—not a scene engine or an authorization boundary.
+
+The adapter deliberately requires the host to supply:
+
+- a target resolver (normally backed by the host's hit-test implementation);
+- a position resolver that returns points in one declared coordinate space;
+- a dispatcher that routes accepted intents into host policy and application logic.
+
+This keeps DOM/browser types inside GUI.Blazor and leaves the meaning of coordinates, hit testing, and permitted domain operations outside GUI.
+
+## Lifecycle
+
+For each pointer ID, the adapter creates a distinct interaction ID and emits:
+
+```text
+PointerDown -> Begin(sequence 0)
+PointerMove -> Update(sequence 1..n)
+PointerUp   -> Commit(sequence n+1)
+PointerCancel / host cancellation -> Cancel(sequence n+1)
+```
+
+The target and interaction kind are fixed at Begin. The adapter rejects an unresolved target, a second Begin for an already active pointer ID, missing positions for Move/Transform, and positions that are invalid or belong to a different coordinate space. The Core `GuiInteractionSequenceValidator` enforces strictly increasing sequence values and terminal Commit/Cancel behavior.
+
+A cancellation does not require a final position. This matters when the browser loses capture, the pointer leaves the surface, the host tears down a viewport, or the interaction must be abandoned.
+
+## Example
+
+```csharp
+var pointerAdapter = new BlazorViewportPointerAdapter(
+    interactionIdPrefix: "soldier-field-main",
+    coordinateSpaceId: "soldier-field-world",
+    targetResolver: pointer => hitTester.FindTarget(pointer),
+    positionResolver: pointer => projector.TryProject(pointer, out var point)
+        ? new GuiSpatialPoint("soldier-field-world", point.X, point.Y, point.Z)
+        : null,
+    dispatcher: intent => interactionHost.Receive(intent));
+
+// Bind the adapter methods to the host component's pointer event lifecycle.
+// The host must also capture/release the browser pointer and authorize every resulting action.
+```
+
+The sample names are illustrative host interfaces, not APIs shipped by GUI. The position resolver must return coordinates in the declared semantic space; GUI does not assume whether the scene uses Y-up, Z-up, left-handed, or right-handed coordinates.
+
+## Ownership and non-goals
+
+| Concern | Owner |
+|---|---|
+| Browser pointer event translation | GUI.Blazor adapter |
+| Stable interaction identity and lifecycle ordering | GUI.Core contracts / sequence validator |
+| Pointer capture and release | Browser host component |
+| Hit testing and target resolution | Host / scene implementation |
+| Screen-to-world projection and coordinate convention | Host / scene implementation |
+| Authorization and domain mutation | Application host |
+| Camera orbit, pan, zoom, and rendering | Visualize scene host / renderer |
+
+The adapter does not call JavaScript, capture pointers, infer a hit target, change camera state, mutate scene state, or authorize commands. A successful adapter call means only that an intent passed the adapter's structural checks and was dispatched.
+
+## Verification
+
+`tests/Blazor.Tests/BlazorViewportPointerAdapterTests.cs` covers stable lifecycle identity and sequence progression, unresolved targets, missing movement positions, cancellation without a final position, coordinate-space mismatch, and duplicate active pointer IDs.
+
+## Next integration step
+
+Connect the adapter to the hosted Visualize Soldier Field viewport, add real pointer capture and host hit testing, and implement camera controls using the scene's explicitly documented coordinate convention. Until that host integration is present, orbit/pan/zoom are not claimed as implemented.
+
+Related: [Interactive Visualization Showcase](INTERACTIVE_VISUALIZATION_SHOWCASE.md), [Semantic Interaction Intents](SEMANTIC_INTERACTION_INTENTS.md), [Semantic Observers and Views](SEMANTIC_OBSERVERS.md), [Issue #94](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94).
