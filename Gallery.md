@@ -8,7 +8,7 @@ The Singularity Workshop GUI explores a portable semantic description of interfa
 
 - [Interactive Visualization Showcase](docs/INTERACTIVE_VISUALIZATION_SHOWCASE.md) defines the engineering contract, evidence labels, and the plan to host Visualize's existing 3D Soldier Field scene.
 - [Semantic Interaction Intents](docs/SEMANTIC_INTERACTION_INTENTS.md) documents the first typed, platform-neutral interaction lifecycle contract.
-- [Semantic Observers and Views](docs/SEMANTIC_OBSERVERS.md) defines independent camera/view state for multiple observers of one stable scene.
+- [Semantic Observers and Views](docs/SEMANTIC_OBSERVERS.md) defines independent observer state plus host-measured viewport dimensions and derived aspect ratios.
 - [Blazor Viewport Pointer Adapter](docs/BLAZOR_VIEWPORT_POINTER_ADAPTER.md) documents the implemented browser-pointer-to-semantic-intent adapter and its tested lifecycle.
 - [GUI issue #94](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94) tracks the GUI proving ground.
 - [Visualize issue #52](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52) tracks the renderer-owned observer API required for host-controlled camera integration.
