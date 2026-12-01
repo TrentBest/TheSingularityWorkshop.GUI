@@ -42,7 +42,7 @@ PointerCancel / host cancellation -> Cancel(sequence n+1)
 
 The target and interaction kind are fixed at Begin. The adapter rejects an unresolved target, a second Begin for an already active pointer ID, missing positions for Move/Transform, and positions that are invalid or belong to a different coordinate space. The Core `GuiInteractionSequenceValidator` enforces strictly increasing sequence values and terminal Commit/Cancel behavior.
 
-A cancellation does not require a final position. This matters when the browser loses capture, the pointer leaves the surface, the host tears down a viewport, or the interaction must be abandoned.
+A cancellation does not require a final position. This matters when the browser loses capture, the pointer leaves the surface, the host tears down a viewport, or the interaction must be abandoned. `CancelAll()` emits terminal cancellation intents for every interaction still active in the adapter and clears its pointer state; call it during host teardown before releasing any browser pointer captures. The adapter does not perform that browser capture release itself.
 
 ## Example
 
@@ -78,7 +78,7 @@ The adapter does not call JavaScript, capture pointers, infer a hit target, chan
 
 ## Verification
 
-`tests/Blazor.Tests/BlazorViewportPointerAdapterTests.cs` covers stable lifecycle identity and sequence progression, unresolved targets, missing movement positions, cancellation without a final position, coordinate-space mismatch, and duplicate active pointer IDs.
+`tests/Blazor.Tests/BlazorViewportPointerAdapterTests.cs` covers stable lifecycle identity and sequence progression, unresolved targets, missing movement positions, cancellation without a final position, bulk teardown cancellation across multiple active pointers, coordinate-space mismatch, and duplicate active pointer IDs.
 
 ## Next integration step
 
