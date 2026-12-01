@@ -88,6 +88,32 @@ var closeupViewport = new GuiViewportMetrics(
 
 Each viewport has its own measured aspect ratio. A host may also present the same observer in more than one viewport; viewport identity and observer identity are deliberately separate.
 
+### `GuiViewportCapabilities`
+
+A host or adapter can publish an immutable capability snapshot scoped to an adapter ID and viewport ID. The report separates explicitly supported capabilities from explicitly unsupported ones; anything omitted from both sets remains **Unknown**. Unknown is deliberately not treated as unsupported, and a capability is never inferred from the presence of a control or a renderer.
+
+The current capability vocabulary covers pointer capture, hit testing, coordinate projection, observer pose updates, perspective and orthographic projection, multiple observers, resize observation, and keyboard interaction. Reports are descriptive runtime evidence, not authorization grants or performance claims. The host should refresh the snapshot when its actual capabilities change.
+
+Example:
+
+```csharp
+var capabilities = new GuiViewportCapabilities(
+    adapterId: "blazor-webgpu-host",
+    viewportId: "soldier-field",
+    supported:
+    [
+        GuiViewportCapability.ResizeObservation,
+        GuiViewportCapability.KeyboardInteraction
+    ],
+    unsupported:
+    [
+        GuiViewportCapability.PointerCapture
+    ]);
+
+var cameraControl = capabilities.GetStatus(
+    GuiViewportCapability.ObserverPoseUpdates); // Unknown until explicitly reported
+```
+
 ## Ownership and next steps
 
 The host owns observer state transitions, viewport measurement, and decisions about which changes are accepted. A Blazor, WPF, or future spatial adapter translates native input and reports logical layout dimensions. Visualize consumes scene, observer, and viewport metrics for rendering. GUI.Core does not calculate GPU projection matrices or own a graphics API camera.
@@ -101,7 +127,7 @@ Still required before a complete interactive camera experience:
 5. multi-view synchronization policy and stale-update handling;
 6. adapter capability reporting and deterministic interaction tests.
 
-The current types define state and layout measurements, not the operations that produce them. Do not claim orbit/pan/zoom works until a host implements and tests those operations.
+The current types define state, layout measurements, and an explicit capability-reporting vocabulary, not the operations that produce camera movement. Do not claim orbit/pan/zoom works until a host implements and tests those operations.
 
 ## Verification
 
