@@ -109,6 +109,25 @@ public sealed class BlazorViewportPointerAdapter
     public bool TryCancel(PointerEventArgs pointer, out GuiInteractionIntent? intent)
         => TryFinish(pointer, GuiInteractionPhase.Cancel, out intent);
 
+    /// <summary>
+    /// Cancels every interaction still active in this adapter, for example when its viewport
+    /// is being disposed. The host must separately release any browser pointer captures.
+    /// </summary>
+    /// <returns>The number of cancellation intents accepted and dispatched.</returns>
+    public int CancelAll()
+    {
+        var pointerIds = new List<long>(_activePointers.Keys);
+        var cancelled = 0;
+
+        foreach (var pointerId in pointerIds)
+        {
+            if (TryCancel(new PointerEventArgs { PointerId = pointerId }, out _))
+                cancelled++;
+        }
+
+        return cancelled;
+    }
+
     private bool TryContinue(
         PointerEventArgs pointer,
         GuiInteractionPhase phase,
