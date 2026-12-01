@@ -67,6 +67,31 @@ public sealed class BlazorViewportPointerAdapterTests
     }
 
     [Fact]
+    public void Cancel_all_dispatches_terminal_cancellation_for_every_active_pointer()
+    {
+        var dispatched = new List<GuiInteractionIntent>();
+        var adapter = new BlazorViewportPointerAdapter(
+            "viewport", "scene-world", _ => "target",
+            args => new GuiSpatialPoint("scene-world", args.OffsetX, args.OffsetY),
+            dispatched.Add);
+
+        Assert.True(adapter.TryBegin(Pointer(11), GuiInteractionKind.Move, out var first));
+        Assert.True(adapter.TryBegin(Pointer(12), GuiInteractionKind.Select, out var second));
+
+        Assert.Equal(2, adapter.CancelAll());
+
+        var cancellations = dispatched.Where(intent => intent.Phase == GuiInteractionPhase.Cancel).ToArray();
+        Assert.Equal(2, cancellations.Length);
+        Assert.Contains(cancellations, intent => intent.InteractionId == first!.InteractionId);
+        Assert.Contains(cancellations, intent => intent.InteractionId == second!.InteractionId);
+        Assert.All(cancellations, intent => Assert.Null(intent.Position));
+        Assert.Equal(0, adapter.ActivePointerCount);
+        Assert.Equal(0, adapter.CancelAll());
+        Assert.False(adapter.TryUpdate(Pointer(11), out _));
+        Assert.False(adapter.TryUpdate(Pointer(12), out _));
+    }
+
+    [Fact]
     public void Pointer_adapter_rejects_position_from_another_coordinate_space()
     {
         var adapter = new BlazorViewportPointerAdapter(
