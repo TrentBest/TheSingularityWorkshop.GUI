@@ -1,6 +1,6 @@
 # Semantic Observers and Views
 
-> Status: first immutable observer-state contract implemented. This is not a complete camera controller, transform graph, renderer adapter, or multi-view synchronization runtime.
+> Status: immutable observer-state and viewport-metrics contracts implemented. This is not a complete camera controller, transform graph, renderer adapter, or multi-view synchronization runtime.
 
 ## An observer is not a panel
 
@@ -47,7 +47,18 @@ An immutable observer snapshot with:
 
 Projection parameters are mutually exclusive and validated. The observer does not contain a native camera, viewport handle, graphics resource, or rendering callback.
 
-## Example: two observers of one scene
+### `GuiViewportMetrics`
+
+An immutable size snapshot that connects a stable viewport identity to an observer:
+
+- `ViewportId` identifies the presentation region;
+- `ObserverId` identifies the observer presented there;
+- `Width` and `Height` are positive, finite host-measured logical layout units;
+- `AspectRatio` is derived from width divided by height.
+
+A host publishes a new snapshot when layout dimensions change. The dimensions must use the same logical unit. Browser device-pixel ratio, backing-buffer dimensions, GPU surface allocation, and projection-matrix application remain adapter/renderer responsibilities. This keeps resize measurement in the host and camera projection in Visualize.
+
+## Example: two observers and their viewports
 
 ```csharp
 var overview = new GuiObserverState(
@@ -67,13 +78,19 @@ var closeup = new GuiObserverState(
     nearClip: 0.05,
     farClip: 100,
     verticalFieldOfViewDegrees: 35);
+
+var overviewViewport = new GuiViewportMetrics(
+    "overview-panel", overview.ObserverId, width: 1280, height: 720);
+
+var closeupViewport = new GuiViewportMetrics(
+    "closeup-panel", closeup.ObserverId, width: 640, height: 800);
 ```
 
-Both views refer to the same scene. Their observer identities and camera states are independent.
+Each viewport has its own measured aspect ratio. A host may also present the same observer in more than one viewport; viewport identity and observer identity are deliberately separate.
 
 ## Ownership and next steps
 
-The host owns observer state transitions and decides which changes are accepted. A Blazor, WPF, or future spatial adapter translates native input and manifests the supplied state. Visualize consumes scene and view data for rendering. GUI.Core does not calculate GPU projection matrices or own a graphics API camera.
+The host owns observer state transitions, viewport measurement, and decisions about which changes are accepted. A Blazor, WPF, or future spatial adapter translates native input and reports logical layout dimensions. Visualize consumes scene, observer, and viewport metrics for rendering. GUI.Core does not calculate GPU projection matrices or own a graphics API camera.
 
 Still required before a complete interactive camera experience:
 
@@ -84,11 +101,12 @@ Still required before a complete interactive camera experience:
 5. multi-view synchronization policy and stale-update handling;
 6. adapter capability reporting and deterministic interaction tests.
 
-The current types define state, not the operations that produce it. Do not claim orbit/pan/zoom works until a host implements and tests those operations.
+The current types define state and layout measurements, not the operations that produce them. Do not claim orbit/pan/zoom works until a host implements and tests those operations.
 
 ## Verification
 
-`tests/Core.Tests/GuiObserverStateTests.cs` verifies perspective and orthographic parameter validation, finite unit orientation, and multiple independent observers sharing one scene identity.
+- `tests/Core.Tests/GuiObserverStateTests.cs` verifies perspective and orthographic parameter validation, finite unit orientation, and multiple independent observers sharing one scene identity.
+- `tests/Core.Tests/GuiViewportMetricsTests.cs` verifies identity, aspect-ratio derivation, independent viewport sizing, and invalid-dimension rejection.
 
 Related work:
 - [Issue #6 — semantic observer/camera views and LOD](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/6)
