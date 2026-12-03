@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { updateViewport } from "../../../src/Blazor/wwwroot/js/soldier-field-observer.js";
+import { readFile } from "node:fs/promises";
+
+const bridgeSource = await readFile(
+    new URL("../../../src/Blazor/wwwroot/js/soldier-field-observer.js", import.meta.url),
+    "utf8"
+);
+const { updateViewport } = await import(
+    "data:text/javascript;base64," + Buffer.from(bridgeSource).toString("base64")
+);
 
 const observerState = {
     schemaVersion: 1,
