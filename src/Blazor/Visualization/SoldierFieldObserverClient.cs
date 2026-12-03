@@ -32,18 +32,28 @@ public sealed record SoldierFieldObserverCapabilities(
             !string.Equals(CoordinateSpaceId, SoldierFieldObserverStateMapper.CoordinateSpaceId, StringComparison.Ordinal))
             return new GuiViewportCapabilities(adapterId, viewportId);
 
-        return new GuiViewportCapabilities(
-            adapterId,
-            viewportId,
-            supported:
-            [
-                GuiViewportCapability.ObserverPoseUpdates,
-                GuiViewportCapability.PerspectiveProjection
-            ],
-            unsupported:
-            [
-                GuiViewportCapability.OrthographicProjection
-            ]);
+        var supported = new List<GuiViewportCapability>();
+        var unsupported = new List<GuiViewportCapability>();
+        AddReportedCapability("observerPoseUpdate", GuiViewportCapability.ObserverPoseUpdates, supported, unsupported);
+        AddReportedCapability("perspectiveProjection", GuiViewportCapability.PerspectiveProjection, supported, unsupported);
+        AddReportedCapability("orthographicProjection", GuiViewportCapability.OrthographicProjection, supported, unsupported);
+
+        return new GuiViewportCapabilities(adapterId, viewportId, supported, unsupported);
+    }
+
+    private void AddReportedCapability(
+        string reportKey,
+        GuiViewportCapability capability,
+        ICollection<GuiViewportCapability> supported,
+        ICollection<GuiViewportCapability> unsupported)
+    {
+        if (!Capabilities.TryGetValue(reportKey, out var value))
+            return;
+
+        if (string.Equals(value, "supported", StringComparison.Ordinal))
+            supported.Add(capability);
+        else if (string.Equals(value, "unsupported", StringComparison.Ordinal))
+            unsupported.Add(capability);
     }
 }
 
