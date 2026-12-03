@@ -111,10 +111,11 @@ public sealed class SvgDirectedGraphRenderer
             allBounds = new Bounds(centerX - halfWidth, centerY - halfHeight, halfWidth * 2, halfHeight * 2);
         }
         var canvas = allBounds.Expand(options.Margin);
-        var width = Math.Max(1, canvas.Width);
         var legend = (graph.Legend ?? Array.Empty<SvgGraphLegendEntry>())
             .OrderBy(item => item.Category, StringComparer.Ordinal)
             .ToArray();
+        var width = Math.Max(1, Math.Max(canvas.Width,
+            legend.Select(item => 32 + item.Label.Length * 7 + 24).DefaultIfEmpty(1).Max()));
         var legendRows = 0;
         if (legend.Length > 0)
         {
