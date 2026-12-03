@@ -154,6 +154,8 @@ test("reports browser cancellation and lost capture as terminal cancel intents",
     canvas.dispatch("pointerdown", {
         pointerId: 12, clientX: 20, clientY: 30, pointerType: "mouse", button: 0, buttons: 1
     });
+    // The browser has already relinquished capture when it dispatches lostpointercapture.
+    canvas.captures.delete(12);
     canvas.dispatch("lostpointercapture", {
         pointerId: 12, clientX: 22, clientY: 32, pointerType: "mouse", button: 0, buttons: 0
     });
