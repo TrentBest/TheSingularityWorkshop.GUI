@@ -47,7 +47,7 @@ public sealed record SoldierFieldObserverCapabilities(
         ICollection<GuiViewportCapability> supported,
         ICollection<GuiViewportCapability> unsupported)
     {
-        if (!Capabilities.TryGetValue(reportKey, out var value))
+        if (Capabilities is null || !Capabilities.TryGetValue(reportKey, out var value))
             return;
 
         if (string.Equals(value, "supported", StringComparison.Ordinal))
