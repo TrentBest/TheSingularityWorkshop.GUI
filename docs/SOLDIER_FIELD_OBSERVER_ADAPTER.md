@@ -101,7 +101,6 @@ Copy the Visualize runner and its relative assets into the host's `wwwroot/visua
 **Still outstanding**
 
 - End-to-end browser verification of the dedicated DOM-owning host in `samples/SoldierFieldHost`.
-- Forwarding each measured viewport resize into a Visualize observer snapshot; the sample currently measures and displays the canvas dimensions but does not change the renderer's observer state.
 - Scene-entity hit testing.
 - World-coordinate projection for pointer input.
 - Orbit, pan, zoom, reset, keyboard alternatives, and camera presets.
