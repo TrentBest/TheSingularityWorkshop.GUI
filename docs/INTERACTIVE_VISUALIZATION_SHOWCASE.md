@@ -1,6 +1,6 @@
 # Interactive Visualization Showcase
 
-> Status: engineering direction and acceptance contract. This document does not claim that the proposed 3D showcase, GPU rendering, or complete interaction model is implemented.
+> Status: staged implementation. The Visualize scene and typed GUI observer bridge exist; a dedicated DOM-owning host now demonstrates same-origin runner readiness, viewport resize observation, browser pointer capture, and semantic pointer lifecycle telemetry. The complete camera/hit-testing experience and physical-device evidence remain unimplemented.
 
 ## The ambition
 
@@ -45,7 +45,7 @@ The Visualize Pages workflow assembles `samples/**` into its Pages artifact, inc
 
 The runner already exposes meaningful application controls: population scaling, observer-distance policy, minimum representation, all-horizon stress mode, stable part selection, cut-sheet download, and the research/damage tablet. These are real controls, but they are not camera controls.
 
-The camera is currently fixed in the WGSL vertex shader. The inspected runner does not expose a host-controlled observer API or implement orbit, pan, and zoom. An iframe-only mount would display the real scene but would not, by itself, connect GUI's semantic pointer lifecycle to the renderer or provide host-controlled observer state. It is therefore a useful temporary viewing route, not acceptance of the complete hosted-interaction slice.
+The camera is currently fixed in the WGSL vertex shader. The inspected runner does not expose a host-controlled observer API or implement orbit, pan, and zoom. The dedicated [Soldier Field Host sample](../samples/SoldierFieldHost/README.md) now mounts the actual runner in a same-origin iframe and connects the host-owned canvas pointer lifecycle to GUI.Blazor's semantic adapter. It measures the canvas with ResizeObserver and records viewport-local pointer intents. This is a hosted semantic-input proof, but not a scene-object hit test or camera-control implementation.
 
 A cross-repository dependency has been recorded in [Visualize issue #52 — expose a host-controlled observer contract](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52). The requested seam keeps camera application and projection in Visualize, semantic observer/input state in GUI, and authorization in the consuming host. GUI will integrate against a documented, versioned contract; it will not reach into private shader variables or duplicate the renderer.
 
@@ -162,11 +162,11 @@ The Visualize Soldier Field observer v1 contract has now passed its exact-head b
 - Uses same-origin JavaScript interop for readiness, capability inspection, observer updates, and observer selection.
 - Reports observer-pose and perspective capabilities as Supported only after the embedded renderer reports ready. Host-owned pointer capture, hit testing, resize observation, and simultaneous multi-view remain Unknown.
 
-This is an implemented adapter seam, not yet a complete hosted experience. A dedicated DOM-owning host/sample must still supply the iframe and its same-origin assets, measure and forward viewport changes, own pointer capture and hit testing, and translate authorized semantic controls into observer updates. No orbit/pan/zoom controls or end-to-end browser behavior are claimed yet.
+This is an implemented adapter seam, not yet a complete hosted experience. The dedicated host/sample now supplies the same-origin iframe, readiness gate, host-measured canvas dimensions, browser pointer capture/release, and GUI semantic pointer lifecycle. Its pointer coordinates are explicitly `soldier-field.viewport` logical pixels; they are not world coordinates and are not submitted as observer pose. Hit testing, screen-to-world projection, orbit/pan/zoom, observer-pose manipulation, and physical-device/browser acceptance remain open. The sample intentionally leaves Visualize's default camera untouched.
 
 ## First proving slice
 
-The first implementation slice should host the actual Visualize Soldier Field WebGPU scene through a GUI-owned viewport and demonstrate:
+The next implementation slice should extend the actual Visualize Soldier Field WebGPU host and demonstrate:
 
 - the live scene, not a static capture;
 - an independent GUI inspector for stable subject identity and observer state;
@@ -176,7 +176,7 @@ The first implementation slice should host the actual Visualize Soldier Field We
 - explicit reporting when WebGPU or another capability is unavailable;
 - tests for semantic selection, observer changes, and interaction routing.
 
-The first typed consumer adapter now targets Visualize issue #52's validated observer contract. The next slice is a dedicated DOM-owning host that exercises this adapter with real viewport measurements and semantic input. A second independently controlled view remains a later step; the current runner retains and selects observer identities one at a time. The goal is to prove the host/observer boundary using the existing 3D workload before creating more geometry or renderer-specific effects.
+The first typed consumer adapter targets Visualize issue #52's validated observer contract, and the dedicated host now exercises the same-origin runner with live viewport measurements and captured semantic pointer input. The next blocker for camera gestures is the explicit world-frame/quaternion/projection convention requested on Visualize issue #52; GUI will not infer those semantics. A second independently controlled view remains a later step; the current runner retains and selects observer identities one at a time.
 
 ## Related implementation
 
@@ -188,5 +188,6 @@ The first typed consumer adapter now targets Visualize issue #52's validated obs
 - [Spatial GUI contracts](GUI_SPATIAL_CONTRACTS.md)
 - [GUI expressiveness](GUI_EXPRESSIVENESS.md)
 - [GUI architecture](ARCHITECTURE.md)
+- [Soldier Field Host sample](../samples/SoldierFieldHost/README.md)
 - [Bot Studio hosted viewport example](../samples/BotStudioWebApp/Components/Pages/Home.razor)
 - [Animated SVG recipe and its evidence limits](../samples/demonstrations/recipes/04-animated-scene.md)
