@@ -123,7 +123,17 @@ public sealed class SoldierFieldObserverStateMapperTests
         Assert.Equal(GuiCapabilityStatus.Unknown, pending.GetStatus(GuiViewportCapability.PerspectiveProjection));
         Assert.Equal(GuiCapabilityStatus.Unknown, pending.GetStatus(GuiViewportCapability.OrthographicProjection));
 
-        var ready = notReady with { Status = "ready", Error = null };
+        var ready = notReady with
+        {
+            Status = "ready",
+            Error = null,
+            Capabilities = new Dictionary<string, string>
+            {
+                ["observerPoseUpdate"] = "supported",
+                ["perspectiveProjection"] = "supported",
+                ["orthographicProjection"] = "unsupported"
+            }
+        };
         var report = ready.ToGuiViewportCapabilities("blazor-soldier-field", "main");
 
         Assert.Equal(GuiCapabilityStatus.Supported, report.GetStatus(GuiViewportCapability.ObserverPoseUpdates));
@@ -177,6 +187,29 @@ public sealed class SoldierFieldObserverStateMapperTests
 
         Assert.Equal(GuiCapabilityStatus.Unknown, report.GetStatus(GuiViewportCapability.ObserverPoseUpdates));
         Assert.Equal(GuiCapabilityStatus.Unknown, report.GetStatus(GuiViewportCapability.PerspectiveProjection));
+    }
+
+    [Fact]
+    public void Capability_report_uses_explicit_renderer_feature_values()
+    {
+        var reportWithMissingFeatures = new SoldierFieldObserverCapabilities(
+            1,
+            SoldierFieldObserverStateMapper.SceneId,
+            SoldierFieldObserverStateMapper.CoordinateSpaceId,
+            "ready",
+            new Dictionary<string, string>
+            {
+                ["observerPoseUpdate"] = "supported",
+                ["perspectiveProjection"] = "unknown",
+                ["orthographicProjection"] = "unsupported"
+            },
+            "overview",
+            1,
+            null).ToGuiViewportCapabilities("blazor-soldier-field", "main");
+
+        Assert.Equal(GuiCapabilityStatus.Supported, reportWithMissingFeatures.GetStatus(GuiViewportCapability.ObserverPoseUpdates));
+        Assert.Equal(GuiCapabilityStatus.Unknown, reportWithMissingFeatures.GetStatus(GuiViewportCapability.PerspectiveProjection));
+        Assert.Equal(GuiCapabilityStatus.Unsupported, reportWithMissingFeatures.GetStatus(GuiViewportCapability.OrthographicProjection));
     }
 
 }
