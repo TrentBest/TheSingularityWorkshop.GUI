@@ -24,6 +24,10 @@ The runner path defaults to `/visualization-lab/`. Override it with the `Soldier
 - Routes the captured pointer lifecycle through GUI.Blazor's `BlazorViewportPointerAdapter` and records the accepted semantic intents.
 - Uses the explicit coordinate-space identity `soldier-field.viewport` for host-local logical pixel coordinates. These are not world coordinates and are not sent to Visualize as observer pose.
 
+## Observer diagnostics
+
+The host reports the runner's registered observer count, currently active observer identity, and the explicit `multipleObserverIdentities` capability value when present. These are separate facts: more than one registered identity, or the ability to select an identity, does not prove that multiple views are rendered simultaneously. The host does not claim simultaneous multi-view support from registration count alone.
+
 ## Deliberate limits
 
 The current host does not hit-test scene entities, unproject pointer coordinates into world space, submit guessed observer poses, or implement orbit/pan/zoom. Visualize has not yet documented the world units, handedness, axis directions, quaternion component/application convention, or pointer-origin convention needed to implement those behaviors correctly.
