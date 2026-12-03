@@ -135,4 +135,48 @@ public sealed class SoldierFieldObserverStateMapperTests
         Assert.Equal(GuiCapabilityStatus.Unknown, report.GetStatus(GuiViewportCapability.MultipleObservers));
     }
 
+    [Fact]
+    public void Rejects_observer_ids_outside_visualize_identifier_contract()
+    {
+        var observer = new GuiObserverState(
+            "overview/close-up",
+            SoldierFieldObserverStateMapper.SceneId,
+            new GuiSpatialPoint(SoldierFieldObserverStateMapper.CoordinateSpaceId, 0, 1, -8),
+            GuiOrientation.Identity,
+            GuiProjectionKind.Perspective,
+            0.1,
+            1000,
+            verticalFieldOfViewDegrees: 60);
+        var viewport = new GuiViewportMetrics("main", "overview/close-up", 800, 600);
+
+        Assert.False(SoldierFieldObserverStateMapper.TryMap(observer, viewport, out var snapshot, out var error));
+        Assert.Null(snapshot);
+        Assert.Contains("identifier", error, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Theory]
+    [InlineData(2, "soldier-field.exoskeleton", "soldier-field.world")]
+    [InlineData(1, "another.scene", "soldier-field.world")]
+    [InlineData(1, "soldier-field.exoskeleton", "another.world")]
+    public void Capability_report_fails_closed_on_unexpected_api_version_or_identity(
+        int schemaVersion,
+        string sceneId,
+        string coordinateSpaceId)
+    {
+        var capabilities = new SoldierFieldObserverCapabilities(
+            schemaVersion,
+            sceneId,
+            coordinateSpaceId,
+            "ready",
+            new Dictionary<string, string>(),
+            "overview",
+            1,
+            null);
+
+        var report = capabilities.ToGuiViewportCapabilities("blazor-soldier-field", "main");
+
+        Assert.Equal(GuiCapabilityStatus.Unknown, report.GetStatus(GuiViewportCapability.ObserverPoseUpdates));
+        Assert.Equal(GuiCapabilityStatus.Unknown, report.GetStatus(GuiViewportCapability.PerspectiveProjection));
+    }
+
 }
