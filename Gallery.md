@@ -11,9 +11,10 @@ The Singularity Workshop GUI explores a portable semantic description of interfa
 - [Semantic Observers and Views](docs/SEMANTIC_OBSERVERS.md) defines independent observer state, host-measured viewport dimensions, derived aspect ratios, and explicit supported/unsupported/unknown capability reports.
 - [Blazor Viewport Pointer Adapter](docs/BLAZOR_VIEWPORT_POINTER_ADAPTER.md) documents the implemented browser-pointer-to-semantic-intent adapter and its tested lifecycle.
 - [Soldier Field Blazor Observer Adapter](docs/SOLDIER_FIELD_OBSERVER_ADAPTER.md) documents the first typed consumer bridge from GUI observer/viewport state to Visualize's same-origin v1 observer API.
+- [Soldier Field Host sample](samples/SoldierFieldHost/README.md) is the dedicated DOM-owning Blazor host: it embeds the existing runner, observes its canvas size, owns pointer capture/release, and records GUI semantic pointer lifecycle intents in viewport-local coordinates.
 - [GUI issue #94](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94) tracks the GUI proving ground.
 - [Visualize issue #52](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52) tracks the renderer-owned observer API required for host-controlled camera integration.
-- GUI owns semantic interaction and hosted viewports; Visualize owns general scene representation, camera application, and rendering backends. The GUI.Blazor consumer bridge now maps supported observer state and gates capabilities on renderer readiness. A complete DOM-owning interactive host, pointer-to-world routing, camera controls, and end-to-end browser proof remain outstanding.
+- GUI owns semantic interaction and hosted viewports; Visualize owns general scene representation, camera application, and rendering backends. The GUI.Blazor consumer bridge now maps supported observer state and gates capabilities on renderer readiness. The dedicated host now implements same-origin runner mounting, readiness inspection, resize observation, browser pointer capture/release, and viewport-local semantic intent telemetry. Scene hit testing, pointer-to-world routing, camera controls, and end-to-end browser/device proof remain outstanding.
 
 ## Weekend invitation
 
