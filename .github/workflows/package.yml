@@ -29,8 +29,8 @@ jobs:
       - name: Check workflow action references are immutable
         run: python3 scripts/check-workflow-action-pins.py
 
-      - name: Test Soldier Field observer JavaScript bridge
-        run: node --test tests/Blazor.Tests/js/soldier-field-observer.test.mjs
+      - name: Test Soldier Field observer and host JavaScript contracts
+        run: node --test tests/Blazor.Tests/js/soldier-field-observer.test.mjs tests/Blazor.Tests/js/soldier-field-host.test.mjs
 
       - name: Check documentation UML SVG assets
         run: python3 scripts/check-uml-svg-assets.py
