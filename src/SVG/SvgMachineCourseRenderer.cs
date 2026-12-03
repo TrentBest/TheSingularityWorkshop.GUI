@@ -67,30 +67,45 @@ public sealed class SvgMachineCourseRenderer
     {
         if (string.IsNullOrWhiteSpace(snapshot.Id) || string.IsNullOrWhiteSpace(snapshot.Title))
             throw new ArgumentException("Course id and title are required.", nameof(snapshot));
+        if (!Enum.IsDefined(snapshot.Progress))
+            throw new ArgumentOutOfRangeException(nameof(snapshot), "Course progress must be a defined value.");
         if (snapshot.Lanes is null || snapshot.Lanes.Count == 0)
             throw new ArgumentException("At least one course lane is required.", nameof(snapshot));
 
-        var ids = new HashSet<string>(StringComparer.Ordinal);
+        var laneIds = new HashSet<string>(StringComparer.Ordinal);
+        var stageIds = new HashSet<string>(StringComparer.Ordinal);
         foreach (var lane in snapshot.Lanes)
         {
-            if (string.IsNullOrWhiteSpace(lane.Id) || string.IsNullOrWhiteSpace(lane.Title) || lane.Stages is null || lane.Stages.Count == 0)
-                throw new ArgumentException("Every lane requires an id, title, and at least one stage.", nameof(snapshot));
+            if (lane is null)
+                throw new ArgumentException("Course lanes cannot contain null entries.", nameof(snapshot));
+            if (string.IsNullOrWhiteSpace(lane.Id) || !laneIds.Add(lane.Id) ||
+                string.IsNullOrWhiteSpace(lane.Title) || lane.Stages is null || lane.Stages.Count == 0)
+                throw new ArgumentException("Every lane requires a unique id, title, and at least one stage.", nameof(snapshot));
             foreach (var stage in lane.Stages)
             {
-                if (string.IsNullOrWhiteSpace(stage.Id) || !ids.Add(stage.Id))
+                if (stage is null)
+                    throw new ArgumentException("Course stages cannot contain null entries.", nameof(snapshot));
+                if (string.IsNullOrWhiteSpace(stage.Id) || !stageIds.Add(stage.Id))
                     throw new ArgumentException($"Stage ids must be non-empty and unique: '{stage.Id}'.", nameof(snapshot));
                 if (string.IsNullOrWhiteSpace(stage.Repository) || string.IsNullOrWhiteSpace(stage.Machine) || string.IsNullOrWhiteSpace(stage.Archetype))
                     throw new ArgumentException($"Stage '{stage.Id}' requires repository, machine, and explicit archetype labels.", nameof(snapshot));
+                if (!Enum.IsDefined(stage.Status))
+                    throw new ArgumentOutOfRangeException(nameof(snapshot), $"Stage '{stage.Id}' has an undefined status value.");
             }
         }
 
         foreach (var transition in snapshot.Transitions ?? throw new ArgumentException("Transitions cannot be null.", nameof(snapshot)))
-            if (!ids.Contains(transition.FromStageId) || !ids.Contains(transition.ToStageId) || transition.FromStageId == transition.ToStageId)
+        {
+            if (transition is null)
+                throw new ArgumentException("Course transitions cannot contain null entries.", nameof(snapshot));
+            if (!stageIds.Contains(transition.FromStageId) || !stageIds.Contains(transition.ToStageId) ||
+                transition.FromStageId == transition.ToStageId)
                 throw new ArgumentException("Transitions must connect two distinct stages in this course.", nameof(snapshot));
+        }
 
         if (snapshot.Progress is SvgMachineCourseProgress.Active or SvgMachineCourseProgress.Halted)
         {
-            if (snapshot.KnightStageId is null || !ids.Contains(snapshot.KnightStageId))
+            if (snapshot.KnightStageId is null || !stageIds.Contains(snapshot.KnightStageId))
                 throw new ArgumentException("Active or halted progress requires a valid knight stage id.", nameof(snapshot));
         }
         if (snapshot.Progress == SvgMachineCourseProgress.Complete &&
