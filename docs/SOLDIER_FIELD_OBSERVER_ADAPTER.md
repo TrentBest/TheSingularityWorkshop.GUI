@@ -72,7 +72,8 @@ Near/far clipping values and the pose are passed through after GUI.Core validati
 | Pointer capture | Unknown | Unknown |
 | Hit testing | Unknown | Unknown |
 | Coordinate projection from pointer input | Unknown | Unknown |
-| Resize observation by the host | Unknown | Unknown |
+| Renderer viewport resize acceptance | Unknown | Supported only when the explicit `viewportResize` feature is reported |
+| Host canvas resize observation | Unknown until the host measures the canvas | Supported in the dedicated Soldier Field host after `ResizeObserver` fires |
 | Simultaneous multiple observer views | Unknown | Unknown |
 
 The API can retain independent observer identities and select one at a time within a runner instance. That is not proof of simultaneous multi-canvas rendering. A host must not promote that capability based on identity registration alone.
@@ -89,6 +90,7 @@ The API can retain independent observer identities and select one at a time with
 - Deterministic mapper tests for supported and rejected states.
 - A dedicated runnable Interactive Server host at `samples/SoldierFieldHost` that embeds the real runner, verifies exact API v1 scene/coordinate identity, measures `canvas#view` with `ResizeObserver`, owns browser pointer capture/release, and routes viewport-local pointer events through `BlazorViewportPointerAdapter`.
 - Terminal semantic cancellation when the runner canvas is replaced or the host is disposed. These pointer positions are explicitly in `soldier-field.viewport`, not world space.
+- Renderer viewport synchronization: the host reads the active observer snapshot from Visualize and changes only its logical viewport width/height when the explicit `viewportResize` capability is supported. The existing camera position, orientation, and projection are preserved; the renderer applies its own aspect handling.
 
 Run the host with:
 
