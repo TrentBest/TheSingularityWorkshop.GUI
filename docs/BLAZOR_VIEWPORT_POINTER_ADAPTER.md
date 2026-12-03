@@ -1,6 +1,6 @@
 # Blazor Viewport Pointer Adapter
 
-> Status: implemented and covered by Blazor adapter and renderer tests. Hosted viewport pointerdown/move/up/cancel callbacks are now bindable to a host component. Browser pointer capture, hit testing, camera math, and a live Visualize host remain host responsibilities.
+> Status: implemented and covered by Blazor adapter and renderer tests. The dedicated Soldier Field host now owns same-origin canvas pointer capture/release and routes captured pointer lifecycles through this adapter. Scene hit testing, world projection, camera math, and gesture-to-observer mapping remain unimplemented.
 
 ## Purpose
 
@@ -27,7 +27,7 @@ var fragment = BlazorGuiRenderer.RenderWithHostedSurface(
     pointerCancel: HandlePointerCancel);
 ```
 
-The callbacks are Blazor `EventCallback<PointerEventArgs>` registrations on the viewport section. This wires browser events into the host's lifecycle; it does **not** itself capture the pointer or guarantee delivery after the pointer leaves the element. The host must implement pointer capture/release (typically with a small JS interop boundary) and release capture during cancellation and component disposal.
+The callbacks are Blazor `EventCallback<PointerEventArgs>` registrations on the viewport section. This wires browser events into the host's lifecycle; it does **not** itself capture the pointer or guarantee delivery after the pointer leaves the element. The [Soldier Field Host sample](../samples/SoldierFieldHost/README.md) demonstrates this JS interop boundary, including capture/release and disposal cleanup.
 
 ## Lifecycle
 
@@ -80,8 +80,10 @@ The adapter does not call JavaScript, capture pointers, infer a hit target, chan
 
 `tests/Blazor.Tests/BlazorViewportPointerAdapterTests.cs` covers stable lifecycle identity and sequence progression, unresolved targets, missing movement positions, cancellation without a final position, bulk teardown cancellation across multiple active pointers, coordinate-space mismatch, and duplicate active pointer IDs.
 
-## Next integration step
+## Current host integration and remaining work
 
-Connect the bound callbacks and adapter to the hosted Visualize Soldier Field viewport, add real pointer capture and host hit testing, and implement camera controls using the scene's explicitly documented coordinate convention. Until that host integration is present, orbit/pan/zoom are not claimed as implemented.
+The [Soldier Field Host sample](../samples/SoldierFieldHost/README.md) mounts the existing same-origin Visualize runner, measures `canvas#view` with `ResizeObserver`, captures/releases browser pointers, and sends `Begin → Update → Commit/Cancel` through this adapter. The adapter receives logical pixels in the explicit `soldier-field.viewport` coordinate space and targets the viewport surface itself. This is pointer lifecycle telemetry—not scene-object hit testing, a world-space point, or a camera command.
+
+The remaining work is host hit testing and screen-to-world projection, followed by orbit/pan/zoom and observer updates once Visualize documents its coordinate frame, quaternion convention, and projection origin. Until those contracts are explicit and tested, camera gestures remain disabled.
 
 Related: [Interactive Visualization Showcase](INTERACTIVE_VISUALIZATION_SHOWCASE.md), [Semantic Interaction Intents](SEMANTIC_INTERACTION_INTENTS.md), [Semantic Observers and Views](SEMANTIC_OBSERVERS.md), [Issue #94](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94).
