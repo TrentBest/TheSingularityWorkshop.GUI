@@ -86,10 +86,16 @@ export function attach(iframe, dotnet) {
     canvas.removeEventListener("lostpointercapture", onLostPointerCapture, listenerOptions);
     resizeObserver?.disconnect();
     resizeObserver = null;
-    for (const pointerId of activePointers) {
+    const pointerIds = [...activePointers];
+    activePointers.clear();
+    if (!disposed) {
+      for (const pointerId of pointerIds) {
+        dotnet.invokeMethodAsync("OnPointerCaptureCancelled", pointerId).catch(reportError);
+      }
+    }
+    for (const pointerId of pointerIds) {
       try { if (canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId); } catch {}
     }
-    activePointers.clear();
     canvas = null;
   };
 
