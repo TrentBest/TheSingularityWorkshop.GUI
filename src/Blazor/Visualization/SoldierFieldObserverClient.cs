@@ -26,7 +26,10 @@ public sealed record SoldierFieldObserverCapabilities(
     /// </summary>
     public GuiViewportCapabilities ToGuiViewportCapabilities(string adapterId, string viewportId)
     {
-        if (!string.Equals(Status, "ready", StringComparison.Ordinal))
+        if (!string.Equals(Status, "ready", StringComparison.Ordinal) ||
+            SchemaVersion != 1 ||
+            !string.Equals(SceneId, SoldierFieldObserverStateMapper.SceneId, StringComparison.Ordinal) ||
+            !string.Equals(CoordinateSpaceId, SoldierFieldObserverStateMapper.CoordinateSpaceId, StringComparison.Ordinal))
             return new GuiViewportCapabilities(adapterId, viewportId);
 
         return new GuiViewportCapabilities(
