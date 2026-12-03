@@ -1,0 +1,128 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
+
+namespace TheSingularityWorkshop.Workshop.Gui;
+
+/// <summary>Readiness and capability snapshot reported by the embedded Visualize runner.</summary>
+public sealed record SoldierFieldObserverCapabilities(
+    int SchemaVersion,
+    string SceneId,
+    string CoordinateSpaceId,
+    string Status,
+    IReadOnlyDictionary<string, string> Capabilities,
+    string? ActiveObserverId,
+    int ObserverCount,
+    string? Error);
+
+/// <summary>Result returned by a Visualize observer operation.</summary>
+public sealed record SoldierFieldObserverOperationResult(bool Accepted, string Status, string? Error);
+
+/// <summary>
+/// Blazor JS-interop client for the same-origin Soldier Field observer API.
+/// </summary>
+/// <remarks>
+/// This client maps GUI semantic state to the Visualize v1 contract. Visualize retains ownership
+/// of camera application and projection. The host must provide an iframe served from the same
+/// origin, measure its viewport, and separately own pointer capture, hit testing, coordinate
+/// projection, authorization, and domain mutation. No capability is inferred from UI presence.
+/// </remarks>
+public sealed class SoldierFieldObserverClient : IAsyncDisposable
+{
+    private const string ModulePath = "./_content/TheSingularityWorkshop.GUI.Blazor/js/soldier-field-observer.js";
+    private readonly IJSRuntime _jsRuntime;
+    private IJSObjectReference? _module;
+    private ElementReference _iframe;
+    private bool _initialized;
+    private bool _disposed;
+
+    /// <summary>Creates a client using the host's Blazor JS runtime.</summary>
+    public SoldierFieldObserverClient(IJSRuntime jsRuntime)
+        => _jsRuntime = jsRuntime ?? throw new ArgumentNullException(nameof(jsRuntime));
+
+    /// <summary>Loads the bridge module and associates it with a same-origin runner iframe.</summary>
+    public async ValueTask InitializeAsync(ElementReference iframe, CancellationToken cancellationToken = default)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        _iframe = iframe;
+        _module ??= await _jsRuntime.InvokeAsync<IJSObjectReference>(
+            "import", cancellationToken, ModulePath);
+        _initialized = true;
+    }
+
+    /// <summary>Waits for the embedded runner to report a ready WebGPU observer API.</summary>
+    public ValueTask<SoldierFieldObserverCapabilities> WaitUntilReadyAsync(
+        TimeSpan timeout,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureInitialized();
+        if (timeout <= TimeSpan.Zero || timeout > TimeSpan.FromMinutes(2))
+            throw new ArgumentOutOfRangeException(nameof(timeout), "Timeout must be greater than zero and no more than two minutes.");
+
+        return _module!.InvokeAsync<SoldierFieldObserverCapabilities>(
+            "waitForReady", cancellationToken, _iframe, checked((int)timeout.TotalMilliseconds));
+    }
+
+    /// <summary>Reads the current readiness and capability report from the embedded runner.</summary>
+    public ValueTask<SoldierFieldObserverCapabilities> GetCapabilitiesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        EnsureInitialized();
+        return _module!.InvokeAsync<SoldierFieldObserverCapabilities>(
+            "getCapabilities", cancellationToken, _iframe);
+    }
+
+    /// <summary>Maps and submits a GUI observer snapshot using host-measured viewport dimensions.</summary>
+    public ValueTask<SoldierFieldObserverOperationResult> SetObserverStateAsync(
+        GuiObserverState observer,
+        GuiViewportMetrics viewport,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureInitialized();
+        if (!SoldierFieldObserverStateMapper.TryMap(observer, viewport, out var snapshot, out var error))
+            return ValueTask.FromResult(new SoldierFieldObserverOperationResult(false, "unsupported", error));
+
+        return _module!.InvokeAsync<SoldierFieldObserverOperationResult>(
+            "setObserverState", cancellationToken, _iframe, snapshot);
+    }
+
+    /// <summary>Selects a previously registered observer in this runner instance.</summary>
+    public ValueTask<SoldierFieldObserverOperationResult> SelectObserverAsync(
+        string observerId,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureInitialized();
+        ArgumentException.ThrowIfNullOrWhiteSpace(observerId);
+        return _module!.InvokeAsync<SoldierFieldObserverOperationResult>(
+            "selectObserver", cancellationToken, _iframe, observerId);
+    }
+
+    private void EnsureInitialized()
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        if (!_initialized || _module is null)
+            throw new InvalidOperationException("Initialize the observer client with the runner iframe before invoking it.");
+    }
+
+    /// <inheritdoc />
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+            return;
+        _disposed = true;
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // The Blazor circuit is already gone; there is no live JS module to release.
+            }
+        }
+    }
+}
