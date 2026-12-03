@@ -275,7 +275,7 @@ public sealed class SvgDirectedGraphRendererTests
         Assert.Equal(3, loopPaths.Length);
         foreach (var path in loopPaths)
         {
-            var coordinates = Regex.Matches((string)path.Attribute("d")!, @"-?\\d+(?:\\.\\d+)?")
+            var coordinates = Regex.Matches((string)path.Attribute("d")!, @"-?\d+(?:\.\d+)?")
                 .Cast<Match>()
                 .Select(match => double.Parse(match.Value, System.Globalization.CultureInfo.InvariantCulture))
                 .ToArray();
