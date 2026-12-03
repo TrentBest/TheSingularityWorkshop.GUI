@@ -352,7 +352,8 @@
         {
             try { await _hostModule.InvokeVoidAsync("detach", _runnerFrame); }
             catch (JSDisconnectedException) { }
-            await _hostModule.DisposeAsync();
+            try { await _hostModule.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
         }
         _self?.Dispose();
         await ObserverClient.DisposeAsync();
