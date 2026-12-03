@@ -105,4 +105,34 @@ public sealed class SoldierFieldObserverStateMapperTests
             0.1,
             1000,
             verticalFieldOfViewDegrees: fieldOfViewDegrees);
+    [Fact]
+    public void Capability_report_waits_for_ready_and_does_not_overstate_host_features()
+    {
+        var notReady = new SoldierFieldObserverCapabilities(
+            1,
+            SoldierFieldObserverStateMapper.SceneId,
+            SoldierFieldObserverStateMapper.CoordinateSpaceId,
+            "not-ready",
+            new Dictionary<string, string>(),
+            null,
+            0,
+            "WebGPU is initializing.");
+        var pending = notReady.ToGuiViewportCapabilities("blazor-soldier-field", "main");
+
+        Assert.Equal(GuiCapabilityStatus.Unknown, pending.GetStatus(GuiViewportCapability.ObserverPoseUpdates));
+        Assert.Equal(GuiCapabilityStatus.Unknown, pending.GetStatus(GuiViewportCapability.PerspectiveProjection));
+        Assert.Equal(GuiCapabilityStatus.Unknown, pending.GetStatus(GuiViewportCapability.OrthographicProjection));
+
+        var ready = notReady with { Status = "ready", Error = null };
+        var report = ready.ToGuiViewportCapabilities("blazor-soldier-field", "main");
+
+        Assert.Equal(GuiCapabilityStatus.Supported, report.GetStatus(GuiViewportCapability.ObserverPoseUpdates));
+        Assert.Equal(GuiCapabilityStatus.Supported, report.GetStatus(GuiViewportCapability.PerspectiveProjection));
+        Assert.Equal(GuiCapabilityStatus.Unsupported, report.GetStatus(GuiViewportCapability.OrthographicProjection));
+        Assert.Equal(GuiCapabilityStatus.Unknown, report.GetStatus(GuiViewportCapability.PointerCapture));
+        Assert.Equal(GuiCapabilityStatus.Unknown, report.GetStatus(GuiViewportCapability.HitTesting));
+        Assert.Equal(GuiCapabilityStatus.Unknown, report.GetStatus(GuiViewportCapability.ResizeObservation));
+        Assert.Equal(GuiCapabilityStatus.Unknown, report.GetStatus(GuiViewportCapability.MultipleObservers));
+    }
+
 }
