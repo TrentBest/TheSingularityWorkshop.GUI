@@ -112,7 +112,26 @@ public sealed class SvgDirectedGraphRenderer
         }
         var canvas = allBounds.Expand(options.Margin);
         var width = Math.Max(1, canvas.Width);
-        var height = Math.Max(1, canvas.Height);
+        var legend = (graph.Legend ?? Array.Empty<SvgGraphLegendEntry>())
+            .OrderBy(item => item.Category, StringComparer.Ordinal)
+            .ToArray();
+        var legendRows = 0;
+        if (legend.Length > 0)
+        {
+            var rowWidth = 12.0;
+            legendRows = 1;
+            foreach (var item in legend)
+            {
+                var itemWidth = 32 + item.Label.Length * 7;
+                if (rowWidth > 12 && rowWidth + itemWidth > width - 12)
+                {
+                    legendRows++;
+                    rowWidth = 12;
+                }
+                rowWidth += itemWidth;
+            }
+        }
+        var height = Math.Max(1, canvas.Height) + legendRows * 22;
         var titleId = "graph-title";
         var descId = "graph-description";
         var title = graph.Title ?? "Directed graph";
@@ -232,17 +251,24 @@ public sealed class SvgDirectedGraphRenderer
             else svg.Add(group);
         }
 
-        if (graph.Legend is { Count: > 0 })
+        if (legend.Length > 0)
         {
-            var y = height - 18;
             var x = 12.0;
-            foreach (var item in graph.Legend.OrderBy(i => i.Category, StringComparer.Ordinal))
+            var row = 0;
+            foreach (var item in legend)
             {
+                var itemWidth = 32 + item.Label.Length * 7;
+                if (x > 12 && x + itemWidth > width - 12)
+                {
+                    row++;
+                    x = 12;
+                }
+                var y = height - 28 - row * 22;
                 svg.Add(CreateCategoryShape(new Bounds(x, y - 10, 12, 12), item.Shape,
                     "#f7fafc", "#315b72", "1"));
                 svg.Add(new XElement(Svg + "text", new XAttribute("x", F(x + 18)),
                     new XAttribute("y", F(y)), new XAttribute("font-size", "11"), item.Label));
-                x += 32 + item.Label.Length * 7;
+                x += itemWidth;
             }
         }
         if (!string.IsNullOrWhiteSpace(graph.ProvenanceCaption))
