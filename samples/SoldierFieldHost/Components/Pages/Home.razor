@@ -1,0 +1,276 @@
+@page "/"
+@rendermode InteractiveServer
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject IConfiguration Configuration
+@inject SoldierFieldObserverClient ObserverClient
+
+<PageTitle>Visualization Interaction Lab · Soldier Field</PageTitle>
+
+<div class="lab-shell">
+    <header class="masthead">
+        <div class="brand"><span class="brand-mark">GUI</span><span>THE SINGULARITY WORKSHOP <i>/</i> VISUALIZATION LAB</span></div>
+        <div class="live-state"><span class="pulse"></span>@(_runnerReady ? "RUNNER READY" : "WAITING FOR RUNNER")</div>
+    </header>
+
+    <section class="intro">
+        <div>
+            <div class="eyebrow">INTERACTION PROVING GROUND / 01</div>
+            <h1>Take the observer's seat.</h1>
+            <p>This host joins GUI's semantic interaction lifecycle to Visualize's existing Soldier Field WebGPU scene. The scene remains renderer-owned; this page owns the browser surface, pointer capture, viewport measurements, and interaction telemetry.</p>
+        </div>
+        <div class="provenance">
+            <span>SCENE ID</span><strong>soldier-field.exoskeleton</strong>
+            <span>OBSERVER API</span><strong>Same-origin · v1</strong>
+            <span>COORDINATE FRAME</span><strong>Explicitly not inferred</strong>
+        </div>
+    </section>
+
+    <main class="lab-grid">
+        <section class="viewport-panel">
+            <div class="panel-head">
+                <div><span class="eyebrow">LIVE WEBGPU SCENE</span><h2>Soldier Field</h2></div>
+                <span class="state-tag @(_runnerReady ? "ready" : "pending")">@(_runnerReady ? "API READY" : "API PENDING")</span>
+            </div>
+            <div class="viewport-frame">
+                <iframe @ref="_runnerFrame" src="@_runnerPath" title="Visualize Soldier Field WebGPU scene" allow="fullscreen" loading="eager"></iframe>
+                @if (!_runnerReady)
+                {
+                    <div class="viewport-overlay"><span class="loader"></span><strong>Establishing scene connection</strong><small>@_runnerStatus</small></div>
+                }
+            </div>
+            <div class="viewport-foot">
+                <span>HOST-MEASURED VIEWPORT</span>
+                <strong>@(_viewport is null ? "—" : $"{_viewport.Width:0} × {_viewport.Height:0} logical px")</strong>
+                <span>RESIZE OBSERVER</span><strong>@(_resizeObserved ? "ACTIVE" : "WAITING")</strong>
+            </div>
+        </section>
+
+        <aside class="instrument-panel">
+            <div class="panel-head"><div><span class="eyebrow">HOST / RENDERER CONTRACT</span><h2>Capability state</h2></div></div>
+            <div class="capability-list">
+                @CapabilityRow("Observer pose updates", CapabilityStatus(GuiViewportCapability.ObserverPoseUpdates))
+                @CapabilityRow("Perspective projection", CapabilityStatus(GuiViewportCapability.PerspectiveProjection))
+                @CapabilityRow("Orthographic projection", CapabilityStatus(GuiViewportCapability.OrthographicProjection))
+                @CapabilityRow("Pointer capture", _pointerCaptureObserved ? "SUPPORTED" : "UNKNOWN")
+                @CapabilityRow("Hit testing", "UNKNOWN")
+                @CapabilityRow("Screen-to-world projection", "UNKNOWN")
+                @CapabilityRow("Orbit / pan / zoom", "NOT IMPLEMENTED")
+            </div>
+            <div class="boundary-note">
+                <strong>Why camera gestures are not enabled yet</strong>
+                <p>Visualize has not documented the world's units, handedness, axis directions, quaternion application convention, or pointer-origin convention. GUI will not invent those values. This host proves pointer lifecycle and viewport ownership without pretending screen coordinates are world coordinates.</p>
+            </div>
+            <div class="runtime-status" role="status">@_runnerStatus</div>
+        </aside>
+    </main>
+
+    <section class="telemetry-grid">
+        <article class="telemetry-card">
+            <span class="eyebrow">01 / SEMANTIC INPUT</span>
+            <h3>Pointer lifecycle</h3>
+            <div class="metric">@_intentCount.ToString("N0")</div>
+            <p>Accepted GUI intents in this host session</p>
+            <div class="event-list">
+                @if (_recentIntents.Count == 0)
+                {
+                    <div class="empty-event">Capture the viewport with a pointer to emit Begin → Update → Commit or Cancel.</div>
+                }
+                @foreach (var item in _recentIntents)
+                {
+                    <div class="event-row"><span>@item.Phase</span><strong>@item.InteractionId</strong><small>@item.Position</small></div>
+                }
+            </div>
+        </article>
+        <article class="telemetry-card">
+            <span class="eyebrow">02 / OWNERSHIP MAP</span>
+            <h3>Who does what</h3>
+            <div class="ownership"><span>GUI</span><p>Semantic observer and interaction contracts; typed Blazor adapter.</p></div>
+            <div class="ownership"><span>HOST</span><p>DOM lifecycle, pointer capture/release, viewport measurement, authorization boundary.</p></div>
+            <div class="ownership"><span>VISUALIZE</span><p>Scene representation, camera application, projection, WebGPU execution.</p></div>
+            <div class="ownership"><span>RENDERER</span><p>Rendering primitives and render-work contracts.</p></div>
+        </article>
+        <article class="telemetry-card evidence">
+            <span class="eyebrow">03 / EVIDENCE CLASS</span>
+            <h3>What this proves</h3>
+            <ul>
+                <li>Same-origin runner readiness and capability inspection</li>
+                <li>Live logical viewport dimensions and resize observation</li>
+                <li>Browser pointer capture and terminal release/cancel</li>
+                <li>GUI semantic pointer lifecycle and sequence validation</li>
+            </ul>
+            <p class="not-proven">Not yet proven: scene-object hit testing, world-space projection, camera gestures, physical-device WebGPU capture, or device-specific performance.</p>
+        </article>
+    </section>
+
+    <footer><span>THE SINGULARITY WORKSHOP / GUI</span><span>INTERACTION LAB · DEVELOPMENT SAMPLE</span></footer>
+</div>
+
+@code {
+    private const string ViewportId = "soldier-field-main";
+    private const string ObserverId = "soldier-field.default";
+    private const string ViewportCoordinateSpace = "soldier-field.viewport";
+
+    private ElementReference _runnerFrame;
+    private IJSObjectReference? _hostModule;
+    private DotNetObjectReference<Home>? _self;
+    private BlazorViewportPointerAdapter? _pointerAdapter;
+    private string _runnerPath = "/visualization-lab/";
+    private string _runnerStatus = "Waiting for the same-origin runner at " + "/visualization-lab/";
+    private bool _runnerReady;
+    private bool _resizeObserved;
+    private bool _pointerCaptureObserved;
+    private long _intentCount;
+    private GuiViewportMetrics? _viewport;
+    private GuiViewportCapabilities? _capabilities;
+    private readonly List<IntentRow> _recentIntents = new();
+
+    protected override void OnInitialized()
+    {
+        var configuredPath = Configuration["SoldierField:RunnerPath"];
+        if (!string.IsNullOrWhiteSpace(configuredPath) &&
+            configuredPath.StartsWith("/", StringComparison.Ordinal) &&
+            !configuredPath.StartsWith("//", StringComparison.Ordinal) &&
+            !Uri.TryCreate(configuredPath, UriKind.Absolute, out _))
+        {
+            _runnerPath = configuredPath;
+            _runnerStatus = "Waiting for the same-origin runner at " + configuredPath;
+        }
+
+        _pointerAdapter = new BlazorViewportPointerAdapter(
+            interactionIdPrefix: "soldier-field",
+            coordinateSpaceId: ViewportCoordinateSpace,
+            targetResolver: _ => "soldier-field.viewport",
+            positionResolver: pointer => new GuiSpatialPoint(
+                ViewportCoordinateSpace, pointer.OffsetX, pointer.OffsetY),
+            dispatcher: DispatchIntent);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        try
+        {
+            _self = DotNetObjectReference.Create(this);
+            _hostModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/soldier-field-host.js");
+            await _hostModule.InvokeVoidAsync("attach", _runnerFrame, _self);
+            await ObserverClient.InitializeAsync(_runnerFrame);
+            var capabilities = await ObserverClient.WaitUntilReadyAsync(TimeSpan.FromSeconds(45));
+            await InvokeAsync(() =>
+            {
+                _capabilities = capabilities.ToGuiViewportCapabilities("blazor-soldier-field-host", ViewportId);
+                _runnerReady = string.Equals(capabilities.Status, "ready", StringComparison.Ordinal);
+                _runnerStatus = _runnerReady
+                    ? $"Visualize API v{capabilities.SchemaVersion} ready · {capabilities.ObserverCount} registered observer(s)."
+                    : capabilities.Error ?? "Runner did not reach ready state.";
+                StateHasChanged();
+            });
+        }
+        catch (Exception exception) when (exception is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
+        {
+            _runnerStatus = "Host connection unavailable: " + exception.Message;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    [JSInvokable]
+    public Task OnViewportResized(double width, double height)
+        => InvokeAsync(() =>
+        {
+            if (!double.IsFinite(width) || !double.IsFinite(height) || width <= 0 || height <= 0)
+                return;
+
+            _viewport = new GuiViewportMetrics(ViewportId, ObserverId, width, height);
+            _resizeObserved = true;
+            StateHasChanged();
+        });
+
+    [JSInvokable]
+    public Task OnPointerEvent(long pointerId, string phase, double x, double y, string pointerType, int button, int buttons)
+        => InvokeAsync(() =>
+        {
+            if (_pointerAdapter is null || !double.IsFinite(x) || !double.IsFinite(y))
+                return;
+
+            var pointer = new PointerEventArgs
+            {
+                PointerId = pointerId,
+                OffsetX = x,
+                OffsetY = y,
+                ClientX = x,
+                ClientY = y,
+                PointerType = pointerType,
+                Button = button,
+                Buttons = buttons
+            };
+
+            var accepted = phase switch
+            {
+                "begin" => _pointerAdapter.TryBegin(pointer, GuiInteractionKind.Select, out _),
+                "update" => _pointerAdapter.TryUpdate(pointer, out _),
+                "commit" => _pointerAdapter.TryCommit(pointer, out _),
+                "cancel" => _pointerAdapter.TryCancel(pointer, out _),
+                _ => false
+            };
+
+            if (accepted)
+            {
+                _pointerCaptureObserved = true;
+                StateHasChanged();
+            }
+        });
+
+    [JSInvokable]
+    public Task OnHostError(string message)
+        => InvokeAsync(() =>
+        {
+            _runnerStatus = "Host integration error: " + message;
+            StateHasChanged();
+        });
+
+    private void DispatchIntent(GuiInteractionIntent intent)
+    {
+        _intentCount++;
+        _recentIntents.Insert(0, new IntentRow(
+            intent.InteractionId,
+            intent.Phase.ToString().ToUpperInvariant(),
+            intent.Position is GuiSpatialPoint point
+                ? $"{point.X:0.0}, {point.Y:0.0} px"
+                : "No position"));
+        if (_recentIntents.Count > 8)
+            _recentIntents.RemoveAt(_recentIntents.Count - 1);
+    }
+
+    private string CapabilityStatus(GuiViewportCapability capability)
+        => _capabilities?.GetStatus(capability).ToString().ToUpperInvariant() ?? "UNKNOWN";
+
+    private RenderFragment CapabilityRow(string label, string value) => builder =>
+    {
+        builder.OpenElement(0, "div");
+        builder.AddAttribute(1, "class", "capability-row");
+        builder.OpenElement(2, "span");
+        builder.AddContent(3, label);
+        builder.CloseElement();
+        builder.OpenElement(4, "strong");
+        builder.AddContent(5, value);
+        builder.CloseElement();
+        builder.CloseElement();
+    };
+
+    public async ValueTask DisposeAsync()
+    {
+        _pointerAdapter?.CancelAll();
+        if (_hostModule is not null)
+        {
+            try { await _hostModule.InvokeVoidAsync("detach", _runnerFrame); }
+            catch (JSDisconnectedException) { }
+            await _hostModule.DisposeAsync();
+        }
+        _self?.Dispose();
+        await ObserverClient.DisposeAsync();
+    }
+
+    private sealed record IntentRow(string InteractionId, string Phase, string Position);
+}
