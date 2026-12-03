@@ -128,6 +128,27 @@ public sealed class SoldierFieldObserverClient : IAsyncDisposable
             "setObserverState", cancellationToken, _iframe, snapshot);
     }
 
+    /// <summary>
+    /// Updates only the viewport dimensions of an existing renderer-owned observer snapshot.
+    /// The current pose and projection are read back from Visualize and preserved unchanged.
+    /// </summary>
+    public ValueTask<SoldierFieldObserverOperationResult> UpdateViewportAsync(
+        string observerId,
+        double width,
+        double height,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureInitialized();
+        ArgumentException.ThrowIfNullOrWhiteSpace(observerId);
+        if (!double.IsFinite(width) || width <= 0)
+            throw new ArgumentOutOfRangeException(nameof(width), "Viewport width must be positive and finite.");
+        if (!double.IsFinite(height) || height <= 0)
+            throw new ArgumentOutOfRangeException(nameof(height), "Viewport height must be positive and finite.");
+
+        return _module!.InvokeAsync<SoldierFieldObserverOperationResult>(
+            "updateViewport", cancellationToken, _iframe, observerId, width, height);
+    }
+
     /// <summary>Selects a previously registered observer in this runner instance.</summary>
     public ValueTask<SoldierFieldObserverOperationResult> SelectObserverAsync(
         string observerId,
