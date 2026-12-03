@@ -122,6 +122,44 @@ public sealed class SvgDirectedGraphRendererTests
     }
 
     [Fact]
+    public void Rejects_null_graph_entries_and_missing_cluster_or_legend_data()
+    {
+        var nullNode = new SvgDirectedGraph(
+            new SvgGraphNode[] { null! },
+            Array.Empty<SvgGraphEdge>());
+        Assert.Throws<ArgumentException>(() => _renderer.Render(nullNode));
+
+        var nullEdge = new SvgDirectedGraph(
+            new[] { new SvgGraphNode("node", "Node") },
+            new SvgGraphEdge[] { null! });
+        Assert.Throws<ArgumentException>(() => _renderer.Render(nullEdge));
+
+        var nullCluster = new SvgDirectedGraph(
+            new[] { new SvgGraphNode("node", "Node") },
+            Array.Empty<SvgGraphEdge>(),
+            new SvgGraphCluster[] { null! });
+        Assert.Throws<ArgumentException>(() => _renderer.Render(nullCluster));
+
+        var missingMembers = new SvgDirectedGraph(
+            new[] { new SvgGraphNode("node", "Node") },
+            Array.Empty<SvgGraphEdge>(),
+            new[] { new SvgGraphCluster("cluster", "Cluster", null!) });
+        Assert.Throws<ArgumentException>(() => _renderer.Render(missingMembers));
+
+        var nullLegend = new SvgDirectedGraph(
+            new[] { new SvgGraphNode("node", "Node") },
+            Array.Empty<SvgGraphEdge>(),
+            Legend: new SvgGraphLegendEntry[] { null! });
+        Assert.Throws<ArgumentException>(() => _renderer.Render(nullLegend));
+
+        var emptyLegendLabel = new SvgDirectedGraph(
+            new[] { new SvgGraphNode("node", "Node") },
+            Array.Empty<SvgGraphEdge>(),
+            Legend: new[] { new SvgGraphLegendEntry("category", " ") });
+        Assert.Throws<ArgumentException>(() => _renderer.Render(emptyLegendLabel));
+    }
+
+    [Fact]
     public void Rejects_unbounded_graphs_and_non_https_links()
     {
         var nodes = Enumerable.Range(0, 251).Select(i => new SvgGraphNode($"node-{i}", $"Node {i}")).ToArray();
