@@ -168,7 +168,7 @@
                 StateHasChanged();
             });
         }
-        catch (Exception exception) when (exception is JSException or JSDisconnectedException or TaskCanceledException or InvalidOperationException)
+        catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException)
         {
             _runnerStatus = "Host connection unavailable: " + exception.Message;
             await InvokeAsync(StateHasChanged);
