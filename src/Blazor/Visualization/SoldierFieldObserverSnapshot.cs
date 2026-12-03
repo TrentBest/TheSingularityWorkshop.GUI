@@ -44,6 +44,12 @@ public static class SoldierFieldObserverStateMapper
         snapshot = null;
         error = null;
 
+        if (!IsVisualizeIdentifier(observer.ObserverId))
+        {
+            error = "Observer ID must use the stable identifier characters accepted by Visualize v1.";
+            return false;
+        }
+
         if (!string.Equals(observer.SceneId, SceneId, StringComparison.Ordinal))
         {
             error = $"Observer scene '{observer.SceneId}' does not match Visualize scene '{SceneId}'.";
@@ -87,4 +93,23 @@ public static class SoldierFieldObserverStateMapper
             Viewport: new SoldierFieldViewportSnapshot(viewport.Width, viewport.Height));
         return true;
     }
+
+    private static bool IsVisualizeIdentifier(string value)
+    {
+        if (string.IsNullOrEmpty(value) || value.Length > 128 ||
+            !IsIdentifierStart(value[0]))
+            return false;
+
+        for (var index = 1; index < value.Length; index++)
+        {
+            var character = value[index];
+            if (!IsIdentifierStart(character) && character is not '.' and not '_' and not ':' and not '-')
+                return false;
+        }
+
+        return true;
+    }
+
+    private static bool IsIdentifierStart(char value)
+        => value is >= 'A' and <= 'Z' or >= 'a' and <= 'z' or >= '0' and <= '9';
 }
