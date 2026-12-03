@@ -87,12 +87,22 @@ The API can retain independent observer identities and select one at a time with
 - Same-origin JavaScript interop for readiness, capabilities, observer updates, and observer selection.
 - Readiness-gated capability reporting.
 - Deterministic mapper tests for supported and rejected states.
+- A dedicated runnable Interactive Server host at `samples/SoldierFieldHost` that embeds the real runner, verifies exact API v1 scene/coordinate identity, measures `canvas#view` with `ResizeObserver`, owns browser pointer capture/release, and routes viewport-local pointer events through `BlazorViewportPointerAdapter`.
+- Terminal semantic cancellation when the runner canvas is replaced or the host is disposed. These pointer positions are explicitly in `soldier-field.viewport`, not world space.
+
+Run the host with:
+
+```powershell
+dotnet run --project samples/SoldierFieldHost/SoldierFieldHost.csproj
+```
+
+Copy the Visualize runner and its relative assets into the host's `wwwroot/visualization-lab/` first; see [the host README](../samples/SoldierFieldHost/README.md) for the exact procedure.
 
 **Still outstanding**
 
-- A dedicated runnable DOM-owning Soldier Field host/sample.
-- Actual viewport resize observation and forwarding.
-- Browser pointer capture/release and hit testing.
+- End-to-end browser verification of the dedicated DOM-owning host in `samples/SoldierFieldHost`.
+- Forwarding each measured viewport resize into a Visualize observer snapshot; the sample currently measures and displays the canvas dimensions but does not change the renderer's observer state.
+- Scene-entity hit testing.
 - World-coordinate projection for pointer input.
 - Orbit, pan, zoom, reset, keyboard alternatives, and camera presets.
 - End-to-end browser validation and physical-device WebGPU capture.
