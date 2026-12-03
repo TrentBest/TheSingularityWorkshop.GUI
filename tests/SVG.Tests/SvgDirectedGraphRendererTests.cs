@@ -122,6 +122,35 @@ public sealed class SvgDirectedGraphRendererTests
     }
 
     [Fact]
+    public void Wraps_long_legends_into_rows_inside_the_viewBox()
+    {
+        var labels = Enumerable.Range(0, 5)
+            .Select(i => $"Legend category {i:D2} long label")
+            .ToArray();
+        var graph = new SvgDirectedGraph(
+            new[] { new SvgGraphNode("node", "Node") },
+            Array.Empty<SvgGraphEdge>(),
+            Legend: labels.Select((label, i) =>
+                new SvgGraphLegendEntry($"category-{i:D2}", label)).ToArray());
+
+        var root = XDocument.Parse(_renderer.Render(graph)).Root!;
+        var viewBox = ((string)root.Attribute("viewBox")!).Split(' ')
+            .Select(value => double.Parse(value, System.Globalization.CultureInfo.InvariantCulture))
+            .ToArray();
+        var legendTexts = root.Descendants(Svg + "text")
+            .Where(element => labels.Contains(element.Value))
+            .ToArray();
+        var yPositions = legendTexts.Select(element =>
+            double.Parse((string)element.Attribute("y")!, System.Globalization.CultureInfo.InvariantCulture))
+            .Distinct().ToArray();
+
+        Assert.Equal(labels.Length, legendTexts.Length);
+        Assert.True(yPositions.Length > 1);
+        Assert.All(yPositions, y => Assert.InRange(y, 0, viewBox[3]));
+        Assert.True(viewBox[2] >= 220 + 96);
+    }
+
+    [Fact]
     public void Rejects_null_graph_entries_and_missing_cluster_or_legend_data()
     {
         var nullNode = new SvgDirectedGraph(
