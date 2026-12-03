@@ -28,7 +28,7 @@ The runner path defaults to `/visualization-lab/`. Override it with the `Soldier
 
 The current host does not hit-test scene entities, unproject pointer coordinates into world space, submit guessed observer poses, or implement orbit/pan/zoom. Visualize has not yet documented the world units, handedness, axis directions, quaternion component/application convention, or pointer-origin convention needed to implement those behaviors correctly.
 
-The embedded scene's default camera remains Visualize-owned. The observer client is used for readiness/capability inspection only; no observer pose is changed by this sample. Physical-device WebGPU evidence and end-to-end camera manipulation are separate future acceptance items.
+The embedded scene's default camera remains Visualize-owned. Viewport synchronization reads the current renderer-owned observer snapshot and changes only the viewport dimensions; it does not change the camera position, orientation, or projection. Physical-device WebGPU evidence and end-to-end camera manipulation are separate future acceptance items.
 
 ## Ownership
 
