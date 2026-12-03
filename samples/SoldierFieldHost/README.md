@@ -18,9 +18,9 @@ The runner path defaults to `/visualization-lab/`. Override it with the `Soldier
 ## What the host implements
 
 - Loads the actual Visualize runner in a same-origin iframe.
-- Waits for the Visualize observer API v1 to report `ready` and reads its capability report.
+- Waits for the Visualize observer API v1 to report `ready`, verifies the exact schema/scene/coordinate-space identity, and reads each explicit per-feature capability value.
 - Measures the actual `canvas#view` logical dimensions with `ResizeObserver`.
-- Owns browser pointer capture, release, cancellation, and teardown for the embedded canvas.
+- Owns browser pointer capture, release, cancellation, and teardown for the embedded canvas. If the runner canvas is replaced/reloaded, active semantic interactions are cancelled before the host rebinds.
 - Routes the captured pointer lifecycle through GUI.Blazor's `BlazorViewportPointerAdapter` and records the accepted semantic intents.
 - Uses the explicit coordinate-space identity `soldier-field.viewport` for host-local logical pixel coordinates. These are not world coordinates and are not sent to Visualize as observer pose.
 
