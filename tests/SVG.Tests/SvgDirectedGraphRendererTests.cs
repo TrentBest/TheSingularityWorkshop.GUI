@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using TheSingularityWorkshop.Workshop.Gui.Svg;
 using Xunit;
@@ -245,6 +246,46 @@ public sealed class SvgDirectedGraphRendererTests
         Assert.Contains(root.Descendants(Svg + "text"), x => x.Value == "Isolated node");
         Assert.Contains(root.Descendants(Svg + "text"), x => x.Value == "first");
         Assert.Contains(root.Descendants(Svg + "text"), x => x.Value == "second");
+    }
+
+    [Fact]
+    public void Keeps_parallel_self_loop_curves_inside_the_viewBox()
+    {
+        var graph = new SvgDirectedGraph(
+            new[] { new SvgGraphNode("node", "Node") },
+            new[]
+            {
+                new SvgGraphEdge("loop-a", "node", "node"),
+                new SvgGraphEdge("loop-b", "node", "node"),
+                new SvgGraphEdge("loop-c", "node", "node")
+            });
+        var root = XDocument.Parse(_renderer.Render(graph)).Root!;
+        var viewBox = ((string)root.Attribute("viewBox")!).Split(' ')
+            .Select(value => double.Parse(value, System.Globalization.CultureInfo.InvariantCulture))
+            .ToArray();
+        var node = root.Descendants(Svg + "g")
+            .Single(element => (string?)element.Attribute("data-node-id") == "node")
+            .Element(Svg + "rect")!;
+        var nodeRight = double.Parse((string)node.Attribute("x")!, System.Globalization.CultureInfo.InvariantCulture)
+            + double.Parse((string)node.Attribute("width")!, System.Globalization.CultureInfo.InvariantCulture);
+
+        var loopPaths = root.Descendants(Svg + "path")
+            .Where(element => element.Attribute("marker-end") is not null)
+            .ToArray();
+        Assert.Equal(3, loopPaths.Length);
+        foreach (var path in loopPaths)
+        {
+            var coordinates = Regex.Matches((string)path.Attribute("d")!, @"-?\\d+(?:\\.\\d+)?")
+                .Cast<Match>()
+                .Select(match => double.Parse(match.Value, System.Globalization.CultureInfo.InvariantCulture))
+                .ToArray();
+            Assert.All(coordinates.Where((_, index) => index % 2 == 0),
+                x => Assert.InRange(x, 0, viewBox[2]));
+            Assert.All(coordinates.Where((_, index) => index % 2 == 1),
+                y => Assert.InRange(y, 0, viewBox[3]));
+        }
+
+        Assert.True(viewBox[2] >= nodeRight + 55);
     }
 
     [Fact]
