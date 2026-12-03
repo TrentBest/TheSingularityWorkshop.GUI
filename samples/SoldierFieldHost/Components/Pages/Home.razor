@@ -161,10 +161,16 @@
             await InvokeAsync(() =>
             {
                 _capabilities = capabilities.ToGuiViewportCapabilities("blazor-soldier-field-host", ViewportId);
-                _runnerReady = string.Equals(capabilities.Status, "ready", StringComparison.Ordinal);
+                var contractMatches =
+                    capabilities.SchemaVersion == 1 &&
+                    string.Equals(capabilities.SceneId, SoldierFieldObserverStateMapper.SceneId, StringComparison.Ordinal) &&
+                    string.Equals(capabilities.CoordinateSpaceId, SoldierFieldObserverStateMapper.CoordinateSpaceId, StringComparison.Ordinal);
+                _runnerReady = string.Equals(capabilities.Status, "ready", StringComparison.Ordinal) && contractMatches;
                 _runnerStatus = _runnerReady
                     ? $"Visualize API v{capabilities.SchemaVersion} ready · {capabilities.ObserverCount} registered observer(s)."
-                    : capabilities.Error ?? "Runner did not reach ready state.";
+                    : capabilities.Status == "ready" && !contractMatches
+                        ? "Observer contract version or scene identity mismatch; host controls withheld."
+                        : capabilities.Error ?? "Runner did not reach ready state.";
                 StateHasChanged();
             });
         }
