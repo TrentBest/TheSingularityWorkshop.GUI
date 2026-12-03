@@ -51,7 +51,7 @@ A nested cluster is expressed by listing its ID in a parent cluster's `MemberClu
 
 ## Layout and bounds
 
-The renderer uses stable IDs rather than dictionary iteration order or timestamps. Its default input bounds are 250 nodes, 1,000 edges, and 100 clusters; callers can tune the limits through `SvgDirectedGraphRenderOptions`. Layout is intentionally deterministic rather than optimized: it prioritizes repeatable artifacts and an obvious focal node over crossing minimization. Parallel edges are ordered by edge ID and receive deterministic offsets. Self-edges receive a loop.
+The renderer uses stable IDs rather than dictionary iteration order or timestamps. Its default input bounds are 250 nodes, 1,000 edges, and 100 clusters; callers can tune the limits through `SvgDirectedGraphRenderOptions`. Layout is intentionally deterministic rather than optimized: it prioritizes repeatable artifacts and an obvious focal node over crossing minimization. Parallel edges are ordered by edge ID and receive deterministic offsets. Self-edges receive a loop. The viewBox bounds include the routed edge clearance, including the outer control points of parallel self-loops, so connector geometry is not clipped at the SVG boundary.
 
 The current implementation is an initial graph layout capability. It does not promise collision-free routing for every dense graph, optimal cluster packing for arbitrary overlapping sets, or an interactive pan/zoom experience. Those are separate improvements that must preserve the same semantic ownership boundary.
 
