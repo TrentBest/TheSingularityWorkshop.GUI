@@ -43,6 +43,7 @@
                 <span>HOST-MEASURED VIEWPORT</span>
                 <strong>@(_viewport is null ? "—" : $"{_viewport.Width:0} × {_viewport.Height:0} logical px")</strong>
                 <span>RESIZE OBSERVER</span><strong>@(_resizeObserved ? "ACTIVE" : "WAITING")</strong>
+                <span>RENDERER VIEWPORT</span><strong>@(_resizeForwarded ? "SYNCHRONIZED" : "PENDING")</strong>
             </div>
         </section>
 
@@ -52,6 +53,8 @@
                 @CapabilityRow("Observer pose updates", CapabilityStatus(GuiViewportCapability.ObserverPoseUpdates))
                 @CapabilityRow("Perspective projection", CapabilityStatus(GuiViewportCapability.PerspectiveProjection))
                 @CapabilityRow("Orthographic projection", CapabilityStatus(GuiViewportCapability.OrthographicProjection))
+                @CapabilityRow("Host resize observation", _resizeObserved ? "SUPPORTED" : "UNKNOWN")
+                @CapabilityRow("Renderer viewport update", _resizeForwarded ? "SUPPORTED" : _rendererViewportResizeSupported ? "PENDING" : "UNKNOWN")
                 @CapabilityRow("Pointer capture", _pointerCaptureObserved ? "SUPPORTED" : "UNKNOWN")
                 @CapabilityRow("Hit testing", "UNKNOWN")
                 @CapabilityRow("Screen-to-world projection", "UNKNOWN")
@@ -62,6 +65,7 @@
                 <p>Visualize has not documented the world's units, handedness, axis directions, quaternion application convention, or pointer-origin convention. GUI will not invent those values. This host proves pointer lifecycle and viewport ownership without pretending screen coordinates are world coordinates.</p>
             </div>
             <div class="runtime-status" role="status">@_runnerStatus</div>
+            <div class="runtime-status" role="status">@_resizeUpdateStatus</div>
         </aside>
     </main>
 
@@ -119,7 +123,14 @@
     private string _runnerStatus = "Waiting for the same-origin runner at " + "/visualization-lab/";
     private bool _runnerReady;
     private bool _resizeObserved;
+    private bool _rendererViewportResizeSupported;
+    private bool _resizeForwarded;
     private bool _pointerCaptureObserved;
+    private string? _activeObserverId;
+    private string _resizeUpdateStatus = "Viewport synchronization is waiting for renderer readiness.";
+    private double _lastForwardedWidth = -1;
+    private double _lastForwardedHeight = -1;
+    private readonly SemaphoreSlim _viewportUpdateGate = new(1, 1);
     private long _intentCount;
     private GuiViewportMetrics? _viewport;
     private GuiViewportCapabilities? _capabilities;
@@ -161,6 +172,11 @@
             await InvokeAsync(() =>
             {
                 _capabilities = capabilities.ToGuiViewportCapabilities("blazor-soldier-field-host", ViewportId);
+                _activeObserverId = capabilities.ActiveObserverId;
+                _rendererViewportResizeSupported =
+                    capabilities.Capabilities is not null &&
+                    capabilities.Capabilities.TryGetValue("viewportResize", out var resizeCapability) &&
+                    string.Equals(resizeCapability, "supported", StringComparison.Ordinal);
                 var contractMatches =
                     capabilities.SchemaVersion == 1 &&
                     string.Equals(capabilities.SceneId, SoldierFieldObserverStateMapper.SceneId, StringComparison.Ordinal) &&
@@ -173,6 +189,9 @@
                         : capabilities.Error ?? "Runner did not reach ready state.";
                 StateHasChanged();
             });
+
+            if (_runnerReady && _rendererViewportResizeSupported && _viewport is not null)
+                await ApplyViewportAsync();
         }
         catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException)
         {
@@ -182,16 +201,68 @@
     }
 
     [JSInvokable]
-    public Task OnViewportResized(double width, double height)
-        => InvokeAsync(() =>
-        {
-            if (!double.IsFinite(width) || !double.IsFinite(height) || width <= 0 || height <= 0)
-                return;
+    public async Task OnViewportResized(double width, double height)
+    {
+        if (!double.IsFinite(width) || !double.IsFinite(height) || width <= 0 || height <= 0)
+            return;
 
+        await InvokeAsync(() =>
+        {
             _viewport = new GuiViewportMetrics(ViewportId, ObserverId, width, height);
             _resizeObserved = true;
+            _resizeForwarded = Math.Abs(width - _lastForwardedWidth) < 0.1 &&
+                               Math.Abs(height - _lastForwardedHeight) < 0.1;
             StateHasChanged();
         });
+
+        if (_runnerReady && _rendererViewportResizeSupported && !string.IsNullOrWhiteSpace(_activeObserverId))
+            await ApplyViewportAsync();
+    }
+
+    private async Task ApplyViewportAsync()
+    {
+        await _viewportUpdateGate.WaitAsync();
+        try
+        {
+            var viewport = _viewport;
+            var observerId = _activeObserverId;
+            if (!_runnerReady || viewport is null || string.IsNullOrWhiteSpace(observerId))
+                return;
+
+            if (Math.Abs(viewport.Width - _lastForwardedWidth) < 0.1 &&
+                Math.Abs(viewport.Height - _lastForwardedHeight) < 0.1)
+            {
+                _resizeForwarded = true;
+                return;
+            }
+
+            var result = await ObserverClient.UpdateViewportAsync(observerId, viewport.Width, viewport.Height);
+            if (result.Accepted)
+            {
+                _lastForwardedWidth = viewport.Width;
+                _lastForwardedHeight = viewport.Height;
+                _resizeForwarded = true;
+                _resizeUpdateStatus = $"Visualize observer '{observerId}' accepted {viewport.Width:0} × {viewport.Height:0} logical px.";
+            }
+            else
+            {
+                _resizeForwarded = false;
+                _resizeUpdateStatus = $"Renderer viewport update {result.Status}: {result.Error ?? "not accepted"}.";
+            }
+
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException)
+        {
+            _resizeForwarded = false;
+            _resizeUpdateStatus = "Renderer viewport update failed: " + exception.Message;
+            await InvokeAsync(StateHasChanged);
+        }
+        finally
+        {
+            _viewportUpdateGate.Release();
+        }
+    }
 
     [JSInvokable]
     public Task OnPointerEvent(long pointerId, string phase, double x, double y, string pointerType, int button, int buttons)
