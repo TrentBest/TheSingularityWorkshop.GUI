@@ -82,6 +82,9 @@ jobs:
       - name: Build standalone Bot Studio web app
         run: dotnet build samples/BotStudioWebApp/BotStudioWebApp.csproj --configuration Release
 
+      - name: Build Soldier Field interactive host sample
+        run: dotnet build samples/SoldierFieldHost/SoldierFieldHost.csproj --configuration Release
+
       - name: Restore SVG
         run: dotnet restore src/SVG/TheSingularityWorkshop.GUI.SVG.csproj
 
