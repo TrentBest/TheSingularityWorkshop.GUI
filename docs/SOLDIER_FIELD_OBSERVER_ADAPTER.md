@@ -20,7 +20,7 @@ Reference `TheSingularityWorkshop.GUI.Blazor`, create a `SoldierFieldObserverCli
 @inject IJSRuntime JS
 
 <iframe @ref="_runner"
-        src="/visualization-lab/index.html"
+        src="visualization-lab/index.html"
         title="Soldier Field WebGPU scene"></iframe>
 
 @code {
