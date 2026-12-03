@@ -50,6 +50,9 @@
         <aside class="instrument-panel">
             <div class="panel-head"><div><span class="eyebrow">HOST / RENDERER CONTRACT</span><h2>Capability state</h2></div></div>
             <div class="capability-list">
+                @CapabilityRow("Registered observer identities", _observerCount.ToString())
+                @CapabilityRow("Active observer identity", _activeObserverId ?? "UNKNOWN")
+                @CapabilityRow("Multiple observer identities", _multipleObserverIdentityStatus)
                 @CapabilityRow("Observer pose updates", CapabilityStatus(GuiViewportCapability.ObserverPoseUpdates))
                 @CapabilityRow("Perspective projection", CapabilityStatus(GuiViewportCapability.PerspectiveProjection))
                 @CapabilityRow("Orthographic projection", CapabilityStatus(GuiViewportCapability.OrthographicProjection))
@@ -127,6 +130,8 @@
     private bool _resizeForwarded;
     private bool _pointerCaptureObserved;
     private string? _activeObserverId;
+    private int _observerCount;
+    private string _multipleObserverIdentityStatus = "UNKNOWN";
     private string _resizeUpdateStatus = "Viewport synchronization is waiting for renderer readiness.";
     private double _lastForwardedWidth = -1;
     private double _lastForwardedHeight = -1;
@@ -173,6 +178,18 @@
             {
                 _capabilities = capabilities.ToGuiViewportCapabilities("blazor-soldier-field-host", ViewportId);
                 _activeObserverId = capabilities.ActiveObserverId;
+                _observerCount = Math.Max(0, capabilities.ObserverCount);
+                _multipleObserverIdentityStatus =
+                    capabilities.Capabilities is not null &&
+                    capabilities.Capabilities.TryGetValue("multipleObserverIdentities", out var multipleObserverIdentities)
+                        ? multipleObserverIdentities.ToUpperInvariant()
+                        : "UNKNOWN";
+                if (_viewport is not null)
+                    _viewport = new GuiViewportMetrics(
+                        ViewportId,
+                        _activeObserverId ?? ObserverId,
+                        _viewport.Width,
+                        _viewport.Height);
                 var contractMatches =
                     capabilities.SchemaVersion == 1 &&
                     string.Equals(capabilities.SceneId, SoldierFieldObserverStateMapper.SceneId, StringComparison.Ordinal) &&
@@ -209,7 +226,7 @@
 
         await InvokeAsync(() =>
         {
-            _viewport = new GuiViewportMetrics(ViewportId, ObserverId, width, height);
+            _viewport = new GuiViewportMetrics(ViewportId, _activeObserverId ?? ObserverId, width, height);
             _resizeObserved = true;
             _resizeForwarded = Math.Abs(width - _lastForwardedWidth) < 0.1 &&
                                Math.Abs(height - _lastForwardedHeight) < 0.1;
