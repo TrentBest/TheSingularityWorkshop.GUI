@@ -173,15 +173,16 @@
             {
                 _capabilities = capabilities.ToGuiViewportCapabilities("blazor-soldier-field-host", ViewportId);
                 _activeObserverId = capabilities.ActiveObserverId;
-                _rendererViewportResizeSupported =
-                    capabilities.Capabilities is not null &&
-                    capabilities.Capabilities.TryGetValue("viewportResize", out var resizeCapability) &&
-                    string.Equals(resizeCapability, "supported", StringComparison.Ordinal);
                 var contractMatches =
                     capabilities.SchemaVersion == 1 &&
                     string.Equals(capabilities.SceneId, SoldierFieldObserverStateMapper.SceneId, StringComparison.Ordinal) &&
                     string.Equals(capabilities.CoordinateSpaceId, SoldierFieldObserverStateMapper.CoordinateSpaceId, StringComparison.Ordinal);
                 _runnerReady = string.Equals(capabilities.Status, "ready", StringComparison.Ordinal) && contractMatches;
+                _rendererViewportResizeSupported =
+                    _runnerReady &&
+                    capabilities.Capabilities is not null &&
+                    capabilities.Capabilities.TryGetValue("viewportResize", out var resizeCapability) &&
+                    string.Equals(resizeCapability, "supported", StringComparison.Ordinal);
                 _runnerStatus = _runnerReady
                     ? $"Visualize API v{capabilities.SchemaVersion} ready · {capabilities.ObserverCount} registered observer(s)."
                     : capabilities.Status == "ready" && !contractMatches
