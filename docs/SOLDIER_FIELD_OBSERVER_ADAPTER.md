@@ -18,14 +18,16 @@ Reference `TheSingularityWorkshop.GUI.Blazor`, create a `SoldierFieldObserverCli
 ```razor
 @implements IAsyncDisposable
 @inject IJSRuntime JS
+@inject NavigationManager Navigation
 
 <iframe @ref="_runner"
-        src="visualization-lab/index.html"
+        src="@RunnerUrl"
         title="Soldier Field WebGPU scene"></iframe>
 
 @code {
     private ElementReference _runner;
     private SoldierFieldObserverClient? _observerClient;
+    private string RunnerUrl => new Uri(new Uri(Navigation.BaseUri), "visualization-lab/").ToString() + "index.html";
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
