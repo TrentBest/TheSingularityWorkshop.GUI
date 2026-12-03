@@ -101,6 +101,20 @@ public sealed class SvgDirectedGraphRenderer
         var allBounds = nodeBounds.Values.Aggregate((a, b) => Bounds.Union(a, b));
         foreach (var bounds in clusterBounds.Values)
             allBounds = Bounds.Union(allBounds, bounds);
+
+        // Edge routing can extend beyond node rectangles: parallel edges are offset,
+        // and self-loops use an external cubic curve. Include that geometry in the
+        // content bounds before the SVG viewBox is calculated.
+        var maximumParallelOffset = edges
+            .GroupBy(edge => (edge.SourceNodeId, edge.TargetNodeId))
+            .Select(group => (group.Count() - 1) / 2.0 * 12)
+            .DefaultIfEmpty(0)
+            .Max();
+        var hasSelfLoops = edges.Any(edge => edge.SourceNodeId == edge.TargetNodeId);
+        var edgeClearance = maximumParallelOffset + (hasSelfLoops ? 67 : 12);
+        if (edgeClearance > options.Margin)
+            allBounds = allBounds.Expand(edgeClearance - options.Margin);
+
         if (graph.FocalNodeId is not null)
         {
             var focal = nodeBounds[graph.FocalNodeId];
