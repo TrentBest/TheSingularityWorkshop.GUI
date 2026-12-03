@@ -1,37 +1,50 @@
-const unavailable = status => ({
-    schemaVersion: 1,
-    sceneId: "soldier-field.exoskeleton",
-    coordinateSpaceId: "soldier-field.world",
-    status,
-    capabilities: {
-        observerPoseUpdate: "unknown",
-        perspectiveProjection: "unknown",
-        orthographicProjection: "unsupported",
-        viewportResize: "unknown",
-        multipleObserverIdentities: "unknown"
-    },
-    activeObserverId: null,
-    observerCount: 0,
-    error: "The same-origin Soldier Field observer API is not available."
-});
+function inspectApi(iframe) {
+    if (!iframe)
+        return { api: null, status: "unavailable", error: "A runner iframe is required." };
 
-function getApi(iframe) {
     try {
-        return iframe?.contentWindow?.SoldierFieldObserver ?? null;
+        const frameWindow = iframe.contentWindow;
+        if (!frameWindow)
+            return { api: null, status: "unavailable", error: "The runner iframe has no content window." };
+
+        const api = frameWindow.SoldierFieldObserver;
+        if (!api?.getCapabilities)
+            return { api: null, status: "not-ready", error: "The runner has not exposed its observer API yet." };
+
+        return { api, status: "ready", error: null };
     } catch {
-        return null;
+        return { api: null, status: "unavailable", error: "The runner must be hosted on the same origin as the Blazor host." };
     }
 }
 
+function unavailable(status, error) {
+    return {
+        schemaVersion: 1,
+        sceneId: "soldier-field.exoskeleton",
+        coordinateSpaceId: "soldier-field.world",
+        status,
+        capabilities: {
+            observerPoseUpdate: "unknown",
+            perspectiveProjection: "unknown",
+            orthographicProjection: "unsupported",
+            viewportResize: "unknown",
+            multipleObserverIdentities: "unknown"
+        },
+        activeObserverId: null,
+        observerCount: 0,
+        error
+    };
+}
+
 export function getCapabilities(iframe) {
-    const api = getApi(iframe);
-    if (!api?.getCapabilities)
-        return unavailable("unavailable");
+    const inspected = inspectApi(iframe);
+    if (!inspected.api)
+        return unavailable(inspected.status, inspected.error);
 
     try {
-        return api.getCapabilities();
+        return inspected.api.getCapabilities();
     } catch (error) {
-        return { ...unavailable("error"), error: String(error?.message ?? error) };
+        return unavailable("error", String(error?.message ?? error));
     }
 }
 
@@ -49,24 +62,24 @@ export async function waitForReady(iframe, timeoutMilliseconds) {
 }
 
 export function setObserverState(iframe, snapshot) {
-    const api = getApi(iframe);
-    if (!api?.setObserverState)
-        return { accepted: false, status: "unavailable", error: "The same-origin Soldier Field observer API is not available." };
+    const inspected = inspectApi(iframe);
+    if (!inspected.api)
+        return { accepted: false, status: inspected.status, error: inspected.error };
 
     try {
-        return api.setObserverState(snapshot);
+        return inspected.api.setObserverState(snapshot);
     } catch (error) {
         return { accepted: false, status: "error", error: String(error?.message ?? error) };
     }
 }
 
 export function selectObserver(iframe, observerId) {
-    const api = getApi(iframe);
-    if (!api?.selectObserver)
-        return { accepted: false, status: "unavailable", error: "The same-origin Soldier Field observer API is not available." };
+    const inspected = inspectApi(iframe);
+    if (!inspected.api)
+        return { accepted: false, status: inspected.status, error: inspected.error };
 
     try {
-        return api.selectObserver(observerId);
+        return inspected.api.selectObserver(observerId);
     } catch (error) {
         return { accepted: false, status: "error", error: String(error?.message ?? error) };
     }
