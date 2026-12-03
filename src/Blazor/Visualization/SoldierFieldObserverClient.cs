@@ -20,10 +20,13 @@ public sealed record SoldierFieldObserverCapabilities(
 {
     /// <summary>
     /// Converts the renderer's live report into GUI capability semantics.
-    /// Only observer pose and perspective projection are advertised after Visualize reports ready.
-    /// Host-owned pointer, hit-test, resize-observation, and simultaneous multi-view capabilities
-    /// remain unknown until a concrete host implementation proves them.
+    /// Only renderer-reported observer pose and perspective projection are advertised after Visualize reports ready.
     /// </summary>
+    /// <remarks>
+    /// This mapping intentionally covers only capabilities reported by Visualize. The host reports
+    /// its own measured pointer-capture and resize-observation behavior independently; hit testing,
+    /// world projection, and simultaneous multi-view are not inferred from this renderer snapshot.
+    /// </remarks>
     public GuiViewportCapabilities ToGuiViewportCapabilities(string adapterId, string viewportId)
     {
         if (!string.Equals(Status, "ready", StringComparison.Ordinal) ||
