@@ -369,6 +369,14 @@ public sealed class SvgDirectedGraphRenderer
         if (graph.Edges.Count > o.MaximumEdges) throw new ArgumentException("Edge count exceeds the configured bound.");
         var clusters = graph.Clusters ?? Array.Empty<SvgGraphCluster>();
         if (clusters.Count > o.MaximumClusters) throw new ArgumentException("Cluster count exceeds the configured bound.");
+        if (graph.Nodes.Any(node => node is null) ||
+            graph.Edges.Any(edge => edge is null) ||
+            clusters.Any(cluster => cluster is null))
+            throw new ArgumentException("Graph collections cannot contain null entries.");
+        if (clusters.Any(cluster => cluster.MemberNodeIds is null))
+            throw new ArgumentException("Cluster node membership is required.");
+        if (graph.Legend?.Any(item => item is null) == true)
+            throw new ArgumentException("Legend collections cannot contain null entries.");
         static void UniqueIds(IEnumerable<string> ids, string kind)
         {
             var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -403,8 +411,11 @@ public sealed class SvgDirectedGraphRenderer
             UniqueIds(graph.Legend.Select(l => l.Category), "Legend category");
             var supportedShapes = new HashSet<string>(new[] { "rounded-rectangle", "square", "circle", "diamond", "hexagon" }, StringComparer.OrdinalIgnoreCase);
             foreach (var item in graph.Legend)
+            {
+                _ = Required(item.Label, "Legend label");
                 if (item.Shape is not null && !supportedShapes.Contains(item.Shape.Trim()))
                     throw new ArgumentException($"Legend category '{item.Category}' uses an unsupported shape.");
+            }
         }
         _ = Required(graph.Title ?? "Directed graph", "Graph title");
     }
