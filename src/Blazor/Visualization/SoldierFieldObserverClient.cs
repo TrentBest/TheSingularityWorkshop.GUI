@@ -16,7 +16,33 @@ public sealed record SoldierFieldObserverCapabilities(
     IReadOnlyDictionary<string, string> Capabilities,
     string? ActiveObserverId,
     int ObserverCount,
-    string? Error);
+    string? Error)
+{
+    /// <summary>
+    /// Converts the renderer's live report into GUI capability semantics.
+    /// Only observer pose and perspective projection are advertised after Visualize reports ready.
+    /// Host-owned pointer, hit-test, resize-observation, and simultaneous multi-view capabilities
+    /// remain unknown until a concrete host implementation proves them.
+    /// </summary>
+    public GuiViewportCapabilities ToGuiViewportCapabilities(string adapterId, string viewportId)
+    {
+        if (!string.Equals(Status, "ready", StringComparison.Ordinal))
+            return new GuiViewportCapabilities(adapterId, viewportId);
+
+        return new GuiViewportCapabilities(
+            adapterId,
+            viewportId,
+            supported:
+            [
+                GuiViewportCapability.ObserverPoseUpdates,
+                GuiViewportCapability.PerspectiveProjection
+            ],
+            unsupported:
+            [
+                GuiViewportCapability.OrthographicProjection
+            ]);
+    }
+}
 
 /// <summary>Result returned by a Visualize observer operation.</summary>
 public sealed record SoldierFieldObserverOperationResult(bool Accepted, string Status, string? Error);
