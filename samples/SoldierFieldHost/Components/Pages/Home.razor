@@ -223,6 +223,14 @@
         });
 
     [JSInvokable]
+    public Task OnPointerCaptureCancelled(long pointerId)
+        => InvokeAsync(() =>
+        {
+            if (_pointerAdapter?.TryCancel(new PointerEventArgs { PointerId = pointerId }, out _) == true)
+                StateHasChanged();
+        });
+
+    [JSInvokable]
     public Task OnHostError(string message)
         => InvokeAsync(() =>
         {
