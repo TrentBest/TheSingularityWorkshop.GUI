@@ -152,6 +152,18 @@ Every showcase capability must be classified honestly:
 
 A committed SVG animation proves that a compatible viewer can play that SVG. It does not prove a live simulation, a GUI-owned animation clock, or GPU rendering.
 
+## First Visualize consumer bridge
+
+The Visualize Soldier Field observer v1 contract has now passed its exact-head build/test/package workflow. GUI.Blazor contains the first typed consumer bridge in [Soldier Field Blazor Observer Adapter](SOLDIER_FIELD_OBSERVER_ADAPTER.md):
+
+- Maps GUI observer pose and viewport measurements to the exact Visualize scene and coordinate-space identities.
+- Converts GUI field-of-view degrees to the renderer's radians contract and rejects values outside Visualize's actual v1 range.
+- Rejects orthographic projection rather than silently substituting perspective.
+- Uses same-origin JavaScript interop for readiness, capability inspection, observer updates, and observer selection.
+- Reports observer-pose and perspective capabilities as Supported only after the embedded renderer reports ready. Host-owned pointer capture, hit testing, resize observation, and simultaneous multi-view remain Unknown.
+
+This is an implemented adapter seam, not yet a complete hosted experience. A dedicated DOM-owning host/sample must still supply the iframe and its same-origin assets, measure and forward viewport changes, own pointer capture and hit testing, and translate authorized semantic controls into observer updates. No orbit/pan/zoom controls or end-to-end browser behavior are claimed yet.
+
 ## First proving slice
 
 The first implementation slice should host the actual Visualize Soldier Field WebGPU scene through a GUI-owned viewport and demonstrate:
@@ -164,7 +176,7 @@ The first implementation slice should host the actual Visualize Soldier Field We
 - explicit reporting when WebGPU or another capability is unavailable;
 - tests for semantic selection, observer changes, and interaction routing.
 
-The first mount can be developed independently, but the full interaction acceptance remains gated on Visualize issue #52's documented observer contract. The next slice adds a second independently controlled view of the same subject. The goal is to prove the host/observer boundary using an existing 3D workload before creating more geometry or renderer-specific effects.
+The first typed consumer adapter now targets Visualize issue #52's validated observer contract. The next slice is a dedicated DOM-owning host that exercises this adapter with real viewport measurements and semantic input. A second independently controlled view remains a later step; the current runner retains and selects observer identities one at a time. The goal is to prove the host/observer boundary using the existing 3D workload before creating more geometry or renderer-specific effects.
 
 ## Related implementation
 
