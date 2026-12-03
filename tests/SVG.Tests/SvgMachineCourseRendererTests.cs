@@ -1,8 +1,6 @@
 using Xunit;
 using TheSingularityWorkshop.GUI.SVG;
 
-using TheSingularityWorkshop.GUI.SVG;
-
 namespace TheSingularityWorkshop.GUI.SVG.Tests;
 
 public sealed class SvgMachineCourseRendererTests
@@ -77,4 +75,41 @@ public sealed class SvgMachineCourseRendererTests
 
         Assert.Throws<ArgumentException>(() => new SvgMachineCourseRenderer().Render(snapshot));
     }
+
+    [Fact]
+    public void Render_RejectsUndefinedCourseProgressAndStageStatus()
+    {
+        var undefinedProgress = Snapshot() with { Progress = (SvgMachineCourseProgress)999 };
+        var undefinedStatus = Snapshot() with
+        {
+            Lanes = [new SvgMachineCourseLane("lane", "Lane",
+                [new SvgMachineCourseStage("stage", "Repo", "Machine", "executor", (SvgMachineStageStatus)999)])]
+        };
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => new SvgMachineCourseRenderer().Render(undefinedProgress));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new SvgMachineCourseRenderer().Render(undefinedStatus));
+    }
+
+    [Fact]
+    public void Render_RejectsDuplicateLaneIdsAndNullTransitionEntries()
+    {
+        var duplicateLaneIds = Snapshot() with
+        {
+            Lanes =
+            [
+                new SvgMachineCourseLane("lane", "First", [new SvgMachineCourseStage("first", "Repo", "Machine", "executor", SvgMachineStageStatus.Unknown)]),
+                new SvgMachineCourseLane("lane", "Second", [new SvgMachineCourseStage("second", "Repo", "Machine", "executor", SvgMachineStageStatus.Unknown)])
+            ]
+        };
+        var nullTransition = Snapshot() with { Transitions = [null!] };
+
+        Assert.Throws<ArgumentException>(() => new SvgMachineCourseRenderer().Render(duplicateLaneIds));
+        Assert.Throws<ArgumentException>(() => new SvgMachineCourseRenderer().Render(nullTransition));
+    }
+
+    private static SvgMachineCourseSnapshot Snapshot() =>
+        new("adp", "Course",
+            [new SvgMachineCourseLane("lane", "Lane",
+                [new SvgMachineCourseStage("stage", "Repo", "Machine", "executor", SvgMachineStageStatus.Unknown)])],
+            []);
 }
