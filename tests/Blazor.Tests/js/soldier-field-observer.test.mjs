@@ -6,7 +6,7 @@ const bridgeSource = await readFile(
     new URL("../../../src/Blazor/wwwroot/js/soldier-field-observer.js", import.meta.url),
     "utf8"
 );
-const { updateViewport } = await import(
+const { getObserverState, updateViewport } = await import(
     "data:text/javascript;base64," + Buffer.from(bridgeSource).toString("base64")
 );
 
@@ -129,4 +129,27 @@ test("converts inaccessible iframe and renderer exceptions into explicit failure
         throw new Error("renderer failure");
     };
     assert.equal(updateViewport(iframe, observerState.observerId, 1600, 900).status, "error");
+});
+
+test("reads a registered observer snapshot only from the matching ready Visualize contract", () => {
+    const { iframe, calls } = createRunner();
+
+    assert.deepEqual(getObserverState(iframe, observerState.observerId), observerState);
+    assert.equal(calls.getCapabilities, 1);
+    assert.equal(calls.getObserverState, 1);
+
+    assert.equal(getObserverState(iframe, "missing.observer"), null);
+    assert.equal(calls.getObserverState, 2);
+});
+
+test("fails closed when reading observer state from an unready or mismatched runner", () => {
+    for (const overrides of [
+        { capabilities: { status: "not-ready" } },
+        { capabilities: { sceneId: "other.scene" } },
+        { capabilities: { coordinateSpaceId: "other.world" } }
+    ]) {
+        const { iframe, calls } = createRunner(overrides);
+        assert.equal(getObserverState(iframe, observerState.observerId), null);
+        assert.equal(calls.getObserverState, 0);
+    }
 });
