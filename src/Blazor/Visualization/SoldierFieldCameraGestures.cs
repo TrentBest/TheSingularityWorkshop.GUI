@@ -40,7 +40,7 @@ public static class SoldierFieldCameraGestures
 
         var cosPitch = Math.Cos(pitch);
         var nextForward = (Math.Sin(yaw) * cosPitch, Math.Sin(pitch), Math.Cos(yaw) * cosPitch);
-        var nextPosition = Add(focus, Scale(nextForward, -distance));
+        var nextPosition = Add(ToVector(focus), Scale(nextForward, -distance));
         var right = Normalize(Cross((0d, 1d, 0d), nextForward));
         var up = Normalize(Cross(nextForward, right));
         var orientation = FromBasis(right, up, nextForward);
@@ -97,7 +97,7 @@ public static class SoldierFieldCameraGestures
         var offset = Subtract(observer.Position, focus);
         var distance = Math.Clamp(Length(offset) * distanceFactor, minimumDistance, maximumDistance);
         var direction = Normalize(offset);
-        var position = Add(focus, Scale(direction, distance));
+        var position = Add(ToVector(focus), Scale(direction, distance));
 
         return Copy(observer, new GuiSpatialPoint(focus.CoordinateSpaceId,
             position.X, position.Y, position.Z), observer.Orientation);
