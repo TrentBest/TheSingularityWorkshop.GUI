@@ -74,7 +74,9 @@ export function getObserverState(iframe, observerId) {
         if (capabilities.schemaVersion !== 1 ||
             capabilities.sceneId !== "soldier-field.exoskeleton" ||
             capabilities.coordinateSpaceId !== "soldier-field.world" ||
-            capabilities.status !== "ready")
+            capabilities.status !== "ready" ||
+            capabilities.capabilities?.observerPoseUpdate !== "supported" ||
+            capabilities.capabilities?.perspectiveProjection !== "supported")
             return null;
 
         return inspected.api.getObserverState(observerId);
