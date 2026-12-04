@@ -52,11 +52,12 @@ public static class SoldierFieldCameraGestures
     /// <summary>Pans observer position parallel to its image plane using perspective scale.</summary>
     public static GuiObserverState Pan(
         GuiObserverState observer,
+        GuiSpatialPoint focus,
         double deltaX,
         double deltaY,
         double viewportHeight)
     {
-        Validate(observer);
+        Validate(observer, focus);
         ValidateFinite(deltaX, nameof(deltaX));
         ValidateFinite(deltaY, nameof(deltaY));
         if (!double.IsFinite(viewportHeight) || viewportHeight <= 0d)
@@ -64,10 +65,12 @@ public static class SoldierFieldCameraGestures
         if (observer.Projection != GuiProjectionKind.Perspective)
             throw new ArgumentException("Pan currently requires perspective projection.", nameof(observer));
 
-        var forward = Rotate(observer.Orientation, (0d, 0d, 1d));
         var right = Rotate(observer.Orientation, (1d, 0d, 0d));
         var up = Rotate(observer.Orientation, (0d, 1d, 0d));
-        var scale = 2d * 1d * Math.Tan(observer.VerticalFieldOfViewDegrees!.Value * Math.PI / 360d) / viewportHeight;
+        var focusDistance = Length(Subtract(observer.Position, focus));
+        if (focusDistance <= 1e-9)
+            throw new ArgumentException("Pan requires the observer to be away from its focus point.", nameof(focus));
+        var scale = 2d * focusDistance * Math.Tan(observer.VerticalFieldOfViewDegrees!.Value * Math.PI / 360d) / viewportHeight;
         var translation = Add(Scale(right, -deltaX * scale), Scale(up, deltaY * scale));
         var position = Add(ToVector(observer.Position), translation);
 
