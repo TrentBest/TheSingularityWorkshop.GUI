@@ -37,13 +37,13 @@ public sealed class SoldierFieldCameraGesturesTests
     public void Pan_uses_perspective_viewport_scale_and_preserves_orientation()
     {
         var initial = CreateObserver();
-        var result = SoldierFieldCameraGestures.Pan(initial, 100, 50, 900);
+        var result = SoldierFieldCameraGestures.Pan(initial, Focus(), 100, 50, 900);
 
         Assert.NotEqual(initial.Position, result.Position);
         Assert.Equal(initial.Orientation, result.Orientation);
         Assert.Equal(initial.Position.CoordinateSpaceId, result.Position.CoordinateSpaceId);
         Assert.Equal(initial.Position.X, result.Position.X, precision: 10);
-        Assert.Equal(initial.Position.Y + (2d * Math.Tan(Math.PI / 6d) / 900d) * 50d, result.Position.Y, precision: 10);
+        Assert.Equal(initial.Position.Y + (2d * 8d * Math.Tan(Math.PI / 6d) / 900d) * 50d, result.Position.Y, precision: 10);
     }
 
     [Fact]
@@ -68,6 +68,6 @@ public sealed class SoldierFieldCameraGesturesTests
 
         Assert.Throws<ArgumentException>(() => SoldierFieldCameraGestures.Orbit(initial, wrongFocus, 1, 1));
         Assert.Throws<ArgumentException>(() => SoldierFieldCameraGestures.Dolly(initial, wrongFocus, 1));
-        Assert.Throws<ArgumentOutOfRangeException>(() => SoldierFieldCameraGestures.Pan(initial, 1, 1, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => SoldierFieldCameraGestures.Pan(initial, Focus(), 1, 1, 0));
     }
 }
