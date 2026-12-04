@@ -6,8 +6,8 @@ This adapter is the first GUI-owned consumer of Visualize's same-origin Soldier 
 
 - **GUI.Core** supplies platform-neutral `GuiObserverState`, `GuiSpatialPoint`, and `GuiViewportMetrics`.
 - **GUI.Blazor** supplies `SoldierFieldObserverStateMapper` and `SoldierFieldObserverClient`, plus a small JavaScript interop module.
-- **Visualize** owns the Soldier Field scene, observer API, camera transform, perspective projection, and GPU camera-uniform application.
-- **The application host** owns the iframe lifecycle, same-origin hosting decision, viewport measurement, browser pointer capture/release, hit testing, coordinate projection, keyboard alternatives, authorization, and domain-state changes.
+- **Visualize** owns the Soldier Field scene, observer API, perspective projection, and GPU camera-uniform application. GUI supplies deterministic semantic pose transforms; the host reads and submits observer snapshots through the versioned API.
+- **The application host** owns the iframe lifecycle, same-origin hosting decision, viewport measurement, browser pointer capture/release, gesture-to-transform mapping, explicit orbit pivot, keyboard alternatives, authorization, and domain-state changes. Hit testing and pointer-to-world projection remain unsupported.
 
 The client is not a scene renderer and does not reach into shader or renderer internals. The host-side `SoldierFieldCameraGestures` helper now provides deterministic orbit, pan, and dolly pose transforms against the documented Visualize frame. It requires an explicit focus point; it does not infer a target from pointer coordinates.
 
@@ -85,11 +85,13 @@ The API can retain independent observer identities and select one at a time with
 - Typed mapping from GUI observer/viewport values to Visualize v1.
 - Explicit scene and coordinate-space checks.
 - Degrees-to-radians conversion and renderer-specific FOV validation.
-- Same-origin JavaScript interop for readiness, capabilities, observer updates, and observer selection.
+- Same-origin JavaScript interop for readiness, capabilities, validated observer snapshot reads, observer updates, and observer selection.
 - Readiness-gated capability reporting.
 - Deterministic mapper tests for supported and rejected states.
 - A dedicated runnable Interactive Server host at `samples/SoldierFieldHost` that embeds the real runner, verifies exact API v1 scene/coordinate identity, measures `canvas#view` with `ResizeObserver`, owns browser pointer capture/release, and routes viewport-local pointer events through `BlazorViewportPointerAdapter`.
 - Terminal semantic cancellation when the runner canvas is replaced or the host is disposed. These pointer positions are explicitly in `soldier-field.viewport`, not world space.
+- Host camera controls: left drag orbits; right/middle drag pans; wheel input dollies. All three operate around the explicit world-space pivot `(0, 0.95, 0)`; panning translates the pivot with the camera. Wheel deltas are normalized to logical pixels before entering the host.
+- Fail-closed observer snapshot reads: only a ready Visualize v1 runner with the expected scene and coordinate-space identities can supply the current pose for a gesture.
 - Renderer viewport synchronization: the host reads the active observer snapshot from Visualize and changes only its logical viewport width/height when the explicit `viewportResize` capability is supported. The existing camera position, orientation, and projection are preserved; the renderer applies its own aspect handling.
 
 Run the host with:
@@ -107,6 +109,7 @@ Copy the Visualize runner and its relative assets into the host's `wwwroot/visua
 - World-coordinate projection for pointer input.
 - Wiring pointer drag and wheel input to the tested orbit, pan, and dolly transforms in the dedicated host.
 - Reset, keyboard alternatives, and camera presets.
+- Browser/device validation of left/right/middle drag and wheel behavior, including touch and trackpad ergonomics.
 - Pointer-to-world unprojection, screen rays, and scene hit testing; these remain unsupported by the current Visualize observer API.
 - End-to-end browser validation and physical-device WebGPU capture.
 - Concurrent multi-view rendering; the current runner selects one observer at a time.
