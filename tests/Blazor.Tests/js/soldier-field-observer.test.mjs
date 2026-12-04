@@ -33,7 +33,7 @@ function createRunner(overrides = {}) {
         sceneId: "soldier-field.exoskeleton",
         coordinateSpaceId: "soldier-field.world",
         status: "ready",
-        capabilities: { viewportResize: "supported" },
+        capabilities: { observerPoseUpdate: "supported", perspectiveProjection: "supported", viewportResize: "supported" },
         ...overrides.capabilities
     };
     const api = {
@@ -146,7 +146,9 @@ test("fails closed when reading observer state from an unready or mismatched run
     for (const overrides of [
         { capabilities: { status: "not-ready" } },
         { capabilities: { sceneId: "other.scene" } },
-        { capabilities: { coordinateSpaceId: "other.world" } }
+        { capabilities: { coordinateSpaceId: "other.world" } },
+        { capabilities: { capabilities: { observerPoseUpdate: "unknown" } } },
+        { capabilities: { capabilities: { perspectiveProjection: "unsupported" } } }
     ]) {
         const { iframe, calls } = createRunner(overrides);
         assert.equal(getObserverState(iframe, observerState.observerId), null);
