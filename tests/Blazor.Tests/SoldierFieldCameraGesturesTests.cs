@@ -42,7 +42,7 @@ public sealed class SoldierFieldCameraGesturesTests
         Assert.NotEqual(initial.Position, result.Position);
         Assert.Equal(initial.Orientation, result.Orientation);
         Assert.Equal(initial.Position.CoordinateSpaceId, result.Position.CoordinateSpaceId);
-        Assert.Equal(initial.Position.X, result.Position.X, precision: 10);
+        Assert.Equal(initial.Position.X - (2d * 8d * Math.Tan(Math.PI / 6d) / 900d) * 100d, result.Position.X, precision: 10);
         Assert.Equal(initial.Position.Y + (2d * 8d * Math.Tan(Math.PI / 6d) / 900d) * 50d, result.Position.Y, precision: 10);
     }
 
