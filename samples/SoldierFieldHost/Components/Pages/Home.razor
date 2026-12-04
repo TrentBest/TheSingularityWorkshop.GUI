@@ -61,11 +61,12 @@
                 @CapabilityRow("Pointer capture", _pointerCaptureObserved ? "SUPPORTED" : "UNKNOWN")
                 @CapabilityRow("Hit testing", "UNKNOWN")
                 @CapabilityRow("Screen-to-world projection", "UNKNOWN")
-                @CapabilityRow("Orbit / pan / zoom", "NOT IMPLEMENTED")
+                @CapabilityRow("Camera transform math", "IMPLEMENTED · TESTING")
+                @CapabilityRow("Pointer-to-camera wiring", "NOT IMPLEMENTED")
             </div>
             <div class="boundary-note">
-                <strong>Why camera gestures are not enabled yet</strong>
-                <p>Visualize has not documented the world's units, handedness, axis directions, quaternion application convention, or pointer-origin convention. GUI will not invent those values. This host proves pointer lifecycle and viewport ownership without pretending screen coordinates are world coordinates.</p>
+                <strong>Camera contract is established; input wiring remains gated</strong>
+                <p>Visualize now documents and tests its right-handed metre world frame, +X right / +Y up / +Z forward axes, and normalized camera-local-to-world quaternion. GUI has deterministic orbit, pan, and dolly transforms that require an explicit focus point. The host has not yet connected pointer gestures to those transforms; screen-to-world projection and scene hit testing remain unsupported.</p>
             </div>
             <div class="runtime-status" role="status">@_runnerStatus</div>
             <div class="runtime-status" role="status">@_resizeUpdateStatus</div>
