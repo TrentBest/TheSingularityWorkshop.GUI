@@ -1,6 +1,6 @@
 # Interactive Visualization Showcase
 
-> Status: staged implementation. The Visualize scene and typed GUI observer bridge exist; a dedicated DOM-owning host now demonstrates same-origin runner readiness, viewport resize observation, browser pointer capture, and semantic pointer lifecycle telemetry. The complete camera/hit-testing experience and physical-device evidence remain unimplemented.
+> Status: hosted proving ground with implemented host-controlled camera gestures. The Visualize Soldier Field runner, typed GUI observer bridge, same-origin host, pointer lifecycle, observer snapshot read-transform-submit path, and orbit/pan/dolly controls are implemented and covered by automated tests. Actual browser/device acceptance, scene hit testing, and pointer-to-world projection remain outstanding.
 
 ## The ambition
 
@@ -8,7 +8,7 @@ The showcase should compete for attention with the character demonstrations peop
 
 Our proof should go further than a video. A visitor should be able to take control of the observation:
 
-- orbit, pan, zoom, and reset the camera;
+- orbit, pan, and dolly the camera around an explicit world-space pivot;
 - select a subject and inspect its stable identity;
 - manipulate supported scene properties and see the result;
 - switch between overview, close-up, and diagnostic views;
@@ -43,9 +43,7 @@ The current soldier geometry is explicitly a silhouette blockout, not a finished
 
 The Visualize Pages workflow assembles `samples/**` into its Pages artifact, including the Soldier Field runner and its local assets. The runner is a self-contained HTML entry point with local ES-module dependencies for soldier geometry, cut sheets, and the research simulation; it also loads the generated Renderer policy manifest and soldier part records. GUI should consume this existing scene rather than vendor or rewrite those files.
 
-The runner already exposes meaningful application controls: population scaling, observer-distance policy, minimum representation, all-horizon stress mode, stable part selection, cut-sheet download, and the research/damage tablet. These are real controls, but they are not camera controls.
-
-The camera is currently fixed in the WGSL vertex shader. The inspected runner does not expose a host-controlled observer API or implement orbit, pan, and zoom. The dedicated [Soldier Field Host sample](../samples/SoldierFieldHost/README.md) now mounts the actual runner in a same-origin iframe and connects the host-owned canvas pointer lifecycle to GUI.Blazor's semantic adapter. It measures the canvas with ResizeObserver and records viewport-local pointer intents. This is a hosted semantic-input proof, but not a scene-object hit test or camera-control implementation.
+The runner exposes population scaling, observer-distance policy, minimum representation, all-horizon stress mode, stable part selection, cut-sheet download, and the research/damage tablet. The dedicated [Soldier Field Host sample](../samples/SoldierFieldHost/README.md) now mounts the actual runner in a same-origin iframe, measures the canvas with ResizeObserver, owns pointer capture, and records viewport-local semantic pointer intents. It also reads the active observer snapshot, applies host-owned orbit/pan/dolly pose transforms around the explicit world-space pivot `(0, 0.95, 0)`, and submits the resulting snapshot through Visualize's public v1 observer API. This camera path has automated source and contract tests; real browser/device acceptance remains outstanding. It does not provide scene-object hit testing or pointer-to-world projection.
 
 A cross-repository dependency has been recorded in [Visualize issue #52 — expose a host-controlled observer contract](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52). The requested seam keeps camera application and projection in Visualize, semantic observer/input state in GUI, and authorization in the consuming host. GUI will integrate against a documented, versioned contract; it will not reach into private shader variables or duplicate the renderer.
 
@@ -59,7 +57,7 @@ The mount must use the actual runner and its required local assets. Do not descr
 
 ### 2. Add an interactive observer surface
 
-Add real orbit, pan, zoom, reset, camera presets, and stable subject selection. Dragging must preserve pointer continuity. Camera movement must not mutate subject identity. Provide keyboard alternatives and reduced-motion behavior.
+Orbit, pan, and dolly are now implemented through the Visualize-owned observer API. Remaining observer work includes reset, camera presets, keyboard alternatives, and reduced-motion behavior. Stable subject selection still depends on future scene hit testing. Dragging must preserve pointer continuity, and camera movement must not mutate subject identity.
 
 Camera controls must update the Visualize-owned observer state through its public host contract; GUI must not reproduce the renderer's camera math.
 
@@ -123,7 +121,7 @@ The exact order of rendering and GUI composition may vary by host, but authority
 
 ## Contract requirements
 
-The first typed Core contracts now exist in [Semantic Interaction Intents](SEMANTIC_INTERACTION_INTENTS.md) and [Semantic Observers and Views](SEMANTIC_OBSERVERS.md). They establish immutable interaction lifecycle requests, explicit coordinate-space identity, and independent observer snapshots. GUI.Blazor now also contains a tested [Viewport Pointer Adapter](BLAZOR_VIEWPORT_POINTER_ADAPTER.md) that translates host-resolved browser pointer events into those intents and enforces a stable target and increasing lifecycle sequence. It deliberately does not perform hit testing, browser pointer capture, camera control, or host authorization; those remain integration responsibilities.
+The typed Core contracts in [Semantic Interaction Intents](SEMANTIC_INTERACTION_INTENTS.md) and [Semantic Observers and Views](SEMANTIC_OBSERVERS.md) establish immutable interaction lifecycle requests, explicit coordinate-space identity, and independent observer snapshots. GUI.Blazor's tested [Viewport Pointer Adapter](BLAZOR_VIEWPORT_POINTER_ADAPTER.md) translates host-resolved browser pointer events into those intents and enforces stable target identity and increasing lifecycle sequence. The Soldier Field host owns browser pointer capture, the explicit camera pivot, and gesture-to-observer mapping; scene hit testing and host authorization remain separate responsibilities.
 
 Before claiming a complete portable spatial interaction experience, tests and documentation must settle:
 
@@ -160,9 +158,9 @@ The Visualize Soldier Field observer v1 contract has now passed its exact-head b
 - Converts GUI field-of-view degrees to the renderer's radians contract and rejects values outside Visualize's actual v1 range.
 - Rejects orthographic projection rather than silently substituting perspective.
 - Uses same-origin JavaScript interop for readiness, capability inspection, observer updates, and observer selection.
-- Reports observer-pose and perspective capabilities as Supported only after the embedded renderer reports ready. Host-owned pointer capture, hit testing, resize observation, and simultaneous multi-view remain Unknown.
+- Reports observer-pose and perspective capabilities as Supported only after the embedded renderer reports ready. Host-owned pointer capture and resize observation are implemented by the sample; hit testing and simultaneous multi-view remain Unknown.
 
-This is an implemented adapter seam, not yet a complete hosted experience. The dedicated host/sample now supplies the same-origin iframe, readiness gate, host-measured canvas dimensions, browser pointer capture/release, and GUI semantic pointer lifecycle. It forwards resize changes by preserving the renderer-owned observer pose/projection and replacing only the measured viewport dimensions through Visualize's explicit `viewportResize` capability. Its pointer coordinates are explicitly `soldier-field.viewport` logical pixels; they are not world coordinates and are not submitted as observer pose. Hit testing, screen-to-world projection, orbit/pan/zoom, observer-pose manipulation, and physical-device/browser acceptance remain open. The sample intentionally leaves Visualize's default camera untouched.
+The dedicated host supplies the same-origin iframe, readiness gate, host-measured canvas dimensions, browser pointer capture/release, and GUI semantic pointer lifecycle. It forwards resize changes by preserving renderer-owned observer pose/projection and replacing only measured viewport dimensions through Visualize's explicit `viewportResize` capability. Its pointer coordinates are explicitly `soldier-field.viewport` logical pixels; they are not world coordinates. The host reads the active observer snapshot, applies tested orbit/pan/dolly transforms around its explicit world pivot, and submits the updated pose through the Visualize v1 API. Physical-device/browser acceptance remains open.
 
 ## First proving slice
 
