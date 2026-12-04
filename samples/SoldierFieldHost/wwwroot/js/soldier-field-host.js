@@ -42,6 +42,15 @@ export function attach(iframe, dotnet) {
     ).catch(reportError);
   };
 
+  const onWheel = event => {
+    if (!canvas || disposed) return;
+    event.preventDefault();
+    const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1;
+    dotnet.invokeMethodAsync("OnWheelEvent", event.deltaY * multiplier).catch(reportError);
+  };
+
+  const onContextMenu = event => event.preventDefault();
+
   const onPointerDown = event => {
     if (!canvas || disposed || activePointers.has(event.pointerId)) return;
     event.preventDefault();
@@ -84,6 +93,8 @@ export function attach(iframe, dotnet) {
     canvas.removeEventListener("pointerup", onPointerUp, listenerOptions);
     canvas.removeEventListener("pointercancel", onPointerCancel, listenerOptions);
     canvas.removeEventListener("lostpointercapture", onLostPointerCapture, listenerOptions);
+    canvas.removeEventListener("wheel", onWheel, listenerOptions);
+    canvas.removeEventListener("contextmenu", onContextMenu);
     resizeObserver?.disconnect();
     resizeObserver = null;
     const pointerIds = [...activePointers];
@@ -115,6 +126,8 @@ export function attach(iframe, dotnet) {
       canvas.addEventListener("pointerup", onPointerUp, listenerOptions);
       canvas.addEventListener("pointercancel", onPointerCancel, listenerOptions);
       canvas.addEventListener("lostpointercapture", onLostPointerCapture, listenerOptions);
+      canvas.addEventListener("wheel", onWheel, listenerOptions);
+      canvas.addEventListener("contextmenu", onContextMenu);
       resizeObserver = new ResizeObserver(reportResize);
       resizeObserver.observe(canvas);
       reportResize();
