@@ -327,8 +327,8 @@
                 var deltaX = x - gesture.LastX;
                 var deltaY = y - gesture.LastY;
                 _pointerGestures[pointerId] = gesture with { LastX = x, LastY = y };
-                if (gesture.Button is OrbitButton or PanButton && (deltaX != 0d || deltaY != 0d))
-                    await ApplyCameraGestureAsync(gesture.Button, deltaX, deltaY);
+                if (gesture.Button is OrbitButton or 1 or 2 && (deltaX != 0d || deltaY != 0d))
+                    await ApplyCameraGestureAsync(gesture.Button == OrbitButton ? OrbitButton : PanButton, deltaX, deltaY);
             }
             else if (phase is "commit" or "cancel")
                 _pointerGestures.Remove(pointerId);
