@@ -140,6 +140,29 @@ test("captures and reports the complete pointer lifecycle in canvas-local coordi
     assert.equal(FakeResizeObserver.instances[0].disconnected, true);
 });
 
+test("forwards wheel input in logical pixels and suppresses the native context menu", () => {
+    const { iframe, canvas, calls, dotnet } = createHost();
+    canvas.clientHeight = 360;
+    attach(iframe, dotnet);
+
+    let prevented = 0;
+    canvas.dispatch("wheel", {
+        deltaY: 2, deltaMode: 1,
+        preventDefault() { prevented++; }
+    });
+    canvas.dispatch("contextmenu", {
+        preventDefault() { prevented++; }
+    });
+
+    const wheel = calls.find(call => call.method === "OnWheelEvent");
+    assert.deepEqual(wheel, { method: "OnWheelEvent", args: [32] });
+    assert.equal(prevented, 2);
+
+    detach(iframe);
+    assert.equal(canvas.listenerCount("wheel"), 0);
+    assert.equal(canvas.listenerCount("contextmenu"), 0);
+});
+
 test("reports browser cancellation and lost capture as terminal cancel intents", () => {
     const { iframe, canvas, calls, dotnet } = createHost();
     attach(iframe, dotnet);
