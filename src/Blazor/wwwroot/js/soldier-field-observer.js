@@ -61,6 +61,28 @@ export async function waitForReady(iframe, timeoutMilliseconds) {
     return { ...getCapabilities(iframe), status: "timeout", error: "The WebGPU observer API did not become ready before the host timeout." };
 }
 
+export function getObserverState(iframe, observerId) {
+    const inspected = inspectApi(iframe);
+    if (!inspected.api)
+        return null;
+
+    if (typeof observerId !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(observerId))
+        return null;
+
+    try {
+        const capabilities = inspected.api.getCapabilities();
+        if (capabilities.schemaVersion !== 1 ||
+            capabilities.sceneId !== "soldier-field.exoskeleton" ||
+            capabilities.coordinateSpaceId !== "soldier-field.world" ||
+            capabilities.status !== "ready")
+            return null;
+
+        return inspected.api.getObserverState(observerId);
+    } catch {
+        return null;
+    }
+}
+
 export function setObserverState(iframe, snapshot) {
     const inspected = inspectApi(iframe);
     if (!inspected.api)
