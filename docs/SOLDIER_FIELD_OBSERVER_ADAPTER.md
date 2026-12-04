@@ -1,6 +1,6 @@
 # Soldier Field Blazor observer adapter
 
-This adapter is the first GUI-owned consumer of Visualize's same-origin Soldier Field observer API. It maps existing GUI semantic observer and viewport contracts to the renderer's versioned v1 snapshot without moving camera math or projection into GUI.
+This adapter is the first GUI-owned consumer of Visualize's same-origin Soldier Field observer API. It maps existing GUI semantic observer and viewport contracts to the renderer's versioned v1 snapshot without moving camera application or projection into GUI. GUI's tested pose transforms and the host's explicit gesture mapping produce observer snapshots; Visualize applies them.
 
 ## Ownership
 
