@@ -107,7 +107,6 @@ Copy the Visualize runner and its relative assets into the host's `wwwroot/visua
 - End-to-end browser verification of the dedicated DOM-owning host in `samples/SoldierFieldHost`.
 - Scene-entity hit testing.
 - World-coordinate projection for pointer input.
-- Wiring pointer drag and wheel input to the tested orbit, pan, and dolly transforms in the dedicated host.
 - Reset, keyboard alternatives, and camera presets.
 - Browser/device validation of left/right/middle drag and wheel behavior, including touch and trackpad ergonomics.
 - Pointer-to-world unprojection, screen rays, and scene hit testing; these remain unsupported by the current Visualize observer API.
