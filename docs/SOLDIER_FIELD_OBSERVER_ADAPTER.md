@@ -9,7 +9,7 @@ This adapter is the first GUI-owned consumer of Visualize's same-origin Soldier 
 - **Visualize** owns the Soldier Field scene, observer API, camera transform, perspective projection, and GPU camera-uniform application.
 - **The application host** owns the iframe lifecycle, same-origin hosting decision, viewport measurement, browser pointer capture/release, hit testing, coordinate projection, keyboard alternatives, authorization, and domain-state changes.
 
-The client is not a scene renderer and does not reach into shader or renderer internals.
+The client is not a scene renderer and does not reach into shader or renderer internals. The host-side `SoldierFieldCameraGestures` helper now provides deterministic orbit, pan, and dolly pose transforms against the documented Visualize frame. It requires an explicit focus point; it does not infer a target from pointer coordinates.
 
 ## Host usage
 
@@ -105,7 +105,9 @@ Copy the Visualize runner and its relative assets into the host's `wwwroot/visua
 - End-to-end browser verification of the dedicated DOM-owning host in `samples/SoldierFieldHost`.
 - Scene-entity hit testing.
 - World-coordinate projection for pointer input.
-- Orbit, pan, zoom, reset, keyboard alternatives, and camera presets.
+- Wiring pointer drag and wheel input to the tested orbit, pan, and dolly transforms in the dedicated host.
+- Reset, keyboard alternatives, and camera presets.
+- Pointer-to-world unprojection, screen rays, and scene hit testing; these remain unsupported by the current Visualize observer API.
 - End-to-end browser validation and physical-device WebGPU capture.
 - Concurrent multi-view rendering; the current runner selects one observer at a time.
 
