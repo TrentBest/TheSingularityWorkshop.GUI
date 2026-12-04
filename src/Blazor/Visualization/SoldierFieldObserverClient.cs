@@ -117,6 +117,17 @@ public sealed class SoldierFieldObserverClient : IAsyncDisposable
             "getCapabilities", cancellationToken, _iframe);
     }
 
+    /// <summary>Reads a validated renderer-owned observer snapshot without changing the active camera.</summary>
+    public ValueTask<SoldierFieldObserverSnapshot?> GetObserverStateAsync(
+        string observerId,
+        CancellationToken cancellationToken = default)
+    {
+        EnsureInitialized();
+        ArgumentException.ThrowIfNullOrWhiteSpace(observerId);
+        return _module!.InvokeAsync<SoldierFieldObserverSnapshot?>(
+            "getObserverState", cancellationToken, _iframe, observerId);
+    }
+
     /// <summary>Maps and submits a GUI observer snapshot using host-measured viewport dimensions.</summary>
     public ValueTask<SoldierFieldObserverOperationResult> SetObserverStateAsync(
         GuiObserverState observer,
