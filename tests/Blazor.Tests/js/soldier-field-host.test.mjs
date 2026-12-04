@@ -140,6 +140,28 @@ test("captures and reports the complete pointer lifecycle in canvas-local coordi
     assert.equal(FakeResizeObserver.instances[0].disconnected, true);
 });
 
+test("preserves secondary mouse-button identity for host pan routing", () => {
+    const { iframe, canvas, calls, dotnet } = createHost();
+    attach(iframe, dotnet);
+
+    canvas.dispatch("pointerdown", {
+        pointerId: 41, clientX: 40, clientY: 50, pointerType: "mouse", button: 2, buttons: 2
+    });
+    canvas.dispatch("pointermove", {
+        pointerId: 41, clientX: 52, clientY: 61, pointerType: "mouse", button: 2, buttons: 2
+    });
+    canvas.dispatch("pointerup", {
+        pointerId: 41, clientX: 52, clientY: 61, pointerType: "mouse", button: 2, buttons: 0
+    });
+
+    const pointerCalls = calls.filter(call => call.method === "OnPointerEvent");
+    assert.equal(pointerCalls[0].args[5], 2);
+    assert.equal(pointerCalls[1].args[5], 2);
+    assert.equal(pointerCalls[1].args[6], 2);
+
+    detach(iframe);
+});
+
 test("forwards wheel input in logical pixels and suppresses the native context menu", () => {
     const { iframe, canvas, calls, dotnet } = createHost();
     canvas.clientHeight = 360;
