@@ -62,14 +62,15 @@
                 @CapabilityRow("Hit testing", "UNKNOWN")
                 @CapabilityRow("Screen-to-world projection", "UNKNOWN")
                 @CapabilityRow("Camera transform math", "TESTS PASS")
-                @CapabilityRow("Pointer-to-camera wiring", "NOT IMPLEMENTED")
+                @CapabilityRow("Pointer-to-camera wiring", "IMPLEMENTED · TESTING")
             </div>
             <div class="boundary-note">
-                <strong>Camera contract is established; input wiring remains gated</strong>
-                <p>Visualize now documents and tests its right-handed metre world frame, +X right / +Y up / +Z forward axes, and normalized camera-local-to-world quaternion. GUI has deterministic orbit, pan, and dolly transforms that require an explicit focus point. The host has not yet connected pointer gestures to those transforms; screen-to-world projection and scene hit testing remain unsupported.</p>
+                <strong>Camera gestures are host-driven around an explicit pivot</strong>
+                <p>Left drag orbits, right/middle drag pans, and the wheel dollies around the declared world-space focus (0, 0.95, 0). Pan carries that pivot with the camera. Visualize remains authoritative for applying the resulting observer snapshot. Screen-to-world projection and scene hit testing remain unsupported.</p>
             </div>
             <div class="runtime-status" role="status">@_runnerStatus</div>
             <div class="runtime-status" role="status">@_resizeUpdateStatus</div>
+            <div class="runtime-status" role="status">@_cameraGestureStatus</div>
         </aside>
     </main>
 
@@ -119,6 +120,9 @@
     private const string ViewportId = "soldier-field-main";
     private const string ObserverId = "soldier-field.default";
     private const string ViewportCoordinateSpace = "soldier-field.viewport";
+    private const string WorldCoordinateSpace = "soldier-field.world";
+    private const int OrbitButton = 0;
+    private const int PanButton = 1;
 
     private ElementReference _runnerFrame;
     private IJSObjectReference? _hostModule;
@@ -138,6 +142,10 @@
     private double _lastForwardedWidth = -1;
     private double _lastForwardedHeight = -1;
     private readonly SemaphoreSlim _viewportUpdateGate = new(1, 1);
+    private readonly SemaphoreSlim _cameraGestureGate = new(1, 1);
+    private readonly Dictionary<long, PointerGesture> _pointerGestures = new();
+    private GuiSpatialPoint _cameraFocus = new(WorldCoordinateSpace, 0d, 0.95d, 0d);
+    private string _cameraGestureStatus = "Camera gestures waiting for observer readiness.";
     private long _intentCount;
     private GuiViewportMetrics? _viewport;
     private GuiViewportCapabilities? _capabilities;
@@ -286,7 +294,7 @@
 
     [JSInvokable]
     public Task OnPointerEvent(long pointerId, string phase, double x, double y, string pointerType, int button, int buttons)
-        => InvokeAsync(() =>
+        => InvokeAsync(async () =>
         {
             if (_pointerAdapter is null || !double.IsFinite(x) || !double.IsFinite(y))
                 return;
@@ -312,6 +320,19 @@
                 _ => false
             };
 
+            if (phase == "begin")
+                _pointerGestures[pointerId] = new PointerGesture(x, y, button);
+            else if (phase == "update" && _pointerGestures.TryGetValue(pointerId, out var gesture))
+            {
+                var deltaX = x - gesture.LastX;
+                var deltaY = y - gesture.LastY;
+                _pointerGestures[pointerId] = gesture with { LastX = x, LastY = y };
+                if (gesture.Button is OrbitButton or PanButton && (deltaX != 0d || deltaY != 0d))
+                    await ApplyCameraGestureAsync(gesture.Button, deltaX, deltaY);
+            }
+            else if (phase is "commit" or "cancel")
+                _pointerGestures.Remove(pointerId);
+
             if (accepted)
             {
                 _pointerCaptureObserved = true;
@@ -320,9 +341,129 @@
         });
 
     [JSInvokable]
+    public Task OnWheelEvent(double deltaY)
+        => InvokeAsync(async () =>
+        {
+            if (!_runnerReady || !double.IsFinite(deltaY) || deltaY == 0d)
+                return;
+            var boundedDelta = Math.Clamp(deltaY, -1200d, 1200d);
+            await ApplyDollyAsync(Math.Exp(boundedDelta * 0.001d));
+        });
+
+    private async Task ApplyCameraGestureAsync(int button, double deltaX, double deltaY)
+    {
+        if (!_runnerReady || _viewport is null || string.IsNullOrWhiteSpace(_activeObserverId))
+            return;
+
+        await _cameraGestureGate.WaitAsync();
+        try
+        {
+            var snapshot = await ObserverClient.GetObserverStateAsync(_activeObserverId);
+            if (!TryCreateObserver(snapshot, out var observer))
+            {
+                _cameraGestureStatus = "Camera gesture withheld: current observer snapshot is unavailable or invalid.";
+                return;
+            }
+
+            var transformed = button == OrbitButton
+                ? SoldierFieldCameraGestures.Orbit(observer, _cameraFocus, deltaX, deltaY)
+                : SoldierFieldCameraGestures.Pan(observer, _cameraFocus, deltaX, deltaY, _viewport.Height);
+
+            var result = await ObserverClient.SetObserverStateAsync(transformed, _viewport);
+            if (result.Accepted)
+            {
+                if (button == PanButton)
+                {
+                    _cameraFocus = new GuiSpatialPoint(WorldCoordinateSpace,
+                        _cameraFocus.X + transformed.Position.X - observer.Position.X,
+                        _cameraFocus.Y + transformed.Position.Y - observer.Position.Y,
+                        _cameraFocus.Z + transformed.Position.Z - observer.Position.Z);
+                }
+                _cameraGestureStatus = button == OrbitButton
+                    ? "Orbit applied · left drag · explicit world pivot retained."
+                    : "Pan applied · right/middle drag · world pivot translated with camera.";
+            }
+            else
+                _cameraGestureStatus = $"Camera gesture {result.Status}: {result.Error ?? "not accepted"}.";
+        }
+        catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException or ArgumentException)
+        {
+            _cameraGestureStatus = "Camera gesture failed closed: " + exception.Message;
+        }
+        finally
+        {
+            _cameraGestureGate.Release();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task ApplyDollyAsync(double distanceFactor)
+    {
+        if (!_runnerReady || _viewport is null || string.IsNullOrWhiteSpace(_activeObserverId))
+            return;
+
+        await _cameraGestureGate.WaitAsync();
+        try
+        {
+            var snapshot = await ObserverClient.GetObserverStateAsync(_activeObserverId);
+            if (!TryCreateObserver(snapshot, out var observer))
+            {
+                _cameraGestureStatus = "Dolly withheld: current observer snapshot is unavailable or invalid.";
+                return;
+            }
+
+            var transformed = SoldierFieldCameraGestures.Dolly(observer, _cameraFocus, distanceFactor);
+            var result = await ObserverClient.SetObserverStateAsync(transformed, _viewport);
+            _cameraGestureStatus = result.Accepted
+                ? "Dolly applied · wheel · distance clamped to the safe orbit interval."
+                : $"Dolly {result.Status}: {result.Error ?? "not accepted"}.";
+        }
+        catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException or ArgumentException)
+        {
+            _cameraGestureStatus = "Dolly failed closed: " + exception.Message;
+        }
+        finally
+        {
+            _cameraGestureGate.Release();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private static bool TryCreateObserver(SoldierFieldObserverSnapshot? snapshot, out GuiObserverState observer)
+    {
+        observer = null!;
+        if (snapshot is null || snapshot.Position is not { Length: 3 } ||
+            snapshot.Orientation is not { Length: 4 } ||
+            snapshot.Projection is null ||
+            !string.Equals(snapshot.Projection.Kind, "perspective", StringComparison.Ordinal))
+            return false;
+
+        try
+        {
+            observer = new GuiObserverState(
+                snapshot.ObserverId,
+                snapshot.SceneId,
+                new GuiSpatialPoint(snapshot.CoordinateSpaceId,
+                    snapshot.Position[0], snapshot.Position[1], snapshot.Position[2]),
+                new GuiOrientation(snapshot.Orientation[0], snapshot.Orientation[1],
+                    snapshot.Orientation[2], snapshot.Orientation[3]),
+                GuiProjectionKind.Perspective,
+                snapshot.Projection.Near,
+                snapshot.Projection.Far,
+                snapshot.Projection.VerticalFieldOfViewRadians * 180d / Math.PI);
+            return true;
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
+    }
+
+    [JSInvokable]
     public Task OnPointerCaptureCancelled(long pointerId)
         => InvokeAsync(() =>
         {
+            _pointerGestures.Remove(pointerId);
             if (_pointerAdapter?.TryCancel(new PointerEventArgs { PointerId = pointerId }, out _) == true)
                 StateHasChanged();
         });
@@ -378,5 +519,6 @@
         await ObserverClient.DisposeAsync();
     }
 
+    private sealed record PointerGesture(double LastX, double LastY, int Button);
     private sealed record IntentRow(string InteractionId, string Phase, string Position);
 }
