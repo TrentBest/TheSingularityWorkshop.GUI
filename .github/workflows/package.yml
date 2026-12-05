@@ -29,6 +29,9 @@ jobs:
       - name: Check workflow action references are immutable
         run: python3 scripts/check-workflow-action-pins.py
 
+      - name: Test Soldier Field observer and host JavaScript contracts
+        run: node --test tests/Blazor.Tests/js/soldier-field-observer.test.mjs tests/Blazor.Tests/js/soldier-field-host.test.mjs
+
       - name: Check documentation UML SVG assets
         run: python3 scripts/check-uml-svg-assets.py
 
@@ -81,6 +84,9 @@ jobs:
 
       - name: Build standalone Bot Studio web app
         run: dotnet build samples/BotStudioWebApp/BotStudioWebApp.csproj --configuration Release
+
+      - name: Build Soldier Field interactive host sample
+        run: dotnet build samples/SoldierFieldHost/SoldierFieldHost.csproj --configuration Release
 
       - name: Restore SVG
         run: dotnet restore src/SVG/TheSingularityWorkshop.GUI.SVG.csproj
