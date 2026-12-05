@@ -173,4 +173,22 @@ public sealed class WpfSemanticControlRendererTests
         if (failure is not null)
             throw new Xunit.Sdk.XunitException($"STA test action failed: {failure}");
     }
+    [Fact]
+    public void Multiline_text_input_renders_wrapping_and_return_support()
+    {
+        RunOnSta(() =>
+        {
+            var node = GuiBuilders.TextInput(
+                "passage-body",
+                new TextInputDefinition("First line", "story.body.changed", isMultiline: true)).Build();
+
+            var control = Assert.IsType<TextBox>(WpfGuiRenderer.RenderWithValueDispatcher(node, (_, _) => { }));
+
+            Assert.True(control.AcceptsReturn);
+            Assert.Equal(TextWrapping.Wrap, control.TextWrapping);
+            Assert.Equal(ScrollBarVisibility.Auto, control.VerticalScrollBarVisibility);
+            Assert.True(control.MinHeight >= 96);
+        });
+    }
+
 }
