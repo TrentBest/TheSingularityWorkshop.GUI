@@ -26,18 +26,21 @@ public sealed class TextInputDefinition : GuiControlDefinition
         string changeCommandId,
         string? placeholder = null,
         string? validationMessage = null,
-        bool isReadOnly = false) : base(changeCommandId)
+        bool isReadOnly = false,
+        bool isMultiline = false) : base(changeCommandId)
     {
         Value = value ?? throw new ArgumentNullException(nameof(value));
         Placeholder = placeholder;
         ValidationMessage = validationMessage;
         IsReadOnly = isReadOnly;
+        IsMultiline = isMultiline;
     }
 
     public string Value { get; }
     public string? Placeholder { get; }
     public string? ValidationMessage { get; }
     public bool IsReadOnly { get; }
+    public bool IsMultiline { get; }
 }
 
 /// <summary>A stable option identity and its user-facing label.</summary>
