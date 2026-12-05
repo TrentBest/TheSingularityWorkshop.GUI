@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`0d826ba8f55a3c6e0fa5373bad1b9ffb7e062a89`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/0d826ba8f55a3c6e0fa5373bad1b9ffb7e062a89)
+- Revision: [`3af6f70097a4f5a4eddc35995220b4208e4ec8ed`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/3af6f70097a4f5a4eddc35995220b4208e4ec8ed)
 - Project: `src/WPF/TheSingularityWorkshop.GUI.WPF.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.WPF, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.GUI.WPF.Abstractions.GuiMode`
 - Metadata name: `GuiMode`
@@ -19,14 +19,14 @@
 
 ## Source declarations
 
-- [`src/WPF/GuiMode.cs:3-3`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/0d826ba8f55a3c6e0fa5373bad1b9ffb7e062a89/src/WPF/GuiMode.cs#L3-3)
+- [`src/WPF/GuiMode.cs:3-3`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/WPF/GuiMode.cs#L3-3)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Field` | `TheSingularityWorkshop.GUI.WPF.Abstractions.GuiMode.Interactable` | [`src/WPF/GuiMode.cs:3-3`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/0d826ba8f55a3c6e0fa5373bad1b9ffb7e062a89/src/WPF/GuiMode.cs#L3-3) |
-| `Field` | `TheSingularityWorkshop.GUI.WPF.Abstractions.GuiMode.Reporting` | [`src/WPF/GuiMode.cs:3-3`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/0d826ba8f55a3c6e0fa5373bad1b9ffb7e062a89/src/WPF/GuiMode.cs#L3-3) |
+| `Field` | `TheSingularityWorkshop.GUI.WPF.Abstractions.GuiMode.Interactable` | [`src/WPF/GuiMode.cs:3-3`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/WPF/GuiMode.cs#L3-3) |
+| `Field` | `TheSingularityWorkshop.GUI.WPF.Abstractions.GuiMode.Reporting` | [`src/WPF/GuiMode.cs:3-3`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/WPF/GuiMode.cs#L3-3) |
 
 ## Relationships
 
