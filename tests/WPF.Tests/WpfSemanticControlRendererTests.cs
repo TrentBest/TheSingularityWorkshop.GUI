@@ -111,6 +111,53 @@ public sealed class WpfSemanticControlRendererTests
         });
     }
 
+ 
+    [Fact]
+    public void Combined_dispatch_routes_buttons_and_value_controls_from_one_tree()
+    {
+        RunOnSta(() =>
+        {
+            string? activationCommand = null;
+            string? changedCommand = null;
+            string? changedValue = null;
+            var root = new GuiNode(
+                "Column",
+                "authoring-root",
+                children: new[]
+                {
+                    GuiBuilders.TextInput(
+                        "title",
+                        new TextInputDefinition("Untitled", "story.title.changed")).Build(),
+                    new GuiNode(
+                        "Button",
+                        "publish",
+                        text: "Publish",
+                        properties: new System.Collections.Generic.Dictionary<string, string>
+                        {
+                            ["onClickCommand"] = "story.publish"
+                        })
+                });
+
+            var rendered = Assert.IsType<StackPanel>(WpfGuiRenderer.Render(
+                root,
+                command => activationCommand = command,
+                (command, value) =>
+                {
+                    changedCommand = command;
+                    changedValue = value;
+                }));
+
+            var title = Assert.IsType<TextBox>(rendered.Children[0]);
+            var publish = Assert.IsType<Button>(rendered.Children[1]);
+            title.Text = "The First Chapter";
+            publish.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+            Assert.Equal("story.title.changed", changedCommand);
+            Assert.Equal("The First Chapter", changedValue);
+            Assert.Equal("story.publish", activationCommand);
+        });
+    }
+
     private static void RunOnSta(Action action)
     {
         Exception? failure = null;
