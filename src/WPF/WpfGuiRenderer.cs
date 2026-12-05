@@ -41,6 +41,23 @@ public static class WpfGuiRenderer
     }
 
     /// <summary>
+    /// Renders a semantic tree with both activation-command and value-change dispatch.
+    /// Both dispatchers remain host-owned; the host is responsible for allow-listing,
+    /// validation, and domain authorization.
+    /// </summary>
+    public static FrameworkElement Render(
+        GuiNode node,
+        Action<string> commandDispatcher,
+        Action<string, string?> controlDispatcher)
+    {
+        ArgumentNullException.ThrowIfNull(node);
+        ArgumentNullException.ThrowIfNull(commandDispatcher);
+        ArgumentNullException.ThrowIfNull(controlDispatcher);
+        ValidateTree(node);
+        return RenderValidated(node, commandDispatcher, controlDispatcher);
+    }
+
+    /// <summary>
     /// Renders semantic value controls and routes their changed values to a host-owned dispatcher.
     /// The host remains responsible for command allow-listing, validation, and domain authorization.
     /// </summary>
