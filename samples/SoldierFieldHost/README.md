@@ -23,6 +23,8 @@ The runner path defaults to `/visualization-lab/`. Override it with the `Soldier
 - Owns browser pointer capture, release, cancellation, and teardown for the embedded canvas. If the runner canvas is replaced/reloaded, active semantic interactions are cancelled before the host rebinds.
 - Routes the captured pointer lifecycle through GUI.Blazor's `BlazorViewportPointerAdapter` and records the accepted semantic intents.
 - Reads the active Visualize observer snapshot and connects left drag to orbit, right/middle drag to pan, and wheel input to dolly. All gestures use the explicit world-space pivot `(0, 0.95, 0)`; panning translates the pivot with the camera. Wheel deltas are normalized to logical pixels.
+- Captures the renderer's initial observer snapshot and exposes reset, overview, close-up, and profile camera presets. Presets submit complete observer snapshots through Visualize's v1 API; they do not replace renderer camera/projection logic.
+- Provides keyboard alternatives while the camera-control surface is focused: arrow keys orbit, Shift+arrow keys pan, `+`/`-` dolly, and Home resets. Controls are immediate (no animated camera transitions), so reduced-motion preferences are not bypassed by scripted movement.
 - Uses the explicit coordinate-space identity `soldier-field.viewport` for host-local logical pixel coordinates. These are not world coordinates and are not sent to Visualize as observer pose.
 
 ## Observer diagnostics
@@ -33,7 +35,7 @@ The host reports the runner's registered observer count, currently active observ
 
 The host does not hit-test scene entities or unproject pointer coordinates into world space. Camera gestures transform the renderer-reported observer pose around a declared pivot; they do not infer a target from pointer position. The Visualize v1 frame is right-handed metres with +X right, +Y up, +Z forward, and a normalized camera-local-to-world `[x, y, z, w]` quaternion.
 
-The embedded scene's default camera remains Visualize-owned. Viewport synchronization reads the current renderer-owned observer snapshot and changes only the viewport dimensions; it does not change the camera position, orientation, or projection. Physical-device WebGPU evidence, browser/device verification of camera gestures, keyboard alternatives, reset, and camera presets remain future acceptance items.
+The embedded scene's default camera remains Visualize-owned. Viewport synchronization reads the current renderer-owned observer snapshot and changes only the viewport dimensions; it does not change the camera position, orientation, or projection. Physical-device WebGPU evidence and browser/device verification of pointer and keyboard camera controls remain future acceptance items.
 
 ## Ownership
 
