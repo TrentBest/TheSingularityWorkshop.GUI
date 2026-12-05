@@ -84,4 +84,15 @@ public sealed class GuiControlDefinitionTests
 
         Assert.Same(definition, parent.Children[0].Control);
     }
+    [Fact]
+    public void Text_input_can_declare_multiline_editing_without_changing_command_contract()
+    {
+        var definition = new TextInputDefinition(
+            "First line\nSecond line", "story.body.changed", isMultiline: true);
+
+        Assert.True(definition.IsMultiline);
+        Assert.Equal("First line\nSecond line", definition.Value);
+        Assert.Equal("story.body.changed", definition.ChangeCommandId);
+    }
+
 }
