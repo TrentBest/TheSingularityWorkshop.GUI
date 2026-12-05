@@ -6,7 +6,7 @@
 > Generated output. Do not edit by hand; regenerate from the source model.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`9f14d45a6c8b787c52d33ec93691f8e9ab2fe077`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/9f14d45a6c8b787c52d33ec93691f8e9ab2fe077)
+- Revision: [`0d826ba8f55a3c6e0fa5373bad1b9ffb7e062a89`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/0d826ba8f55a3c6e0fa5373bad1b9ffb7e062a89)
 - Project: `src/WPF/TheSingularityWorkshop.GUI.WPF.csproj`
 - Types: 23
 
@@ -33,7 +33,7 @@
 | `TheSingularityWorkshop.GUI.WPF.Layouts.UniformGridGuiBuilderWPF` | `class` | 2 | 3 | [TheSingularityWorkshop-GUI-WPF-Layouts-UniformGridGuiBuilderWPF-e8d9792d1a.md](TheSingularityWorkshop-GUI-WPF-Layouts-UniformGridGuiBuilderWPF-e8d9792d1a.md) | [TheSingularityWorkshop-GUI-WPF-Layouts-UniformGridGuiBuilderWPF-e8d9792d1a.svg](TheSingularityWorkshop-GUI-WPF-Layouts-UniformGridGuiBuilderWPF-e8d9792d1a.svg) |
 | `TheSingularityWorkshop.GUI.WPF.Layouts.WrapGuiPanelBuilderWPF` | `class` | 3 | 4 | [TheSingularityWorkshop-GUI-WPF-Layouts-WrapGuiPanelBuilderWPF-623de62dc9.md](TheSingularityWorkshop-GUI-WPF-Layouts-WrapGuiPanelBuilderWPF-623de62dc9.md) | [TheSingularityWorkshop-GUI-WPF-Layouts-WrapGuiPanelBuilderWPF-623de62dc9.svg](TheSingularityWorkshop-GUI-WPF-Layouts-WrapGuiPanelBuilderWPF-623de62dc9.svg) |
 | `TheSingularityWorkshop.GUI.WPF.WpfGuiIdentity` | `class` | 3 | 0 | [TheSingularityWorkshop-GUI-WPF-WpfGuiIdentity-064e7fd4b4.md](TheSingularityWorkshop-GUI-WPF-WpfGuiIdentity-064e7fd4b4.md) | [TheSingularityWorkshop-GUI-WPF-WpfGuiIdentity-064e7fd4b4.svg](TheSingularityWorkshop-GUI-WPF-WpfGuiIdentity-064e7fd4b4.svg) |
-| `TheSingularityWorkshop.GUI.WPF.WpfGuiRenderer` | `class` | 18 | 9 | [TheSingularityWorkshop-GUI-WPF-WpfGuiRenderer-09d386773a.md](TheSingularityWorkshop-GUI-WPF-WpfGuiRenderer-09d386773a.md) | [TheSingularityWorkshop-GUI-WPF-WpfGuiRenderer-09d386773a.svg](TheSingularityWorkshop-GUI-WPF-WpfGuiRenderer-09d386773a.svg) |
+| `TheSingularityWorkshop.GUI.WPF.WpfGuiRenderer` | `class` | 19 | 10 | [TheSingularityWorkshop-GUI-WPF-WpfGuiRenderer-09d386773a.md](TheSingularityWorkshop-GUI-WPF-WpfGuiRenderer-09d386773a.md) | [TheSingularityWorkshop-GUI-WPF-WpfGuiRenderer-09d386773a.svg](TheSingularityWorkshop-GUI-WPF-WpfGuiRenderer-09d386773a.svg) |
 | `TheSingularityWorkshop.GUI.WPF.WpfWindowBuilder` | `class` | 12 | 10 | [TheSingularityWorkshop-GUI-WPF-WpfWindowBuilder-8f86ce64e7.md](TheSingularityWorkshop-GUI-WPF-WpfWindowBuilder-8f86ce64e7.md) | [TheSingularityWorkshop-GUI-WPF-WpfWindowBuilder-8f86ce64e7.svg](TheSingularityWorkshop-GUI-WPF-WpfWindowBuilder-8f86ce64e7.svg) |
 
 ---
