@@ -8,7 +8,7 @@
 
 ## Contract
 
-`WpfGuiRenderer.Render(GuiNode)` validates the complete tree before creating controls. The overload accepting `Action<string>` also wires declared button activation commands to the supplied host dispatcher.
+`WpfGuiRenderer.Render(GuiNode)` validates the complete tree before creating controls. The `Action<string>` overload wires button activation commands; `RenderWithValueDispatcher` wires typed value-control changes; and the three-argument `Render` overload wires both channels in one recursive pass.
 
 - A null root (or null dispatcher for the overload) throws `ArgumentNullException`.
 - Node IDs must be unique within the rendered tree; duplicates throw `ArgumentException`.
@@ -21,7 +21,7 @@
 
 ## Command and trust boundary
 
-The command-dispatch overload forwards a nonblank `onClickCommand` property from a Button to the host callback. The callback is an integration boundary, **not** an authorization system. Hosts must map command IDs through an explicit allow-list and perform authorization at the point of action. Do not treat arbitrary manifest properties as trusted commands.
+The command-dispatch overload forwards a nonblank `onClickCommand` property from a Button to the host callback. Value controls (`TextInput`, `Select`, and `Toggle`) forward their declared change-command ID and changed value through the value dispatcher. The combined overload accepts both callbacks and recursively routes each control through its matching channel. These callbacks are integration boundaries, **not** authorization systems. Hosts must map command IDs through explicit allow-lists, validate values, and perform authorization at the point of action. Do not treat arbitrary manifest properties as trusted commands.
 
 ## UML class card
 
@@ -29,7 +29,7 @@ See [WpfGuiRenderer UML and use cases](../../docs/uml/WpfGuiRendererUML.md), alo
 
 ## Practical use case
 
-A Windows host obtains a `GuiNode` tree from its application layer, calls `Render`, and places the returned `FrameworkElement` inside a window or panel. If buttons expose command IDs, use the dispatcher overload and resolve each ID against host-owned command policy. The same semantic tree remains independent of WPF until this adapter boundary.
+A Windows host obtains a `GuiNode` tree from its application layer, calls `Render`, and places the returned `FrameworkElement` inside a window or panel. For a mixed authoring surface, use `Render(node, commandDispatcher, controlDispatcher)` so buttons and editable controls share one tree while retaining separate host dispatch channels. Resolve every command ID against host-owned policy and validate every value before mutating domain state. The same semantic tree remains independent of WPF until this adapter boundary.
 
 ---
 
