@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`3af6f70097a4f5a4eddc35995220b4208e4ec8ed`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/3af6f70097a4f5a4eddc35995220b4208e4ec8ed)
+- Revision: [`78d8f314343726a2a119d2c380cc5aa6b05ede88`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/78d8f314343726a2a119d2c380cc5aa6b05ede88)
 - Project: `src/SVG/TheSingularityWorkshop.GUI.SVG.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.SVG, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability`
 - Metadata name: `SvgChartCapability`
@@ -19,23 +19,23 @@
 
 ## Source declarations
 
-- [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/SVG/SvgChartCapability.cs#L7-7)
+- [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/SVG/SvgChartCapability.cs#L7-7)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability.ChartKind` | [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/SVG/SvgChartCapability.cs#L7-7) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability.Constraint` | [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/SVG/SvgChartCapability.cs#L7-7) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability.IsSupported` | [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/SVG/SvgChartCapability.cs#L7-7) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability.SvgChartCapability(string, bool, string)` | [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/SVG/SvgChartCapability.cs#L7-7) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability.ChartKind` | [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/SVG/SvgChartCapability.cs#L7-7) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability.Constraint` | [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/SVG/SvgChartCapability.cs#L7-7) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability.IsSupported` | [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/SVG/SvgChartCapability.cs#L7-7) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability.SvgChartCapability(string, bool, string)` | [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/SVG/SvgChartCapability.cs#L7-7) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability>` | `External` | [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/SVG/SvgChartCapability.cs#L7-7) |
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.Svg.BarChartSvgRenderer` | `Resolved` | [`src/SVG/BarChartSvgRenderer.cs:19-29`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/SVG/BarChartSvgRenderer.cs#L19-29) |
+| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.Svg.SvgChartCapability>` | `External` | [`src/SVG/SvgChartCapability.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/SVG/SvgChartCapability.cs#L7-7) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.Svg.BarChartSvgRenderer` | `Resolved` | [`src/SVG/BarChartSvgRenderer.cs:19-29`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/SVG/BarChartSvgRenderer.cs#L19-29) |
 
 [Back to the generated type index](index.md)
 

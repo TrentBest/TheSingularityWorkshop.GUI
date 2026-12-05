@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`3af6f70097a4f5a4eddc35995220b4208e4ec8ed`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/3af6f70097a4f5a4eddc35995220b4208e4ec8ed)
+- Revision: [`78d8f314343726a2a119d2c380cc5aa6b05ede88`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/78d8f314343726a2a119d2c380cc5aa6b05ede88)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.ToggleDefinition`
 - Metadata name: `ToggleDefinition`
@@ -19,26 +19,26 @@
 
 ## Source declarations
 
-- [`src/Core/GuiControlDefinition.cs:96-109`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/Core/GuiControlDefinition.cs#L96-109)
+- [`src/Core/GuiControlDefinition.cs:99-112`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L99-112)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.IsChecked` | [`src/Core/GuiControlDefinition.cs:106-106`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/Core/GuiControlDefinition.cs#L106-106) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.IsChecked.get` | [`src/Core/GuiControlDefinition.cs:106-106`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/Core/GuiControlDefinition.cs#L106-106) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.IsReadOnly` | [`src/Core/GuiControlDefinition.cs:108-108`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/Core/GuiControlDefinition.cs#L108-108) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.IsReadOnly.get` | [`src/Core/GuiControlDefinition.cs:108-108`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/Core/GuiControlDefinition.cs#L108-108) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.ToggleDefinition(bool, string, string?, bool)` | [`src/Core/GuiControlDefinition.cs:98-104`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/Core/GuiControlDefinition.cs#L98-104) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.ValidationMessage` | [`src/Core/GuiControlDefinition.cs:107-107`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/Core/GuiControlDefinition.cs#L107-107) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.ValidationMessage.get` | [`src/Core/GuiControlDefinition.cs:107-107`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/Core/GuiControlDefinition.cs#L107-107) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.IsChecked` | [`src/Core/GuiControlDefinition.cs:109-109`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L109-109) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.IsChecked.get` | [`src/Core/GuiControlDefinition.cs:109-109`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L109-109) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.IsReadOnly` | [`src/Core/GuiControlDefinition.cs:111-111`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L111-111) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.IsReadOnly.get` | [`src/Core/GuiControlDefinition.cs:111-111`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L111-111) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.ToggleDefinition(bool, string, string?, bool)` | [`src/Core/GuiControlDefinition.cs:101-107`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L101-107) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.ValidationMessage` | [`src/Core/GuiControlDefinition.cs:110-110`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L110-110) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition.ValidationMessage.get` | [`src/Core/GuiControlDefinition.cs:110-110`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L110-110) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition` | `Resolved` | [`src/Core/GuiControlDefinition.cs:96-109`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/Core/GuiControlDefinition.cs#L96-109) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiBuilders` | `Resolved` | [`src/Core/GuiBuilders.cs:31-32`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/3af6f70097a4f5a4eddc35995220b4208e4ec8ed/src/Core/GuiBuilders.cs#L31-32) |
+| outgoing | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition` | `Resolved` | [`src/Core/GuiControlDefinition.cs:99-112`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L99-112) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiBuilders` | `Resolved` | [`src/Core/GuiBuilders.cs:31-32`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiBuilders.cs#L31-32) |
 
 [Back to the generated type index](index.md)
 

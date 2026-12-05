@@ -6,7 +6,7 @@
 > Generated output. Do not edit by hand; regenerate from the source model.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`3af6f70097a4f5a4eddc35995220b4208e4ec8ed`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/3af6f70097a4f5a4eddc35995220b4208e4ec8ed)
+- Revision: [`78d8f314343726a2a119d2c380cc5aa6b05ede88`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/78d8f314343726a2a119d2c380cc5aa6b05ede88)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Types: 53
 
@@ -40,7 +40,7 @@
 | `TheSingularityWorkshop.Workshop.Gui.GuiRepositoryPath` | `class` | 2 | 0 | [TheSingularityWorkshop-Workshop-Gui-GuiRepositoryPath-856811b248.md](TheSingularityWorkshop-Workshop-Gui-GuiRepositoryPath-856811b248.md) | [TheSingularityWorkshop-Workshop-Gui-GuiRepositoryPath-856811b248.svg](TheSingularityWorkshop-Workshop-Gui-GuiRepositoryPath-856811b248.svg) |
 | `TheSingularityWorkshop.Workshop.Gui.GuiSelectOption` | `class` | 5 | 3 | [TheSingularityWorkshop-Workshop-Gui-GuiSelectOption-544605d955.md](TheSingularityWorkshop-Workshop-Gui-GuiSelectOption-544605d955.md) | [TheSingularityWorkshop-Workshop-Gui-GuiSelectOption-544605d955.svg](TheSingularityWorkshop-Workshop-Gui-GuiSelectOption-544605d955.svg) |
 | `TheSingularityWorkshop.Workshop.Gui.SelectDefinition` | `class` | 10 | 5 | [TheSingularityWorkshop-Workshop-Gui-SelectDefinition-6a11bb4313.md](TheSingularityWorkshop-Workshop-Gui-SelectDefinition-6a11bb4313.md) | [TheSingularityWorkshop-Workshop-Gui-SelectDefinition-6a11bb4313.svg](TheSingularityWorkshop-Workshop-Gui-SelectDefinition-6a11bb4313.svg) |
-| `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition` | `class` | 9 | 2 | [TheSingularityWorkshop-Workshop-Gui-TextInputDefinition-5c4fc9dd0d.md](TheSingularityWorkshop-Workshop-Gui-TextInputDefinition-5c4fc9dd0d.md) | [TheSingularityWorkshop-Workshop-Gui-TextInputDefinition-5c4fc9dd0d.svg](TheSingularityWorkshop-Workshop-Gui-TextInputDefinition-5c4fc9dd0d.svg) |
+| `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition` | `class` | 11 | 2 | [TheSingularityWorkshop-Workshop-Gui-TextInputDefinition-5c4fc9dd0d.md](TheSingularityWorkshop-Workshop-Gui-TextInputDefinition-5c4fc9dd0d.md) | [TheSingularityWorkshop-Workshop-Gui-TextInputDefinition-5c4fc9dd0d.svg](TheSingularityWorkshop-Workshop-Gui-TextInputDefinition-5c4fc9dd0d.svg) |
 | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition` | `class` | 7 | 2 | [TheSingularityWorkshop-Workshop-Gui-ToggleDefinition-9895fce1a0.md](TheSingularityWorkshop-Workshop-Gui-ToggleDefinition-9895fce1a0.md) | [TheSingularityWorkshop-Workshop-Gui-ToggleDefinition-9895fce1a0.svg](TheSingularityWorkshop-Workshop-Gui-ToggleDefinition-9895fce1a0.svg) |
 | `TheSingularityWorkshop.Workshop.Gui.UmlClassDiagram` | `class` | 18 | 8 | [TheSingularityWorkshop-Workshop-Gui-UmlClassDiagram-8e562fbe1c.md](TheSingularityWorkshop-Workshop-Gui-UmlClassDiagram-8e562fbe1c.md) | [TheSingularityWorkshop-Workshop-Gui-UmlClassDiagram-8e562fbe1c.svg](TheSingularityWorkshop-Workshop-Gui-UmlClassDiagram-8e562fbe1c.svg) |
 | `TheSingularityWorkshop.Workshop.Gui.UmlDocumentationModel` | `record` | 5 | 10 | [TheSingularityWorkshop-Workshop-Gui-UmlDocumentationModel-2fd1a67acd.md](TheSingularityWorkshop-Workshop-Gui-UmlDocumentationModel-2fd1a67acd.md) | [TheSingularityWorkshop-Workshop-Gui-UmlDocumentationModel-2fd1a67acd.svg](TheSingularityWorkshop-Workshop-Gui-UmlDocumentationModel-2fd1a67acd.svg) |
