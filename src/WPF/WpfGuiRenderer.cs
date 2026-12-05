@@ -85,7 +85,7 @@ public static class WpfGuiRenderer
                 AcceptsReturn = text.IsMultiline,
                 TextWrapping = text.IsMultiline ? TextWrapping.Wrap : TextWrapping.NoWrap,
                 VerticalScrollBarVisibility = text.IsMultiline ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled,
-                MinHeight = text.IsMultiline ? 96 : double.NaN
+                MinHeight = text.IsMultiline ? 96 : 0
             },
             SelectDefinition select => CreateSelect(select, controlDispatcher),
             ToggleDefinition toggle => CreateToggle(node, toggle, controlDispatcher),
