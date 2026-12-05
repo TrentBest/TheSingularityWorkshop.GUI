@@ -81,7 +81,11 @@ public static class WpfGuiRenderer
                 Text = text.Value,
                 ToolTip = text.Placeholder,
                 Tag = text.Placeholder,
-                IsReadOnly = text.IsReadOnly || controlDispatcher is null
+                IsReadOnly = text.IsReadOnly || controlDispatcher is null,
+                AcceptsReturn = text.IsMultiline,
+                TextWrapping = text.IsMultiline ? TextWrapping.Wrap : TextWrapping.NoWrap,
+                VerticalScrollBarVisibility = text.IsMultiline ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled,
+                MinHeight = text.IsMultiline ? 96 : double.NaN
             },
             SelectDefinition select => CreateSelect(select, controlDispatcher),
             ToggleDefinition toggle => CreateToggle(node, toggle, controlDispatcher),
