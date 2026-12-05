@@ -11,11 +11,12 @@
     "feature/gui-92-adp-course-visualization",
     "feature/gui-interactive-visualization",
     "feature/gui-pages-human-deploy-gate",
+    "feature/gui-pages-visualize-source-pin",
     "master"
   ],
-  "branch_count": 6,
+  "branch_count": 7,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-04T05:18:41Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47272897559",
-  "triggering_commit": "f3bb817b1fb3b3d7736e01183af6c507fb9b6dfc"
+  "evaluated_at": "2026-12-05T13:27:04Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47525050270",
+  "triggering_commit": "9d7a669c4dbf738130aefc23d2bc98a4e52c9898"
 }
