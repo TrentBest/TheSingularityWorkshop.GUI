@@ -57,7 +57,7 @@ The mount must use the actual runner and its required local assets. Do not descr
 
 ### 2. Add an interactive observer surface
 
-Orbit, pan, and dolly are now implemented through the Visualize-owned observer API. Remaining observer work includes reset, camera presets, keyboard alternatives, and reduced-motion behavior. Stable subject selection still depends on future scene hit testing. Dragging must preserve pointer continuity, and camera movement must not mutate subject identity.
+Orbit, pan, and dolly are now implemented through the Visualize-owned observer API. The host now captures the initial renderer-owned observer snapshot and exposes reset plus overview, close-up, and profile presets. The focused camera-control surface also provides keyboard alternatives: arrows orbit, Shift+arrows pan, `+`/`-` dolly, and Home resets. These are immediate user-directed state changes without scripted camera transitions, so the host does not override reduced-motion preferences. Stable subject selection still depends on future scene hit testing. Dragging must preserve pointer continuity, and camera movement must not mutate subject identity.
 
 Camera controls must update the Visualize-owned observer state through its public host contract; GUI must not reproduce the renderer's camera math.
 
@@ -168,13 +168,13 @@ The next implementation slice should extend the actual Visualize Soldier Field W
 
 - the live scene, not a static capture;
 - an independent GUI inspector for stable subject identity and observer state;
-- working orbit, pan, zoom, reset, and at least one camera preset;
+- working orbit, pan, dolly, reset, overview/close-up/profile presets, and keyboard-accessible equivalents;
 - selection that remains stable as the camera moves;
 - keyboard-accessible equivalents and reduced-motion handling;
 - explicit reporting when WebGPU or another capability is unavailable;
 - tests for semantic selection, observer changes, and interaction routing.
 
-The first typed consumer adapter targets Visualize issue #52's validated observer contract, and the dedicated host now exercises the same-origin runner with live viewport measurements and captured semantic pointer input. The next blocker for camera gestures is the explicit world-frame/quaternion/projection convention requested on Visualize issue #52; GUI will not infer those semantics. A second independently controlled view remains a later step; the current runner retains and selects observer identities one at a time.
+The first typed consumer adapter targets Visualize issue #52's validated observer contract, and the dedicated host now exercises the same-origin runner with live viewport measurements and captured semantic pointer input. The pointer and keyboard camera-control paths now consume Visualize's published world-frame/quaternion/projection convention. Browser/device acceptance remains outstanding. A second independently controlled view remains a later step; the current runner retains and selects observer identities one at a time.
 
 ## Related implementation
 
