@@ -46,6 +46,13 @@
                 <span>RENDERER VIEWPORT</span><strong>@(_resizeForwarded ? "SYNCHRONIZED" : "PENDING")</strong>
             </div>
             <p class="gesture-hint">LEFT DRAG · ORBIT <span> / </span> RIGHT OR MIDDLE DRAG · PAN <span> / </span> WHEEL · DOLLY <span> / </span> PIVOT · WORLD (0, 0.95, 0)</p>
+            <div class="camera-controls" tabindex="0" aria-label="Camera controls. Use arrow keys to orbit, Shift plus arrows to pan, plus or minus to dolly, and Home to reset." @onkeydown="OnCameraKeyDown" @onkeydown:preventDefault="true">
+                <button type="button" @onclick="ResetCameraAsync" disabled="@(!_runnerReady || _initialObserverState is null)">RESET / HOME</button>
+                <button type="button" @onclick='() => ApplyCameraPresetAsync("overview")' disabled="@(!_runnerReady || _initialObserverState is null)">OVERVIEW</button>
+                <button type="button" @onclick='() => ApplyCameraPresetAsync("close-up")' disabled="@(!_runnerReady || _initialObserverState is null)">CLOSE-UP</button>
+                <button type="button" @onclick='() => ApplyCameraPresetAsync("profile")' disabled="@(!_runnerReady || _initialObserverState is null)">PROFILE</button>
+                <span>KEYBOARD · ARROWS ORBIT · SHIFT+ARROWS PAN · +/− DOLLY · HOME RESET</span>
+            </div>
         </section>
 
         <aside class="instrument-panel">
@@ -147,6 +154,8 @@
     private readonly SemaphoreSlim _cameraGestureGate = new(1, 1);
     private readonly Dictionary<long, PointerGesture> _pointerGestures = new();
     private GuiSpatialPoint _cameraFocus = new(WorldCoordinateSpace, 0d, 0.95d, 0d);
+    private GuiSpatialPoint _initialCameraFocus = new(WorldCoordinateSpace, 0d, 0.95d, 0d);
+    private GuiObserverState? _initialObserverState;
     private string _cameraGestureStatus = "Camera gestures waiting for observer readiness.";
     private long _intentCount;
     private GuiViewportMetrics? _viewport;
@@ -219,6 +228,21 @@
                         : capabilities.Error ?? "Runner did not reach ready state.";
                 StateHasChanged();
             });
+
+            if (_runnerReady && !string.IsNullOrWhiteSpace(_activeObserverId))
+            {
+                var initialSnapshot = await ObserverClient.GetObserverStateAsync(_activeObserverId);
+                if (TryCreateObserver(initialSnapshot, out var initialObserver))
+                {
+                    await InvokeAsync(() =>
+                    {
+                        _initialObserverState = initialObserver;
+                        _initialCameraFocus = _cameraFocus;
+                        _cameraGestureStatus = "Camera controls ready · reset snapshot captured from Visualize.";
+                        StateHasChanged();
+                    });
+                }
+            }
 
             if (_runnerReady && _rendererViewportResizeSupported && _viewport is not null)
                 await ApplyViewportAsync();
@@ -428,6 +452,85 @@
         {
             _cameraGestureGate.Release();
             await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private Task ResetCameraAsync() => ApplyCameraPresetAsync("overview");
+
+    private Task ApplyCameraPresetAsync(string preset)
+    {
+        if (_initialObserverState is null)
+            return Task.CompletedTask;
+
+        var target = preset switch
+        {
+            "overview" => _initialObserverState,
+            "close-up" => SoldierFieldCameraGestures.Dolly(_initialObserverState, _initialCameraFocus, 0.65d),
+            "profile" => SoldierFieldCameraGestures.Orbit(_initialObserverState, _initialCameraFocus, 180d, 0d),
+            _ => _initialObserverState
+        };
+
+        return ApplyCameraStateAsync(target, _initialCameraFocus, $"Camera preset applied · {preset}.");
+    }
+
+    private async Task ApplyCameraStateAsync(GuiObserverState target, GuiSpatialPoint focus, string status)
+    {
+        if (!_runnerReady || _viewport is null || string.IsNullOrWhiteSpace(_activeObserverId))
+            return;
+
+        await _cameraGestureGate.WaitAsync();
+        try
+        {
+            var result = await ObserverClient.SetObserverStateAsync(target, _viewport);
+            if (result.Accepted)
+            {
+                _cameraFocus = focus;
+                _cameraGestureStatus = status;
+            }
+            else
+                _cameraGestureStatus = $"Camera preset {result.Status}: {result.Error ?? "not accepted"}.";
+        }
+        catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException or ArgumentException)
+        {
+            _cameraGestureStatus = "Camera preset failed closed: " + exception.Message;
+        }
+        finally
+        {
+            _cameraGestureGate.Release();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task OnCameraKeyDown(KeyboardEventArgs args)
+    {
+        if (!_runnerReady)
+            return;
+
+        switch (args.Key)
+        {
+            case "Home":
+                await ResetCameraAsync();
+                break;
+            case "ArrowLeft":
+                await ApplyCameraGestureAsync(args.ShiftKey ? PanButton : OrbitButton, -16d, 0d);
+                break;
+            case "ArrowRight":
+                await ApplyCameraGestureAsync(args.ShiftKey ? PanButton : OrbitButton, 16d, 0d);
+                break;
+            case "ArrowUp":
+                await ApplyCameraGestureAsync(args.ShiftKey ? PanButton : OrbitButton, 0d, -16d);
+                break;
+            case "ArrowDown":
+                await ApplyCameraGestureAsync(args.ShiftKey ? PanButton : OrbitButton, 0d, 16d);
+                break;
+            case "+":
+            case "=":
+                await ApplyDollyAsync(0.9d);
+                break;
+            case "-":
+            case "_":
+                await ApplyDollyAsync(1.1d);
+                break;
         }
     }
 
