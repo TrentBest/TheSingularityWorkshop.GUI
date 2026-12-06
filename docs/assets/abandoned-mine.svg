@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Abandoned Mine — repository intentionally retired</title>
+  <desc id="desc">A weathered mine entrance cut into a dark mountain, with a timber support frame, sealed tunnel, old warning sign, rusted rails, lantern glow, and a small archival marker. This project is intentionally retired and preserved as history.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#101a2b"/><stop offset="1" stop-color="#263449"/></linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#59606a"/><stop offset=".45" stop-color="#303945"/><stop offset="1" stop-color="#171f2b"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#96704a"/><stop offset=".45" stop-color="#5e422f"/><stop offset="1" stop-color="#332b28"/></linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#090d13"/><stop offset="1" stop-color="#020509"/></linearGradient>
+    <radialGradient id="lantern"><stop stop-color="#f5bd69" stop-opacity=".55"/><stop offset="1" stop-color="#f5bd69" stop-opacity="0"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#000" flood-opacity=".55"/></filter>
+    <pattern id="grain" width="31" height="31" patternUnits="userSpaceOnUse"><circle cx="4" cy="7" r="1" fill="#d3c2a4" opacity=".12"/><path d="M19 4l4 2M8 24l5-2" stroke="#d3c2a4" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1200" height="520" rx="26" fill="url(#sky)"/>
+  <circle cx="930" cy="94" r="82" fill="#d2c6a4" opacity=".08"/>
+  <path d="M0 342L90 270 170 294 278 166 356 216 454 105 548 182 648 88 742 166 840 104 938 205 1032 150 1200 275V520H0Z" fill="url(#rock)"/>
+  <path d="M0 342L90 270 170 294 278 166 356 216 454 105 548 182 648 88 742 166 840 104 938 205 1032 150 1200 275V520H0Z" fill="url(#grain)"/>
+  <path d="M0 390Q200 344 390 383T780 374T1200 365V520H0Z" fill="#151d27"/>
+  <path d="M0 414Q250 390 470 411T900 402T1200 399" fill="none" stroke="#77808a" stroke-opacity=".25" stroke-width="3"/>
+  <ellipse cx="590" cy="300" rx="240" ry="178" fill="url(#lantern)" filter="url(#glow)"/>
+  <!-- Mine portal -->
+  <path d="M352 520V300Q352 166 590 166Q828 166 828 300V520Z" fill="#111820" stroke="#6f6556" stroke-width="8"/>
+  <path d="M385 520V303Q385 199 590 199Q795 199 795 303V520Z" fill="url(#dark)"/>
+  <path d="M420 520V315Q420 230 590 230Q760 230 760 315V520" fill="none" stroke="#29313a" stroke-width="6"/>
+  <!-- Timber frame -->
+  <g fill="none" stroke="url(#wood)" stroke-linecap="square" filter="url(#shadow)">
+    <path d="M330 520V302Q330 150 590 150Q850 150 850 302V520" stroke-width="27"/>
+    <path d="M330 304Q590 212 850 304" stroke-width="24"/>
+    <path d="M352 330L828 330M352 520L828 520" stroke-width="12"/>
+    <path d="M365 330V520M815 330V520" stroke-width="13"/>
+  </g>
+  <g stroke="#c19a68" stroke-opacity=".55" stroke-width="3">
+    <path d="M341 305L341 512M839 305L839 512M360 295Q590 202 820 295"/>
+    <path d="M321 354L350 354M830 354L859 354M321 480L350 480M830 480L859 480"/>
+  </g>
+  <!-- Sealed tunnel gate -->
+  <g stroke="#53606b" stroke-width="8" fill="none">
+    <path d="M452 302V493M510 270V493M568 255V493M626 255V493M684 270V493M742 302V493"/>
+    <path d="M440 330H758M440 390H758M440 450H758"/>
+  </g>
+  <path d="M445 500H755" stroke="#7d6c56" stroke-width="13"/>
+  <!-- Old rails -->
+  <g fill="none" stroke="#87909a" stroke-width="7" opacity=".62">
+    <path d="M525 520L570 452M655 520L610 452"/>
+    <path d="M538 500H642M548 484H632M558 468H622"/>
+  </g>
+  <!-- Lantern -->
+  <g transform="translate(886 286)" filter="url(#shadow)">
+    <circle r="72" fill="url(#lantern)"/>
+    <path d="M-17-32Q0-49 17-32L22 29H-22Z" fill="#27313a" stroke="#a98a59" stroke-width="5"/>
+    <path d="M-12-24H12L15 20H-15Z" fill="#f4bd68" opacity=".9"/>
+    <path d="M-20-35H20M-11-46Q0-60 11-46" fill="none" stroke="#9c8057" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-27 31H27" stroke="#9c8057" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- Warning sign -->
+  <g transform="translate(104 310)" filter="url(#shadow)">
+    <path d="M0 0V155M112 0V155" stroke="#5d4735" stroke-width="13"/>
+    <path d="M-34 20L146 20L128 104L-16 104Z" fill="#b48a4f" stroke="#4a3528" stroke-width="7"/>
+    <path d="M-10 35L122 35M-4 89L116 89" stroke="#503a2c" stroke-width="5" opacity=".7"/>
+    <text x="56" y="62" text-anchor="middle" fill="#261f1b" font-family="ui-monospace,monospace" font-size="22" font-weight="900" letter-spacing="2">SEALED</text>
+    <text x="56" y="83" text-anchor="middle" fill="#261f1b" font-family="ui-monospace,monospace" font-size="10" font-weight="800" letter-spacing="1.6">NO ENTRY</text>
+  </g>
+  <!-- Archival plaque -->
+  <g transform="translate(900 422)">
+    <rect width="245" height="58" rx="5" fill="#202a34" stroke="#8c795d" stroke-width="2"/>
+    <circle cx="14" cy="14" r="3" fill="#b89a69"/><circle cx="231" cy="14" r="3" fill="#b89a69"/>
+    <text x="122" y="24" text-anchor="middle" fill="#d9c7a5" font-family="ui-monospace,monospace" font-size="11" font-weight="800" letter-spacing="2">ARCHIVE SITE</text>
+    <text x="122" y="42" text-anchor="middle" fill="#9ca8b4" font-family="ui-monospace,monospace" font-size="10" letter-spacing="1">PRESERVED · NOT ACTIVE</text>
+  </g>
+  <!-- Title -->
+  <g font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+    <text x="600" y="55" text-anchor="middle" fill="#e8d8b8" font-size="16" font-weight="800" letter-spacing="7">THE WORKSHOP ARCHIVE</text>
+    <text x="600" y="105" text-anchor="middle" fill="#f2e6d1" font-size="39" font-weight="900" letter-spacing="5">ABANDONED MINE</text>
+    <text x="600" y="137" text-anchor="middle" fill="#b8c0c8" font-size="13" font-weight="600" letter-spacing="3">INTENTIONALLY RETIRED · HISTORY PRESERVED</text>
+  </g>
+  <path d="M48 488H300M900 488H1152" stroke="#8c795d" stroke-opacity=".35" stroke-width="1"/>
+  <text x="600" y="500" text-anchor="middle" fill="#8d9aa5" font-family="ui-monospace,monospace" font-size="9" letter-spacing="2">NOT A BROKEN BUILD. NOT AN OPEN WORKSITE. A CLOSED CHAPTER.</text>
+  <style>
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+</svg>
