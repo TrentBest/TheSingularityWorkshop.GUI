@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Operational Mine — active worksite</title>
+  <desc id="desc">A living underground mine with illuminated tunnels, moving conveyor belts, turning wheels, flowing ore, signal lamps, ventilation fans, and active machinery. This is the Workshop's visual marker for an operational repository or experience.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071522"/><stop offset="1" stop-color="#132c38"/></linearGradient>
+    <linearGradient id="rock" x2="0.9" y2="1"><stop stop-color="#42525a"/><stop offset=".55" stop-color="#263b43"/><stop offset="1" stop-color="#142831"/></linearGradient>
+    <linearGradient id="ore" x2="0" y2="1"><stop stop-color="#ffd77b"/><stop offset="1" stop-color="#d77c32"/></linearGradient>
+    <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffdf8c" stop-opacity=".4"/><stop offset="1" stop-color="#ffbd54" stop-opacity="0"/></linearGradient>
+    <pattern id="strata" width="140" height="44" patternUnits="userSpaceOnUse"><path d="M0 12 Q35 2 72 15 T140 10 M-20 35 Q25 24 62 37 T150 32" fill="none" stroke="#a5b0a8" stroke-opacity=".12" stroke-width="3"/></pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+    <clipPath id="cave"><path d="M0 0H1200V510L1110 475 1025 505 930 460 835 495 740 455 650 500 550 458 450 500 350 452 255 490 160 455 70 495 0 470Z"/></clipPath>
+  </defs>
+  <rect width="1200" height="720" fill="url(#sky)"/>
+  <g clip-path="url(#cave)">
+    <path d="M0 0H1200V510L1110 475 1025 505 930 460 835 495 740 455 650 500 550 458 450 500 350 452 255 490 160 455 70 495 0 470Z" fill="url(#rock)"/>
+    <path d="M0 0H1200V510L1110 475 1025 505 930 460 835 495 740 455 650 500 550 458 450 500 350 452 255 490 160 455 70 495 0 470Z" fill="url(#strata)"/>
+    <path d="M100 390 Q180 170 390 205 Q510 218 590 385 L520 468H95Z" fill="#0b1c24" stroke="#71858a" stroke-width="15"/>
+    <path d="M630 395 Q725 160 940 190 Q1080 210 1140 405 L1090 475H620Z" fill="#0a1a22" stroke="#71858a" stroke-width="15"/>
+    <path d="M190 410 Q240 260 390 260 Q510 260 545 410" fill="none" stroke="#c28a4a" stroke-width="13"/>
+    <path d="M690 410 Q760 245 910 245 Q1035 245 1080 410" fill="none" stroke="#c28a4a" stroke-width="13"/>
+    <path d="M200 395L200 310 250 276 250 420M500 420V300L460 270V420M710 420V300L755 270V420M1040 420V300L1000 270V420" fill="none" stroke="#a9b4a8" stroke-width="9"/>
+    <path d="M0 480L1200 480V720H0Z" fill="#172a30"/>
+    <path d="M0 520Q250 480 470 530T900 515T1200 520V720H0Z" fill="#20383b"/>
+    <path d="M0 520Q250 480 470 530T900 515T1200 520V720H0Z" fill="url(#strata)" opacity=".8"/>
+  </g>
+  <!-- warm work lights and their beams -->
+  <g opacity=".85">
+    <path d="M240 260L110 505H390Z" fill="url(#beam)"/><path d="M480 290L350 510H610Z" fill="url(#beam)"/>
+    <path d="M770 260L650 505H910Z" fill="url(#beam)"/><path d="M1010 275L900 505H1160Z" fill="url(#beam)"/>
+  </g>
+  <g filter="url(#glow)">
+    <g fill="#ffd77b"><circle cx="250" cy="278" r="10"/><circle cx="480" cy="292" r="10"/><circle cx="770" cy="270" r="10"/><circle cx="1010" cy="285" r="10"/></g>
+    <g fill="#62e6bd"><circle cx="580" cy="435" r="7"/><circle cx="615" cy="435" r="7"/><circle cx="650" cy="435" r="7"/></g>
+  </g>
+  <!-- conveyor and moving ore -->
+  <g transform="translate(80 492)">
+    <path d="M0 40L390 0 435 34 40 82Z" fill="#101e24" stroke="#89999a" stroke-width="8"/>
+    <path d="M25 49L395 13" stroke="#d0a45f" stroke-width="5" stroke-dasharray="24 18">
+      <animate attributeName="stroke-dashoffset" from="0" to="-84" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+    <g fill="url(#ore)" stroke="#5b3a27" stroke-width="2">
+      <path d="M90 28l20-13 18 12-12 17Z"><animateTransform attributeName="transform" type="translate" values="0 0;150 -14;300 -28" dur="6s" repeatCount="indefinite"/></path>
+      <path d="M185 22l17-11 17 12-12 15Z"><animateTransform attributeName="transform" type="translate" values="0 0;150 -14;300 -28" dur="6s" begin="-2s" repeatCount="indefinite"/></path>
+      <path d="M280 13l16-9 18 10-11 14Z"><animateTransform attributeName="transform" type="translate" values="0 0;150 -14;300 -28" dur="6s" begin="-4s" repeatCount="indefinite"/></path>
+    </g>
+    <g fill="#778a8b"><circle cx="45" cy="78" r="14"/><circle cx="375" cy="43" r="14"/></g>
+  </g>
+  <!-- ventilation fan -->
+  <g transform="translate(885 360)">
+    <circle r="58" fill="#14252b" stroke="#9aaca5" stroke-width="8"/>
+    <g fill="#d8b77d" stroke="#6b604c" stroke-width="2">
+      <path d="M0 -8Q-18 -55 0 -48Q20 -43 8 -6Z"/>
+      <path d="M8 0Q55 -18 48 0Q43 20 6 8Z"/>
+      <path d="M0 8Q18 55 0 48Q-20 43 -8 6Z"/>
+      <path d="M-8 0Q-55 18 -48 0Q-43 -20 -6 -8Z"/>
+    </g>
+    <circle r="10" fill="#e7c98d"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="5s" repeatCount="indefinite"/>
+  </g>
+  <!-- active signal mast -->
+  <g transform="translate(590 375)">
+    <path d="M0 0V-105" stroke="#a8b7ae" stroke-width="8"/>
+    <rect x="-19" y="-125" width="38" height="72" rx="12" fill="#101e24" stroke="#a8b7ae" stroke-width="4"/>
+    <circle cy="-108" r="8" fill="#ffcc66"><animate attributeName="opacity" values=".45;1;.45" dur="1.8s" repeatCount="indefinite"/></circle>
+    <circle cy="-88" r="8" fill="#58e0b5"><animate attributeName="opacity" values="1;.4;1" dur="1.8s" repeatCount="indefinite"/></circle>
+  </g>
+  <!-- live status console -->
+  <g transform="translate(755 555)">
+    <rect width="350" height="105" rx="15" fill="#0b1a20" stroke="#6e8a83" stroke-width="3"/>
+    <circle cx="28" cy="28" r="7" fill="#5ce0b3" filter="url(#glow)"/>
+    <text x="48" y="34" fill="#a9f4d9" font-family="monospace" font-size="17" letter-spacing="3">SYSTEMS ONLINE</text>
+    <path d="M25 57H320" stroke="#37524f" stroke-width="2"/>
+    <g fill="#f3c879" font-family="monospace" font-size="13"><text x="25" y="83">EXTRACTION</text><text x="155" y="83">VENTILATION</text><text x="285" y="83">LINK</text></g>
+    <g fill="#59dfb4"><circle cx="116" cy="78" r="5"/><circle cx="267" cy="78" r="5"/><circle cx="326" cy="78" r="5"/></g>
+  </g>
+  <g transform="translate(55 575)">
+    <text fill="#f4d69a" font-family="Georgia,serif" font-size="33" letter-spacing="5">OPERATIONAL MINE</text>
+    <text y="32" fill="#a9c6bb" font-family="monospace" font-size="13" letter-spacing="3">ACTIVE WORKSITE · LIVE SYSTEMS · WORK IN PROGRESS</text>
+  </g>
+  <path d="M35 35H1165V685H35Z" fill="none" stroke="#9bb0a6" stroke-opacity=".35" stroke-width="2"/>
+  <g fill="#9ab4aa" font-family="monospace" font-size="11" letter-spacing="2"><text x="55" y="65">WORKSHOP FIELD MARKER / ACTIVE</text><text x="1145" y="65" text-anchor="end">SITE STATUS  ● LIVE</text></g>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      animate, animateTransform { display: none; }
+    }
+  </style>
+</svg>
