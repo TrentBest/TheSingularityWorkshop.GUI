@@ -6,7 +6,7 @@
 > Generated output. Do not edit by hand; regenerate from the source model.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`572fafb1940fad9cab020f6e4a050bd216e8b065`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/572fafb1940fad9cab020f6e4a050bd216e8b065)
+- Revision: [`bc3a884e1bb4f268ff5c589e6e552ca743835f60`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/bc3a884e1bb4f268ff5c589e6e552ca743835f60)
 - Project: `src/Blazor/TheSingularityWorkshop.GUI.Blazor.csproj`
 - Types: 6
 
