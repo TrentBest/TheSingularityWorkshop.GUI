@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`78d8f314343726a2a119d2c380cc5aa6b05ede88`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/78d8f314343726a2a119d2c380cc5aa6b05ede88)
+- Revision: [`aaff831b5c1f51a7fc967142ace0e492787cbe54`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/aaff831b5c1f51a7fc967142ace0e492787cbe54)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition`
 - Metadata name: `GuiControlDefinition`
@@ -19,27 +19,27 @@
 
 ## Source declarations
 
-- [`src/Core/GuiControlDefinition.cs:9-19`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L9-19)
+- [`src/Core/GuiControlDefinition.cs:9-19`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiControlDefinition.cs#L9-19)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition.ChangeCommandId` | [`src/Core/GuiControlDefinition.cs:18-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L18-18) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition.ChangeCommandId.get` | [`src/Core/GuiControlDefinition.cs:18-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L18-18) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition.GuiControlDefinition(string)` | [`src/Core/GuiControlDefinition.cs:11-15`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L11-15) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition.ChangeCommandId` | [`src/Core/GuiControlDefinition.cs:18-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiControlDefinition.cs#L18-18) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition.ChangeCommandId.get` | [`src/Core/GuiControlDefinition.cs:18-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiControlDefinition.cs#L18-18) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition.GuiControlDefinition(string)` | [`src/Core/GuiControlDefinition.cs:11-15`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiControlDefinition.cs#L11-15) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| incoming | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.SelectDefinition` | `Resolved` | [`src/Core/GuiControlDefinition.cs:62-96`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L62-96) |
-| incoming | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition` | `Resolved` | [`src/Core/GuiControlDefinition.cs:22-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L22-44) |
-| incoming | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition` | `Resolved` | [`src/Core/GuiControlDefinition.cs:99-112`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiControlDefinition.cs#L99-112) |
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiBuilder.NodeBuilder` | `Resolved` | [`src/Core/GuiBuilder.cs:169-169`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiBuilder.cs#L169-169) |
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiNode` | `Resolved` | [`src/Core/GuiNode.cs:67-67`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiNode.cs#L67-67) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiBuilder` | `Resolved` | [`src/Core/GuiBuilder.cs:25-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiBuilder.cs#L25-30) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiNode` | `Resolved` | [`src/Core/GuiNode.cs:14-56`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/78d8f314343726a2a119d2c380cc5aa6b05ede88/src/Core/GuiNode.cs#L14-56) |
+| incoming | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.SelectDefinition` | `Resolved` | [`src/Core/GuiControlDefinition.cs:62-96`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiControlDefinition.cs#L62-96) |
+| incoming | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition` | `Resolved` | [`src/Core/GuiControlDefinition.cs:22-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiControlDefinition.cs#L22-44) |
+| incoming | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.ToggleDefinition` | `Resolved` | [`src/Core/GuiControlDefinition.cs:99-112`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiControlDefinition.cs#L99-112) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiBuilder.NodeBuilder` | `Resolved` | [`src/Core/GuiBuilder.cs:169-169`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiBuilder.cs#L169-169) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiNode` | `Resolved` | [`src/Core/GuiNode.cs:67-67`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiNode.cs#L67-67) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiBuilder` | `Resolved` | [`src/Core/GuiBuilder.cs:25-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiBuilder.cs#L25-30) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiNode` | `Resolved` | [`src/Core/GuiNode.cs:14-56`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/GuiNode.cs#L14-56) |
 
 [Back to the generated type index](index.md)
 
