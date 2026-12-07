@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`aaff831b5c1f51a7fc967142ace0e492787cbe54`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/aaff831b5c1f51a7fc967142ace0e492787cbe54)
+- Revision: [`572fafb1940fad9cab020f6e4a050bd216e8b065`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/572fafb1940fad9cab020f6e4a050bd216e8b065)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities`
 - Metadata name: `CoordinateSystemUtilities`
@@ -19,17 +19,17 @@
 
 ## Source declarations
 
-- [`src/Core/CoordinateSystemUtilities.cs:6-57`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/CoordinateSystemUtilities.cs#L6-57)
+- [`src/Core/CoordinateSystemUtilities.cs:6-57`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/572fafb1940fad9cab020f6e4a050bd216e8b065/src/Core/CoordinateSystemUtilities.cs#L6-57)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities.Clamp(double, double, double)` | [`src/Core/CoordinateSystemUtilities.cs:9-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/CoordinateSystemUtilities.cs#L9-18) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities.Denormalize(double, double, double)` | [`src/Core/CoordinateSystemUtilities.cs:32-40`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/CoordinateSystemUtilities.cs#L32-40) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities.Distance(double, double, double, double)` | [`src/Core/CoordinateSystemUtilities.cs:43-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/CoordinateSystemUtilities.cs#L43-44) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities.Normalize(double, double, double)` | [`src/Core/CoordinateSystemUtilities.cs:21-29`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/CoordinateSystemUtilities.cs#L21-29) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities.ValidateFiniteRange(double, double)` | [`src/Core/CoordinateSystemUtilities.cs:46-56`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/aaff831b5c1f51a7fc967142ace0e492787cbe54/src/Core/CoordinateSystemUtilities.cs#L46-56) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities.Clamp(double, double, double)` | [`src/Core/CoordinateSystemUtilities.cs:9-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/572fafb1940fad9cab020f6e4a050bd216e8b065/src/Core/CoordinateSystemUtilities.cs#L9-18) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities.Denormalize(double, double, double)` | [`src/Core/CoordinateSystemUtilities.cs:32-40`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/572fafb1940fad9cab020f6e4a050bd216e8b065/src/Core/CoordinateSystemUtilities.cs#L32-40) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities.Distance(double, double, double, double)` | [`src/Core/CoordinateSystemUtilities.cs:43-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/572fafb1940fad9cab020f6e4a050bd216e8b065/src/Core/CoordinateSystemUtilities.cs#L43-44) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities.Normalize(double, double, double)` | [`src/Core/CoordinateSystemUtilities.cs:21-29`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/572fafb1940fad9cab020f6e4a050bd216e8b065/src/Core/CoordinateSystemUtilities.cs#L21-29) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.CoordinateSystemUtilities.ValidateFiniteRange(double, double)` | [`src/Core/CoordinateSystemUtilities.cs:46-56`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/572fafb1940fad9cab020f6e4a050bd216e8b065/src/Core/CoordinateSystemUtilities.cs#L46-56) |
 
 ## Relationships
 
