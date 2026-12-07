@@ -1,18 +1,39 @@
 # TheSingularityWorkshop.GUI.Blazor
 
-A Blazor manifestation adapter and builder helpers for The Singularity Workshop GUI model.
+A Blazor manifestation adapter for the renderer-neutral GUI model.
 
 **Package:** `TheSingularityWorkshop.GUI.Blazor`  
-**Current project target:** `.NET 8.0`
+**Project target:** `.NET 10.0`  
+**Package version in project:** `0.1.0`
 
-## Two related surfaces
+## Implemented manifestation paths
 
-- `BlazorGuiRenderer.Render(GuiNode)` recursively maps a neutral `GuiNode` tree to a Blazor `RenderFragment`.
-- The fluent Blazor builders provide platform-specific composition helpers, including element attributes and event callbacks.
+- `BlazorGuiRenderer.Render(GuiNode)` creates a recursive Blazor `RenderFragment`.
+- `Render(GuiNode, Action<string>)` additionally dispatches declared Button activation commands to a host callback.
+- `RenderWithValueDispatcher(GuiNode, Action<string, string?>)` dispatches typed TextInput, Select, and Toggle changes as stable command ID plus string value.
+- The event-receiver overload of `RenderWithValueDispatcher` lets a host component participate in Blazor's event lifecycle and re-render after handling a change.
+- `RenderWithHostedSurface` delegates a semantic `Viewport` node to a host-supplied render fragment. The host may provide Visualize, canvas, or another presentation surface without transferring scene ownership to GUI.
 
-These are related but not interchangeable contracts. The recursive `GuiNode` renderer is a prototype adapter, not a complete cross-platform widget renderer.
+## Known node mapping
 
-## Minimal model-rendering example
+The recursive renderer maps these kinds to HTML elements:
+
+| GUI kind | HTML manifestation |
+|---|---|
+| `Panel` | `div` |
+| `Button` | `button` |
+| `Image` | `img` |
+| `Text` | `span` |
+| `Warning` | `aside` |
+| `Progress` | `progress` |
+| `Viewport` | Host-owned content inside an accessible `section`, only when a hosted-surface renderer is supplied |
+| Other kinds | `div` fallback |
+
+Typed value controls render as HTML text input, select, and checkbox elements. Their value changes are dispatched only when the host supplies a value dispatcher. Without one, text input is read-only and selection/toggle controls are disabled. Button activation and value changes are separate overload paths; this renderer does not currently provide one combined overload for both dispatch channels.
+
+## Minimal examples
+
+### Static semantic tree
 
 ```csharp
 using TheSingularityWorkshop.Workshop.Gui;
@@ -25,15 +46,42 @@ var fragment = BlazorGuiRenderer.Render(tree);
 // Render the fragment from a Blazor component/host.
 ```
 
-The renderer maps the known kinds `Panel`, `Button`, `Image`, `Text`, and `Warning` to HTML elements. Unknown kinds fall back to a `div`. Node identity is emitted as the HTML `id`; a property named `id` is ignored so it cannot override that identity. Other string properties are forwarded as render attributes by the current prototype.
+### Typed control with host dispatch
 
-## Important limits
+```csharp
+var name = GuiBuilders.TextInput(
+    "pilot-name",
+    new TextInputDefinition("Pilot", "bot.name.changed", "Enter a name"))
+    .Text("Pilot name")
+    .Build();
 
-- Arbitrary properties are not a portable semantic contract shared with SVG or WPF.
-- The recursive model renderer does not automatically convert every property into a typed HTML, accessibility, or interaction contract.
+var fragment = BlazorGuiRenderer.RenderWithValueDispatcher(
+    name,
+    (commandId, value) =>
+    {
+        // Host-owned allow-list, validation, authorization, and state update.
+    });
+```
+
+### Host-owned viewport
+
+```csharp
+var viewport = GuiBuilders.Viewport("scene", "3D scene preview").Build();
+
+var fragment = BlazorGuiRenderer.RenderWithHostedSurface(
+    viewport,
+    node => RenderSceneOwnedByTheHost(node));
+```
+
+## Boundaries and limits
+
+- The renderer is an adapter, not an application host. It does not own domain state, execution lifecycle, command authorization, persistence, or scene rendering.
+- Node identity is emitted as HTML `id`; a property named `id` is ignored. The reserved `onClickCommand` property is not emitted as an ordinary attribute.
+- Other node properties are forwarded as render attributes by this compatibility implementation. That is not a portable property contract: SVG and WPF map their own recognized properties.
 - Duplicate IDs within a rendered tree and trees deeper than 256 edges are rejected.
-- Do not assume that the recursive renderer wires events declared through separate builder helpers.
-- Full lifecycle/resource management and broad cross-adapter parity remain unresolved.
+- A `Viewport` requires a host-supplied renderer; returning null is an error. GUI does not implement the scene or GPU backend.
+- Typed-control command IDs are declarations, not permissions. Hosts must explicitly allow-list commands, validate values, authorize callers, and apply domain changes.
+- Full lifecycle/resource management, a combined command/value dispatch overload, and broad cross-adapter parity remain unresolved.
 
 ## Documentation
 
