@@ -26,14 +26,26 @@ WPF-specific capability does not automatically become a cross-platform Core prim
 
 ## Current package surface
 
+The WPF adapter targets `net10.0-windows` and is tested on Windows. The package project and workflow are the authority for the current target framework.
+
 The current `src/WPF` project includes:
 
-- `WpfGuiRenderer` for rendering supported Core nodes to native WPF controls.
+- `WpfGuiRenderer` for rendering supported Core nodes to native WPF controls, including typed `TextInput`, `Select`, and `Toggle` controls.
 - Native layout/building surfaces including Canvas, Grid, Dock, Stack, UniformGrid, Wrap, and panel builders.
 - Native window and identity/configuration support through `WpfWindowBuilder`, `WpfGuiIdentity`, and `GuiConfiguration` / `GuiMode`.
 - WPF-native numeric and enum value-control builders.
 
 The exact behavior of each type is defined by its source and tests; this overview is not a promise of complete semantic-kind coverage or feature parity. Consult the source and the per-type documentation as that inventory is completed.
+
+## Semantic command and value dispatch
+
+The renderer exposes separate host-owned dispatch channels:
+
+- `Render(node, commandDispatcher)` routes declared Button activation command IDs.
+- `RenderWithValueDispatcher(node, controlDispatcher)` routes typed TextInput, Select, and Toggle changes.
+- `Render(node, commandDispatcher, controlDispatcher)` routes both channels from the same tree.
+
+Value payloads are the new text, selected stable option ID, or `true` / `false`. Without a value dispatcher, text input is read-only and selection/toggle controls are disabled. The renderer does not execute commands or authorize callers; the host must allow-list command IDs, validate values, authorize each operation, and update authoritative domain state. The combined-dispatch contract is covered by Windows tests, including mixed Button, TextInput, Select, and Toggle trees.
 
 ## Use the package intentionally
 
