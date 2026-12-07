@@ -7,7 +7,7 @@ The platform-neutral model and recursive builder primitives for The Singularity 
 
 ## What this package provides
 
-- `GuiNode`: an immutable recursive description with kind, stable string identity, optional text/source, a read-only property map, and ordered children.
+- `GuiNode`: an immutable recursive description with kind, stable string identity, optional text/source, an optional typed `Control` definition, a read-only property map, and ordered children.
 - `GuiBuilder`: a fluent way to construct a tree and produce a `GuiNode` snapshot.
 - `BarChartDefinition`, `BarChartCategory`, and `BarChartSeries`: renderer-neutral categorical chart data with stable identity, aligned finite/missing values, axis labels, units, and an accessible description.
 - Typed `TextInputDefinition`, `SelectDefinition`, and `ToggleDefinition` value controls with stable host command IDs.
@@ -75,7 +75,8 @@ The order is intentional: classification and artifact identity are separate role
 - A node requires a non-empty kind and ID.
 - Child order is significant.
 - Properties and child collections are copied into read-only snapshots when a node is constructed.
-- Core does not promise serialization, data binding, lifecycle execution, event dispatch, or cross-adapter property parity.
+- Value-control nodes must use the matching `TextInput`, `Select`, or `Toggle` kind and cannot contain child nodes. Their change-command IDs are declarations only; hosts must authorize and apply changes.
+- Core does not promise serialization, general data binding, lifecycle execution, event dispatch, or cross-adapter property parity.
 
 ## Documentation
 
