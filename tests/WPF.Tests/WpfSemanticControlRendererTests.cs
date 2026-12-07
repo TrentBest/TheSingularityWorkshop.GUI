@@ -158,6 +158,74 @@ public sealed class WpfSemanticControlRendererTests
         });
     }
 
+    [Fact]
+    public void Combined_dispatch_routes_select_and_toggle_changes_alongside_button_activation()
+    {
+        RunOnSta(() =>
+        {
+            string? activationCommand = null;
+            string? selectCommand = null;
+            string? selectValue = null;
+            string? toggleCommand = null;
+            string? toggleValue = null;
+            var root = new GuiNode(
+                "Column",
+                "mixed-editor",
+                children: new[]
+                {
+                    GuiBuilders.Select(
+                        "mode",
+                        new SelectDefinition(
+                            new[] { new GuiSelectOption("observe", "Observe"), new GuiSelectOption("execute", "Execute") },
+                            "observe",
+                            "editor.mode.changed")).Build(),
+                    GuiBuilders.Toggle(
+                        "enabled",
+                        new ToggleDefinition(false, "editor.enabled.changed")).Build(),
+                    new GuiNode(
+                        "Button",
+                        "apply",
+                        text: "Apply",
+                        properties: new System.Collections.Generic.Dictionary<string, string>
+                        {
+                            ["onClickCommand"] = "editor.apply"
+                        })
+                });
+
+            var rendered = Assert.IsType<StackPanel>(WpfGuiRenderer.Render(
+                root,
+                command => activationCommand = command,
+                (command, value) =>
+                {
+                    if (command == "editor.mode.changed")
+                    {
+                        selectCommand = command;
+                        selectValue = value;
+                    }
+                    else if (command == "editor.enabled.changed")
+                    {
+                        toggleCommand = command;
+                        toggleValue = value;
+                    }
+                }));
+
+            var mode = Assert.IsType<ComboBox>(rendered.Children[0]);
+            var enabled = Assert.IsType<CheckBox>(rendered.Children[1]);
+            var apply = Assert.IsType<Button>(rendered.Children[2]);
+
+            mode.SelectedItem = mode.Items.Cast<ComboBoxItem>()
+                .Single(item => Equals(item.Tag, "execute"));
+            enabled.IsChecked = true;
+            apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+            Assert.Equal("editor.mode.changed", selectCommand);
+            Assert.Equal("execute", selectValue);
+            Assert.Equal("editor.enabled.changed", toggleCommand);
+            Assert.Equal(bool.TrueString, toggleValue);
+            Assert.Equal("editor.apply", activationCommand);
+        });
+    }
+
     private static void RunOnSta(Action action)
     {
         Exception? failure = null;
