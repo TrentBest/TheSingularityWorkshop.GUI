@@ -113,7 +113,7 @@ Charts are a first-class GUI domain, not merely a collection of renderer-specifi
 - **Relationships and distributions:** scatter plots, histograms, and related point/bin representations.
 - **Ranges and status:** range/band charts and gauges only after their semantics are specified.
 
-This is a scope vocabulary, **not a claim that these chart types already exist in Core or any adapter**. Start with a small, testable subset—bar, line, and pie/donut—rather than trying to implement every family at once.
+This taxonomy is the broader domain vocabulary, not a claim of complete chart-family support. The current implemented vertical slice is narrower: Core defines `BarChartDefinition`, `BarChartCategory`, and `BarChartSeries`; GUI.SVG renders a single-series categorical vertical bar chart, including positive and negative values, labels, and explicit empty/missing states. Grouped/stacked and multi-series rendering, horizontal bars, line/time-series, area, pie/donut, scatter, histogram, range/band, gauge, and interactive chart behavior remain future work until their contracts, adapters, tests, and runnable examples exist. Extend the model and adapters one evidence-backed family at a time; do not imply parity from the shared vocabulary alone.
 
 ### Architectural recommendation
 
