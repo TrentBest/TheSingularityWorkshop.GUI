@@ -14,10 +14,11 @@ GuiNode currently contains:
 | Identity | string |
 | Text | optional string |
 | Source | optional string |
+| Control | optional typed `GuiControlDefinition` (`TextInput`, `Select`, or `Toggle`) |
 | Properties | read-only string-to-string map |
 | Children | ordered recursive list |
 
-GuiBuilder is a fluent construction API over that model.
+GuiBuilder is a fluent construction API over that model. `WithControl(...)` attaches the typed value-control definition; `GuiBuilders.TextInput`, `GuiBuilders.Select`, and `GuiBuilders.Toggle` are convenience factories.
 
 ## Invariants
 
