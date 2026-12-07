@@ -49,6 +49,47 @@ The builder records the identity as the `onClickCommand` string property. It doe
 
 The WPF adapter can bind the declaration through `WpfGuiRenderer.Render(node, commandDispatcher)`. Rendering without a dispatcher intentionally does not connect semantic command declarations to host operations.
 
+## Typed value controls
+
+Use `WithControl` or the matching `GuiBuilders` factory to attach an immutable, typed value-control definition to a node. The node kind must match the definition, and value-control nodes are leaves.
+
+```csharp
+var name = GuiBuilders.TextInput(
+    "pilot-name",
+    new TextInputDefinition(
+        value: "Pilot",
+        changeCommandId: "bot.name.changed",
+        placeholder: "Enter a name",
+        validationMessage: "Name is required"));
+
+var mode = GuiBuilders.Select(
+    "race-mode",
+    new SelectDefinition(
+        new[]
+        {
+            new GuiSelectOption("random", "Random"),
+            new GuiSelectOption("fixed", "Fixed")
+        },
+        selectedOptionId: "random",
+        changeCommandId: "bot.race.mode.changed"));
+
+var enabled = GuiBuilders.Toggle(
+    "bot-enabled",
+    new ToggleDefinition(
+        isChecked: true,
+        changeCommandId: "bot.enabled.changed"));
+
+var settings = GuiBuilders.Panel("bot-settings")
+    .Child(name)
+    .Child(mode)
+    .Child(enabled)
+    .Build();
+```
+
+The typed definitions preserve the current value, stable option IDs, read-only state, and optional validation text. Blazor and WPF can report changes through host-supplied value dispatchers; SVG renders an accessible static preview. A missing dispatcher leaves the interactive adapters non-mutating. The command ID is not a callback or permission: the host must allow-list it, validate the supplied value, authorize the caller, and update authoritative domain state.
+
+`GuiBuilder.WithControl(...)` is also available when constructing a node directly. The `GuiBuilders.TextInput`, `GuiBuilders.Select`, and `GuiBuilders.Toggle` helpers are convenience factories over that same Core contract.
+
 ## Use cases
 
 - Build reusable semantic GUI trees independent of platform.
