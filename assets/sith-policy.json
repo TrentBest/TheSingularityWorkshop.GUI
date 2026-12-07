@@ -10,13 +10,12 @@
     "feature/gui-90-deterministic-svg-graph",
     "feature/gui-92-adp-course-visualization",
     "feature/gui-interactive-visualization",
-    "feature/gui-pages-human-deploy-gate",
     "feature/gui-pages-visualize-source-pin",
     "master"
   ],
-  "branch_count": 7,
+  "branch_count": 6,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-06T13:37:35Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47656059726",
-  "triggering_commit": "8c3588913e1d4218f21dfeb48b8fc2aab93da04a"
+  "evaluated_at": "2026-12-07T04:54:04Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47752421804",
+  "triggering_commit": "789835232112974c6ed8587e47f38fdad138205b"
 }
