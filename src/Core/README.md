@@ -15,10 +15,12 @@ The platform-neutral model and recursive builder primitives for The Singularity 
 - `BarChartDefinition`, `BarChartCategory`, and `BarChartSeries`: renderer-neutral categorical chart data with stable identity, aligned finite/missing values, axis labels, units, and an accessible description.
 - Typed `TextInputDefinition`, `SelectDefinition`, and `ToggleDefinition` value controls with stable host command IDs.
 - `BadgeDefinition` and ordered immutable `BadgeSet` for semantic document badges.
+- `GuiInteractionIntent` and `GuiInteractionSequenceValidator` for validated, platform-neutral interaction request lifecycles.
+- `GuiSpatialPoint`, `GuiOrientation`, `GuiObserverState`, `GuiViewportMetrics`, and `GuiViewportCapabilities` for explicit-space observer and viewport contracts.
 - Explicit repository-relative or HTTPS `GuiAssetReference` and `GuiLinkReference` values.
 - Tree lookup through `Find` and `TryFind`.
 
-Core does not render controls, own a UI lifecycle, or execute platform callbacks. Value-control definitions describe values and command identities only; the consuming host authorizes and handles changes. Badge definitions describe roles and assets without depending on Markdown, GitHub, a filesystem, or a particular static-site generator. Use adapter packages to turn those neutral contracts into platform-specific or document-specific representations.
+Core does not render controls, own a UI lifecycle, translate physical device events, authorize commands, or execute platform callbacks. Interaction intents are requests, not domain mutations; the consuming host resolves targets, enforces policy, and applies accepted operations. Observer and viewport types are immutable semantic snapshots, not native cameras or rendering resources. Value-control definitions describe values and command identities only; the consuming host authorizes and handles changes. Badge definitions describe roles and assets without depending on Markdown, GitHub, a filesystem, or a particular static-site generator. Use adapter packages to turn those neutral contracts into platform-specific or document-specific representations.
 
 ## Minimal example
 
