@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`7ea099f0a2cec14084cddbff70f9af10a89a4665`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/7ea099f0a2cec14084cddbff70f9af10a89a4665)
+- Revision: [`2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab)
 - Project: `src/SVG/TheSingularityWorkshop.GUI.SVG.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.SVG, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.Svg.SvgUmlDocumentationGraphRenderer.NodePosition`
 - Metadata name: `NodePosition`
@@ -19,21 +19,21 @@
 
 ## Source declarations
 
-- [`src/SVG/SvgUmlDocumentationGraphRenderer.cs:459-459`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/SVG/SvgUmlDocumentationGraphRenderer.cs#L459-459)
+- [`src/SVG/SvgUmlDocumentationGraphRenderer.cs:459-459`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/SVG/SvgUmlDocumentationGraphRenderer.cs#L459-459)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgUmlDocumentationGraphRenderer.NodePosition.NodePosition(double, double)` | [`src/SVG/SvgUmlDocumentationGraphRenderer.cs:459-459`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/SVG/SvgUmlDocumentationGraphRenderer.cs#L459-459) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgUmlDocumentationGraphRenderer.NodePosition.X` | [`src/SVG/SvgUmlDocumentationGraphRenderer.cs:459-459`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/SVG/SvgUmlDocumentationGraphRenderer.cs#L459-459) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgUmlDocumentationGraphRenderer.NodePosition.Y` | [`src/SVG/SvgUmlDocumentationGraphRenderer.cs:459-459`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/SVG/SvgUmlDocumentationGraphRenderer.cs#L459-459) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgUmlDocumentationGraphRenderer.NodePosition.NodePosition(double, double)` | [`src/SVG/SvgUmlDocumentationGraphRenderer.cs:459-459`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/SVG/SvgUmlDocumentationGraphRenderer.cs#L459-459) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgUmlDocumentationGraphRenderer.NodePosition.X` | [`src/SVG/SvgUmlDocumentationGraphRenderer.cs:459-459`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/SVG/SvgUmlDocumentationGraphRenderer.cs#L459-459) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.Svg.SvgUmlDocumentationGraphRenderer.NodePosition.Y` | [`src/SVG/SvgUmlDocumentationGraphRenderer.cs:459-459`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/SVG/SvgUmlDocumentationGraphRenderer.cs#L459-459) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.Svg.SvgUmlDocumentationGraphRenderer.NodePosition>` | `External` | [`src/SVG/SvgUmlDocumentationGraphRenderer.cs:459-459`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/SVG/SvgUmlDocumentationGraphRenderer.cs#L459-459) |
+| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.Svg.SvgUmlDocumentationGraphRenderer.NodePosition>` | `External` | [`src/SVG/SvgUmlDocumentationGraphRenderer.cs:459-459`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/SVG/SvgUmlDocumentationGraphRenderer.cs#L459-459) |
 
 [Back to the generated type index](index.md)
 

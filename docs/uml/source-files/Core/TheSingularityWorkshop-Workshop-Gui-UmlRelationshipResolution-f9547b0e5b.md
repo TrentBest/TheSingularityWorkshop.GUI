@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`7ea099f0a2cec14084cddbff70f9af10a89a4665`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/7ea099f0a2cec14084cddbff70f9af10a89a4665)
+- Revision: [`2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.UmlRelationshipResolution`
 - Metadata name: `UmlRelationshipResolution`
@@ -19,22 +19,22 @@
 
 ## Source declarations
 
-- [`src/Core/UmlDocumentationModel.cs:70-75`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/UmlDocumentationModel.cs#L70-75)
+- [`src/Core/UmlDocumentationModel.cs:70-75`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/UmlDocumentationModel.cs#L70-75)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.UmlRelationshipResolution.External` | [`src/Core/UmlDocumentationModel.cs:73-73`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/UmlDocumentationModel.cs#L73-73) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.UmlRelationshipResolution.Resolved` | [`src/Core/UmlDocumentationModel.cs:72-72`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/UmlDocumentationModel.cs#L72-72) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.UmlRelationshipResolution.Unresolved` | [`src/Core/UmlDocumentationModel.cs:74-74`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/UmlDocumentationModel.cs#L74-74) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.UmlRelationshipResolution.External` | [`src/Core/UmlDocumentationModel.cs:73-73`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/UmlDocumentationModel.cs#L73-73) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.UmlRelationshipResolution.Resolved` | [`src/Core/UmlDocumentationModel.cs:72-72`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/UmlDocumentationModel.cs#L72-72) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.UmlRelationshipResolution.Unresolved` | [`src/Core/UmlDocumentationModel.cs:74-74`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/UmlDocumentationModel.cs#L74-74) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.UmlDocumentedRelationship` | `Resolved` | [`src/Core/UmlDocumentationModel.cs:87-87`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/UmlDocumentationModel.cs#L87-87) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.UmlDocumentedRelationship` | `Resolved` | [`src/Core/UmlDocumentationModel.cs:81-93`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/UmlDocumentationModel.cs#L81-93) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.UmlDocumentedRelationship` | `Resolved` | [`src/Core/UmlDocumentationModel.cs:87-87`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/UmlDocumentationModel.cs#L87-87) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.UmlDocumentedRelationship` | `Resolved` | [`src/Core/UmlDocumentationModel.cs:81-93`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/UmlDocumentationModel.cs#L81-93) |
 
 [Back to the generated type index](index.md)
 

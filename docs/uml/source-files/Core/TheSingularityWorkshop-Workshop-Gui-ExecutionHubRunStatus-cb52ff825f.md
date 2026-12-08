@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`7ea099f0a2cec14084cddbff70f9af10a89a4665`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/7ea099f0a2cec14084cddbff70f9af10a89a4665)
+- Revision: [`2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus`
 - Metadata name: `ExecutionHubRunStatus`
@@ -19,26 +19,26 @@
 
 ## Source declarations
 
-- [`src/Core/ExecutionHubSnapshot.cs:9-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubSnapshot.cs#L9-18)
+- [`src/Core/ExecutionHubSnapshot.cs:9-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/ExecutionHubSnapshot.cs#L9-18)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Accepted` | [`src/Core/ExecutionHubSnapshot.cs:11-11`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubSnapshot.cs#L11-11) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Cancelled` | [`src/Core/ExecutionHubSnapshot.cs:15-15`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubSnapshot.cs#L15-15) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Failed` | [`src/Core/ExecutionHubSnapshot.cs:14-14`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubSnapshot.cs#L14-14) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Invalid` | [`src/Core/ExecutionHubSnapshot.cs:17-17`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubSnapshot.cs#L17-17) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Running` | [`src/Core/ExecutionHubSnapshot.cs:12-12`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubSnapshot.cs#L12-12) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Succeeded` | [`src/Core/ExecutionHubSnapshot.cs:13-13`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubSnapshot.cs#L13-13) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.TimedOut` | [`src/Core/ExecutionHubSnapshot.cs:16-16`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubSnapshot.cs#L16-16) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Accepted` | [`src/Core/ExecutionHubSnapshot.cs:11-11`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/ExecutionHubSnapshot.cs#L11-11) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Cancelled` | [`src/Core/ExecutionHubSnapshot.cs:15-15`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/ExecutionHubSnapshot.cs#L15-15) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Failed` | [`src/Core/ExecutionHubSnapshot.cs:14-14`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/ExecutionHubSnapshot.cs#L14-14) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Invalid` | [`src/Core/ExecutionHubSnapshot.cs:17-17`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/ExecutionHubSnapshot.cs#L17-17) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Running` | [`src/Core/ExecutionHubSnapshot.cs:12-12`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/ExecutionHubSnapshot.cs#L12-12) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.Succeeded` | [`src/Core/ExecutionHubSnapshot.cs:13-13`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/ExecutionHubSnapshot.cs#L13-13) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubRunStatus.TimedOut` | [`src/Core/ExecutionHubSnapshot.cs:16-16`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/ExecutionHubSnapshot.cs#L16-16) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubSnapshot` | `Resolved` | [`src/Core/ExecutionHubSnapshot.cs:100-100`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubSnapshot.cs#L100-100) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubSnapshot` | `Resolved` | [`src/Core/ExecutionHubSnapshot.cs:45-95`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubSnapshot.cs#L45-95) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubSnapshot` | `Resolved` | [`src/Core/ExecutionHubSnapshot.cs:100-100`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/ExecutionHubSnapshot.cs#L100-100) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubSnapshot` | `Resolved` | [`src/Core/ExecutionHubSnapshot.cs:45-95`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/Core/ExecutionHubSnapshot.cs#L45-95) |
 
 [Back to the generated type index](index.md)
 
