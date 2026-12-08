@@ -90,7 +90,6 @@ jobs:
           test -s _site/assets/autonomous-design/dependency-unknown.svg
           test -s _site/samples/demonstrations/index.html
           grep -F 'GUI.SVG Demonstrations' _site/samples/demonstrations/index.html
-          python3 scripts/validate-pages.py --root _site
 
       - name: Stamp Jazz Hands onto every published HTML page
         shell: bash
@@ -157,6 +156,9 @@ jobs:
               json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
           )
           PY
+
+      - name: Validate the assembled Pages artifact and evidence manifest
+        run: python3 scripts/validate-pages.py --root _site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # pinned commit SHA
