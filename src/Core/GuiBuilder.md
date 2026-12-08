@@ -9,6 +9,12 @@
 
 `GuiBuilder` is the fluent, platform-neutral builder for an immutable `GuiNode` tree. It expresses presentation structure and stable interaction intent without depending on WPF, Blazor, AnyApp, or a domain package.
 
+## Composition and ownership
+
+A builder instance has one containment location in a built semantic tree. Do not attach the same mutable child builder to multiple parents or add it more than once: `Build()` rejects repeated builder instances instead of silently producing a shared-node graph. Create a separate builder for each occurrence. This preserves the tree-shaped containment contract while still allowing an already-built immutable `GuiNode` to be copied into a parent through `Child(GuiNode)`.
+
+Builder cycles are also rejected. Each `Build()` produces an immutable snapshot; later changes to the mutable builder do not change an earlier snapshot.
+
 ## Layout composition
 
 Use semantic `Row` and `Column` nodes to describe horizontal and vertical composition. The WPF adapter renders `Row` as a horizontal `StackPanel`; the optional `orientation` property accepts WPF-compatible `Horizontal` or `Vertical` values when a host needs to override the default.
