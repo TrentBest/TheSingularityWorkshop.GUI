@@ -82,6 +82,7 @@ public sealed class GuiBuilder
     {
         var built = new Dictionary<NodeBuilder, GuiNode>();
         var active = new HashSet<NodeBuilder>();
+        var visited = new HashSet<NodeBuilder>();
         var pending = new Stack<(NodeBuilder Builder, bool Expanded)>();
         pending.Push((_root, false));
 
@@ -104,8 +105,9 @@ public sealed class GuiBuilder
             if (active.Contains(builder))
                 throw new InvalidOperationException("A GUI builder cannot contain itself, directly or indirectly.");
 
-            if (built.ContainsKey(builder))
-                continue;
+            if (!visited.Add(builder))
+                throw new InvalidOperationException(
+                    "A GUI builder cannot be composed into more than one location in the same tree.");
 
             active.Add(builder);
             pending.Push((builder, true));
