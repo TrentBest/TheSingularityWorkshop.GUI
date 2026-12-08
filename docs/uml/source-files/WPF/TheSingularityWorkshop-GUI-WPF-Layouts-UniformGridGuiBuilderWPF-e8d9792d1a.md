@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab)
+- Revision: [`8930bf5d2d2a4ce62618549aa373e664ce9b2630`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/8930bf5d2d2a4ce62618549aa373e664ce9b2630)
 - Project: `src/WPF/TheSingularityWorkshop.GUI.WPF.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.WPF, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.GUI.WPF.Layouts.UniformGridGuiBuilderWPF`
 - Metadata name: `UniformGridGuiBuilderWPF`
@@ -19,22 +19,22 @@
 
 ## Source declarations
 
-- [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:6-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L6-18)
+- [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:6-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L6-18)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.UniformGridGuiBuilderWPF.UniformGridGuiBuilderWPF(TheSingularityWorkshop.GUI.WPF.GuiConfiguration)` | [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:8-8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L8-8) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.UniformGridGuiBuilderWPF.WithMatrix(int, int)` | [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:10-17`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L10-17) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.UniformGridGuiBuilderWPF.UniformGridGuiBuilderWPF(TheSingularityWorkshop.GUI.WPF.GuiConfiguration)` | [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:8-8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L8-8) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.UniformGridGuiBuilderWPF.WithMatrix(int, int)` | [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:10-17`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L10-17) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `Inheritance` | `TheSingularityWorkshop.GUI.WPF.Abstractions.GuiPanelBuilderWPF` | `Resolved` | [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:6-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L6-18) |
-| outgoing | `Dependency` | `TheSingularityWorkshop.GUI.WPF.GuiConfiguration` | `Resolved` | [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:8-8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L8-8) |
-| outgoing | `Dependency` | `TheSingularityWorkshop.GUI.WPF.Layouts.UniformGridGuiBuilderWPF` | `Resolved` | [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:10-17`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2d46b94c61e57a71a94c74cb7ee1ca5dbb91b3ab/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L10-17) |
+| outgoing | `Inheritance` | `TheSingularityWorkshop.GUI.WPF.Abstractions.GuiPanelBuilderWPF` | `Resolved` | [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:6-18`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L6-18) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.GUI.WPF.GuiConfiguration` | `Resolved` | [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:8-8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L8-8) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.GUI.WPF.Layouts.UniformGridGuiBuilderWPF` | `Resolved` | [`src/WPF/UniformGridGuiPanelBuilderWPF.cs:10-17`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/WPF/UniformGridGuiPanelBuilderWPF.cs#L10-17) |
 
 [Back to the generated type index](index.md)
 
