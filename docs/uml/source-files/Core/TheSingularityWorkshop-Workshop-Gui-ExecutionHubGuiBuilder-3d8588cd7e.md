@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`bc3a884e1bb4f268ff5c589e6e552ca743835f60`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/bc3a884e1bb4f268ff5c589e6e552ca743835f60)
+- Revision: [`7ea099f0a2cec14084cddbff70f9af10a89a4665`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/7ea099f0a2cec14084cddbff70f9af10a89a4665)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.ExecutionHubGuiBuilder`
 - Metadata name: `ExecutionHubGuiBuilder`
@@ -19,20 +19,20 @@
 
 ## Source declarations
 
-- [`src/Core/ExecutionHubGuiBuilder.cs:13-90`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/bc3a884e1bb4f268ff5c589e6e552ca743835f60/src/Core/ExecutionHubGuiBuilder.cs#L13-90)
+- [`src/Core/ExecutionHubGuiBuilder.cs:13-90`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubGuiBuilder.cs#L13-90)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubGuiBuilder.Build(TheSingularityWorkshop.Workshop.Gui.ExecutionHubSnapshot)` | [`src/Core/ExecutionHubGuiBuilder.cs:16-89`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/bc3a884e1bb4f268ff5c589e6e552ca743835f60/src/Core/ExecutionHubGuiBuilder.cs#L16-89) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubGuiBuilder.Build(TheSingularityWorkshop.Workshop.Gui.ExecutionHubSnapshot)` | [`src/Core/ExecutionHubGuiBuilder.cs:16-89`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubGuiBuilder.cs#L16-89) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubSnapshot` | `Resolved` | [`src/Core/ExecutionHubGuiBuilder.cs:16-89`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/bc3a884e1bb4f268ff5c589e6e552ca743835f60/src/Core/ExecutionHubGuiBuilder.cs#L16-89) |
-| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiNode` | `Resolved` | [`src/Core/ExecutionHubGuiBuilder.cs:16-89`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/bc3a884e1bb4f268ff5c589e6e552ca743835f60/src/Core/ExecutionHubGuiBuilder.cs#L16-89) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.ExecutionHubSnapshot` | `Resolved` | [`src/Core/ExecutionHubGuiBuilder.cs:16-89`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubGuiBuilder.cs#L16-89) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiNode` | `Resolved` | [`src/Core/ExecutionHubGuiBuilder.cs:16-89`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/7ea099f0a2cec14084cddbff70f9af10a89a4665/src/Core/ExecutionHubGuiBuilder.cs#L16-89) |
 
 [Back to the generated type index](index.md)
 

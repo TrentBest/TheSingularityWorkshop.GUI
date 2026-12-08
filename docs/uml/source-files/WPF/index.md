@@ -6,7 +6,7 @@
 > Generated output. Do not edit by hand; regenerate from the source model.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`bc3a884e1bb4f268ff5c589e6e552ca743835f60`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/bc3a884e1bb4f268ff5c589e6e552ca743835f60)
+- Revision: [`7ea099f0a2cec14084cddbff70f9af10a89a4665`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/7ea099f0a2cec14084cddbff70f9af10a89a4665)
 - Project: `src/WPF/TheSingularityWorkshop.GUI.WPF.csproj`
 - Types: 23
 
