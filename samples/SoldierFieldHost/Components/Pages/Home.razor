@@ -1,0 +1,629 @@
+@page "/"
+@rendermode InteractiveServer
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject IConfiguration Configuration
+@inject SoldierFieldObserverClient ObserverClient
+
+<PageTitle>Visualization Interaction Lab · Soldier Field</PageTitle>
+
+<div class="lab-shell">
+    <header class="masthead">
+        <div class="brand"><span class="brand-mark">GUI</span><span>THE SINGULARITY WORKSHOP <i>/</i> VISUALIZATION LAB</span></div>
+        <div class="live-state"><span class="pulse"></span>@(_runnerReady ? "RUNNER READY" : "WAITING FOR RUNNER")</div>
+    </header>
+
+    <section class="intro">
+        <div>
+            <div class="eyebrow">INTERACTION PROVING GROUND / 01</div>
+            <h1>Take the observer's seat.</h1>
+            <p>This host joins GUI's semantic interaction lifecycle to Visualize's existing Soldier Field WebGPU scene. The scene remains renderer-owned; this page owns the browser surface, pointer capture, viewport measurements, and interaction telemetry.</p>
+        </div>
+        <div class="provenance">
+            <span>SCENE ID</span><strong>soldier-field.exoskeleton</strong>
+            <span>OBSERVER API</span><strong>Same-origin · v1</strong>
+            <span>COORDINATE FRAME</span><strong>Right-handed metres · +Z forward</strong>
+        </div>
+    </section>
+
+    <main class="lab-grid">
+        <section class="viewport-panel">
+            <div class="panel-head">
+                <div><span class="eyebrow">LIVE WEBGPU SCENE</span><h2>Soldier Field</h2></div>
+                <span class="state-tag @(_runnerReady ? "ready" : "pending")">@(_runnerReady ? "API READY" : "API PENDING")</span>
+            </div>
+            <div class="viewport-frame">
+                <iframe @ref="_runnerFrame" src="@_runnerPath" title="Visualize Soldier Field WebGPU scene" allow="fullscreen" loading="eager"></iframe>
+                @if (!_runnerReady)
+                {
+                    <div class="viewport-overlay"><span class="loader"></span><strong>Establishing scene connection</strong><small>@_runnerStatus</small></div>
+                }
+            </div>
+            <div class="viewport-foot">
+                <span>HOST-MEASURED VIEWPORT</span>
+                <strong>@(_viewport is null ? "—" : $"{_viewport.Width:0} × {_viewport.Height:0} logical px")</strong>
+                <span>RESIZE OBSERVER</span><strong>@(_resizeObserved ? "ACTIVE" : "WAITING")</strong>
+                <span>RENDERER VIEWPORT</span><strong>@(_resizeForwarded ? "SYNCHRONIZED" : "PENDING")</strong>
+            </div>
+            <p class="gesture-hint">LEFT DRAG · ORBIT <span> / </span> RIGHT OR MIDDLE DRAG · PAN <span> / </span> WHEEL · DOLLY <span> / </span> PIVOT · WORLD (0, 0.95, 0)</p>
+            <div class="camera-controls" tabindex="0" aria-label="Camera controls. Use arrow keys to orbit, Shift plus arrows to pan, plus or minus to dolly, and Home to reset." @onkeydown="OnCameraKeyDown" @onkeydown:preventDefault="true">
+                <button type="button" @onclick="ResetCameraAsync" disabled="@(!_runnerReady || _initialObserverState is null)">RESET / HOME</button>
+                <button type="button" @onclick='() => ApplyCameraPresetAsync("overview")' disabled="@(!_runnerReady || _initialObserverState is null)">OVERVIEW</button>
+                <button type="button" @onclick='() => ApplyCameraPresetAsync("close-up")' disabled="@(!_runnerReady || _initialObserverState is null)">CLOSE-UP</button>
+                <button type="button" @onclick='() => ApplyCameraPresetAsync("profile")' disabled="@(!_runnerReady || _initialObserverState is null)">PROFILE</button>
+                <span>KEYBOARD · ARROWS ORBIT · SHIFT+ARROWS PAN · +/− DOLLY · HOME RESET</span>
+            </div>
+        </section>
+
+        <aside class="instrument-panel">
+            <div class="panel-head"><div><span class="eyebrow">HOST / RENDERER CONTRACT</span><h2>Capability state</h2></div></div>
+            <div class="capability-list">
+                @CapabilityRow("Registered observer identities", _observerCount.ToString())
+                @CapabilityRow("Active observer identity", _activeObserverId ?? "UNKNOWN")
+                @CapabilityRow("Multiple observer identities", _multipleObserverIdentityStatus)
+                @CapabilityRow("Observer pose updates", CapabilityStatus(GuiViewportCapability.ObserverPoseUpdates))
+                @CapabilityRow("Perspective projection", CapabilityStatus(GuiViewportCapability.PerspectiveProjection))
+                @CapabilityRow("Orthographic projection", CapabilityStatus(GuiViewportCapability.OrthographicProjection))
+                @CapabilityRow("Host resize observation", _resizeObserved ? "SUPPORTED" : "UNKNOWN")
+                @CapabilityRow("Renderer viewport update", _resizeForwarded ? "SUPPORTED" : _rendererViewportResizeSupported ? "PENDING" : "UNKNOWN")
+                @CapabilityRow("Pointer capture", _pointerCaptureObserved ? "SUPPORTED" : "UNKNOWN")
+                @CapabilityRow("Hit testing", "UNKNOWN")
+                @CapabilityRow("Screen-to-world projection", "UNKNOWN")
+                @CapabilityRow("Camera transform math", "TESTS PASS")
+                @CapabilityRow("Pointer-to-camera wiring", "IMPLEMENTED · TESTING")
+            </div>
+            <div class="boundary-note">
+                <strong>Camera gestures are host-driven around an explicit pivot</strong>
+                <p>Left drag orbits, right/middle drag pans, and the wheel dollies around the declared world-space focus (0, 0.95, 0). Pan carries that pivot with the camera. Visualize remains authoritative for applying the resulting observer snapshot. Screen-to-world projection and scene hit testing remain unsupported.</p>
+            </div>
+            <div class="runtime-status" role="status">@_runnerStatus</div>
+            <div class="runtime-status" role="status">@_resizeUpdateStatus</div>
+            <div class="runtime-status" role="status">@_cameraGestureStatus</div>
+        </aside>
+    </main>
+
+    <section class="telemetry-grid">
+        <article class="telemetry-card">
+            <span class="eyebrow">01 / SEMANTIC INPUT</span>
+            <h3>Pointer lifecycle</h3>
+            <div class="metric">@_intentCount.ToString("N0")</div>
+            <p>Accepted GUI intents in this host session</p>
+            <div class="event-list">
+                @if (_recentIntents.Count == 0)
+                {
+                    <div class="empty-event">Capture the viewport with a pointer to emit Begin → Update → Commit or Cancel.</div>
+                }
+                @foreach (var item in _recentIntents)
+                {
+                    <div class="event-row"><span>@item.Phase</span><strong>@item.InteractionId</strong><small>@item.Position</small></div>
+                }
+            </div>
+        </article>
+        <article class="telemetry-card">
+            <span class="eyebrow">02 / OWNERSHIP MAP</span>
+            <h3>Who does what</h3>
+            <div class="ownership"><span>GUI</span><p>Semantic observer and interaction contracts; typed Blazor adapter.</p></div>
+            <div class="ownership"><span>HOST</span><p>DOM lifecycle, pointer capture/release, viewport measurement, authorization boundary.</p></div>
+            <div class="ownership"><span>VISUALIZE</span><p>Scene representation, camera application, projection, WebGPU execution.</p></div>
+            <div class="ownership"><span>RENDERER</span><p>Rendering primitives and render-work contracts.</p></div>
+        </article>
+        <article class="telemetry-card evidence">
+            <span class="eyebrow">03 / EVIDENCE CLASS</span>
+            <h3>What this proves</h3>
+            <ul>
+                <li>Same-origin runner readiness and capability inspection</li>
+                <li>Live logical viewport dimensions and resize observation</li>
+                <li>Browser pointer capture and terminal release/cancel</li>
+                <li>GUI semantic pointer lifecycle and sequence validation</li>
+                <li>Deterministic orbit, pan, and dolly transform math (unit tested)</li>
+                <li>Host pointer/wheel mapping and renderer observer snapshot round-trip</li>
+            </ul>
+            <p class="not-proven">Not yet proven: pointer-driven camera gestures, scene-object hit testing, world-space projection, physical-device WebGPU capture, or device-specific performance.</p>
+        </article>
+    </section>
+
+    <footer><span>THE SINGULARITY WORKSHOP / GUI</span><span>INTERACTION LAB · DEVELOPMENT SAMPLE</span></footer>
+</div>
+
+@code {
+    private const string ViewportId = "soldier-field-main";
+    private const string ObserverId = "soldier-field.default";
+    private const string ViewportCoordinateSpace = "soldier-field.viewport";
+    private const string WorldCoordinateSpace = "soldier-field.world";
+    private const int OrbitButton = 0;
+    private const int PanButton = 1;
+
+    private ElementReference _runnerFrame;
+    private IJSObjectReference? _hostModule;
+    private DotNetObjectReference<Home>? _self;
+    private BlazorViewportPointerAdapter? _pointerAdapter;
+    private string _runnerPath = "/visualization-lab/";
+    private string _runnerStatus = "Waiting for the same-origin runner at " + "/visualization-lab/";
+    private bool _runnerReady;
+    private bool _resizeObserved;
+    private bool _rendererViewportResizeSupported;
+    private bool _resizeForwarded;
+    private bool _pointerCaptureObserved;
+    private string? _activeObserverId;
+    private int _observerCount;
+    private string _multipleObserverIdentityStatus = "UNKNOWN";
+    private string _resizeUpdateStatus = "Viewport synchronization is waiting for renderer readiness.";
+    private double _lastForwardedWidth = -1;
+    private double _lastForwardedHeight = -1;
+    private readonly SemaphoreSlim _viewportUpdateGate = new(1, 1);
+    private readonly SemaphoreSlim _cameraGestureGate = new(1, 1);
+    private readonly Dictionary<long, PointerGesture> _pointerGestures = new();
+    private GuiSpatialPoint _cameraFocus = new(WorldCoordinateSpace, 0d, 0.95d, 0d);
+    private GuiSpatialPoint _initialCameraFocus = new(WorldCoordinateSpace, 0d, 0.95d, 0d);
+    private GuiObserverState? _initialObserverState;
+    private string _cameraGestureStatus = "Camera gestures waiting for observer readiness.";
+    private long _intentCount;
+    private GuiViewportMetrics? _viewport;
+    private GuiViewportCapabilities? _capabilities;
+    private readonly List<IntentRow> _recentIntents = new();
+
+    protected override void OnInitialized()
+    {
+        var configuredPath = Configuration["SoldierField:RunnerPath"];
+        if (!string.IsNullOrWhiteSpace(configuredPath) &&
+            configuredPath.StartsWith("/", StringComparison.Ordinal) &&
+            !configuredPath.StartsWith("//", StringComparison.Ordinal) &&
+            !Uri.TryCreate(configuredPath, UriKind.Absolute, out _))
+        {
+            _runnerPath = configuredPath;
+            _runnerStatus = "Waiting for the same-origin runner at " + configuredPath;
+        }
+
+        _pointerAdapter = new BlazorViewportPointerAdapter(
+            interactionIdPrefix: "soldier-field",
+            coordinateSpaceId: ViewportCoordinateSpace,
+            targetResolver: _ => "soldier-field.viewport",
+            positionResolver: pointer => new GuiSpatialPoint(
+                ViewportCoordinateSpace, pointer.OffsetX, pointer.OffsetY),
+            dispatcher: DispatchIntent);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        try
+        {
+            _self = DotNetObjectReference.Create(this);
+            _hostModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/soldier-field-host.js");
+            await _hostModule.InvokeVoidAsync("attach", _runnerFrame, _self);
+            await ObserverClient.InitializeAsync(_runnerFrame);
+            var capabilities = await ObserverClient.WaitUntilReadyAsync(TimeSpan.FromSeconds(45));
+            await InvokeAsync(() =>
+            {
+                _capabilities = capabilities.ToGuiViewportCapabilities("blazor-soldier-field-host", ViewportId);
+                _activeObserverId = capabilities.ActiveObserverId;
+                _observerCount = Math.Max(0, capabilities.ObserverCount);
+                _multipleObserverIdentityStatus =
+                    capabilities.Capabilities is not null &&
+                    capabilities.Capabilities.TryGetValue("multipleObserverIdentities", out var multipleObserverIdentities)
+                        ? multipleObserverIdentities.ToUpperInvariant()
+                        : "UNKNOWN";
+                if (_viewport is not null)
+                    _viewport = new GuiViewportMetrics(
+                        ViewportId,
+                        _activeObserverId ?? ObserverId,
+                        _viewport.Width,
+                        _viewport.Height);
+                var contractMatches =
+                    capabilities.SchemaVersion == 1 &&
+                    string.Equals(capabilities.SceneId, SoldierFieldObserverStateMapper.SceneId, StringComparison.Ordinal) &&
+                    string.Equals(capabilities.CoordinateSpaceId, SoldierFieldObserverStateMapper.CoordinateSpaceId, StringComparison.Ordinal);
+                _runnerReady = string.Equals(capabilities.Status, "ready", StringComparison.Ordinal) && contractMatches;
+                _rendererViewportResizeSupported =
+                    _runnerReady &&
+                    capabilities.Capabilities is not null &&
+                    capabilities.Capabilities.TryGetValue("viewportResize", out var resizeCapability) &&
+                    string.Equals(resizeCapability, "supported", StringComparison.Ordinal);
+                _runnerStatus = _runnerReady
+                    ? $"Visualize API v{capabilities.SchemaVersion} ready · {capabilities.ObserverCount} registered observer(s)."
+                    : capabilities.Status == "ready" && !contractMatches
+                        ? "Observer contract version or scene identity mismatch; host controls withheld."
+                        : capabilities.Error ?? "Runner did not reach ready state.";
+                StateHasChanged();
+            });
+
+            if (_runnerReady && !string.IsNullOrWhiteSpace(_activeObserverId))
+            {
+                var initialSnapshot = await ObserverClient.GetObserverStateAsync(_activeObserverId);
+                if (TryCreateObserver(initialSnapshot, out var initialObserver))
+                {
+                    await InvokeAsync(() =>
+                    {
+                        _initialObserverState = initialObserver;
+                        _initialCameraFocus = _cameraFocus;
+                        _cameraGestureStatus = "Camera controls ready · reset snapshot captured from Visualize.";
+                        StateHasChanged();
+                    });
+                }
+            }
+
+            if (_runnerReady && _rendererViewportResizeSupported && _viewport is not null)
+                await ApplyViewportAsync();
+        }
+        catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException)
+        {
+            _runnerStatus = "Host connection unavailable: " + exception.Message;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnViewportResized(double width, double height)
+    {
+        if (!double.IsFinite(width) || !double.IsFinite(height) || width <= 0 || height <= 0)
+            return;
+
+        await InvokeAsync(() =>
+        {
+            _viewport = new GuiViewportMetrics(ViewportId, _activeObserverId ?? ObserverId, width, height);
+            _resizeObserved = true;
+            _resizeForwarded = Math.Abs(width - _lastForwardedWidth) < 0.1 &&
+                               Math.Abs(height - _lastForwardedHeight) < 0.1;
+            StateHasChanged();
+        });
+
+        if (_runnerReady && _rendererViewportResizeSupported && !string.IsNullOrWhiteSpace(_activeObserverId))
+            await ApplyViewportAsync();
+    }
+
+    private async Task ApplyViewportAsync()
+    {
+        await _viewportUpdateGate.WaitAsync();
+        try
+        {
+            var viewport = _viewport;
+            var observerId = _activeObserverId;
+            if (!_runnerReady || viewport is null || string.IsNullOrWhiteSpace(observerId))
+                return;
+
+            if (Math.Abs(viewport.Width - _lastForwardedWidth) < 0.1 &&
+                Math.Abs(viewport.Height - _lastForwardedHeight) < 0.1)
+            {
+                _resizeForwarded = true;
+                return;
+            }
+
+            var result = await ObserverClient.UpdateViewportAsync(observerId, viewport.Width, viewport.Height);
+            if (result.Accepted)
+            {
+                _lastForwardedWidth = viewport.Width;
+                _lastForwardedHeight = viewport.Height;
+                _resizeForwarded = true;
+                _resizeUpdateStatus = $"Visualize observer '{observerId}' accepted {viewport.Width:0} × {viewport.Height:0} logical px.";
+            }
+            else
+            {
+                _resizeForwarded = false;
+                _resizeUpdateStatus = $"Renderer viewport update {result.Status}: {result.Error ?? "not accepted"}.";
+            }
+
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException)
+        {
+            _resizeForwarded = false;
+            _resizeUpdateStatus = "Renderer viewport update failed: " + exception.Message;
+            await InvokeAsync(StateHasChanged);
+        }
+        finally
+        {
+            _viewportUpdateGate.Release();
+        }
+    }
+
+    [JSInvokable]
+    public Task OnPointerEvent(long pointerId, string phase, double x, double y, string pointerType, int button, int buttons)
+        => InvokeAsync(async () =>
+        {
+            if (_pointerAdapter is null || !double.IsFinite(x) || !double.IsFinite(y))
+                return;
+
+            var pointer = new PointerEventArgs
+            {
+                PointerId = pointerId,
+                OffsetX = x,
+                OffsetY = y,
+                ClientX = x,
+                ClientY = y,
+                PointerType = pointerType,
+                Button = button,
+                Buttons = buttons
+            };
+
+            var accepted = phase switch
+            {
+                "begin" => _pointerAdapter.TryBegin(pointer, GuiInteractionKind.Select, out _),
+                "update" => _pointerAdapter.TryUpdate(pointer, out _),
+                "commit" => _pointerAdapter.TryCommit(pointer, out _),
+                "cancel" => _pointerAdapter.TryCancel(pointer, out _),
+                _ => false
+            };
+
+            if (phase == "begin")
+                _pointerGestures[pointerId] = new PointerGesture(x, y, button);
+            else if (phase == "update" && _pointerGestures.TryGetValue(pointerId, out var gesture))
+            {
+                var deltaX = x - gesture.LastX;
+                var deltaY = y - gesture.LastY;
+                _pointerGestures[pointerId] = gesture with { LastX = x, LastY = y };
+                if ((gesture.Button is OrbitButton or 1 or 2) && (deltaX != 0d || deltaY != 0d))
+                    await ApplyCameraGestureAsync(gesture.Button == OrbitButton ? OrbitButton : PanButton, deltaX, deltaY);
+            }
+            else if (phase is "commit" or "cancel")
+                _pointerGestures.Remove(pointerId);
+
+            if (accepted)
+            {
+                _pointerCaptureObserved = true;
+                StateHasChanged();
+            }
+        });
+
+    [JSInvokable]
+    public Task OnWheelEvent(double deltaY)
+        => InvokeAsync(async () =>
+        {
+            if (!_runnerReady || !double.IsFinite(deltaY) || deltaY == 0d)
+                return;
+            var boundedDelta = Math.Clamp(deltaY, -1200d, 1200d);
+            await ApplyDollyAsync(Math.Exp(boundedDelta * 0.001d));
+        });
+
+    private async Task ApplyCameraGestureAsync(int button, double deltaX, double deltaY)
+    {
+        if (!_runnerReady || _viewport is null || string.IsNullOrWhiteSpace(_activeObserverId))
+            return;
+
+        await _cameraGestureGate.WaitAsync();
+        try
+        {
+            var snapshot = await ObserverClient.GetObserverStateAsync(_activeObserverId);
+            if (!TryCreateObserver(snapshot, out var observer))
+            {
+                _cameraGestureStatus = "Camera gesture withheld: current observer snapshot is unavailable or invalid.";
+                return;
+            }
+
+            var transformed = button == OrbitButton
+                ? SoldierFieldCameraGestures.Orbit(observer, _cameraFocus, deltaX, deltaY)
+                : SoldierFieldCameraGestures.Pan(observer, _cameraFocus, deltaX, deltaY, _viewport.Height);
+
+            var result = await ObserverClient.SetObserverStateAsync(transformed, _viewport);
+            if (result.Accepted)
+            {
+                if (button == PanButton)
+                {
+                    _cameraFocus = new GuiSpatialPoint(WorldCoordinateSpace,
+                        _cameraFocus.X + transformed.Position.X - observer.Position.X,
+                        _cameraFocus.Y + transformed.Position.Y - observer.Position.Y,
+                        _cameraFocus.Z + transformed.Position.Z - observer.Position.Z);
+                }
+                _cameraGestureStatus = button == OrbitButton
+                    ? "Orbit applied · left drag · explicit world pivot retained."
+                    : "Pan applied · right/middle drag · world pivot translated with camera.";
+            }
+            else
+                _cameraGestureStatus = $"Camera gesture {result.Status}: {result.Error ?? "not accepted"}.";
+        }
+        catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException or ArgumentException)
+        {
+            _cameraGestureStatus = "Camera gesture failed closed: " + exception.Message;
+        }
+        finally
+        {
+            _cameraGestureGate.Release();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task ApplyDollyAsync(double distanceFactor)
+    {
+        if (!_runnerReady || _viewport is null || string.IsNullOrWhiteSpace(_activeObserverId))
+            return;
+
+        await _cameraGestureGate.WaitAsync();
+        try
+        {
+            var snapshot = await ObserverClient.GetObserverStateAsync(_activeObserverId);
+            if (!TryCreateObserver(snapshot, out var observer))
+            {
+                _cameraGestureStatus = "Dolly withheld: current observer snapshot is unavailable or invalid.";
+                return;
+            }
+
+            var transformed = SoldierFieldCameraGestures.Dolly(observer, _cameraFocus, distanceFactor);
+            var result = await ObserverClient.SetObserverStateAsync(transformed, _viewport);
+            _cameraGestureStatus = result.Accepted
+                ? "Dolly applied · wheel · distance clamped to the safe orbit interval."
+                : $"Dolly {result.Status}: {result.Error ?? "not accepted"}.";
+        }
+        catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException or ArgumentException)
+        {
+            _cameraGestureStatus = "Dolly failed closed: " + exception.Message;
+        }
+        finally
+        {
+            _cameraGestureGate.Release();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private Task ResetCameraAsync() => ApplyCameraPresetAsync("overview");
+
+    private Task ApplyCameraPresetAsync(string preset)
+    {
+        if (_initialObserverState is null)
+            return Task.CompletedTask;
+
+        var target = preset switch
+        {
+            "overview" => _initialObserverState,
+            "close-up" => SoldierFieldCameraGestures.Dolly(_initialObserverState, _initialCameraFocus, 0.65d),
+            "profile" => SoldierFieldCameraGestures.Orbit(_initialObserverState, _initialCameraFocus, 180d, 0d),
+            _ => _initialObserverState
+        };
+
+        return ApplyCameraStateAsync(target, _initialCameraFocus, $"Camera preset applied · {preset}.");
+    }
+
+    private async Task ApplyCameraStateAsync(GuiObserverState target, GuiSpatialPoint focus, string status)
+    {
+        if (!_runnerReady || _viewport is null || string.IsNullOrWhiteSpace(_activeObserverId))
+            return;
+
+        await _cameraGestureGate.WaitAsync();
+        try
+        {
+            var result = await ObserverClient.SetObserverStateAsync(target, _viewport);
+            if (result.Accepted)
+            {
+                _cameraFocus = focus;
+                _cameraGestureStatus = status;
+            }
+            else
+                _cameraGestureStatus = $"Camera preset {result.Status}: {result.Error ?? "not accepted"}.";
+        }
+        catch (Exception exception) when (exception is JSException or TaskCanceledException or InvalidOperationException or ArgumentException)
+        {
+            _cameraGestureStatus = "Camera preset failed closed: " + exception.Message;
+        }
+        finally
+        {
+            _cameraGestureGate.Release();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task OnCameraKeyDown(KeyboardEventArgs args)
+    {
+        if (!_runnerReady)
+            return;
+
+        switch (args.Key)
+        {
+            case "Home":
+                await ResetCameraAsync();
+                break;
+            case "ArrowLeft":
+                await ApplyCameraGestureAsync(args.ShiftKey ? PanButton : OrbitButton, -16d, 0d);
+                break;
+            case "ArrowRight":
+                await ApplyCameraGestureAsync(args.ShiftKey ? PanButton : OrbitButton, 16d, 0d);
+                break;
+            case "ArrowUp":
+                await ApplyCameraGestureAsync(args.ShiftKey ? PanButton : OrbitButton, 0d, -16d);
+                break;
+            case "ArrowDown":
+                await ApplyCameraGestureAsync(args.ShiftKey ? PanButton : OrbitButton, 0d, 16d);
+                break;
+            case "+":
+            case "=":
+                await ApplyDollyAsync(0.9d);
+                break;
+            case "-":
+            case "_":
+                await ApplyDollyAsync(1.1d);
+                break;
+        }
+    }
+
+    private static bool TryCreateObserver(SoldierFieldObserverSnapshot? snapshot, out GuiObserverState observer)
+    {
+        observer = null!;
+        if (snapshot is null || snapshot.Position is not { Length: 3 } ||
+            snapshot.Orientation is not { Length: 4 } ||
+            snapshot.Projection is null ||
+            !string.Equals(snapshot.Projection.Kind, "perspective", StringComparison.Ordinal))
+            return false;
+
+        try
+        {
+            observer = new GuiObserverState(
+                snapshot.ObserverId,
+                snapshot.SceneId,
+                new GuiSpatialPoint(snapshot.CoordinateSpaceId,
+                    snapshot.Position[0], snapshot.Position[1], snapshot.Position[2]),
+                new GuiOrientation(snapshot.Orientation[0], snapshot.Orientation[1],
+                    snapshot.Orientation[2], snapshot.Orientation[3]),
+                GuiProjectionKind.Perspective,
+                snapshot.Projection.Near,
+                snapshot.Projection.Far,
+                snapshot.Projection.VerticalFieldOfViewRadians * 180d / Math.PI);
+            return true;
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
+    }
+
+    [JSInvokable]
+    public Task OnPointerCaptureCancelled(long pointerId)
+        => InvokeAsync(() =>
+        {
+            _pointerGestures.Remove(pointerId);
+            if (_pointerAdapter?.TryCancel(new PointerEventArgs { PointerId = pointerId }, out _) == true)
+                StateHasChanged();
+        });
+
+    [JSInvokable]
+    public Task OnHostError(string message)
+        => InvokeAsync(() =>
+        {
+            _runnerStatus = "Host integration error: " + message;
+            StateHasChanged();
+        });
+
+    private void DispatchIntent(GuiInteractionIntent intent)
+    {
+        _intentCount++;
+        _recentIntents.Insert(0, new IntentRow(
+            intent.InteractionId,
+            intent.Phase.ToString().ToUpperInvariant(),
+            intent.Position is GuiSpatialPoint point
+                ? $"{point.X:0.0}, {point.Y:0.0} px"
+                : "No position"));
+        if (_recentIntents.Count > 8)
+            _recentIntents.RemoveAt(_recentIntents.Count - 1);
+    }
+
+    private string CapabilityStatus(GuiViewportCapability capability)
+        => _capabilities?.GetStatus(capability).ToString().ToUpperInvariant() ?? "UNKNOWN";
+
+    private RenderFragment CapabilityRow(string label, string value) => builder =>
+    {
+        builder.OpenElement(0, "div");
+        builder.AddAttribute(1, "class", "capability-row");
+        builder.OpenElement(2, "span");
+        builder.AddContent(3, label);
+        builder.CloseElement();
+        builder.OpenElement(4, "strong");
+        builder.AddContent(5, value);
+        builder.CloseElement();
+        builder.CloseElement();
+    };
+
+    public async ValueTask DisposeAsync()
+    {
+        _pointerAdapter?.CancelAll();
+        if (_hostModule is not null)
+        {
+            try { await _hostModule.InvokeVoidAsync("detach", _runnerFrame); }
+            catch (JSDisconnectedException) { }
+            try { await _hostModule.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
+        }
+        _self?.Dispose();
+        await ObserverClient.DisposeAsync();
+    }
+
+    private sealed record PointerGesture(double LastX, double LastY, int Button);
+    private sealed record IntentRow(string InteractionId, string Phase, string Position);
+}
