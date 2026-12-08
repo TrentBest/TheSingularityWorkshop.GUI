@@ -91,9 +91,8 @@ The following is a dated source observation, not a live status feed:
 
 ## Open implementation work
 
-1. Complete and accept the immutable Visualize source-pin foundation without bypassing the manual Pages deployment gate.
-2. Implement the issue #97 evidence projection only after that prerequisite; keep source revision, build, tests, runtime, Gauntlet, artifact, and publication as separate evidence domains.
-3. Reconcile the full domain map against public source and executable tests, especially charting, interaction/lifecycle, cross-adapter differences, spatial/immersive intent, resource safety, and Core platform neutrality.
+1. Validate the new exact-source artifact manifest and Observatory projection at the latest development head; retain separate source, build, test, runtime, Gauntlet, artifact, and publication evidence domains.
+2. Reconcile the full domain map against public source and executable tests, especially charting, interaction/lifecycle, cross-adapter differences, spatial/immersive intent, resource safety, and Core platform neutrality.
 4. Close the documentation-conformance inventory and ensure examples name their actual packages and tested behaviors.
 5. Add a visitor-facing semantic comparison that is generated from actual adapter outputs and labels unsupported/unverified manifestations rather than inventing parity.
 6. Obtain StoryBuilder's scene/destination review; StoryBuilder alone updates the shared roster and destination register.
