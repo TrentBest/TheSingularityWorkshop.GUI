@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`8930bf5d2d2a4ce62618549aa373e664ce9b2630`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/8930bf5d2d2a4ce62618549aa373e664ce9b2630)
+- Revision: [`cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.TextInputDefinition`
 - Metadata name: `TextInputDefinition`
@@ -19,30 +19,30 @@
 
 ## Source declarations
 
-- [`src/Core/GuiControlDefinition.cs:22-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L22-44)
+- [`src/Core/GuiControlDefinition.cs:22-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L22-44)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.IsMultiline` | [`src/Core/GuiControlDefinition.cs:43-43`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L43-43) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.IsMultiline.get` | [`src/Core/GuiControlDefinition.cs:43-43`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L43-43) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.IsReadOnly` | [`src/Core/GuiControlDefinition.cs:42-42`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L42-42) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.IsReadOnly.get` | [`src/Core/GuiControlDefinition.cs:42-42`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L42-42) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.Placeholder` | [`src/Core/GuiControlDefinition.cs:40-40`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L40-40) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.Placeholder.get` | [`src/Core/GuiControlDefinition.cs:40-40`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L40-40) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.TextInputDefinition(string, string, string?, string?, bool, bool)` | [`src/Core/GuiControlDefinition.cs:24-37`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L24-37) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.ValidationMessage` | [`src/Core/GuiControlDefinition.cs:41-41`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L41-41) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.ValidationMessage.get` | [`src/Core/GuiControlDefinition.cs:41-41`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L41-41) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.Value` | [`src/Core/GuiControlDefinition.cs:39-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L39-39) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.Value.get` | [`src/Core/GuiControlDefinition.cs:39-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L39-39) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.IsMultiline` | [`src/Core/GuiControlDefinition.cs:43-43`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L43-43) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.IsMultiline.get` | [`src/Core/GuiControlDefinition.cs:43-43`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L43-43) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.IsReadOnly` | [`src/Core/GuiControlDefinition.cs:42-42`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L42-42) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.IsReadOnly.get` | [`src/Core/GuiControlDefinition.cs:42-42`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L42-42) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.Placeholder` | [`src/Core/GuiControlDefinition.cs:40-40`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L40-40) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.Placeholder.get` | [`src/Core/GuiControlDefinition.cs:40-40`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L40-40) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.TextInputDefinition(string, string, string?, string?, bool, bool)` | [`src/Core/GuiControlDefinition.cs:24-37`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L24-37) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.ValidationMessage` | [`src/Core/GuiControlDefinition.cs:41-41`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L41-41) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.ValidationMessage.get` | [`src/Core/GuiControlDefinition.cs:41-41`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L41-41) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.Value` | [`src/Core/GuiControlDefinition.cs:39-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L39-39) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.TextInputDefinition.Value.get` | [`src/Core/GuiControlDefinition.cs:39-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L39-39) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition` | `Resolved` | [`src/Core/GuiControlDefinition.cs:22-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiControlDefinition.cs#L22-44) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiBuilders` | `Resolved` | [`src/Core/GuiBuilders.cs:25-26`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiBuilders.cs#L25-26) |
+| outgoing | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition` | `Resolved` | [`src/Core/GuiControlDefinition.cs:22-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiControlDefinition.cs#L22-44) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiBuilders` | `Resolved` | [`src/Core/GuiBuilders.cs:25-26`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiBuilders.cs#L25-26) |
 
 [Back to the generated type index](index.md)
 

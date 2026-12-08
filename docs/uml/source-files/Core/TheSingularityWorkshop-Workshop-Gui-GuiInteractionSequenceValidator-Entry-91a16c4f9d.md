@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`8930bf5d2d2a4ce62618549aa373e664ce9b2630`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/8930bf5d2d2a4ce62618549aa373e664ce9b2630)
+- Revision: [`cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry`
 - Metadata name: `Entry`
@@ -19,26 +19,26 @@
 
 ## Source declarations
 
-- [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiInteractionSequenceValidator.cs#L36-36)
+- [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L36-36)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry.Entry(string, TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind, long, bool)` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry.IsTerminal` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry.Kind` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry.Sequence` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry.TargetId` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry.Entry(string, TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind, long, bool)` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry.IsTerminal` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry.Kind` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry.Sequence` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry.TargetId` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry>` | `External` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator` | `Resolved` | [`src/Core/GuiInteractionSequenceValidator.cs:39-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiInteractionSequenceValidator.cs#L39-39) |
-| outgoing | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind` | `Resolved` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
-| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind` | `Resolved` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8930bf5d2d2a4ce62618549aa373e664ce9b2630/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
+| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator.Entry>` | `External` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator` | `Resolved` | [`src/Core/GuiInteractionSequenceValidator.cs:39-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L39-39) |
+| outgoing | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind` | `Resolved` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind` | `Resolved` | [`src/Core/GuiInteractionSequenceValidator.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L36-36) |
 
 [Back to the generated type index](index.md)
 
