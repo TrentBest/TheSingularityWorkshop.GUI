@@ -54,7 +54,7 @@ The adapter list is deliberately not a parity claim. Support, partial support, u
 - `samples/BotStudioWebApp` is a standalone Blazor sample application; its presence does not imply an LLM dependency or a hosted production bot service.
 - `docs/uml/source-files` contains generated source-derived type documentation and UML artifacts.
 
-The Visualize Soldier Field browser lab is a neighboring domain-owned demonstration, not a GUI-owned renderer or scene. GUI's Pages workflow currently assembles it from Visualize; the source-pin successor PR is described below.
+The Visualize Soldier Field browser lab is a neighboring domain-owned demonstration, not a GUI-owned renderer or scene. The Pages workflow checks out Visualize at immutable source SHA `e6a5111fc8630b1de51da97f1303f2d7e21849ab` and verifies the checked-out revision before assembling the lab. GUI does not own the scene or its rendering policy.
 
 ## Shared Workshop visitor passage
 
@@ -82,20 +82,22 @@ A link, iframe, visual projection, or navigation path does not establish a packa
 
 The following is a dated source observation, not a live status feed:
 
-- GUI development source observed: `3302547c37e8fa4c6460aa39324ca1febaf31803`.
-- Pages workflow run [47699886901](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47699886901) completed successfully for that exact source: site build/artifact job passed; deploy job was skipped.
-- The build stamps the Jazz Hands return signature onto assembled HTML pages and validates the generated site. Artifact success is not publication.
-- The current `development` Pages workflow still clones Visualize's moving `development` branch. GUI PR [#98](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/98) is the clean successor that pins Visualize to `e6a5111fc8630b1de51da97f1303f2d7e21849ab`, verifies the checked-out SHA, and preserves the manual deployment gate. PR #98 remains open/draft; its exact-head validation is not a merge or deployment.
-- GUI issue [#97](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/97) owns the next evidence-led Observatory status projection. It remains gated on acceptance of the source-pin foundation. The current `OBSERVATORY ONLINE · DEVELOPMENT` label is not evidence of live build, runtime, or publication health.
-- No current live status feed, runtime observation, browser/device acceptance, or post-snapshot publication is claimed here. Missing evidence must remain unknown; skipped deployment must remain distinct from success and failure.
+- GUI development source observed: `598c73e481855c8e2f7385766c439d3873d8ac27`.
+- Exact-head Pages workflow [#47957223678](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47957223678) completed successfully for that source. Its build job checked out GUI and the immutable Visualize input, generated the SVG gallery from GUI.SVG, verified the Renderer policy consumed by the Visualize browser lab, assembled the site, stamped Jazz Hands, wrote and validated `build-evidence.json`, and uploaded the `github-pages` artifact. The deploy job was **skipped**.
+- Uploaded artifact: `github-pages`, artifact ID `16122131003`, SHA-256 `c213351a418585dacfb8d8d4a6eccad39e2467342263da64274f5a19c559492b`. This is a build artifact, not a published site. Artifact retention is time-limited.
+- The manifest identifies the exact GUI source SHA/ref/event, workflow/run/attempt/URL, and immutable Visualize input SHA. The Observatory displays the two source checkpoints and links to the producing workflow. Missing or malformed evidence is shown as unavailable.
+- Exact-head supporting workflows also passed: Package GUI [#47957223405](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47957223405), CiAi Commit Evidence [#47957223161](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47957223161), source-derived diagrams [#47957223125](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47957223125), and solution-derived UML [#47957223159](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47957223159).
+- Sith Policy [#47957223143](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47957223143) failed because four feature branches remain in addition to `development` and `master`. The extra branches require owner-led preservation review; none were deleted.
+- GUI issue [#97](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/97) tracks the evidence projection. StoryBuilder's destination handoff is recorded in [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7501148245); StoryBuilder has been asked to review and, when its criteria are met, add the destination to its roster/register with `canonicalRoute: null` and partial/unverified readiness.
+- No live status feed, runtime observation, browser/device acceptance, public-route health, or post-snapshot publication is claimed. Artifact success is not deployment; skipped deployment is neither success nor failure.
 
 ## Open implementation work
 
-1. Validate the new exact-source artifact manifest and Observatory projection at the latest development head; retain separate source, build, test, runtime, Gauntlet, artifact, and publication evidence domains.
-2. Reconcile the full domain map against public source and executable tests, especially charting, interaction/lifecycle, cross-adapter differences, spatial/immersive intent, resource safety, and Core platform neutrality.
-4. Close the documentation-conformance inventory and ensure examples name their actual packages and tested behaviors.
-5. Add a visitor-facing semantic comparison that is generated from actual adapter outputs and labels unsupported/unverified manifestations rather than inventing parity.
-6. Obtain StoryBuilder's scene/destination review; StoryBuilder alone updates the shared roster and destination register.
+1. Extend the domain map from inventory to owner-accepted, testable contract; reconcile charting, interaction/lifecycle, cross-adapter differences, spatial/immersive intent, resource safety, and Core platform neutrality against source and executable tests.
+2. Audit builder composition invariants, including whether reusing a child builder can create shared-node DAGs where the public model promises a tree; decide and test the intended contract before changing behavior.
+3. Close the documentation-conformance inventory and ensure examples name their actual packages and tested behaviors.
+4. Add a visitor-facing semantic comparison generated from actual adapter outputs and label unsupported/unverified manifestations rather than inventing parity.
+5. Obtain StoryBuilder's scene/destination review; StoryBuilder alone updates the shared roster and destination register.
 
 ## Validation required before readiness changes
 
