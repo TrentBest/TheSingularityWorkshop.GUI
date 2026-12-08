@@ -140,7 +140,7 @@ The current types define state, layout measurements, and an explicit capability-
 Related work:
 - [Issue #6 — semantic observer/camera views and LOD](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/6)
 - [Issue #94 — interactive visualization proving ground](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/94)
-- [Interactive Visualization Showcase](INTERACTIVE_VISUALIZATION_SHOWCASE.md)
+- [Hosted visual surfaces: Visualize and Renderer](../README.md#hosted-visual-surfaces-visualize-and-renderer)
 
 ---
 
