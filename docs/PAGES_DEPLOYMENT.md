@@ -58,6 +58,28 @@ The caller builds and validates the Pages artifact before invoking the pinned re
 CiAi deployment workflow. The reusable workflow reference is an immutable commit SHA;
 do not replace it with a floating branch or tag without reviewing that dependency.
 
+## Artifact evidence manifest
+
+Every uploaded Pages artifact includes `build-evidence.json`. The workflow writes it
+from the GitHub Actions context and the immutable Visualize source pin. It records:
+
+- the GUI source commit SHA, ref, and triggering event;
+- the workflow name, run ID, attempt, and canonical run URL; and
+- the exact Visualize source SHA assembled into the browser lab.
+
+The artifact validator checks the manifest schema, repository identity, full commit
+identifiers, and consistency of the workflow URL. The Observatory header reads this
+manifest and links directly to the producing workflow run. If the manifest cannot be
+loaded or validated by the browser, the header reports that evidence is unavailable;
+it does not fall back to an “online” or “healthy” claim.
+
+The manifest is provenance for an artifact that passed the build's validation and
+upload sequence. It is not a deployment receipt, public-route probe, browser acceptance
+result, or device/GPU compatibility report. Those remain separate evidence domains.
+A visitor seeing a valid manifest can identify the source checkpoint and inspect the
+workflow, but cannot infer that the currently served page is the newest artifact unless
+publication and live-route verification are independently established.
+
 ## What validation establishes
 
 The build checks include:
