@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -43,6 +45,39 @@ def main() -> int:
         raise SystemExit(f"Pages root does not exist: {root}")
 
     failures: list[str] = []
+    evidence_path = root / "build-evidence.json"
+    if not evidence_path.is_file():
+        failures.append("build-evidence.json is missing from the Pages artifact")
+    else:
+        try:
+            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+            source = evidence["source"]
+            workflow = evidence["workflow"]
+            inputs = evidence["inputs"]
+            run_id = workflow["runId"]
+            if evidence.get("schema") != "singularity-workshop.pages-build-evidence.v1":
+                raise ValueError("unexpected evidence schema")
+            if evidence.get("repository") != "TrentBest/TheSingularityWorkshop.GUI":
+                raise ValueError("unexpected evidence repository")
+            if not re.fullmatch(r"[0-9a-f]{40}", source["sha"], re.IGNORECASE):
+                raise ValueError("source SHA must be a full 40-character commit")
+            if not source.get("ref") or not source.get("event"):
+                raise ValueError("source ref and event are required")
+            if not isinstance(run_id, int) or run_id <= 0:
+                raise ValueError("workflow runId must be a positive integer")
+            if not isinstance(workflow.get("runAttempt"), int) or workflow["runAttempt"] <= 0:
+                raise ValueError("workflow runAttempt must be a positive integer")
+            expected_run_url = (
+                f"https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/{run_id}"
+            )
+            if workflow.get("runUrl") != expected_run_url:
+                raise ValueError("workflow runUrl does not match repository and runId")
+            if not re.fullmatch(r"[0-9a-f]{40}", inputs["visualizeSourceSha"], re.IGNORECASE):
+                raise ValueError("Visualize source SHA must be a full 40-character commit")
+            if not isinstance(evidence.get("evidenceScope"), list) or len(evidence["evidenceScope"]) < 2:
+                raise ValueError("evidenceScope must explain validation and publication limits")
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError) as error:
+            failures.append(f"build-evidence.json is invalid: {error}")
     pages = sorted(root.rglob("*.html"))
     if not pages:
         raise SystemExit(f"No HTML pages found under {root}")
