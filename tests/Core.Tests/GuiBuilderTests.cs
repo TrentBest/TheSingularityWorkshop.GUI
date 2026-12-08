@@ -185,6 +185,21 @@ public sealed class GuiBuilderTests
 
 
     [Fact]
+    public void Build_rejects_a_builder_reused_in_multiple_tree_locations()
+    {
+        var shared = GuiBuilder.Create("Text", "shared").Text("Shared");
+        var left = GuiBuilder.Create("Panel", "left").Child(shared);
+        var right = GuiBuilder.Create("Panel", "right").Child(shared);
+        var root = GuiBuilder.Create("Panel", "root")
+            .Child(left)
+            .Child(right);
+
+        var exception = Assert.Throws<InvalidOperationException>(() => root.Build());
+
+        Assert.Contains("more than one location", exception.Message);
+    }
+
+    [Fact]
     public void Build_rejects_a_builder_containing_itself()
     {
         var root = GuiBuilder.Create("Panel", "root");
