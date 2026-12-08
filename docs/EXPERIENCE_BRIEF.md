@@ -30,6 +30,7 @@ The experience must not imply that every adapter has parity, that a static SVG i
 
 - GUI.Core contains a recursive `GuiNode` model with kind, identity, optional text/source, string properties, and ordered children.
 - Fluent builders construct semantic trees; the model is a snapshot and does not execute platform callbacks or own a rendering lifecycle.
+- Core also defines immutable `GuiInteractionIntent` requests (`Select`, `Move`, `Transform`, `Place`, `Remove`, `Activate`) with explicit lifecycle phases, stable interaction/target identity, producer sequence, and optional named-space position. `GuiInteractionSequenceValidator` provides a thread-safe ordering/identity guard with terminal tombstones. `GuiObserverState` provides immutable observer/scene identity, validated pose, coordinate-space identity, and perspective/orthographic projection parameters. These are semantic contracts—not device translation, target resolution, authorization, transform composition, hit testing, camera control, scene execution, or rendering.
 - The repository includes semantic concepts for typed value controls, coordinate systems, data cards, execution-hub snapshots, categorical charts, and UML/documentation models. Each contract has its own implementation and test scope; their presence does not imply every adapter supports every concept. In particular, Core's `BarChartDefinition` accepts ordered categories and one or more series with finite or missing observations, while GUI.SVG currently renders only a single-series categorical vertical-bar subset through `BarChartSvgRenderer`; grouped/stacked and other chart families are not claimed.
 - The intended GUI purpose taxonomy distinguishes diagnostic, operational, informational, spatial, immersive, generative/expressive, and composite interfaces. These are semantic purposes, not platform names.
 
@@ -94,7 +95,7 @@ The following is a dated source observation, not a live status feed:
 ## Open implementation work
 
 1. Extend the domain map from inventory to owner-accepted, testable contract; reconcile charting, interaction/lifecycle, cross-adapter differences, spatial/immersive intent, resource safety, and Core platform neutrality against source and executable tests.
-2. Audit builder composition invariants, including whether reusing a child builder can create shared-node DAGs where the public model promises a tree; decide and test the intended contract before changing behavior.
+2. Close identity and cross-adapter semantics: decide duplicate-ID scope, generated-ID collision policy, and invalid-node behavior; then test shared identity/order and unsupported-property reporting across Blazor, SVG, and WPF without imposing false parity.
 3. Close the documentation-conformance inventory and ensure examples name their actual packages and tested behaviors.
 4. Add a visitor-facing semantic comparison generated from actual adapter outputs and label unsupported/unverified manifestations rather than inventing parity.
 5. Obtain StoryBuilder's scene/destination review; StoryBuilder alone updates the shared roster and destination register.
@@ -109,6 +110,45 @@ The following is a dated source observation, not a live status feed:
 - Separate human authorization and observation for any Pages publication.
 
 **Current readiness:** implementation and evidence are partial; the shared destination remains unregistered/unverified until StoryBuilder review and separately verified publication. No deployment, package publication, release, merge, or branch deletion is authorized by this brief.
+
+## Evidence and domain update — 2026-12-08
+
+This is a second dated checkpoint, not a live status feed. The current `development` head when this brief was refreshed is `41773591925d84ff92ec4edb323e620745663fe9`. It is a generated UML/documentation follow-up whose parent is implementation/documentation checkpoint `cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9`.
+
+### Semantic interaction and observer contracts
+
+The implementation increment was introduced at [`8930bf5`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/8930bf5d2d2a4ce62618549aa373e664ce9b2630), with XML/API documentation refreshed at [`cb4d742`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9). It adds:
+
+- An immutable semantic interaction request with operation kind, lifecycle phase, stable interaction and target IDs, monotonic producer sequence, and optional explicitly-space-qualified position.
+- A thread-safe lifecycle validator that rejects unknown continuations, duplicate/replayed begin, target or operation changes, non-increasing sequence values, and events after commit/cancel. Terminal IDs remain as tombstones for the lifetime of the validator instance.
+- An immutable observer snapshot with observer/scene identity, coordinate-space-qualified position, validated unit orientation, clipping range, and mutually exclusive perspective or orthographic projection parameters.
+
+These contracts deliberately stop before physical-device translation, hit testing, target resolution, coordinate transforms, permissions, domain mutation, camera control, GPU execution, and rendering. The validator is an optional bounded-session protocol guard, not an authentication or authorization mechanism.
+
+### Exact source evidence
+
+For implementation/documentation checkpoint `cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9`:
+
+- [Package GUI #47971732801](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47971732801) — passed.
+- [Pages build #47971733579](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47971733579) — build, site assembly, Jazz Hands stamping, provenance validation, and artifact upload passed; deploy job skipped.
+- Uploaded `github-pages` artifact ID `16127977446`, SHA-256 `68edfc2e86aa07c8c01d1b24ff21bbe1345ca2b1e988e9122862636ee3a7696d`. This is an expiring build artifact, not a published site.
+- [CiAi Commit Evidence #47971732754](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47971732754), [source-derived diagrams #47971732689](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47971732689), [solution-derived UML #47971732717](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47971732717), and [source-UML promotion #47971732736](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47971732736) passed.
+- [Physics Contact Impulse SVG #47971732719](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47971732719) passed; this is a generated cross-repository visual artifact, not a GUI physics implementation.
+- [Sith Policy #47971732779](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47971732779) failed closed because four noncanonical feature branches remain: `feature/gui-90-deterministic-svg-graph`, `feature/gui-92-adp-course-visualization`, `feature/gui-interactive-visualization`, and `feature/gui-pages-visualize-source-pin`. No branch was deleted.
+- The current `4177359` head is the generated UML/documentation follow-up; the exact package and Pages evidence above is tied to its parent implementation checkpoint `cb4d742`, not represented as a fresh run on `4177359`.
+
+### StoryBuilder coordination state
+
+The owner brief is ready for review, but StoryBuilder's current destination register still has no GUI/Semantic Observatory destination entry. The roster references GUI's shared mine markers, but that is not an active GUI destination record. StoryBuilder retains sole ownership of its roster and register. The requested destination remains **GUI — Semantic Observatory / Interaction Gallery**, with candidate/partial readiness and `canonicalRoute: null` until its own review, an authorized deployment, and independent live-route observation.
+
+### Revised open work
+
+- Close identity scope, generated-ID collision, invalid-node, and cross-adapter semantic behavior decisions with shared and adapter-specific tests.
+- Build the visitor-facing manifestation comparison from actual adapter output and conformance results; do not imply parity.
+- Complete the repository-wide authored/generated documentation conformance audit and owner-accepted domain definition.
+- Obtain StoryBuilder's destination review and register entry; do not edit its canon from GUI.
+
+No deployment, live-route/browser/device acceptance, package publication, release, merge, or branch deletion is claimed or authorized by this checkpoint.
 
 ---
 
