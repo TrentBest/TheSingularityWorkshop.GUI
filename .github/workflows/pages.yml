@@ -116,6 +116,48 @@ jobs:
           print(f"Jazz Hands verified on {len(pages)} published HTML page(s).")
           PY
 
+      - name: Write exact-source artifact evidence manifest
+        env:
+          GUI_SOURCE_SHA: ${{ github.sha }}
+          GUI_SOURCE_REF: ${{ github.ref }}
+          GUI_EVENT_NAME: ${{ github.event_name }}
+          GUI_RUN_ID: ${{ github.run_id }}
+          GUI_RUN_ATTEMPT: ${{ github.run_attempt }}
+          GUI_WORKFLOW: ${{ github.workflow }}
+          VISUALIZE_SOURCE_SHA: ${{ env.VISUALIZE_SOURCE_SHA }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          manifest = {
+              "schema": "singularity-workshop.pages-build-evidence.v1",
+              "repository": "TrentBest/TheSingularityWorkshop.GUI",
+              "source": {
+                  "sha": os.environ["GUI_SOURCE_SHA"],
+                  "ref": os.environ["GUI_SOURCE_REF"],
+                  "event": os.environ["GUI_EVENT_NAME"],
+              },
+              "workflow": {
+                  "name": os.environ["GUI_WORKFLOW"],
+                  "runId": int(os.environ["GUI_RUN_ID"]),
+                  "runAttempt": int(os.environ["GUI_RUN_ATTEMPT"]),
+                  "runUrl": f"https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/{os.environ['GUI_RUN_ID']}",
+              },
+              "inputs": {
+                  "visualizeSourceSha": os.environ["VISUALIZE_SOURCE_SHA"],
+              },
+              "evidenceScope": [
+                  "This manifest is included only in an artifact uploaded after the Pages build and resource validation steps succeed.",
+                  "It identifies source and build provenance; it does not claim deployment, public-route availability, browser acceptance, or device/GPU compatibility.",
+              ],
+          }
+          Path("_site/build-evidence.json").write_text(
+              json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # pinned commit SHA
         with:
