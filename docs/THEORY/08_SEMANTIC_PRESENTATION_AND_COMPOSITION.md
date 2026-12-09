@@ -210,7 +210,7 @@ The current source and tests provide focused evidence for the narrower compositi
 
 ## 8. Audit of related semantic and observer contracts
 
-This chapter was created after reviewing the existing open design issues rather than treating the GUI tree as the entire GUI domain. The audit below records the boundary questions that must be resolved before a larger observer API is proposed.
+This chapter was created after reviewing the existing open design issues rather than treating the GUI tree as the entire GUI domain. The audit below records the boundary questions that must be resolved before the existing observer and viewport contracts are extended into a broader live-view API.
 
 | Existing issue | Domain question | Current evidence and status | Consequence for this chapter |
 |---|---|---|---|
@@ -232,7 +232,7 @@ A candidate separation to evaluate—not an implemented or accepted API—is:
 - **Visualize / platform adapters:** produce the concrete visual manifestation using their supported capabilities.
 - **Host:** routes user input and authorizes/executes requests against the subject owner.
 
-Before introducing typed camera, view, viewport, or LOD members into Core, reconcile this candidate with [Renderer's ownership](https://github.com/TrentBest/TheSingularityWorkshop.Renderer) and the existing [spatial contract inventory](../GUI_SPATIAL_CONTRACTS.md). In particular, decide whether GUI carries only a semantic observation request, whether Renderer owns the resolved view/visibility state, and how a view remains stable when its subject or representation changes.
+Before extending Core's existing observer/viewport snapshot contracts with resolved view, visibility, or LOD state, reconcile this candidate with [Renderer's ownership](https://github.com/TrentBest/TheSingularityWorkshop.Renderer) and the existing [spatial contract inventory](../GUI_SPATIAL_CONTRACTS.md). In particular, decide whether GUI carries only a semantic observation request, whether Renderer owns the resolved view/visibility state, and how a view remains stable when its subject or representation changes.
 
 This audit is intentionally a design boundary, not a proposal to add a large rendering engine or a new package. The related issues remain open and should not be marked complete merely because this chapter documents their current status.
 
