@@ -8,6 +8,12 @@
 **Current target:** `development`. This document began as a draft on `docs/full-gui-domain-coverage-2026-10-23` and has been reconciled as a starting inventory, not yet accepted as a complete domain definition.  
 **Release status:** BLOCKED. The previously recorded 80% readiness estimate from 2026-10-22 is stale and is not a current release decision. See [Release Readiness](RELEASE_READINESS.md) for the explicit domain-definition gate.
 
+## World-space GUI surface placement
+
+**Implemented in Core:** `GuiWorldSurface` describes a stable presentation-surface identity, semantic GUI content-root identity, explicitly space-qualified position, normalized orientation, and positive finite width/height. The same semantic content may be manifested on multiple distinct world surfaces. See [World-Space GUI Surfaces](WORLD_SPACE_GUI.md) and `tests/Core.Tests/GuiWorldSurfaceTests.cs`.
+
+**Not yet demonstrated:** scene attachment, mesh/material generation, rendering, spatial hit testing, pointer/gaze/controller targeting, FSM_UserIO integration, focus/capture lifecycle, accessibility fallback, or browser/headset execution. The descriptor is not an interactive panel implementation. The next proof is a host-owned 3D terminal with one FSM_UserIO-backed interaction path and exact browser/device evidence.
+
 ## Governing boundary
 
 The GUI is the extrinsic observation and interaction boundary around an experience. It does not own the experience manifest, domain state, or FSM lifecycle. A manifest describes the experience's MicroBundles/configuration; runtime composition belongs to FSM_COS; GUI observes, accepts semantic input, and manifests a view through an adapter.
