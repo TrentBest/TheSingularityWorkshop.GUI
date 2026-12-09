@@ -248,3 +248,19 @@ See [Ideal GUI](docs/IDEAL_GUI.md), [GUI Taxonomy](docs/GUI_TAXONOMY.md), [Manif
   <em>Forging Software for the Singularity.</em><br />
   <a href="https://github.com/TrentBest">GitHub</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI">GUI repository</a>
 </p>
+
+
+## Repository mine status markers
+
+GUI maintains the shared Workshop mine illustrations used to distinguish repository lifecycle states in README files and other repository-facing surfaces:
+
+- **Operational Mine** — [animated SVG](docs/assets/operational-mine.svg): use for repositories that are actively under development. Its illuminated tunnels, moving conveyor, ventilation fan, ore, and work lights communicate an active worksite.
+- **Abandoned Mine** — [SVG](docs/assets/abandoned-mine.svg): use for repositories intentionally retired or abandoned. Its sealed portal, weathered supports, warning sign, and archive plaque communicate a closed chapter whose history is preserved.
+
+These are **editorial status markers**, not automated telemetry. A repository owner must deliberately select the appropriate marker; the animation does not infer status from commits, CI, branch activity, releases, or deployments. Keep alt text and nearby README copy explicit about the repository's actual status. The operational asset includes a reduced-motion fallback.
+
+Use the raw development-branch assets when embedding them from another repository:
+
+- `https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/operational-mine.svg`
+- `https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/abandoned-mine.svg`
+
