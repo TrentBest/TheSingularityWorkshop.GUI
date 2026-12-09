@@ -150,6 +150,16 @@ The owner brief is ready for review, but StoryBuilder's current destination regi
 
 No deployment, live-route/browser/device acceptance, package publication, release, merge, or branch deletion is claimed or authorized by this checkpoint.
 
+## World-space GUI direction — 2026-12-09
+
+The next local showcase increment moves the Observatory from a primarily screen-space gallery toward an explorable 3D instrument bay. GUI owns the semantic surfaces and content trees that appear in-world; Visualize owns scene execution; Renderer owns representation/rendering policy; FSM_UserIO owns device-input adaptation; the host resolves spatial targets, authorizes actions, and manages focus/lifecycle. StoryBuilder retains shared narrative and destination authority.
+
+The first new Core primitive is `GuiWorldSurface`, an immutable placement descriptor that keeps surface identity separate from the semantic content-root identity and records a coordinate-space-qualified origin, orientation, and finite extents. It deliberately does not create geometry, render pixels, perform hit testing, or consume device events. Its tests prove the value contract only.
+
+The proposed visitor sequence is: enter the instrument bay; approach an anchored console; focus/point at a control; activate it through an FSM_UserIO-backed host path; observe the semantic action reflected in the interface; then leave and verify focus/input cleanup. This sequence is a target, not a current capability claim. The next engineering slice must implement and test host attachment, hit testing, interaction routing, focus/capture cleanup, resize/suspend/disposal, and an accessible non-spatial alternative before the Pages scene presents it as operational.
+
+The 3D Pages scene should be a GUI showcase, not a GUI-owned game engine. Use an actual host-owned scene surface and visible in-world interface artifacts; label any static preview or simulated interaction honestly. No public deployment or device acceptance is implied by the Core descriptor.
+
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
