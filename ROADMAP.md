@@ -20,6 +20,10 @@ The roadmap follows the Land of Idealism: define the semantic boundary first, pr
 - [ ] Convert these principles into executable contracts
 - [x] Define the 2D GUI spatial domain
 - [x] Define the 3D extension and camera vocabulary
+- [x] Define an immutable world-anchored GUI surface placement descriptor
+- [ ] Render world-space GUI surfaces through a real host-owned scene adapter
+- [ ] Route FSM_UserIO observations through host hit testing into semantic GUI interactions
+- [ ] Prove approach, focus, activate, cancel, and leave lifecycle in an interactive 3D host
 - [x] Identify the spatial contract surface
 - [x] Define GUI as the outer execution boundary
 - [x] Define the execution-host / manifestation distinction
