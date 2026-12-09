@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9)
+- Revision: [`53f6cb823eec036337737da27aef02765caec076`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/53f6cb823eec036337737da27aef02765caec076)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent`
 - Metadata name: `GuiInteractionIntent`
@@ -19,38 +19,38 @@
 
 ## Source declarations
 
-- [`src/Core/GuiInteractionIntent.cs:45-103`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L45-103)
+- [`src/Core/GuiInteractionIntent.cs:45-103`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L45-103)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.GuiInteractionIntent(string, string, TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind, TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase, long, TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint?)` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L54-84) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.InteractionId` | [`src/Core/GuiInteractionIntent.cs:87-87`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L87-87) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.InteractionId.get` | [`src/Core/GuiInteractionIntent.cs:87-87`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L87-87) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Kind` | [`src/Core/GuiInteractionIntent.cs:93-93`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L93-93) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Kind.get` | [`src/Core/GuiInteractionIntent.cs:93-93`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L93-93) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Phase` | [`src/Core/GuiInteractionIntent.cs:96-96`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L96-96) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Phase.get` | [`src/Core/GuiInteractionIntent.cs:96-96`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L96-96) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Position` | [`src/Core/GuiInteractionIntent.cs:102-102`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L102-102) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Position.get` | [`src/Core/GuiInteractionIntent.cs:102-102`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L102-102) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Sequence` | [`src/Core/GuiInteractionIntent.cs:99-99`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L99-99) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Sequence.get` | [`src/Core/GuiInteractionIntent.cs:99-99`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L99-99) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.TargetId` | [`src/Core/GuiInteractionIntent.cs:90-90`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L90-90) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.TargetId.get` | [`src/Core/GuiInteractionIntent.cs:90-90`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L90-90) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.GuiInteractionIntent(string, string, TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind, TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase, long, TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint?)` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L54-84) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.InteractionId` | [`src/Core/GuiInteractionIntent.cs:87-87`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L87-87) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.InteractionId.get` | [`src/Core/GuiInteractionIntent.cs:87-87`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L87-87) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Kind` | [`src/Core/GuiInteractionIntent.cs:93-93`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L93-93) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Kind.get` | [`src/Core/GuiInteractionIntent.cs:93-93`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L93-93) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Phase` | [`src/Core/GuiInteractionIntent.cs:96-96`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L96-96) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Phase.get` | [`src/Core/GuiInteractionIntent.cs:96-96`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L96-96) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Position` | [`src/Core/GuiInteractionIntent.cs:102-102`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L102-102) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Position.get` | [`src/Core/GuiInteractionIntent.cs:102-102`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L102-102) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Sequence` | [`src/Core/GuiInteractionIntent.cs:99-99`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L99-99) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.Sequence.get` | [`src/Core/GuiInteractionIntent.cs:99-99`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L99-99) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.TargetId` | [`src/Core/GuiInteractionIntent.cs:90-90`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L90-90) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent.TargetId.get` | [`src/Core/GuiInteractionIntent.cs:90-90`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L90-90) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent>` | `External` | [`src/Core/GuiInteractionIntent.cs:45-103`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L45-103) |
-| outgoing | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:93-93`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L93-93) |
-| outgoing | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:96-96`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L96-96) |
-| outgoing | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:102-102`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L102-102) |
-| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L54-84) |
-| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L54-84) |
-| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L54-84) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator` | `Resolved` | [`src/Core/GuiInteractionSequenceValidator.cs:42-106`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionSequenceValidator.cs#L42-106) |
+| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent>` | `External` | [`src/Core/GuiInteractionIntent.cs:45-103`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L45-103) |
+| outgoing | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:93-93`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L93-93) |
+| outgoing | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:96-96`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L96-96) |
+| outgoing | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:102-102`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L102-102) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L54-84) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L54-84) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L54-84) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceValidator` | `Resolved` | [`src/Core/GuiInteractionSequenceValidator.cs:42-106`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionSequenceValidator.cs#L42-106) |
 
 [Back to the generated type index](index.md)
 

@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9)
+- Revision: [`53f6cb823eec036337737da27aef02765caec076`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/53f6cb823eec036337737da27aef02765caec076)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase`
 - Metadata name: `GuiInteractionPhase`
@@ -19,23 +19,23 @@
 
 ## Source declarations
 
-- [`src/Core/GuiInteractionIntent.cs:23-33`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L23-33)
+- [`src/Core/GuiInteractionIntent.cs:23-33`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L23-33)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase.Begin` | [`src/Core/GuiInteractionIntent.cs:26-26`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L26-26) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase.Cancel` | [`src/Core/GuiInteractionIntent.cs:32-32`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L32-32) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase.Commit` | [`src/Core/GuiInteractionIntent.cs:30-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L30-30) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase.Update` | [`src/Core/GuiInteractionIntent.cs:28-28`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L28-28) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase.Begin` | [`src/Core/GuiInteractionIntent.cs:26-26`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L26-26) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase.Cancel` | [`src/Core/GuiInteractionIntent.cs:32-32`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L32-32) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase.Commit` | [`src/Core/GuiInteractionIntent.cs:30-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L30-30) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase.Update` | [`src/Core/GuiInteractionIntent.cs:28-28`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L28-28) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:96-96`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L96-96) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiInteractionIntent.cs#L54-84) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:96-96`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L96-96) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiInteractionIntent.cs#L54-84) |
 
 [Back to the generated type index](index.md)
 

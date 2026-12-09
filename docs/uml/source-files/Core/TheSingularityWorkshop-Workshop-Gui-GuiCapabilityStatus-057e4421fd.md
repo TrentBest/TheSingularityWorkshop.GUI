@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9)
+- Revision: [`53f6cb823eec036337737da27aef02765caec076`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/53f6cb823eec036337737da27aef02765caec076)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiCapabilityStatus`
 - Metadata name: `GuiCapabilityStatus`
@@ -19,21 +19,21 @@
 
 ## Source declarations
 
-- [`src/Core/GuiViewportCapabilities.cs:31-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiViewportCapabilities.cs#L31-39)
+- [`src/Core/GuiViewportCapabilities.cs:31-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportCapabilities.cs#L31-39)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiCapabilityStatus.Supported` | [`src/Core/GuiViewportCapabilities.cs:34-34`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiViewportCapabilities.cs#L34-34) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiCapabilityStatus.Unknown` | [`src/Core/GuiViewportCapabilities.cs:38-38`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiViewportCapabilities.cs#L38-38) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiCapabilityStatus.Unsupported` | [`src/Core/GuiViewportCapabilities.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiViewportCapabilities.cs#L36-36) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiCapabilityStatus.Supported` | [`src/Core/GuiViewportCapabilities.cs:34-34`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportCapabilities.cs#L34-34) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiCapabilityStatus.Unknown` | [`src/Core/GuiViewportCapabilities.cs:38-38`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportCapabilities.cs#L38-38) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiCapabilityStatus.Unsupported` | [`src/Core/GuiViewportCapabilities.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportCapabilities.cs#L36-36) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportCapabilities` | `Resolved` | [`src/Core/GuiViewportCapabilities.cs:90-99`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/cb4d742c6d1b18ceaafeb83b4bbb6880b54211a9/src/Core/GuiViewportCapabilities.cs#L90-99) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportCapabilities` | `Resolved` | [`src/Core/GuiViewportCapabilities.cs:90-99`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportCapabilities.cs#L90-99) |
 
 [Back to the generated type index](index.md)
 

@@ -95,6 +95,8 @@ Core/TheSingularityWorkshop-Workshop-Gui-GuiViewportCapability-4c13e7b088.md
 Core/TheSingularityWorkshop-Workshop-Gui-GuiViewportCapability-4c13e7b088.svg
 Core/TheSingularityWorkshop-Workshop-Gui-GuiViewportMetrics-61ba40e4b6.md
 Core/TheSingularityWorkshop-Workshop-Gui-GuiViewportMetrics-61ba40e4b6.svg
+Core/TheSingularityWorkshop-Workshop-Gui-GuiWorldSurface-e2cd544873.md
+Core/TheSingularityWorkshop-Workshop-Gui-GuiWorldSurface-e2cd544873.svg
 Core/TheSingularityWorkshop-Workshop-Gui-SelectDefinition-6a11bb4313.md
 Core/TheSingularityWorkshop-Workshop-Gui-SelectDefinition-6a11bb4313.svg
 Core/TheSingularityWorkshop-Workshop-Gui-TextInputDefinition-5c4fc9dd0d.md
