@@ -101,7 +101,7 @@ The code is the case study. The theory documents the argument. The engineering d
 - [Platform Adapters](docs/PLATFORM_ADAPTERS.md)
 - [Testing](docs/TESTING.md)
 - [GUI Execution Model](docs/GUI_EXECUTION_MODEL.md)
-- [GUI Spatial Domain](docs/GUI_SPATIAL_DOMAIN.md)
+- [GUI Spatial Domain](docs/GUI_SPATIAL_DOMAIN.md) · [World-Space GUI Surfaces](docs/WORLD_SPACE_GUI.md)
 - [GUI Spatial Contracts](docs/GUI_SPATIAL_CONTRACTS.md)
 - [Semantic Interaction Intents](docs/SEMANTIC_INTERACTION_INTENTS.md)
 - [Semantic Observers](docs/SEMANTIC_OBSERVERS.md)
