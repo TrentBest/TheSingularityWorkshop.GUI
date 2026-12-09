@@ -28,7 +28,7 @@ The following terms describe different responsibilities. They should not be trea
 | **Adapter** | A platform-specific component that translates the semantic tree into a supported manifestation. |
 | **Manifestation** | The concrete output produced by an adapter, such as native WPF controls, a Blazor render tree, or SVG markup. |
 | **Command identity** | A stable identifier naming an intended operation. It is not the operation itself and does not grant authority to execute it. |
-| **Observation / view / viewport** | Concepts for selecting and presenting some portion or aspect of a subject. These are part of the spatial design vocabulary, not implemented by the current Core tree. |
+| **Observation / view / viewport** | Core now represents an observer snapshot (observer/scene identity, pose, projection) and viewport metrics/capability reports as neutral values. These contracts do not resolve a live view, drive a camera, render a scene, or define visibility/LOD. |
 
 A node's identity, its position in a tree, its text, and the operation named by a command property are separate facts. Moving a node in a composition should not silently redefine the subject it represents. Likewise, the string `onClickCommand` is a command reference, not a callback or permission token.
 
@@ -74,7 +74,7 @@ The central invariant is separation of meaning from mechanism. Core describes th
 
 Composition describes how interface elements are organized. Observation describes which part, detail, or aspect of a subject is being viewed.
 
-A panel may contain a view, but a panel is not itself a camera. A viewport is not a subject. A camera is not a WPF or graphics-engine object in the neutral theory; it is a proposed semantic description of controlled observation.
+A panel may contain a view, but a panel is not itself a camera. A viewport is not a subject. Core's observer contract is a neutral snapshot, not a WPF or graphics-engine camera object; a host/renderer must still interpret and apply it.
 
 The intended spatial relationship is:
 
@@ -96,7 +96,7 @@ platform adapter
 
 This distinction matters for multiple views. One subject may be observed in several ways, and those observations may be composed into one interface. Changing a camera should not change subject identity; moving a panel should not change the observation's meaning.
 
-**Current status:** the repository has a specified spatial vocabulary and coordinate primitives, but it does not yet implement semantic camera, view, viewport, projection, hit-testing, multi-view synchronization, or level-of-detail contracts. Those remain design work tracked in [GUI Spatial Contracts](../GUI_SPATIAL_CONTRACTS.md) and [issue #6](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/6).
+**Current status:** Core implements immutable `GuiObserverState` snapshots with perspective/orthographic projection parameters, validated `GuiOrientation`, explicit-space `GuiSpatialPoint`, `GuiViewportMetrics`, and scoped `GuiViewportCapabilities`. These describe observer and viewport intent; they do not implement camera control, projection math/application, hit testing, transform composition, multi-observer synchronization, visibility/occlusion, or LOD. Those integration and ownership questions remain tracked in [GUI Spatial Contracts](../GUI_SPATIAL_CONTRACTS.md) and [issue #6](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/6).
 
 ### The role of identity and order
 
@@ -130,7 +130,7 @@ The tree is the shared semantic input. The outputs are different manifestations.
 
 ## 5. Implementation mapping
 
-The following mapping was source-checked against `development` at revision [`064ea84a24bbf3fd045882de3a95ac893989a936`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/064ea84a24bbf3fd045882de3a95ac893989a936).
+The following mapping was source-checked against `development` at revision [`f55d3104bebba338d3ea164a72043243488ca9cd`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/f55d3104bebba338d3ea164a72043243488ca9cd).
 
 | Concept | Implementation | Observed contract |
 |---|---|---|
@@ -138,7 +138,10 @@ The following mapping was source-checked against `development` at revision [`064
 | Composition | [`GuiBuilder`](../../src/Core/GuiBuilder.cs) | Fluent recursive construction; `Build()` creates an immutable tree and rejects direct or indirect builder cycles. |
 | Common factories | [`GuiBuilders`](../../src/Core/GuiBuilders.cs) | Provides semantic factories for Panel, Column, Text, Button, and Warning. |
 | Command identity | [`GuiBuilder.WithOnClick`](../../src/Core/GuiBuilder.cs) | Stores a host-neutral `onClickCommand` identifier; it does not execute the command. |
-| Coordinate primitive | [`CoordinateSystem`](../../src/Core/CoordinateSystem.cs) | Stores configurable minimum/maximum/origin values and validates supplied coordinate values for finiteness and range; it does not validate the configuration as a whole or implement a transform or camera system. |
+| Coordinate primitive | [`CoordinateSystem`](../../src/Core/CoordinateSystem.cs) | Stores configurable minimum/maximum/origin values and validates supplied coordinate values for finiteness and range; it does not validate the configuration as a whole or implement a transform chain. |
+| Observer snapshot | [`GuiObserverState`](../../src/Core/GuiObserverState.cs), [`GuiOrientation`](../../src/Core/GuiOrientation.cs), [`GuiSpatialPoint`](../../src/Core/GuiSpatialPoint.cs) | Validates observer/scene identity, explicit coordinate-space position, unit orientation, clip range, and mutually exclusive perspective/orthographic parameters. This is state data, not a camera controller or projection engine. |
+| Viewport report | [`GuiViewportMetrics`](../../src/Core/GuiViewportMetrics.cs), [`GuiViewportCapabilities`](../../src/Core/GuiViewportCapabilities.cs) | Represents viewport dimensions/capabilities; omitted capability claims remain unknown. Reports do not prove runtime health or authorize operations. |
+| Semantic interaction | [`GuiInteractionIntent`](../../src/Core/GuiInteractionIntent.cs), [`GuiInteractionSequenceValidator`](../../src/Core/GuiInteractionSequenceValidator.cs) | Carries target/operation/lifecycle identity and producer sequence; validator rejects invalid ordering and replay within its session. It does not resolve targets, authenticate users, authorize, or dispatch domain operations. |
 | Blazor manifestation | [`BlazorGuiRenderer`](../../src/Blazor/BlazorGuiRenderer.cs) | Maps supported nodes into a Blazor render tree. |
 | SVG manifestation | [`SvgGuiRenderer`](../../src/SVG/SvgGuiRenderer.cs) | Serializes supported semantic nodes into SVG markup. |
 | WPF manifestation | [`WpfGuiRenderer`](../../src/WPF/WpfGuiRenderer.cs) | Maps supported nodes into native WPF elements. |
@@ -192,7 +195,7 @@ The last step is deliberately outside Core. The semantic tree can name an action
 
 - It does not prove complete semantic parity across Blazor, SVG, and WPF.
 - It does not prove pixel-level or layout-level equivalence.
-- It does not implement a live observer, camera, viewport, projection, occlusion, hit testing, or level of detail.
+- The observer/viewport values do not provide a live camera controller, projection engine, hit testing, transform chain, multi-observer synchronization, occlusion, or level-of-detail resolution.
 - It does not provide a reactive view model, data-binding engine, application execution host, or domain authorization system.
 - It does not establish that arbitrary node kinds or string properties are meaningful to every adapter.
 - It does not make SVG output a live GUI or a GPU-rendered scene.
@@ -239,7 +242,7 @@ This audit is intentionally a design boundary, not a proposal to add a large ren
 2. Build a tree, call `Build()`, mutate the original builder, and explain why the first node remains unchanged.
 3. Add a command identity to a button. Identify which component must decide whether that command may run and why the identifier itself is not authorization.
 4. Compare the shared Blazor/SVG fixture with the separate WPF tests. List exactly which semantic properties are evidenced and which are not.
-5. Propose a typed view/viewport contract without using WPF, Blazor, SVG, or graphics-engine types. State what evidence would be required before calling it implemented.
+5. Inspect the observer and viewport contracts. Identify which invariants Core validates and which behaviors still require host/renderer integration evidence.
 6. Give an example where a direct platform-specific UI is a better fit than a renderer-neutral tree.
 
 ## 10. Further reading
@@ -257,11 +260,11 @@ This audit is intentionally a design boundary, not a proposal to add a large ren
 
 This chapter can be taught before the spatial-observation chapter. Ask learners to separate composition from observation before introducing cameras or viewports. A useful lab is to construct the same small tree, inspect its immutable snapshot, and compare the output of two adapters. Have learners record the exact properties compared rather than declaring the renderers equivalent.
 
-For an advanced exercise, ask students to propose a typed observer contract and then identify which concepts belong in GUI.Core, which belong in a renderer, and which belong to the subject's domain. Keep the exercise explicitly proposed until an implementation and tests exist.
+For an advanced exercise, inspect `GuiObserverState` and `GuiViewportCapabilities`, then identify which concepts belong in GUI.Core, which belong in Renderer/Visualize, and which belong to the subject's domain. Distinguish the implemented data contract from the still-unproven live integration.
 
 ---
 
-**Evidence label:** The implementation mapping is source-checked against the `development` revision linked above. The five CI workflows completed successfully on repository commit `e905103078f725f5bd3689b574e6ef48bcb4132a`, including [documentation quality](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/41721321819). These workflows verify their respective repository gates, not the runtime behavior of every claim in this chapter. The diagrams in this chapter are authored conceptual models, not captured runtime output.
+**Evidence label:** The implementation mapping is source-checked against `development` at [`f55d310`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/f55d3104bebba338d3ea164a72043243488ca9cd). On that exact commit, the package, documentation-quality, source-derived-diagram, solution-derived-UML, CiAi commit-evidence, and Pages showcase-build workflows passed. Sith Policy failed because six branches existed instead of the required `development` and `master`. The Pages artifact assembled and validated successfully; its deploy job was skipped. CI results do not prove runtime behavior, browser/device acceptance, GPU compatibility, or public deployment. The diagrams in this chapter are authored conceptual models, not captured runtime output.
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
