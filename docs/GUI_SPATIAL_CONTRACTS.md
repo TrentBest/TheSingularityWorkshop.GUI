@@ -17,7 +17,7 @@ The model should distinguish surface, region, element, container, subject, repre
 
 A panel is a presentation surface. A view is an observation. A viewport is the region through which the observation is presented. A camera is the semantic state describing controlled observation.
 
-Status: Specified.
+Status: Specified. Implemented placement slice: immutable `GuiWorldSurface` carries a stable surface ID, a distinct semantic content-root ID, a coordinate-space-qualified position, normalized orientation, and positive finite extents. Core tests verify that multiple surfaces may present the same content and that units are caller-defined. Host scene attachment and manifestation remain unimplemented.
 
 ## 2. Identity must survive movement
 
@@ -73,7 +73,7 @@ One subject may have several observations:
 
 A panel may also contain multiple viewports.
 
-Status: Specified. Implementation evidence: Core provides a labelled `GuiBuilders.Viewport` factory, and Blazor can delegate nested viewport nodes to a host-owned presentation fragment. This proves a presentation slot, not the full view/viewport, camera, transform, or lifecycle contract.
+Status: Partial implementation. Core provides a labelled `GuiBuilders.Viewport` factory and immutable `GuiViewportMetrics` snapshots that associate a stable viewport identity with an observer and host-measured logical dimensions. `GuiObserverState` supplies a distinct observer/scene identity and pose/projection state. Blazor's nested viewport node is a host-owned presentation slot. These contracts do not yet define full viewport layout, coordinate mapping, projection application, resize lifecycle, or multi-view synchronization.
 
 ## 6. Camera semantics
 
@@ -83,7 +83,7 @@ For 2D it may include center, zoom, crop, rotation, and focus.
 
 For 3D it may additionally include position, orientation, projection, field of view, and clipping parameters.
 
-Status: Vocabulary specified; contract proposed.
+Status: Initial semantic contract implemented in Core as immutable `GuiObserverState`: stable observer and scene identities, coordinate-space-qualified position, normalized orientation, perspective/orthographic projection kind, and validated clipping/projection parameters. Camera lifecycle, control policy, transform composition, and adapter-side projection application remain outside this contract.
 
 ## 7. Projection
 
@@ -93,7 +93,7 @@ The model should eventually distinguish orthographic, perspective, and 2D affine
 
 Tests should compare semantic projection intent rather than native renderer classes.
 
-Status: Proposed.
+Status: Partial implementation. `GuiObserverState` validates perspective and orthographic projection parameters, and `GuiViewportMetrics` exposes a logical aspect ratio. Projection matrices, clipping implementation, viewport-to-projection mapping, and renderer application remain adapter/renderer responsibilities and are not defined by Core.
 
 ## 8. Visibility, depth, and occlusion
 
@@ -123,7 +123,7 @@ Spatial interaction should follow a semantic path:
 
 The contract must address overlapping targets, ordering, non-interactive regions, pointer capture, drag continuity, keyboard focus, gaze, controller input, and voice equivalents.
 
-Status: Proposed.
+Status: Partial implementation. Core provides immutable `GuiInteractionIntent` requests with stable interaction/target identities, lifecycle phase, producer sequence, and optional coordinate-space-qualified position. `GuiInteractionSequenceValidator` checks lifecycle ordering and stale updates. These are semantic requests, not physical input, hit testing, target resolution, authorization, or execution. Spatial hit testing, target arbitration, pointer/gaze/controller routing, focus, and capture remain proposed.
 
 ## 10. Selection and multi-view synchronization
 
