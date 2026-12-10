@@ -11,11 +11,12 @@
     "feature/gui-92-adp-course-visualization",
     "feature/gui-interactive-visualization",
     "feature/gui-pages-visualize-source-pin",
+    "feature/gui-spatial-contract-evidence",
     "master"
   ],
-  "branch_count": 6,
+  "branch_count": 7,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-09T17:58:55Z",
-  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/48368211491",
-  "triggering_commit": "0e09171599b4a9354274d30a19ff4c8914b327a2"
+  "evaluated_at": "2026-12-10T19:48:20Z",
+  "workflow_run": "https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/48632445938",
+  "triggering_commit": "b046cc124dbe443e4587fd0b3cbc56909d56fbc7"
 }
