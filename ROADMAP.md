@@ -39,9 +39,10 @@ The roadmap follows the Land of Idealism: define the semantic boundary first, pr
 - [ ] Remove or isolate remaining platform-shaped concepts from Core
 - [ ] Define typed semantic property contracts
 - [ ] Define stable identity rules
-- [ ] Define capability terminology
+- [x] Define initial viewport capability terminology and explicit Supported / Unsupported / Unknown reporting in Core (`GuiViewportCapabilities`); repository-wide capability negotiation remains open
 - [ ] Define representation/media contracts
-- [ ] Define semantic input/interaction contracts
+- [x] Define the initial platform-neutral interaction-intent and lifecycle-validation contract (`GuiInteractionIntent`, `GuiInteractionSequenceValidator`)
+- [ ] Define the broader semantic input vocabulary, routing, target resolution, and host authorization boundary
 - [x] Initial typed text/select/toggle value-control contracts with host-dispatched values
 - [x] Initial ordered semantic badge composition with explicit asset and destination references
 - [ ] Define localization/internationalization contracts
@@ -83,10 +84,10 @@ The model must first prove that it can describe more than conventional widgets.
 - [ ] Data/diagnostic presentation
 - [ ] Operational interaction
 - [ ] Viewport / scene intent
-- [ ] 2D view/viewport contract
+- [ ] Complete the 2D view/viewport contract (initial `GuiViewportMetrics`, `GuiObserverState`, and labelled viewport presentation slot exist; layout, mapping, lifecycle, and synchronization remain open)
 - [ ] Coordinate-space and transform contract
-- [ ] Camera/observation contract
-- [ ] Projection contract
+- [ ] Complete the camera/observation contract (initial immutable `GuiObserverState` exists; lifecycle, controls, transforms, and adapter application remain open)
+- [ ] Complete projection mapping and application (Core validates perspective/orthographic intent; matrices and viewport mapping remain adapter-owned and unproven)
 - [ ] Visibility/depth/occlusion contract
 - [ ] Hit-testing and interaction-routing contract
 - [ ] Selection/focus semantics across views
@@ -142,7 +143,7 @@ Candidate platforms are implementation targets, not semantic definitions:
 - [ ] Execution context contract
 - [ ] GUI.Execute(...) execution contract
 - [ ] GUI configuration contract
-- [ ] Runtime observer model
+- [ ] Complete the runtime observer model and lifecycle (Core observer snapshots exist; runtime ownership and lifecycle remain open)
 - [ ] Execution lifecycle ownership
 - [ ] External boundary adapter contract
 - [ ] Multiple observers of one experience
