@@ -91,6 +91,28 @@ jobs:
           test -s _site/samples/demonstrations/index.html
           grep -F 'GUI.SVG Demonstrations' _site/samples/demonstrations/index.html
           test -s _site/tutorials/index.html
+          test -s _site/tutorials/lab.js
+          node --check _site/tutorials/lab.js
+          python3 - <<'PY'
+          from pathlib import Path
+          guide = Path("_site/tutorials/index.html").read_text(encoding="utf-8")
+          runner = Path("_site/tutorials/lab.js").read_text(encoding="utf-8")
+          chapters = [
+              "foundations", "weekend-workshop", "operational-mine", "abandoned-mine", "sith-policy",
+              "gui-svg", "data-driven", "uml", "event-horizons", "renderer-composition",
+              "renderer-frame-inspector", "creator-network", "economy-boundary", "experience-manifestations",
+              "fox-sheepdog", "semantic-boundary", "energy-vortex", "badge-families", "fleet-map",
+              "workshop-moniker", "universe-scale-journey", "fsm-cos-composition", "ciai-authority-boundary",
+              "living-city-atlas", "ontology-nine-layers", "laboratory-lifecycle", "publication-lineage",
+              "visualize-surface-normals", "fsm-cos-dependency-order", "fsm-cos-arbitration",
+              "ciai-evidence-flow", "storybuilder-temporal-model", "storybuilder-evidence-wall"
+          ]
+          missing = [chapter for chapter in chapters if f'id="{chapter}"' not in guide or f'["{chapter}"' not in runner]
+          required = ['id="tutorial-lab"', 'id="lab-code"', 'id="lab-preview"', 'src="lab.js"']
+          if missing or any(marker not in guide for marker in required):
+              raise SystemExit(f"Tutorial workbench contract failed; missing chapters={missing}")
+          print(f"Verified {len(chapters)} chapter-linked runnable SVG lessons.")
+          PY
           for chapter in foundations weekend-workshop operational-mine abandoned-mine sith-policy badge-families gui-svg data-driven uml event-horizons renderer-composition workshop-moniker universe-scale-journey fsm-cos-composition ciai-authority-boundary living-city-atlas ontology-nine-layers laboratory-lifecycle publication-lineage renderer-frame-inspector creator-network economy-boundary experience-manifestations fox-sheepdog semantic-boundary energy-vortex fleet-map visualize-surface-normals fsm-cos-dependency-order fsm-cos-arbitration ciai-evidence-flow storybuilder-temporal-model storybuilder-evidence-wall; do
             grep -F "id=\"$chapter\"" _site/tutorials/index.html
           done
