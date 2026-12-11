@@ -22,7 +22,7 @@ Repository paths identify ownership and source. They are not tutorial destinatio
 | Living Event Horizons | Renderer: `docs/assets/living-event-horizons.svg` | Five Renderer computation machines advanced through FSM/API to Semantic, Aggregate, Distant, Near and Interactive representations | `#event-horizons` |
 | Renderer Composition | Renderer: `docs/assets/renderer-composition.svg` | Observer-relative selection, representation buckets and platform-neutral RenderFrame handoff | `#renderer-composition` |
 
-The current CoderLegion article is `docs/articles/coder-legion-a-little-more-life.md`. It is a rapid-fire tour spanning GUI, Renderer, Visualize, FSM_COS, CiAi, SingularityCity, Ontology, SingularityLaboratories, StoryBuilder, CreatorNetwork, Economy, and Experiences. Its 19 distinct tutorial destinations all match chapter anchors in the deployed GUI Field Guide; it no longer contains the iframe experiment.
+The current CoderLegion article is `docs/articles/coder-legion-a-little-more-life.md`. It is a rapid-fire tour spanning GUI, Renderer, Visualize, FSM_COS, CiAi, SingularityCity, Ontology, SingularityLaboratories, StoryBuilder, CreatorNetwork, Economy, and Experiences. Its 25 distinct tutorial destinations match chapter anchors in the 33-chapter GUI Field Guide source; it no longer contains the iframe experiment.
 
 ## Verified SVG tree inventory
 
@@ -88,7 +88,7 @@ The GUI tutorial includes separate explanatory state SVGs. The live badge on `ma
 
 ## Deployment and verification
 
-GUI Pages workflow assembles the field guide under `site/tutorials/index.html`. The expanded 27-chapter Field Guide was deployed successfully by Pages run [48886034153](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/48886034153); both the build and deploy jobs succeeded. The guide contains 27 chapter-level return links to the article, and all 19 article tutorial links resolve to existing chapter IDs in the deployed source. The deployed route is:
+GUI Pages workflow assembles the field guide under `site/tutorials/index.html`. The expanded 33-chapter Field Guide was deployed successfully by Pages run [48889364173](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/48889364173); both the build and deploy jobs succeeded. The guide contains 33 chapter-level return links to the article, and all 25 article tutorial links resolve to existing chapter IDs in the deployed source. The deployed route is:
 
 `https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html`
 
@@ -97,7 +97,7 @@ The GitHub Pages deployment job completed successfully. A separate direct HTTP p
 ## Remaining work
 
 - Expand the survey to the rest of the installed repositories and record exact branch/ref for each.
-- Add owner-specific Visualize geometry/normal chapters beyond the current Universe Scale Journey storyboard.
-- Add owner-specific chapters for remaining Visualize geometry/normal outputs, CiAi evidence-flow/cogs, FSM_COS dependency-resolution/arbitration visuals, StoryBuilder temporal/evidence-wall assets, and other selected map/domain families.
+- Obtain owner review for the deployed Visualize surface-normals preview, FSM_COS dependency-order and arbitration chapters, CiAi evidence-flow chapter, and StoryBuilder temporal-model and evidence-wall chapters.
+- Select any further Visualize geometry, CiAi five-cogs, FSM_COS handoff, and map/domain chapters only after each owner confirms that the visual teaches a distinct concept and supplies its source/generation path.
 - Obtain technical review from each owning repository and verify every final Pages route.
 - Verify Pages publication and all article destinations before external CoderLegion publication.
