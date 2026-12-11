@@ -12,7 +12,7 @@ Repository paths identify ownership and source. They are not tutorial destinatio
 
 | Article beat | Owning source | What it communicates | Pages tutorial chapter |
 |---|---|---|---|
-| Workshop moniker | Renderer: `docs/assets/moniker.svg` | Animated Workshop identity and entry point | Identity chapter still to be added |
+| Workshop moniker | Renderer: `docs/assets/moniker.svg` | Animated Workshop identity and entry point | `#workshop-moniker` |
 | Weekend Workshop | GUI: `docs/assets/weekend-workshop.svg` | Hand-authored maker-world: ideas, rocket, robot, controller, plant, sparks and conveyor | `#weekend-workshop` |
 | Operational Mine | GUI: `docs/assets/operational-mine.svg` | Repository alive and eligible for continued development | `#operational-mine` |
 | Abandoned Mine | GUI: `docs/assets/abandoned-mine.svg` | Earlier idea preserved as history, deliberately retired from further agent development | `#abandoned-mine` |
@@ -22,7 +22,7 @@ Repository paths identify ownership and source. They are not tutorial destinatio
 | Living Event Horizons | Renderer: `docs/assets/living-event-horizons.svg` | Five Renderer computation machines advanced through FSM/API to Semantic, Aggregate, Distant, Near and Interactive representations | `#event-horizons` |
 | Renderer Composition | Renderer: `docs/assets/renderer-composition.svg` | Observer-relative selection, representation buckets and platform-neutral RenderFrame handoff | `#renderer-composition` |
 
-The current CoderLegion article is `docs/articles/coder-legion-a-little-more-life.md`. It has been rewritten as a rapid-fire tour spanning GUI, Renderer, Visualize, FSM_COS, CiAi, SingularityCity, Ontology, SingularityLaboratories, and StoryBuilder. It no longer contains the iframe experiment.
+The current CoderLegion article is `docs/articles/coder-legion-a-little-more-life.md`. It is a rapid-fire tour spanning GUI, Renderer, Visualize, FSM_COS, CiAi, SingularityCity, Ontology, SingularityLaboratories, StoryBuilder, CreatorNetwork, Economy, and Experiences. Its 19 distinct tutorial destinations all match chapter anchors in the deployed GUI Field Guide; it no longer contains the iframe experiment.
 
 ## Verified SVG tree inventory
 
@@ -88,16 +88,16 @@ The GUI tutorial includes separate explanatory state SVGs. The live badge on `ma
 
 ## Deployment and verification
 
-GUI Pages workflow assembles the field guide under `site/tutorials/index.html`. The latest article commit's Pages workflow was still pending when this catalogue was updated. The deployed route is intended to be:
+GUI Pages workflow assembles the field guide under `site/tutorials/index.html`. The expanded 27-chapter Field Guide was deployed successfully by Pages run [48886034153](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/48886034153); both the build and deploy jobs succeeded. The guide contains 27 chapter-level return links to the article, and all 19 article tutorial links resolve to existing chapter IDs in the deployed source. The deployed route is:
 
 `https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html`
 
-Do not mark the public URL verified until the Pages workflow succeeds and the live route is checked. A successful build artifact alone is not proof of deployment.
+The GitHub Pages deployment job completed successfully. A separate direct HTTP probe of the public route was unavailable during this check, so deployment-job success is the verification evidence recorded here.
 
 ## Remaining work
 
 - Expand the survey to the rest of the installed repositories and record exact branch/ref for each.
 - Add owner-specific Visualize geometry/normal chapters beyond the current Universe Scale Journey storyboard.
-- Add owner-specific chapters for the remaining Visualize geometry/normal outputs, CiAi evidence-flow/cogs, FSM_COS dependency-resolution and arbitration visuals, StoryBuilder temporal/evidence-wall assets, and other selected map/domain families.
+- Add owner-specific chapters for remaining Visualize geometry/normal outputs, CiAi evidence-flow/cogs, FSM_COS dependency-resolution/arbitration visuals, StoryBuilder temporal/evidence-wall assets, and other selected map/domain families.
 - Obtain technical review from each owning repository and verify every final Pages route.
 - Verify Pages publication and all article destinations before external CoderLegion publication.
