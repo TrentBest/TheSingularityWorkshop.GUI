@@ -87,14 +87,31 @@ Repository Markdown may support a tutorial; it is not the tutorial destination.
 
 Show all three state illustrations as a mini-sequence. Only the current generated badge may be described as live status; other state artwork must be labelled as illustrative unless independently emitted by the live workflow.
 
+## Implemented GUI Pages tutorial path
+
+The GUI-owned live field guide is now published at:
+https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html
+
+Its article-linked chapters cover SVG foundations, Weekend Workshop, Operational Mine, Abandoned Mine, Sith Policy's three states, GUI.SVG, data-driven SVG, UML diagrams, Living Event Horizons, and Renderer Composition. It also contains a badge-family lesson and a fleet map that routes the wider SVG families to their relevant recreation tracks.
+
+The weekend article was rewritten at `docs/articles/weekend-what-are-you-building.md` using the requested sequence: animated moniker, title, concise overall opening, first SVG transition and tutorial, then each subsequent SVG with its own context/image/tutorial, Sith states interleaved with their explanations, and concise ecosystem signoff.
+
+- GUI Pages build and deployment succeeded for commit `84a07daef291717e755d1fc3c2c9fb95cb5c7ad5` (run [48884496717](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/48884496717)).
+- The follow-up fleet-map build exposed one unresolved local asset reference (`../assets/sith-policy.svg`); the page is being corrected to use the authoritative master-branch live badge URL before redeployment.
+- Renderer shared-chapter review is requested in [Renderer issue #41](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/41).
+- Ecosystem-wide owner coordination is tracked in [StoryBuilder issue #46](https://github.com/TrentBest/StoryBuilder/issues/46).
+
+The exact tutorial route is in the deployed artifact; direct HTTP reachability could not be checked from the current execution environment, so retain deployment evidence separately from browser acceptance.
+
 ## Deployment boundary
 
-GUI Pages builds and validates on development pushes, but deployment requires a manual workflow dispatch from development with explicit deploy=true. A successful build is not a deployment. Do not publish without the owner-authorized deployment action.
+The repository owner has explicitly authorized GUI Pages publication from `development` pushes after build and resource validation. Pull requests remain build/validation only. Manual dispatch remains available. This authorization applies only to GUI Pages; it does not authorize package releases, branch promotion, or deployment of another repository.
 
 ## Status
 
 - Initial multi-repository tree survey: complete for repositories listed above.
 - Exhaustive ecosystem survey: open.
 - Final article selection: pending curation.
-- Live Pages tutorial chapters: pending implementation and deployment verification.
+- GUI article and initial Pages tutorial chapters: implemented; first deployment succeeded; follow-up fleet-map deployment awaits correction/revalidation.
+- Cross-repository owner tutorials: coordination opened through StoryBuilder issue #46; Renderer review requested through issue #41.
 - CoderLegion article rewrite: pending verified tutorial destinations.
