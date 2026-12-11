@@ -38,6 +38,22 @@ public sealed class GuiInteractionSequenceValidator
     private readonly object _sync = new();
     private readonly Dictionary<string, Entry> _entries = new(StringComparer.Ordinal);
 
+    /// <summary>
+    /// Ends the current validation session and releases active interaction state and replay tombstones.
+    /// </summary>
+    /// <remarks>
+    /// Call only when the host has ended the session and will no longer accept events from its
+    /// producers. Interaction IDs are protected against replay only within one validator session;
+    /// producers should use fresh IDs when a new session begins.
+    /// </remarks>
+    public void ResetSession()
+    {
+        lock (_sync)
+        {
+            _entries.Clear();
+        }
+    }
+
     /// <summary>Attempts to accept the next event in an interaction lifecycle.</summary>
     public bool TryAccept(
         GuiInteractionIntent intent,
