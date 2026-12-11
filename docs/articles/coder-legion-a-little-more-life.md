@@ -55,13 +55,14 @@ The [adapter gallery](https://github.com/TrentBest/TheSingularityWorkshop.GUI/bl
 
 The Workshop has a very particular idea of branch discipline:
 
-- Exactly two long-lived branches: `development` and `master`.
-- `development` is where active work and source-based integration happen.
-- `master` is the deliberately promoted, published state. For package repositories, that means the version intended for NuGet—not a dumping ground for experiments.
-- No permanent feature, fix, experiment, or release branches.
-- A green build is not permission to publish. Promotion and release remain deliberate owner-controlled steps.
+- Exactly two branches: `development` and `master`. No third branch—temporary or permanent.
+- `development` is the active workbench: current implementation, dependency source, and source-based integration.
+- `master` is the deliberately promoted, immutable published state. For package repositories, that is the NuGet release state—not a place for experiments.
+- No feature, fix, experiment, or release branches. Work directly on `development`.
+- Legacy branches are surfaced for owner review; don't mass-delete them blindly.
+- A green build is not permission to publish. Promotion and release remain deliberate, owner-controlled steps.
 
-We call it the **Sith policy**. The badge links to the repository's policy workflow, which evaluates whether the branch arrangement obeys the rule. The animated moniker is the welcome mat; the Sith badge is the bouncer.
+We call it the **Sith policy**. The badge is generated from the repository's actual branch inventory by the Sith Policy workflow. When the rule is satisfied, the training-ground duel continues; when it isn't, the arena is empty. The animated moniker is the welcome mat; the Sith badge is the bouncer.
 
 And the CoderLegion badge? That's your invitation. Come say hello, compare notes, and build with us.
 
