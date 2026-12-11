@@ -1,212 +1,172 @@
 <!-- The Singularity Workshop animated moniker -->
-<p align="center">
-  <a href="https://github.com/TrentBest">
-    <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="900" />
-  </a>
-</p>
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="900" /></a></p>
 
 # A Little GUI, a Lot of Life
 
-Across The Singularity Workshop, SVGs do more than decorate a page. We use them to communicate identity, show whether a worksite is active or deliberately retired, explain architecture and data transformations, expose policy states, and make complicated systems easier to see. This is a rapid tour of a few different ways we use vector graphics to help ourselves—and other developers—understand what our technology is doing.
+SVG is one of the Workshop's working visual languages: identity, repository state, architecture, data, and experience design—all rendered in a form that can be inspected, animated, and shared. Here is a curated gallery of how different repositories put it to work.
 
-The examples range from hand-authored animated scenes to workflow-generated badges and visualizations derived from real system state. Each one has a practical field-guide chapter showing how to recreate the visual technique. The animated moniker above is one of those SVGs: Renderer keeps each letter as text and gives the glyphs staggered motion, rather than flattening the identity into a static bitmap. **[Tutorial: animate the Workshop moniker](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#workshop-moniker)**
+## Identity and repository state
 
-## A workshop should look like an invitation
+The Workshop moniker is our animated signature. Renderer keeps the letters as text and gives each glyph staggered motion instead of flattening the identity into a bitmap.
 
-The first scene is a maker-world: ideas orbit the headline while a rocket, robot, controller, growing plant, sparks, and conveyor make the invitation feel alive. Its layered groups, gradients, filters, and declarative motion are all part of the SVG composition. This is a hand-authored illustration—not a screenshot of a running application and not output from the GUI.SVG adapter.
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="Animated Workshop moniker" width="100%" /></p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/weekend-workshop.svg" alt="An animated maker-world with orbiting ideas, a rocket, robot, controller, growing plant, sparks, and conveyor." width="100%" />
-</p>
+**[Tutorial: animate the Workshop moniker](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#workshop-moniker)**
 
-**[Tutorial: recreate the Weekend Workshop SVG](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#weekend-workshop)**
+The Weekend Workshop is an invitation into the maker-world: orbiting ideas, a rocket, robot, controller, growing plant, sparks, and conveyor. It is a hand-authored animated illustration, not a screenshot or GUI.SVG output.
 
-## A visual language for work that continues—and work that is preserved
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/weekend-workshop.svg" alt="Animated maker-world with orbiting ideas, rocket, robot, controller, growing plant, sparks, and conveyor" width="100%" /></p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/operational-mine.svg" alt="The Workshop's active underground mine." width="100%" />
-</p>
+**[Tutorial: Weekend Workshop SVG](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#weekend-workshop)**
 
-The Operational Mine represents a repository that is alive and eligible for continued development. Its lights, machinery, conveyors, and moving ore say: this is an active worksite.
+The Operational Mine marks a repository alive and eligible for continued development. The Abandoned Mine preserves an idea as history while explicitly retiring it from further agent development; it does not mean deleted, worthless, or broken. These are Workshop-specific lifecycle markers, not a universal taxonomy.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/abandoned-mine.svg" alt="The Workshop's sealed and preserved abandoned mine." width="100%" />
-</p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/operational-mine.svg" alt="Operational Mine: active underground worksite" width="100%" /></p>
 
-The Abandoned Mine means something quite different: an earlier idea or creation is preserved as history, but deliberately retired from further agent development. It is not deleted, worthless, or simply broken—and it is not an invitation for an LLM to reopen the work. I created repositories in earlier years and sometimes never committed the work back; some of those ideas were effectively lost even though I still wanted to hold on to what they represented. The Abandoned Mine lets me preserve that history while keeping my LLMs from continuing work I have intentionally closed. The Operational Mine says “this worksite is alive”; the Abandoned Mine says “this idea is retained, but the worksite is closed.” Some projects have a genuinely trinary nature, and a simple active/inactive label cannot express every distinction. My mine markers are a badge vocabulary customized for my own workflow and vision—not a universal taxonomy I expect anyone else to reuse. Another developer can use the same technology to invent their own badge system, document their own distinctions, and codify the boundaries their agents should respect. The customization is the story.
+**[Tutorial: Operational Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#operational-mine)**
 
-**[Tutorial: Operational Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#operational-mine)** · **[Tutorial: Abandoned Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#abandoned-mine)**
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/abandoned-mine.svg" alt="Abandoned Mine: preserved and sealed worksite" width="100%" /></p>
 
-## Badges can carry meaning, not just branding
+**[Tutorial: Abandoned Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#abandoned-mine)**
 
-The animated moniker is the Workshop's visual signature and entry point to the source ecosystem. The CoderLegion badge is the community doorway: it takes readers to the Workshop profile.
+The CoderLegion badge is a community doorway to the Workshop profile. The live Sith Policy badge reports whether a repository has exactly the permanent `development` and `master` branches. It is governance evidence—not build health, code quality, or operational status.
 
 <p align="center"><a href="https://coderlegion.com/user/The+Singularity+Workshop"><img src="https://coderlegion.com/cl_badge_logo1.png" alt="The Singularity Workshop on CoderLegion" height="48" /></a></p>
+<p align="center"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/workflows/sith-policy.yml"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/master/assets/sith-policy.svg" alt="Live GUI Sith Policy branch-governance result; follow for current evaluation" width="440" /></a></p>
 
-The Sith Policy badge has a different job—it reports the result of a specific repository-governance check and links to the workflow that produces the evidence.
+The three outcomes are **UNVERIFIED** (inventory unavailable), **NON-COMPLIANT** (inventory available but branches differ from policy), and **COMPLIANT** (exactly `development` and `master`). These are state examples, not simultaneous live readings. The workflow reports evidence; branch changes remain with the repository owner.
 
-The Sith Policy asks one narrow question: does the repository have exactly the two permanent branches, `development` and `master`? It does not measure build health, code quality, or whether a project is operational.
-
-<p align="center">
-  <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/workflows/sith-policy.yml">
-    <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/master/assets/sith-policy.svg" alt="Current live GUI Sith Policy branch-governance badge; follow it for the latest evaluation." width="440" />
-  </a>
-</p>
-
-If the workflow cannot obtain a reliable branch inventory, the result is **UNVERIFIED**. No pass or fail is claimed.
-
-<p align="center"><img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-unverified.svg" alt="UNVERIFIED state example: the training ground is veiled." width="440" /></p>
-
-If the inventory is available but the branch set is not exactly `development` and `master`, the result is **NON-COMPLIANT**.
-
-<p align="center"><img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-non-compliant.svg" alt="NON-COMPLIANT state example: the training ground is empty." width="440" /></p>
-
-If the inventory confirms exactly those two branches, the result is **COMPLIANT**: the Sith Lord and apprentice duel in the training ground.
-
-<p align="center"><img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-compliant.svg" alt="COMPLIANT state example: the Sith Lord and apprentice duel." width="440" /></p>
-
-Those three illustrations explain the possible states; they are not three simultaneous live readings. Only the linked generated badge reports the repository's current result. The workflow does not delete legacy branches—it exposes the evidence for owner review.
+<p align="center"><img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-unverified.svg" alt="UNVERIFIED state example" width="32%" /> <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-non-compliant.svg" alt="NON-COMPLIANT state example" width="32%" /> <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-compliant.svg" alt="COMPLIANT state example" width="32%" /></p>
 
 **[Tutorial: Sith Policy badge and its three states](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#sith-policy)**
 
-## SVG can be a user interface projection
+## Interfaces, data, and architecture
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/svg-adapter-gallery.svg" alt="Gallery generated by the GUI.SVG adapter." width="100%" />
-</p>
+GUI.SVG turns a semantic GUI description into an SVG manifestation. This gallery is generated by the adapter itself, not drawn as a mock-up.
 
-GUI.SVG takes a semantic GUI description and gives it an SVG manifestation. This gallery is generated by the actual adapter; it is not a hand-drawn mock-up. That distinction matters: the SVG is the output of a renderer translating GUI meaning into a visual representation.
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/svg-adapter-gallery.svg" alt="Gallery generated by the GUI.SVG adapter" width="100%" /></p>
 
-**[Tutorial: GUI.SVG adapter and generated gallery](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg)**
+**[Tutorial: GUI.SVG adapter gallery](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg)**
 
-## SVG can explain data and system behavior
+Renderer's event horizons show five computation machines advanced through FSM/API execution to requested representations: Semantic, Aggregate, Distant, Near, and Interactive. The states come from generated execution results; glow and pulse are presentation, not live telemetry.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/living-event-horizons.svg" alt="Generated Renderer computation-machine representation states." width="100%" />
-</p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/living-event-horizons.svg" alt="Generated Renderer computation-machine representation states" width="100%" /></p>
 
-This Renderer visualization shows five computation machines advanced through FSM/API execution to their requested representations: Semantic, Aggregate, Distant, Near, and Interactive. The underlying representation states come from generated execution results. The glow and pulse are presentation layered over that snapshot—not live telemetry.
+**[Tutorial: data-driven SVG and event horizons](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#event-horizons)**
 
-**[Tutorial: data-driven SVG and Renderer event horizons](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#event-horizons)**
+Renderer's composition view follows observer-relative selection into near, mid, and far representation buckets, then a platform-neutral RenderFrame handoff. The animated pulses are illustrative, not a runtime trace.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/renderer-composition.svg" alt="Renderer composition showing observer-relative selection, representation buckets, selected work and RenderFrame assembly." width="100%" />
-</p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/renderer-composition.svg" alt="Renderer composition, representation buckets, selected work, and RenderFrame assembly" width="100%" /></p>
 
-The composition view explains how Renderer selects work relative to an observer, organizes representations into near, mid, and far buckets, and assembles a platform-neutral RenderFrame for a host adapter. Its animated pulses are illustrative; they do not claim to be a live runtime trace.
+**[Tutorial: Renderer composition](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#renderer-composition)**
 
-**[Tutorial: Renderer composition and RenderFrame handoff](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#renderer-composition)**
+The RenderFrame inspector exposes a real CPU-side frame object: observer position, ordered draw commands, resource IDs, index ranges, semantic entity IDs, and representation decisions. It is not a GPU rendering result.
 
-The RenderFrame inspector is a generated diagnostic view of a real CPU-side frame object: observer position, ordered draw commands, resource IDs, index ranges, semantic entity IDs, and representation decisions. It is not a GPU rendering result.
-
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/render-frame-inspector.svg" alt="Generated CPU-side RenderFrame inspector with observer and draw-command data." width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/render-frame-inspector.svg" alt="Generated CPU-side RenderFrame inspector" width="100%" /></p>
 
 **[Tutorial: RenderFrame inspector](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#renderer-frame-inspector)**
 
-## Different domains, different visual jobs
+Visualize's Universe Scale Journey moves from the universe toward a target cell, the Milky Way, Solar System, Earth, and the Workshop moniker. It is a conceptual storyboard, not a scientifically scaled model or live 3D capture.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/universe-scale-journey.svg" alt="Conceptual journey from the universe through a target cell, Milky Way, Solar System and Earth to the Workshop moniker." width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/universe-scale-journey.svg" alt="Visualize universe-scale journey storyboard" width="100%" /></p>
 
-Visualize uses this animated storyboard to move the viewer from the universe outside toward an intrinsic view where the observer is part of the universe. It is a conceptual journey, not a live 3D renderer or a scientifically scaled model.
+**[Tutorial: Universe Scale Journey](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#universe-scale-journey)**
 
-**[Tutorial: Visualize's Universe Scale Journey](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#universe-scale-journey)**
+FSM_COS's overview makes its boundary visible: a RuntimeManifest requests composition, FSM_COS assembles, FSM_Execution owns workflow execution when connected, and hosts own manifestation. Composition is not execution; the diagram also identifies an adapter that remains unimplemented.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.FSM_COS/development/docs/assets/fsm-cos-overview.svg" alt="FSM_COS composition kernel between a RuntimeManifest request and RuntimeAssembly handoff." width="100%" /></p>
-
-FSM_COS uses an architecture visual to make its responsibility boundary explicit: the manifest requests, FSM_COS composes, FSM_Execution owns workflow execution when connected, and hosts own manifestation. Composition is not execution, and the diagram calls out an adapter that is not yet implemented.
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.FSM_COS/development/docs/assets/fsm-cos-overview.svg" alt="FSM_COS composition request and RuntimeAssembly handoff" width="100%" /></p>
 
 **[Tutorial: FSM_COS composition boundary](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#fsm-cos-composition)**
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CiAi/development/docs/assets/ci-ai-authority-boundary.svg" alt="CiAi responsibility and authority boundary with repository-owner approval." width="100%" /></p>
+CiAi's authority map keeps coordination and evidence separate from permission. Protocol and grammar contracts, evidence coordination, model invocation, host authorization, and repository-owner approval remain distinct.
 
-CiAi makes a safety boundary visible: coordination and evidence do not grant permission. Protocol and grammar contracts, evidence coordination, model invocation, host authorization, and repository-owner approval remain distinct responsibilities.
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CiAi/development/docs/assets/ci-ai-authority-boundary.svg" alt="CiAi responsibility and authority boundary" width="100%" /></p>
 
 **[Tutorial: CiAi authority boundaries](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#ciai-authority-boundary)**
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.SingularityCity/development/assets/images/living-city-atlas.svg" alt="Conceptual coastal city systems atlas showing civic, workshop, commerce, greenbelt, waterfront, water and energy systems." width="100%" /></p>
+SingularityCity's Living Atlas puts geography, infrastructure, institutions, ecology, commerce, water, and energy into one conceptual systems view—not a surveyed city plan.
 
-SingularityCity uses SVG as a systems atlas: geography, infrastructure, institutions, ecology, economy, and everyday life appear together. It is explicitly conceptual—not a surveyed or authoritative city plan.
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.SingularityCity/development/assets/images/living-city-atlas.svg" alt="SingularityCity conceptual systems atlas" width="100%" /></p>
 
-**[Tutorial: SingularityCity's Living Atlas](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#living-city-atlas)**
+**[Tutorial: SingularityCity Living Atlas](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#living-city-atlas)**
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Ontology/development/docs/nine-layer-model.svg" alt="Nine ordered ontology levels from Paradigm through Species." width="100%" /></p>
+Ontology's nine-layer model orders concepts from Paradigm through Species. Relationships, context, manifestations, and nested MicroBundles are structures outside those nine levels.
 
-Ontology uses a nine-level visual model to order concepts from the broadest frame, Paradigm, to the most specific, Species. Relationships, context, manifestations, and nested MicroBundles are deliberately shown as structures outside those nine levels.
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Ontology/development/docs/nine-layer-model.svg" alt="Nine ordered ontology levels from Paradigm through Species" width="100%" /></p>
 
-**[Tutorial: the nine-layer ontology](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#ontology-nine-layers)**
+**[Tutorial: nine-layer ontology](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#ontology-nine-layers)**
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/development/docs/assets/laboratory-lifecycle.svg" alt="Research lifecycle from question and method through evidence, interpretation, correction and a new question." width="100%" /></p>
+SingularityLaboratories depicts inquiry as a loop from question and method through observation, evidence, interpretation, and correction—with the result feeding the next question. It is a conceptual lifecycle, not a claim that every investigation is a controlled experiment.
 
-SingularityLaboratories turns inquiry into a loop: question, method, design, challenge, observation, evidence, interpretation, and correction. The return path matters—evidence can change the question itself. It is a conceptual lifecycle, not a claim that every investigation is a controlled experiment.
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/development/docs/assets/laboratory-lifecycle.svg" alt="Research lifecycle from question through evidence and correction" width="100%" /></p>
 
-**[Tutorial: the living laboratory lifecycle](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#laboratory-lifecycle)**
+**[Tutorial: laboratory lifecycle](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#laboratory-lifecycle)**
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/InWorldPublicationLineage.svg" alt="Publication outlet issuing an immutable first edition and a separate correction edition." width="100%" /></p>
+StoryBuilder's publication lineage distinguishes an immutable first edition from a separate correction edition, while keeping issuance separate from delivery, receipt, and observer knowledge.
 
-StoryBuilder uses a lineage diagram to show that a correction is a new immutable edition, not a rewrite of the original. Issuance is also kept separate from delivery, receipt, and observer knowledge.
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/InWorldPublicationLineage.svg" alt="StoryBuilder immutable publication and correction lineage" width="100%" /></p>
 
-**[Tutorial: in-world publication lineage](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#publication-lineage)**
+**[Tutorial: publication lineage](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#publication-lineage)**
 
+## Publishing, commerce, and experiences
 
-## Publication, commerce, and experience composition
+CreatorNetwork separates a versioned publication from replaceable content hosts and discovery providers, allowing independent clients to consume the same creator-owned publication.
 
-CreatorNetwork's diagram separates a versioned publication from replaceable content hosts and discovery providers, while many independent clients consume the same publication. It makes the stable contract visible without tying the creator to one provider.
-
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/development/docs/assets/creator-network-overview.svg" alt="Creator identity and versioned publication connected to replaceable content hosts, discovery providers and clients." width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/development/docs/assets/creator-network-overview.svg" alt="CreatorNetwork publication, hosts, discovery providers, and clients" width="100%" /></p>
 
 **[Tutorial: CreatorNetwork publication architecture](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#creator-network)**
 
-Economy's responsibility diagram keeps the Experience's presentation, inventory, and policy separate from shared commerce vocabulary, execution choices, and outcome reconciliation.
+Economy's boundary keeps Experience presentation, inventory, and policy apart from shared commerce vocabulary, execution choices, and outcome reconciliation.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Economy/development/docs/assets/economy-boundary.svg" alt="Economy responsibility boundary between Experience policy, shared commerce vocabulary, execution, and reconciliation." width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Economy/development/docs/assets/economy-boundary.svg" alt="Economy responsibility boundary" width="100%" /></p>
 
 **[Tutorial: Economy responsibility boundary](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#economy-boundary)**
 
-Experiences uses a diagram to show one shared Experience definition feeding a manifest/configuration that FSM_COS can compose for browser, native, and VR presentations. The image explains the composition path; it does not claim complete parity across hosts.
+Experiences shows one shared Experience definition feeding a manifest/configuration that FSM_COS can compose for browser, native, and VR presentations. The diagram explains the path; it does not claim host parity.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Experiences/development/docs/assets/experience-manifestations.svg" alt="One Experience definition composed into browser, native and VR manifestations." width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Experiences/development/docs/assets/experience-manifestations.svg" alt="Experience definition composed into browser, native, and VR manifestations" width="100%" /></p>
 
 **[Tutorial: Experience manifestations](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#experience-manifestations)**
 
-Visualize uses a lit tessellated hemisphere to make vertex-normal directions visible alongside surface shading. The source labels this an illustrative preview; it is not a live renderer capture.
+Visualize's hemisphere preview makes vertex-normal directions visible against tessellated surface shading. It is an illustrative preview, not a live renderer capture.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/hemisphere-normals-preview.svg" alt="Visualize surface normals" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/hemisphere-normals-preview.svg" alt="Visualize hemisphere surface-normal preview" width="100%" /></p>
 
 **[Tutorial: Visualize surface normals](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#visualize-surface-normals)**
 
-FSM_COS makes the preflight barrier explicit: resolve and validate the complete reachable dependency graph before any bundle is loaded. The pictured C → B → D → A order is illustrative, not a live runtime trace.
+FSM_COS resolves and validates the complete reachable dependency graph before loading bundles. The pictured C → B → D → A order is illustrative, not a live runtime trace.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.FSM_COS/development/docs/assets/dependency-resolution.svg" alt="FSM_COS dependency order" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.FSM_COS/development/docs/assets/dependency-resolution.svg" alt="FSM_COS dependency resolution order" width="100%" /></p>
 
 **[Tutorial: FSM_COS dependency order](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#fsm-cos-dependency-order)**
 
-A second FSM_COS diagram shows repeated arbitration rounds until a complete round reports no changes, producing a stable assembly for handoff. The moving connectors illustrate iteration; they are not runtime telemetry.
+FSM_COS repeats arbitration rounds until a complete round reports no changes, yielding a stable assembly for handoff. The moving connectors illustrate iteration, not telemetry.
 
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.FSM_COS/development/docs/assets/arbitration-convergence.svg" alt="FSM_COS arbitration and convergence" width="100%" /></p>
 
 **[Tutorial: FSM_COS arbitration and convergence](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#fsm-cos-arbitration)**
 
-CiAi turns an exact commit's workflow runs, jobs, steps, and logs into collected and verified evidence for an AI consumer. Evidence is not authorization: consequential actions remain behind a separate authority gate.
+CiAi collects workflow runs, jobs, steps, and logs for an exact commit into evidence for an AI consumer. Evidence is not authorization; consequential actions remain behind a separate authority gate.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CiAi/development/docs/assets/ci-ai-evidence-flow.svg" alt="CiAi evidence flow" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CiAi/development/docs/assets/ci-ai-evidence-flow.svg" alt="CiAi workflow evidence flow" width="100%" /></p>
 
 **[Tutorial: CiAi evidence flow](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#ciai-evidence-flow)**
 
-StoryBuilder separates the chronology of events inside a world from the order in which readers encounter chapters, then shows how editions cover story time. One timeline cannot accurately represent all three concepts.
+StoryBuilder separates events inside a world from the order readers encounter chapters and from the story-time span covered by editions. These are related timelines, not one interchangeable clock.
 
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/story-forge-temporal-model.svg" alt="StoryBuilder temporal model" width="100%" /></p>
 
 **[Tutorial: StoryBuilder temporal model](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#storybuilder-temporal-model)**
 
-The Story Forge evidence wall links source notes, events, characters, and claims through typed relationships with provenance. The connections are meaningful assertions, not decorative lines.
+StoryBuilder's evidence wall connects source notes, events, characters, and claims through typed relationships with provenance. The lines represent assertions, not decoration.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/story-forge-evidence-wall.svg" alt="StoryBuilder evidence wall" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/story-forge-evidence-wall.svg" alt="StoryBuilder evidence wall with typed relationships and provenance" width="100%" /></p>
 
 **[Tutorial: StoryBuilder evidence wall](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#storybuilder-evidence-wall)**
 
 ---
 
-The field guide continues beyond these examples, from SVG foundations and badge families to UML and the wider SVG fleet. The point is not that every SVG should look alike. It is that a carefully chosen visual can make an idea, a boundary, or a system state much easier to understand.
+This is a selection, not an inventory of every Workshop SVG. The [SVG Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html) is the companion learning path; source repositories remain the authority for their implementations and technical details.
 
 **[Explore the Workshop SVG Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html)** · **[GUI repository](https://github.com/TrentBest/TheSingularityWorkshop.GUI)** · **[CoderLegion profile](https://coderlegion.com/user/The+Singularity+Workshop)**
 
