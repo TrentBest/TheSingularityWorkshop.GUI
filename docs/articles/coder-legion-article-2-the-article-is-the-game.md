@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://coderlegion.com/user/The+Singularity+Workshop">
-    <img src="https://coderlegion.com/cl_badge_logo1.png" alt="Join The Singularity Workshop on CoderLegion" height="42" />
+    <img src="https://coderlegion.com/cl_badge_logo1.png" alt="The Singularity Workshop on CoderLegion" height="42" />
   </a>
   &nbsp;&nbsp;
   <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/workflows/sith-policy.yml">
@@ -15,82 +15,43 @@
   </a>
 </p>
 
-# What If the Article *Was* the Game?
+# Can an Article Host GUI?
 
-My mom played my Minesweeper game.
+This is a minimal compatibility test for interactive HTML inside a CoderLegion article.
 
-Not only did she play it—she beat it. Then she called me, absolutely convinced she'd placed a flag, only for the square to explode. She swore the game had betrayed her.
+The objective is not to embed another website, launch an external application, or demonstrate a finished Workshop experience. The objective is to determine whether the article renderer preserves a native HTML control and allows its event handler to execute.
 
-Honestly? That's a pretty good game review.
+## Test 01 — button to dialog
 
-But it got me thinking: why should I send someone an article *about* a game when I could send them an article that **contains the game**?
+Click the button. A native HTML dialog should open in place, displaying **Hello Workshop!**. Close it using the dialog's close button.
 
-So let's try something a little different. You're not looking at a screenshot or a mock-up. The panel below is intended to load the actual Mine Keeper browser application, right here in the article.
+<button type="button" onclick="document.getElementById('workshop-hello-dialog').showModal()" style="padding:10px 16px;border:1px solid #4aa3c7;border-radius:8px;background:#102b3a;color:#e8f7ff;font-weight:600;cursor:pointer;">
+  Open Workshop
+</button>
 
-## Your mission: clear the mine
+<dialog id="workshop-hello-dialog" style="max-width: min(420px, 85vw);padding:24px;border:1px solid #4aa3c7;border-radius:12px;background:#0b1722;color:#e8f7ff;box-shadow:0 18px 60px #0009;">
+  <h2>Hello Workshop!</h2>
+  <p>The button event ran, and the browser opened this dialog inside the article.</p>
+  <button type="button" onclick="document.getElementById('workshop-hello-dialog').close()" style="padding:8px 14px;border:1px solid #4aa3c7;border-radius:7px;background:#17394b;color:#fff;cursor:pointer;">
+    Close
+  </button>
+</dialog>
 
-<iframe
-  src="https://trentbest.github.io/GitHackforFun/minekeeper/"
-  title="Play Mine Keeper — the browser-local Minesweeper game from GitHackforFun"
-  width="100%"
-  height="780"
-  loading="lazy"
-  style="display:block;width:100%;max-width:100%;min-height:620px;border:1px solid #29485a;border-radius:12px;background:#08121f;">
-</iframe>
+## What this test tells us
 
-If the game doesn't appear in this article, [open Mine Keeper directly](https://trentbest.github.io/GitHackforFun/minekeeper/). That fallback is the same deployed application, not a different demo.
+There are three distinct outcomes:
 
-## This is the real game, not an article-sized imitation
+1. **The button and dialog both work.** The article preserves the HTML elements and permits the inline event handlers needed for this interaction.
+2. **The button appears, but clicking does nothing.** The markup survived, but the event handler may have been removed or blocked by the platform's content-security policy.
+3. **The button or dialog is missing.** The editor or article renderer sanitized the relevant HTML.
 
-Mine Keeper is a browser-local Blazor WebAssembly client built from the existing GitHackforFun C# projects. The game rules live in the shared `GitHackforFun.Core` implementation; the browser UI is a host-facing client, not a second JavaScript Minesweeper engine.
+This first probe intentionally uses the browser's native `<dialog>` element and inline `onclick` handlers. It has no external dependencies, iframe, script library, network request, or separate application host.
 
-Choose your survey:
+A successful result would establish a small but useful foundation: GUI behavior can execute in the article's own document. The next test can then add state and richer interaction incrementally. If this fails, the next experiment should isolate whether CoderLegion allows HTML elements but blocks inline handlers, rather than adding complexity.
 
-- **Recruit:** 9 × 9, 10 mines.
-- **Surveyor:** 16 × 16, 40 mines.
-- **Commander:** 30 × 16, 99 mines.
+## Scope
 
-Reveal cells, place and remove flags, watch the counters, and see whether you clear the field or uncover a mine. On touch devices, use the game's explicit flag mode. On desktop, right-click is available for flagging.
-
-The game is single-player and runs locally in the visitor's browser. This isn't the planned multiplayer Beacon Run, and it isn't yet the dimensional 2D-to-3D mine transformation. We're showing what is implemented, not pretending the roadmap is already playable.
-
-## Wait… can an article host an application?
-
-That's the experiment.
-
-An HTML `iframe` creates a separate browser document inside the page that contains it. In this case, the article supplies the frame, while GitHub Pages supplies the actual game. The game keeps its own application code, styles, and WebAssembly runtime.
-
-That separation is useful: the article doesn't need to execute game scripts, understand the board, or duplicate the rules. It just needs to display the hosted application.
-
-There are two gates:
-
-1. **The article platform must allow this iframe.** Some editors preserve it; others sanitize or remove it.
-2. **The game host must permit framing.** Browser security headers and content-security policies can prevent a page from being embedded even when the article preserves the tag.
-
-The iframe markup is deliberately kept to one element. No inline scripts, no custom JavaScript injected into the article, and no wrapper framework. If the platform accepts it, the game runs as its own document.
-
-## Why this matters beyond Minesweeper
-
-If this works, an article can become a delivery surface for much more than prose:
-
-- A playable simulation embedded beside its explanation.
-- An interactive SVG or renderer demo readers can manipulate.
-- A small FSM experience that lets readers trigger transitions and inspect state.
-- A browser-local tool that readers can use without leaving the story.
-
-The article becomes the doorway. The hosted application is the room beyond it.
-
-And the same principle applies to the Workshop: build the experience once, host it properly, and let different surfaces present it without reimplementing its domain.
-
-## The experiment is not declared successful yet
-
-This article contains the real iframe attempt, but the final proof is how CoderLegion handles it after the markup is pasted into its editor and the published article is viewed.
-
-If the frame survives and the game loads, we've done it: a playable Minesweeper application inside an article.
-
-If the editor strips the tag, or the browser blocks the frame, we'll know which boundary stopped us and can adjust the hosting or publishing approach. The direct game link remains available either way.
-
-So, Mom: if you're reading this, the flags are still your responsibility. 😉
+This is a compatibility probe, not a claim that arbitrary scripts or complete applications are supported. The result must be observed in the published article, not inferred from how the markup looks in the editor.
 
 ---
 
@@ -101,7 +62,7 @@ So, Mom: if you're reading this, the flags are still your responsibility. 😉
 </p>
 
 <p align="center">
-  **[Explore GitHackforFun](https://github.com/TrentBest/GitHackforFun)** · **[Play Mine Keeper](https://trentbest.github.io/GitHackforFun/minekeeper/)** · **[Join The Singularity Workshop on CoderLegion](https://coderlegion.com/user/The+Singularity+Workshop)**
+  **[The Singularity Workshop GUI](https://github.com/TrentBest/TheSingularityWorkshop.GUI)** · **[CoderLegion profile](https://coderlegion.com/user/The+Singularity+Workshop)**
 </p>
 
 <p align="center">
