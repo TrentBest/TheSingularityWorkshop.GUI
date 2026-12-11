@@ -97,6 +97,50 @@ The composition view explains how Renderer selects work relative to an observer,
 
 **[Tutorial: Renderer composition and RenderFrame handoff](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#renderer-composition)**
 
+## Different domains, different visual jobs
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/universe-scale-journey.svg" alt="Conceptual journey from the universe through a target cell, Milky Way, Solar System and Earth to the Workshop moniker." width="100%" /></p>
+
+Visualize uses this animated storyboard to move the viewer from the universe outside toward an intrinsic view where the observer is part of the universe. It is a conceptual journey, not a live 3D renderer or a scientifically scaled model.
+
+**[Tutorial: Visualize's Universe Scale Journey](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#universe-scale-journey)**
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.FSM_COS/development/docs/assets/fsm-cos-overview.svg" alt="FSM_COS composition kernel between a RuntimeManifest request and RuntimeAssembly handoff." width="100%" /></p>
+
+FSM_COS uses an architecture visual to make its responsibility boundary explicit: the manifest requests, FSM_COS composes, FSM_Execution owns workflow execution when connected, and hosts own manifestation. Composition is not execution, and the diagram calls out an adapter that is not yet implemented.
+
+**[Tutorial: FSM_COS composition boundary](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#fsm-cos-composition)**
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CiAi/development/docs/assets/ci-ai-authority-boundary.svg" alt="CiAi responsibility and authority boundary with repository-owner approval." width="100%" /></p>
+
+CiAi makes a safety boundary visible: coordination and evidence do not grant permission. Protocol and grammar contracts, evidence coordination, model invocation, host authorization, and repository-owner approval remain distinct responsibilities.
+
+**[Tutorial: CiAi authority boundaries](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#ciai-authority-boundary)**
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.SingularityCity/development/assets/images/living-city-atlas.svg" alt="Conceptual coastal city systems atlas showing civic, workshop, commerce, greenbelt, waterfront, water and energy systems." width="100%" /></p>
+
+SingularityCity uses SVG as a systems atlas: geography, infrastructure, institutions, ecology, economy, and everyday life appear together. It is explicitly conceptual—not a surveyed or authoritative city plan.
+
+**[Tutorial: SingularityCity's Living Atlas](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#living-city-atlas)**
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Ontology/development/docs/nine-layer-model.svg" alt="Nine ordered ontology levels from Paradigm through Species." width="100%" /></p>
+
+Ontology uses a nine-level visual model to order concepts from the broadest frame, Paradigm, to the most specific, Species. Relationships, context, manifestations, and nested MicroBundles are deliberately shown as structures outside those nine levels.
+
+**[Tutorial: the nine-layer ontology](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#ontology-nine-layers)**
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/development/docs/assets/laboratory-lifecycle.svg" alt="Research lifecycle from question and method through evidence, interpretation, correction and a new question." width="100%" /></p>
+
+SingularityLaboratories turns inquiry into a loop: question, method, design, challenge, observation, evidence, interpretation, and correction. The return path matters—evidence can change the question itself. It is a conceptual lifecycle, not a claim that every investigation is a controlled experiment.
+
+**[Tutorial: the living laboratory lifecycle](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#laboratory-lifecycle)**
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/InWorldPublicationLineage.svg" alt="Publication outlet issuing an immutable first edition and a separate correction edition." width="100%" /></p>
+
+StoryBuilder uses a lineage diagram to show that a correction is a new immutable edition, not a rewrite of the original. Issuance is also kept separate from delivery, receipt, and observer knowledge.
+
+**[Tutorial: in-world publication lineage](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#publication-lineage)**
+
 ---
 
 The field guide continues beyond these examples, from SVG foundations and badge families to UML and the wider SVG fleet. The point is not that every SVG should look alike. It is that a carefully chosen visual can make an idea, a boundary, or a system state much easier to understand.
