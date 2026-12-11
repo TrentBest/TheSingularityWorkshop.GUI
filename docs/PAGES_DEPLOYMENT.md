@@ -12,33 +12,35 @@ The Pages workflow deliberately separates producing a candidate site from publis
 
 | Event | Build and validate artifact | Deploy to GitHub Pages |
 |---|---:|---:|
-| Push to `development` | Yes | No |
+| Push to `development` | Yes | Yes, after build succeeds |
 | Pull request targeting `development` | Yes | No |
 | Manual dispatch with `deploy=false` | Yes | No |
 | Manual dispatch on `development` with `deploy=true` | Yes | Yes, after build succeeds |
 
 A green build means the site artifact passed the repository's build and resource checks.
-It does not mean the site was published. A skipped deploy job is expected for pushes,
-pull requests, and dispatches where deployment was not explicitly authorized.
+It does not by itself mean the site was published. For a push to `development`, the
+deploy job is eligible automatically and runs after the build succeeds. A skipped deploy
+job is expected for pull requests and manual dispatches where the input remains false.
 
 ## Publishing procedure
 
-A maintainer who intends to publish the current `development` revision:
+A push to `development` is the normal owner-authorized publication path. A maintainer
+can also request a manual build/deploy run:
 
 1. Open **Actions** in the GUI repository.
 2. Select **Build and deploy GUI showcase**.
 3. Select **Run workflow** and choose the `development` branch.
 4. Review the selected branch and workflow run context.
-5. Set **Authorize deployment of the validated GUI showcase from development** to true.
+5. Set **Authorize deployment of this Pages artifact from development** to true.
 6. Start the workflow and verify that the build job succeeds before the deploy job runs.
 7. Inspect the deployment result and then verify the hosted experience separately.
 
-The authorization input defaults to false. Do not treat an ordinary push, pull-request
-check, successful artifact build, or a manually dispatched run with the default input
-as permission to publish.
+The manual-dispatch authorization input defaults to false. Do not treat a pull-request
+check or a manual dispatch with the default input as permission to publish.
 
-This is an explicit operator dispatch boundary. It is not a claim that every person
-with repository write access has an independent environment approval requirement;
+This is an explicit workflow dispatch boundary for manual runs. The owner-authorized
+push path is separately encoded in the workflow condition. It is not a claim that every
+person with repository write access has an independent environment approval requirement;
 any additional GitHub Environment protection must be configured and verified separately.
 
 ## Build provenance
