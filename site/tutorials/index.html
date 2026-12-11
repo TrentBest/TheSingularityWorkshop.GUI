@@ -61,6 +61,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted)}.
   &lt;circle cx="160" cy="90" r="18" fill="#8cebd0"/&gt;
 &lt;/svg&gt;</pre>
 <p>Recreate it by saving the snippet as <code>first-scene.svg</code> and opening it in a browser. Then change the <code>viewBox</code>, add a <code>g</code>, define a reusable shape, and add a filter. The remaining chapters show those same building blocks at larger scale.</p>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="weekend-workshop">
@@ -70,6 +71,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted)}.
 <div class="cols"><article class="card"><h3>How the scene is assembled</h3><p>Start with a rounded background rectangle and a floor silhouette. Define reusable gradients, a dot pattern, a soft halo, a blur, and a drop shadow inside <code>defs</code>. Put each prop in its own <code>g</code> so the rocket, robot, controller, and plant can be positioned as units.</p></article><article class="card"><h3>How it moves</h3><p>Small <code>animate</code> elements pulse lights and move conveyor dashes. <code>animateTransform</code> gives props a gentle vertical float and rotates the orbit/gear. CSS keyframes cross-fade the two headline groups. The reduced-motion rule stops the motion and selects a stable headline.</p></article></div>
 <h3>Recreate it in passes</h3><div class="steps"><div class="step"><b>1 · Composition:</b> choose a fixed <code>viewBox</code>, create the background/floor, and establish the large text hierarchy.</div><div class="step"><b>2 · Reusable materials:</b> add gradients, pattern, halo, shadow and glow filters in <code>defs</code>.</div><div class="step"><b>3 · Props:</b> draw each object as a grouped silhouette. Prefer a few recognizable shapes over tiny decorative detail.</div><div class="step"><b>4 · Motion:</b> animate one property at a time; use transforms for whole-object movement and CSS for the headline cycle.</div><div class="step"><b>5 · Accessibility:</b> provide title/description, test at small widths, and make reduced motion a deliberate static composition.</div></div>
 <div class="actions"><a class="primary" href="../docs/assets/weekend-workshop.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/assets/weekend-workshop.svg">Inspect on GitHub ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="operational-mine">
@@ -79,6 +81,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted)}.
 <h3>SVG techniques to notice</h3><p>The cave silhouette is used as a <code>clipPath</code>; the rock layers reuse a repeating <code>pattern</code>; gradients separate the sky, stone, ore, and light beams; a blur/merge filter gives lamps a glow. Conveyors and ore use declarative animation to suggest ongoing activity.</p>
 <h3>Recreate it</h3><p>Draw the mountain/cave silhouette first, then layer the portal openings, tunnel supports, floor, lights, and machinery. Use a single coordinate system and group each subsystem. Animate only the details that communicate operation—belt movement, ore travel, fan rotation, and signal pulses—then provide a reduced-motion fallback. Keep the status meaning in the surrounding system contract; the SVG alone is only the visual signal.</p>
 <div class="actions"><a class="primary" href="../docs/assets/operational-mine.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/assets/operational-mine.svg">Inspect on GitHub ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="abandoned-mine">
@@ -89,6 +92,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted)}.
 <h3>Recreate the visual</h3><p>Build the mountain with layered paths and a grain pattern. Compose the portal from nested arches, then place a barred gate inside it. Use a timber gradient for the frame, a radial lantern gradient with blur for the warm pool of light, and a plaque with centered text. Keep the image mostly still: the absence of activity is part of the visual message.</p>
 <h3>Make the meaning enforceable</h3><p>A badge is not an access-control mechanism by itself. The agent workflow must read an authoritative project classification and refuse to schedule implementation work for an abandoned repository. Preserve the idea and its records, but keep the no-work boundary in machine-readable policy as well as in the artwork.</p>
 <div class="actions"><a class="primary" href="../docs/assets/abandoned-mine.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/assets/abandoned-mine.svg">Inspect on GitHub ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="sith-policy">
@@ -101,6 +105,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted)}.
 <h3>Recreate the badge pattern</h3><p>Keep the policy decision in workflow code and the SVG as a projection of its result. Use a stable status string, a distinct visual scene per state, and a short explanation. Unknown data must map to <code>UNVERIFIED</code>, never to a green success badge. The workflow writes both structured JSON evidence and the SVG, so the picture can be traced back to the evaluation.</p>
 <p>The animated Workshop moniker identifies the Workshop; the CoderLegion author/profile badge identifies the publishing community; the Sith Policy badge provides live evidence for this specific branch-governance rule. They have different jobs and should not be confused.</p>
 <div class="actions"><a class="primary" href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/.github/workflows/sith-policy.yml">Inspect the generating workflow ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/workflows/sith-policy.yml">Inspect evaluations ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="gui-svg">
@@ -112,6 +117,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted)}.
 dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-gallery.svg</pre>
 <p>SVG animation elements describe viewer-interpreted instructions. They are not an animation clock owned by the adapter. Also remember the security boundary: well-formed XML is not automatically safe SVG; applications handling untrusted scene data need a separate destination/resource policy.</p>
 <div class="actions"><a class="primary" href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/SVG_GUIDE.md">Read the adapter guide ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/SVG_ADAPTER.md">Inspect the adapter contract ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/development/src/SVG">Inspect implementation ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="data-driven">
@@ -127,6 +133,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 </tbody></table>
 <h3>Recreation method</h3><p>Start with the authoritative JSON/run record, validate its schema and source revision, map values into a known coordinate range, then render axes, paths, markers, and labels. Assert that each displayed point matches the record. For a state-driven curve, record the actual state transitions and label the final SVG as a snapshot if the runtime is no longer executing.</p>
 <div class="actions"><a class="primary" href="../samples/demonstrations/index.html">Explore demonstration cards</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/development/samples/demonstrations/recipes">Inspect recipe source ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Physics">Explore Physics ownership ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="uml">
@@ -135,6 +142,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <div class="cols"><article class="card"><h3>Build the model first</h3><p>Identify types, members, visibility, relationships, and provenance from source. Keep the source declaration and generated model distinct so a diagram can be traced back to the code it represents.</p></article><article class="card"><h3>Lay out the diagram</h3><p>Map the model to nodes and edges, compute positions, draw containers and connectors, and preserve enough whitespace for labels. Use stable IDs and accessible descriptions.</p></article></div>
 <p>Use the generated type inventory and UML documentation model to understand the repository's actual pipeline. A source-derived diagram is only as trustworthy as its extraction and relationship-resolution evidence; a static SVG by itself does not prove that it is current.</p>
 <div class="actions"><a class="primary" href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/SOURCE_DERIVED_UML.md">Source-derived UML contract ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/CLASS_DOCUMENTATION_STANDARD.md">Per-type documentation standard ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/development/docs/uml">Browse UML source and output ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="event-horizons">
@@ -143,6 +151,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>Five <code>RendererComputationMachine</code> instances are advanced through FSM_API until each reaches its requested <code>CurrentRepresentation</code>: Semantic, Aggregate, Distant, Near, and Interactive. The graphic is a generated snapshot of those states. The pulse around Interactive is visual emphasis—not a live monitor, not an ongoing simulation, and not a GPU workload trace.</p>
 <h3>Recreate the exhibit</h3><p>Create one FSM-backed computation context per observable entity, set the desired representation, advance the machine, and read the current state from the FSM handle. Serialize the resulting five state values into SVG groups. Add the glow filter and pulse only after the state snapshot is established. Keep the caption explicit about what was generated and what is merely presentation.</p>
 <div class="actions"><a class="primary" href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/assets/living-event-horizons.svg">Open exact Renderer SVG ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/RendererComputationMachine.cs">Inspect FSM bridge ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/THEORY_IMPLEMENTATION_MAP.md">Trace implementation and tests ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/41">Renderer tutorial coordination ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="renderer-composition">
@@ -151,6 +160,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>The diagram follows a responsibility chain. An observer supplies context; Renderer policy chooses a representation; independent buckets track computational work and freshness; the selected ordered result is captured in a platform-neutral <code>RenderFrame</code> for a host adapter. The authoritative world remains with the experience. GUI owns panel composition; Visualize owns manifestation/backend responsibilities.</p>
 <div class="cols"><article class="card"><h3>Observer and horizons</h3><p>Distance is one policy signal, not the whole rule. Representation selection is explicit and can include a caller-supplied minimum detail floor.</p></article><article class="card"><h3>Independent buckets</h3><p>Geometry, motion, lighting, shadows, and population can be refreshed independently. Invalidate by dependency, not by proximity or habit; preserve valid cached output while a replacement is prepared.</p></article><article class="card"><h3>Neutral frame</h3><p><code>RenderFrame</code> carries a view and ordered draw-command snapshot, with optional provenance. It does not own GPU handles, pixels, or device lifecycle.</p></article><article class="card"><h3>Host handoff</h3><p>A consumer maps the frame to a presentation backend. A CPU/SVG integration proof is not evidence of native or GPU execution.</p></article></div>
 <div class="actions"><a class="primary" href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/assets/renderer-composition.svg">Open exact Renderer SVG ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/EVENT_HORIZON_BUCKETS.md">Read bucket contract ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/PRESENTATION_HANDOFF.md">Read presentation boundary ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/THEORY_IMPLEMENTATION_MAP.md">Inspect implementation evidence ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 
@@ -160,6 +170,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>The inspector makes a neutral frame's contents visible: observer position, ordered draw commands, resource identifiers, index ranges, semantic entity identifiers, and representation decisions. It is a CPU-side contract view, not pixels from a graphics device.</p>
 <h3>Recreate it</h3><p>Start from an actual <code>RenderFrame</code> snapshot. Enumerate the view and ordered commands, then render each command as a row with its resource and semantic identifiers. Preserve command order and label the result as CPU-side diagnostic evidence.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/render-frame-inspector.svg">Open exact Renderer SVG ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/RenderFrame.cs">Inspect RenderFrame contract ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 <section class="chapter" id="creator-network">
 <div class="chapter-head"><div><div class="level">CreatorNetwork · publication architecture</div><h2>One publication, replaceable providers, many clients.</h2></div><span class="pill">System map</span></div>
@@ -167,6 +178,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>Creator identity and a versioned publication form a stable center. Content hosts and discovery providers can be replaced independently while multiple clients consume the same publication.</p>
 <h3>Recreate it</h3><p>Place the stable identity/publication core in the center, provider types around one side, and consuming clients on the other. Use arrows to show publication flow and keep discovery separate from content hosting. Label the provider boundary so replaceability is clear.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/development/docs/assets/creator-network-overview.svg">Open exact SVG ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork">CreatorNetwork repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 <section class="chapter" id="economy-boundary">
 <div class="chapter-head"><div><div class="level">Economy · domain responsibility</div><h2>Separate commerce vocabulary from execution.</h2></div><span class="pill">Domain boundary</span></div>
@@ -174,6 +186,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>The image keeps four responsibilities distinct: the Experience owns presentation, inventory, and policy; Economy provides shared commerce vocabulary and intent; execution may be simulated or delegated; and the responsible system interprets and reconciles the observed outcome.</p>
 <h3>Recreate it</h3><p>Use containers for ownership domains, a separate branch for execution choices, and a final outcome/reconciliation stage. Draw connectors only for contracts crossing those domains and label the owner of each box.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Economy/development/docs/assets/economy-boundary.svg">Open exact SVG ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Economy">Economy repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 <section class="chapter" id="experience-manifestations">
 <div class="chapter-head"><div><div class="level">Experiences · cross-host composition</div><h2>One Experience, multiple manifestations.</h2></div><span class="pill">Composition map</span></div>
@@ -181,6 +194,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>The Experience definition and shared identity flow into a manifest/configuration, then through FSM_COS composition to browser, native application, and VR presentations. The Experience remains the stable concept; the manifestations are destinations.</p>
 <h3>Recreate it</h3><p>Put the Experience definition first, the manifest/configuration as the handoff, and presentation targets at the edge. Use arrows to show composition and label the owner of each stage. Do not imply identical implementation or feature parity unless evidence establishes it.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Experiences/development/docs/assets/experience-manifestations.svg">Open exact SVG ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences">Experiences repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="badge-families">
@@ -192,6 +206,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 </div>
 <h3>Recreate a badge family responsibly</h3><p>Define the audience, state vocabulary, authoritative owner, evidence source, freshness behavior, and destination before drawing the SVG. Use consistent dimensions and typography, but make uncertainty unmistakable. Keep policy logic out of the illustration; the workflow decides the state and the SVG communicates it.</p>
 <div class="actions"><a class="primary" href="../badges.html">Explore the badge gallery</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/AUTONOMOUS_DESIGN_BADGE.md">Inspect the badge contract ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 <section class="chapter" id="fleet-map">
 <div class="chapter-head"><div><div class="level">Reference index · current SVG fleet</div><h2>Find the right lesson for the picture in front of you.</h2></div><span class="pill">Tutorial map</span></div>
@@ -218,6 +233,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <tr><td>Research lifecycle</td><td><a href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/development/docs/assets/laboratory-lifecycle.svg">Laboratory lifecycle</a></td><td><a href="#laboratory-lifecycle">Question-to-correction loop</a></td></tr>
 <tr><td>Publication provenance</td><td><a href="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/InWorldPublicationLineage.svg">In-world publication lineage</a></td><td><a href="#publication-lineage">Immutable editions and correction</a></td></tr></tbody></table>
 <p class="small">The source owner remains authoritative. A harvested SVG is not proof that GUI.SVG generated it, that the pictured domain model drove it, or that a runtime/GPU path is live. The shared guide currently supplies the closest relevant technique chapter for each listed family; owner-specific chapters for the wider fleet are being coordinated through <a href="https://github.com/TrentBest/StoryBuilder/issues/46">StoryBuilder issue #46</a>.</p>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 <section class="chapter" id="workshop-moniker">
 <div class="chapter-head"><div><div class="level">Chapter 11 · Renderer-owned identity</div><h2>The Workshop moniker: give identity a little motion.</h2></div><span class="pill">Identity · animation</span></div>
@@ -225,6 +241,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>The moniker is the Workshop's visual signature. Rather than rasterizing the name into a static logo, the SVG keeps the letters as individual text elements, colors them as a spectrum, and gives each glyph a phase offset so the wordmark moves like a gentle wave. A radial glow and small animated markers add atmosphere without changing the identity of the mark.</p>
 <h3>Recreate the technique</h3><p>Keep the wordmark as text elements inside grouped rows. Assign each glyph a color and a staggered animation delay, then use one shared keyframe to vary vertical position, rotation, and opacity. Define a radial background and a restrained blur/merge glow in <code>defs</code>. Always provide a reduced-motion rule that leaves a clean static mark.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/assets/moniker.svg">Inspect Renderer repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 <section class="chapter" id="universe-scale-journey">
 <div class="chapter-head"><div><div class="level">Chapter 12 · Visualize-owned storyboard</div><h2>Universe Scale Journey: tell a story through scale.</h2></div><span class="pill">Concept storyboard · animation</span></div>
@@ -232,6 +249,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>This visual moves from an extrinsic view of the universe toward an intrinsic view in which the observer is part of the universe. Its sequence passes through a target cell, the Milky Way, the Solar System, Earth, and the Workshop moniker. The value is in the guided change of perspective, not in claiming physically accurate scale.</p>
 <h3>Recreate the technique</h3><p>Choose a sequence of recognizable stages and give each stage a stable visual identity. Use a shared frame and repeated labels so the reader can track the transition. Animate the camera-like framing and emphasis between stages, but label conceptual motion honestly. Separate the story's order from any scientific measurement or live renderer output.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/universe-scale-journey.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/docs/assets/universe-scale-journey.svg">Inspect owner repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="fsm-cos-composition">
@@ -240,6 +258,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>The manifest requests; FSM_COS composes; FSM_Execution owns workflow execution when connected; hosts own manifestation. The picture is useful because it makes responsibilities and handoff visible without pretending the kernel itself performs every downstream operation.</p>
 <h3>Recreate the technique</h3><p>Place the incoming contract on the left, the component that owns the transformation in the center, and the handoff/output on the right. Label each verb at the boundary. Put external responsibilities in separate regions, and mark planned or unimplemented adapters explicitly rather than drawing them as completed runtime paths.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.FSM_COS/development/docs/assets/fsm-cos-overview.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/assets/fsm-cos-overview.svg">Inspect owner repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="ciai-authority-boundary">
@@ -248,6 +267,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>This visual separates typed communication contracts, evidence and coordination, model invocation, and host authorization. Its central lesson is concise: a valid contract does not grant permissions, and the repository owner retains approval for consequential actions.</p>
 <h3>Recreate the technique</h3><p>Group responsibilities by owner, not by visual convenience. Use directional connections for information flow and distinct containers for authority. Label the approval boundary in plain language. A diagram should make it harder—not easier—to infer permission from mere technical capability.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CiAi/development/docs/assets/ci-ai-authority-boundary.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CiAi/blob/development/docs/assets/ci-ai-authority-boundary.svg">Inspect owner repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="living-city-atlas">
@@ -256,6 +276,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>The atlas treats the city as interacting geography, infrastructure, institutions, ecology, economy, and everyday life. It puts the workshop, civic core, commerce, green belt, waterfront, water cycle, and energy network into one readable spatial model.</p>
 <h3>Recreate the technique</h3><p>Start with a simplified geographic silhouette and divide it into a small number of named systems. Give each system a consistent visual region and a concise purpose label. Add connecting infrastructure only where it clarifies a relationship. State clearly whether the map is conceptual, simulated, surveyed, or operational.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.SingularityCity/development/assets/images/living-city-atlas.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/assets/images/living-city-atlas.svg">Inspect owner repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="ontology-nine-layers">
@@ -264,6 +285,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>This SVG presents a canonical Workshop classification: Paradigm, Domain, Kingdom, Phylum, Class, Order, Family, Genus, Species. Its explanatory value comes from preserving the ordered levels while keeping relationships, context, manifestations, and nested MicroBundles outside that nine-step count.</p>
 <h3>Recreate the technique</h3><p>Use a repeated visual grammar for each level: index, name, and short meaning. Preserve direction from broad to specific. Put cross-cutting relationships in a separate visual channel so they are not mistaken for additional levels. Verify every label against the owning ontology before styling.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Ontology/development/docs/nine-layer-model.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.Ontology/blob/development/docs/nine-layer-model.svg">Inspect owner repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="laboratory-lifecycle">
@@ -272,6 +294,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>The lifecycle connects a question to method selection, design, challenge, observation or execution, evidence, interpretation, and correction. Its return path matters: evidence can revise the original question or assumptions rather than simply ending the process.</p>
 <h3>Recreate the technique</h3><p>Choose stages that describe actual work, connect them in their normal progression, and draw a return path wherever learning can change earlier assumptions. Keep evidence and interpretation distinct. Label the model as conceptual if real investigations can branch, repeat, or omit stages.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/development/docs/assets/laboratory-lifecycle.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/blob/development/docs/assets/laboratory-lifecycle.svg">Inspect owner repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
 <section class="chapter" id="publication-lineage">
@@ -280,6 +303,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <p>The diagram shows a stable publication outlet issuing an immutable first edition. A later correction becomes a new immutable edition that supersedes the first; the original remains unchanged. It also separates publication from distribution, receipt, and what an observer knows.</p>
 <h3>Recreate the technique</h3><p>Represent stable identity separately from versioned artifacts. Draw the first edition and correction as distinct records, connect them with an explicit supersession relationship, and retain provenance such as content hashes and timestamps. Put downstream delivery and knowledge outside the issuance boundary when they are separate systems.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/InWorldPublicationLineage.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/assets/InWorldPublicationLineage.svg">Inspect owner repository ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 </main>
 <footer><div class="wrap"><div class="eyebrow">THE SINGULARITY WORKSHOP · GUI</div><p>Every image is a claim. Give the reader its source, its method, and its limits.</p><p><a href="../index.html">Return to the GUI Observatory</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/100">Weekend article coordination ↗</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/41">Renderer tutorial coordination ↗</a></p></div></footer>

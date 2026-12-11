@@ -97,6 +97,12 @@ The composition view explains how Renderer selects work relative to an observer,
 
 **[Tutorial: Renderer composition and RenderFrame handoff](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#renderer-composition)**
 
+The RenderFrame inspector is a generated diagnostic view of a real CPU-side frame object: observer position, ordered draw commands, resource IDs, index ranges, semantic entity IDs, and representation decisions. It is not a GPU rendering result.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/render-frame-inspector.svg" alt="Generated CPU-side RenderFrame inspector with observer and draw-command data." width="100%" /></p>
+
+**[Tutorial: RenderFrame inspector](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#renderer-frame-inspector)**
+
 ## Different domains, different visual jobs
 
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/universe-scale-journey.svg" alt="Conceptual journey from the universe through a target cell, Milky Way, Solar System and Earth to the Workshop moniker." width="100%" /></p>
