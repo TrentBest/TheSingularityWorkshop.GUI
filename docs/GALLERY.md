@@ -12,7 +12,7 @@ This is the visual index for TheSingularityWorkshop.GUI. Each entry says what th
 
 The package workflow runs the actual SvgGallery sample through SvgGuiRenderer, checks required SVG constructs, and compares the generated output byte-for-byte with the checked-in gallery asset. This is a reproducible living artifact, not a hand-drawn mockup.
 
-**Learn to recreate:** [live GUI.SVG tutorial](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg).
+**Learn to recreate:** [live GUI.SVG tutorial](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg) · [Fox/sheepdog scene tutorial](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#fox-sheepdog).
 
 **Reproduce:** [SVG adapter guide](SVG_GUIDE.md) · [gallery source](../samples/SvgGallery/Program.cs) · [package workflow](../.github/workflows/package.yml)
 
@@ -73,6 +73,9 @@ The repository also contains a WPF renderer and Blazor render-fragment builders,
 **Reproduce:** [WPF renderer source](../src/WPF/WpfGuiRenderer.cs) · [Blazor builder source](../src/Blazor/WorkshopGuiBuilder.cs) · [tests](../tests)
 
 ## Authored visual concepts
+
+**Learn to recreate:** [semantic boundary](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#semantic-boundary) · [living energy vortex](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#energy-vortex).
+
 
 The [SVG visual concepts index](visual-concepts/README.md) preserves two hand-authored exploratory illustrations: the semantic GUI boundary and an energy-vortex motif. They are clearly labelled concept art and are not evidence that SvgGuiRenderer generated them or that the framework runs a live simulation.
 

@@ -97,7 +97,7 @@ Do not mark the public URL verified until the Pages workflow succeeds and the li
 ## Remaining work
 
 - Expand the survey to the rest of the installed repositories and record exact branch/ref for each.
-- Add a dedicated moniker/identity chapter; current article moniker is a Renderer-owned asset.
-- Add tutorial chapters for distinct GUI semantic-boundary, living-energy-vortex, fox/sheepdog, Visualize geometry/scene, FSM_COS composition, CiAi evidence/authority, City maps, Ontology layers, Laboratory lifecycle, Experiences, and StoryBuilder publication visuals as selected.
-- Give each owning repository an accurate technical review and cross-link.
+- Add owner-specific Visualize geometry/normal chapters beyond the current Universe Scale Journey storyboard.
+- Add owner-specific chapters for the remaining Visualize geometry/normal outputs, CiAi evidence-flow/cogs, FSM_COS dependency-resolution and arbitration visuals, StoryBuilder temporal/evidence-wall assets, and other selected map/domain families.
+- Obtain technical review from each owning repository and verify every final Pages route.
 - Verify Pages publication and all article destinations before external CoderLegion publication.
