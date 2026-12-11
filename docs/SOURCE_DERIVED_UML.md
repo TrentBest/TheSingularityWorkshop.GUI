@@ -2,6 +2,8 @@
 
 # Source-derived UML tooling
 
+**Live visual tutorial:** [Learn how to recreate and read source-derived UML SVGs](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#uml).
+
 ## Purpose and boundary
 
 The source-derived UML tooling is a build-time documentation tool, not a GUI Core runtime feature. It analyzes C# source with Roslyn, optionally uses a project compilation for symbol-resolved relationships, normalizes the results into a renderer-neutral documentation model, and renders focused SVG manifestations through GUI.SVG.

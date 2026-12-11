@@ -90,6 +90,16 @@ jobs:
           test -s _site/assets/autonomous-design/dependency-unknown.svg
           test -s _site/samples/demonstrations/index.html
           grep -F 'GUI.SVG Demonstrations' _site/samples/demonstrations/index.html
+          test -s _site/tutorials/index.html
+          for chapter in foundations weekend-workshop operational-mine abandoned-mine sith-policy badge-families gui-svg data-driven uml event-horizons renderer-composition fleet-map; do
+            grep -F "id=\"$chapter\"" _site/tutorials/index.html
+          done
+          for badge in sith-unverified.svg sith-non-compliant.svg sith-compliant.svg; do
+            test -s "_site/tutorials/assets/$badge"
+          done
+          for chapter in weekend-workshop operational-mine abandoned-mine sith-policy event-horizons renderer-composition; do
+            grep -F "tutorials/index.html#$chapter" _site/docs/articles/weekend-what-are-you-building.md
+          done
 
       - name: Stamp Jazz Hands onto every published HTML page
         shell: bash

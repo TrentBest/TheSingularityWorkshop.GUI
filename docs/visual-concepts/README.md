@@ -2,6 +2,8 @@
 
 # SVG Visual Concepts
 
+**Learn to recreate related SVG techniques:** [Open the live SVG Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#foundations) · [semantic GUI output](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg).
+
 These files preserve exploratory, hand-authored SVG artwork from older GUI branches. They are concept art, not generated evidence.
 
 - [GUI semantic boundary](../assets/concepts/gui-semantic-boundary.svg) illustrates the intended separation between semantic GUI data and platform manifestations. Its animation is authored directly in SVG/CSS.
