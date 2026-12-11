@@ -1,9 +1,7 @@
 # Solution-level source-derived UML inventory
 
-**How to read and recreate these diagrams:** [Open the UML SVG chapter in the live Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#uml). It explains the source-to-model-to-diagram path and the limits of source-derived evidence.
-
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Source revision: `53f6cb823eec036337737da27aef02765caec076`
+- Source revision: `35159a9094b3cdec803882e8bc34124ae4eeda15`
 - Scope: maintained product projects under `src/`; tests, samples, tooling, and documentation projects are deliberately excluded.
 - Evidence: each project is restored and built in Release, loaded with MSBuild/Roslyn, checked for compiler errors, and reconciled against the exact build output by assembly identity and type metadata inventory.
 - Framework policy: each included project must currently declare exactly one literal target framework. Multi-targeted projects fail closed until per-framework output partitioning is implemented.

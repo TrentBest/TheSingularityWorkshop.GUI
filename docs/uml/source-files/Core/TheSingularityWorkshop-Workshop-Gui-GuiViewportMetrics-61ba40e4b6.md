@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`53f6cb823eec036337737da27aef02765caec076`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/53f6cb823eec036337737da27aef02765caec076)
+- Revision: [`35159a9094b3cdec803882e8bc34124ae4eeda15`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/35159a9094b3cdec803882e8bc34124ae4eeda15)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics`
 - Metadata name: `GuiViewportMetrics`
@@ -19,29 +19,29 @@
 
 ## Source declarations
 
-- [`src/Core/GuiViewportMetrics.cs:15-57`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L15-57)
+- [`src/Core/GuiViewportMetrics.cs:15-57`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L15-57)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.AspectRatio` | [`src/Core/GuiViewportMetrics.cs:56-56`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L56-56) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.AspectRatio.get` | [`src/Core/GuiViewportMetrics.cs:56-56`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L56-56) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.GuiViewportMetrics(string, string, double, double)` | [`src/Core/GuiViewportMetrics.cs:18-41`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L18-41) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.Height` | [`src/Core/GuiViewportMetrics.cs:53-53`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L53-53) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.Height.get` | [`src/Core/GuiViewportMetrics.cs:53-53`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L53-53) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.ObserverId` | [`src/Core/GuiViewportMetrics.cs:47-47`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L47-47) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.ObserverId.get` | [`src/Core/GuiViewportMetrics.cs:47-47`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L47-47) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.ViewportId` | [`src/Core/GuiViewportMetrics.cs:44-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L44-44) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.ViewportId.get` | [`src/Core/GuiViewportMetrics.cs:44-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L44-44) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.Width` | [`src/Core/GuiViewportMetrics.cs:50-50`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L50-50) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.Width.get` | [`src/Core/GuiViewportMetrics.cs:50-50`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L50-50) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.AspectRatio` | [`src/Core/GuiViewportMetrics.cs:56-56`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L56-56) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.AspectRatio.get` | [`src/Core/GuiViewportMetrics.cs:56-56`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L56-56) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.GuiViewportMetrics(string, string, double, double)` | [`src/Core/GuiViewportMetrics.cs:18-41`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L18-41) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.Height` | [`src/Core/GuiViewportMetrics.cs:53-53`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L53-53) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.Height.get` | [`src/Core/GuiViewportMetrics.cs:53-53`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L53-53) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.ObserverId` | [`src/Core/GuiViewportMetrics.cs:47-47`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L47-47) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.ObserverId.get` | [`src/Core/GuiViewportMetrics.cs:47-47`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L47-47) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.ViewportId` | [`src/Core/GuiViewportMetrics.cs:44-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L44-44) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.ViewportId.get` | [`src/Core/GuiViewportMetrics.cs:44-44`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L44-44) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.Width` | [`src/Core/GuiViewportMetrics.cs:50-50`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L50-50) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics.Width.get` | [`src/Core/GuiViewportMetrics.cs:50-50`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L50-50) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics>` | `External` | [`src/Core/GuiViewportMetrics.cs:15-57`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/53f6cb823eec036337737da27aef02765caec076/src/Core/GuiViewportMetrics.cs#L15-57) |
+| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.GuiViewportMetrics>` | `External` | [`src/Core/GuiViewportMetrics.cs:15-57`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiViewportMetrics.cs#L15-57) |
 
 [Back to the generated type index](index.md)
 
