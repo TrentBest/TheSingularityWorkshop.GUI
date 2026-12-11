@@ -9,7 +9,7 @@
 
 Across The Singularity Workshop, SVGs do more than decorate a page. We use them to communicate identity, show whether a worksite is active or deliberately retired, explain architecture and data transformations, expose policy states, and make complicated systems easier to see. This is a rapid tour of a few different ways we use vector graphics to help ourselves—and other developers—understand what our technology is doing.
 
-The examples range from hand-authored animated scenes to workflow-generated badges and visualizations derived from real system state. Each one has a practical field-guide chapter showing how to recreate the visual technique.
+The examples range from hand-authored animated scenes to workflow-generated badges and visualizations derived from real system state. Each one has a practical field-guide chapter showing how to recreate the visual technique. The animated moniker above is one of those SVGs: Renderer keeps each letter as text and gives the glyphs staggered motion, rather than flattening the identity into a static bitmap. **[Tutorial: animate the Workshop moniker](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#workshop-moniker)**
 
 ## A workshop should look like an invitation
 
