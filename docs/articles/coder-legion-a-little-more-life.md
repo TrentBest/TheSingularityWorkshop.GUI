@@ -11,7 +11,7 @@
   </a>
   &nbsp;&nbsp;
   <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/workflows/sith-policy.yml">
-    <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/assets/sith-policy.svg" alt="Sith Policy branch compliance badge" width="440" />
+    <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/master/assets/sith-policy.svg" alt="Sith Policy branch compliance badge" width="440" />
   </a>
 </p>
 
