@@ -95,11 +95,12 @@ public sealed class GuiInteractionSequenceValidatorTests
 
         validator.ResetSession();
 
-        // A new session may reuse an interaction ID, but it must begin a fresh lifecycle.
-        AssertRejected(validator, Intent(GuiInteractionPhase.Update, 2),
+        // A new session uses a fresh ID so delayed events from the previous session
+        // cannot be mistaken for the beginning of a new interaction.
+        AssertRejected(validator, Intent(GuiInteractionPhase.Update, 2, interactionId: "drag-2"),
             GuiInteractionSequenceRejection.UnknownInteraction);
-        AssertAccepted(validator, Intent(GuiInteractionPhase.Begin, 3));
-        AssertAccepted(validator, Intent(GuiInteractionPhase.Update, 4));
+        AssertAccepted(validator, Intent(GuiInteractionPhase.Begin, 0, interactionId: "drag-2"));
+        AssertAccepted(validator, Intent(GuiInteractionPhase.Update, 1, interactionId: "drag-2"));
     }
 
     [Fact]
@@ -110,8 +111,9 @@ public sealed class GuiInteractionSequenceValidatorTests
 
         validator.ResetSession();
 
-        AssertRejected(validator, Intent(GuiInteractionPhase.Update, 1),
+        AssertRejected(validator, Intent(GuiInteractionPhase.Update, 1, interactionId: "drag-2"),
             GuiInteractionSequenceRejection.UnknownInteraction);
+        AssertAccepted(validator, Intent(GuiInteractionPhase.Begin, 0, interactionId: "drag-2"));
     }
 
     [Fact]
@@ -127,8 +129,9 @@ public sealed class GuiInteractionSequenceValidatorTests
         GuiInteractionPhase phase,
         long sequence,
         string targetId = "target",
-        GuiInteractionKind kind = GuiInteractionKind.Move) =>
-        new("drag-1", targetId, kind, phase, sequence,
+        GuiInteractionKind kind = GuiInteractionKind.Move,
+        string interactionId = "drag-1") =>
+        new(interactionId, targetId, kind, phase, sequence,
             kind == GuiInteractionKind.Move
                 ? new GuiSpatialPoint("scene-world", sequence, 0, 0)
                 : null);
