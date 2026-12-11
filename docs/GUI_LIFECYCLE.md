@@ -75,6 +75,12 @@ These observers may present different representations of the same state.
 
 They should not require the runtime domain to duplicate itself for every observer.
 
+## Interaction validation session lifetime
+
+The Core `GuiInteractionSequenceValidator` can retain active interaction state and terminal replay tombstones for one host-managed validation session. The host calls `ResetSession()` only after that session's producers have been stopped or otherwise prevented from submitting more events. Reset atomically releases both active entries and terminal tombstones; replay protection is therefore scoped to one validator session, and producers should use fresh interaction IDs in a new session.
+
+This is protocol bookkeeping, not experience lifecycle ownership. The validator does not authenticate a producer, resolve a target, authorize an operation, or execute a domain command. A host must enforce those boundaries independently.
+
 ## State and rendering
 
 A GUI renderer should not become the authoritative owner of domain state merely because it displays that state.
