@@ -168,6 +168,42 @@ Experiences uses a diagram to show one shared Experience definition feeding a ma
 
 **[Tutorial: Experience manifestations](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#experience-manifestations)**
 
+Visualize uses a lit tessellated hemisphere to make vertex-normal directions visible alongside surface shading. The source labels this an illustrative preview; it is not a live renderer capture.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/hemisphere-normals-preview.svg" alt="Visualize surface normals" width="100%" /></p>
+
+**[Tutorial: Visualize surface normals](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#visualize-surface-normals)**
+
+FSM_COS makes the preflight barrier explicit: resolve and validate the complete reachable dependency graph before any bundle is loaded. The pictured C → B → D → A order is illustrative, not a live runtime trace.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.FSM_COS/development/docs/assets/dependency-resolution.svg" alt="FSM_COS dependency order" width="100%" /></p>
+
+**[Tutorial: FSM_COS dependency order](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#fsm-cos-dependency-order)**
+
+A second FSM_COS diagram shows repeated arbitration rounds until a complete round reports no changes, producing a stable assembly for handoff. The moving connectors illustrate iteration; they are not runtime telemetry.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.FSM_COS/development/docs/assets/arbitration-convergence.svg" alt="FSM_COS arbitration and convergence" width="100%" /></p>
+
+**[Tutorial: FSM_COS arbitration and convergence](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#fsm-cos-arbitration)**
+
+CiAi turns an exact commit's workflow runs, jobs, steps, and logs into collected and verified evidence for an AI consumer. Evidence is not authorization: consequential actions remain behind a separate authority gate.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CiAi/development/docs/assets/ci-ai-evidence-flow.svg" alt="CiAi evidence flow" width="100%" /></p>
+
+**[Tutorial: CiAi evidence flow](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#ciai-evidence-flow)**
+
+StoryBuilder separates the chronology of events inside a world from the order in which readers encounter chapters, then shows how editions cover story time. One timeline cannot accurately represent all three concepts.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/story-forge-temporal-model.svg" alt="StoryBuilder temporal model" width="100%" /></p>
+
+**[Tutorial: StoryBuilder temporal model](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#storybuilder-temporal-model)**
+
+The Story Forge evidence wall links source notes, events, characters, and claims through typed relationships with provenance. The connections are meaningful assertions, not decorative lines.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/story-forge-evidence-wall.svg" alt="StoryBuilder evidence wall" width="100%" /></p>
+
+**[Tutorial: StoryBuilder evidence wall](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#storybuilder-evidence-wall)**
+
 ---
 
 The field guide continues beyond these examples, from SVG foundations and badge families to UML and the wider SVG fleet. The point is not that every SVG should look alike. It is that a carefully chosen visual can make an idea, a boundary, or a system state much easier to understand.
