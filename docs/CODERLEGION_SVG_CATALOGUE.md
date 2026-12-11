@@ -22,7 +22,7 @@ Repository paths identify ownership and source. They are not tutorial destinatio
 | Living Event Horizons | Renderer: `docs/assets/living-event-horizons.svg` | Five Renderer computation machines advanced through FSM/API to Semantic, Aggregate, Distant, Near and Interactive representations | `#event-horizons` |
 | Renderer Composition | Renderer: `docs/assets/renderer-composition.svg` | Observer-relative selection, representation buckets and platform-neutral RenderFrame handoff | `#renderer-composition` |
 
-The current CoderLegion article is `docs/articles/coder-legion-a-little-more-life.md`. It has been rewritten to this rapid-fire sequence and no longer contains the iframe experiment.
+The current CoderLegion article is `docs/articles/coder-legion-a-little-more-life.md`. It has been rewritten as a rapid-fire tour spanning GUI, Renderer, Visualize, FSM_COS, CiAi, SingularityCity, Ontology, SingularityLaboratories, and StoryBuilder. It no longer contains the iframe experiment.
 
 ## Verified SVG tree inventory
 
