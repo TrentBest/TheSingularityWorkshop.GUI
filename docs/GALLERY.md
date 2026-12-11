@@ -2,6 +2,8 @@
 
 # GUI Gallery
 
+**Live recreation lessons:** [SVG Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html) · [GUI.SVG adapter](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg) · [data-driven diagrams](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#data-driven) · [UML diagrams](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#uml) · [badge families](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#badge-families).
+
 This is the visual index for TheSingularityWorkshop.GUI. Each entry says what the real implementation demonstrates, where to reproduce it, and what the evidence does not prove.
 
 ## GUI.SVG adapter manifestation
@@ -9,6 +11,8 @@ This is the visual index for TheSingularityWorkshop.GUI. Each entry says what th
 **Picture:** [Generated SVG adapter gallery](assets/svg-adapter-gallery.svg)
 
 The package workflow runs the actual SvgGallery sample through SvgGuiRenderer, checks required SVG constructs, and compares the generated output byte-for-byte with the checked-in gallery asset. This is a reproducible living artifact, not a hand-drawn mockup.
+
+**Learn to recreate:** [live GUI.SVG tutorial](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg).
 
 **Reproduce:** [SVG adapter guide](SVG_GUIDE.md) · [gallery source](../samples/SvgGallery/Program.cs) · [package workflow](../.github/workflows/package.yml)
 
@@ -19,6 +23,8 @@ The package workflow runs the actual SvgGallery sample through SvgGuiRenderer, c
 **Artifact:** outputs from the [Source-derived diagrams workflow](../.github/workflows/source-derived-diagrams.yml).
 
 The build-time generator has a syntax-only path and a compiler-backed project-semantic path, with a renderer-neutral documentation model and a focused relationship-neighborhood SVG. The solution-derived inventory workflow generated 69 type pages and 69 SVGs across Core (31), Blazor (6), SVG (9), and WPF (23) at its verified source revision. These remain workflow artifacts rather than a committed, regenerated documentation set.
+
+**Learn to recreate:** [live UML SVG tutorial](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#uml).
 
 **Reproduce:** [Source-derived UML tooling](SOURCE_DERIVED_UML.md) · [living UML architecture and acceptance gates](LIVING_UML_ARCHITECTURE.md) · [generator source](../samples/SourceUmlGenerator/Program.cs)
 
@@ -38,6 +44,8 @@ The SVG class-card renderer now groups represented members into ordered visibili
 
 ## GUI.SVG demonstration recipes
 
+**Learn to recreate:** [live data-driven SVG tutorial](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#data-driven).
+
 **Picture collection:** [Markdown demonstration gallery](../samples/demonstrations/GALLERY.md) · [scrollable visual index](../samples/demonstrations/index.html)
 
 The recipes demonstrate primitive geometry, sampled functions, recorded Physics trajectories, seeded point sets, declarative animation, and a parameterized Mandelbrot field. Physics-backed examples consume versioned run records and validate rendered markers/cells against recorded source data instead of recomputing the mathematics inside GUI.SVG.
@@ -51,6 +59,8 @@ The recipes demonstrate primitive geometry, sampled functions, recorded Physics 
 **Picture:** [10×10 fox/sheepdog SVG](assets/fox-sheepdog-10x10.svg)
 
 The FoxSheepdogPlane sample builds a semantic GUI scene and serializes it through the SVG adapter, including a grid and declarative motion/choreography. It demonstrates how a GUI model becomes inspectable vector output.
+
+**Learn to recreate:** [live semantic SVG tutorial](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg).
 
 **Reproduce:** [sample source](../samples/FoxSheepdogPlane/Program.cs) · [SVG adapter contract](SVG_ADAPTER.md)
 

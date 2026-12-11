@@ -1,5 +1,7 @@
 # GUI Visual Reference
 
+**Live recreation path:** [SVG Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html) — begin with [SVG foundations](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#foundations), then follow the [GUI.SVG adapter chapter](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg).
+
 The GUI project should preserve useful visual artifacts as **reference manifestations**, not as semantic contracts.
 
 The current reference set covers four conceptual questions plus one living, generated manifestation. These artifacts have different evidentiary roles; a reference image illustrates an architectural question, while the SVG gallery is generated from runnable sample code and checked against a committed snapshot. Neither is, by itself, proof that every proposed semantic contract is implemented.

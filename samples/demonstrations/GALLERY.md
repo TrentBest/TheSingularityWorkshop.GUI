@@ -1,5 +1,7 @@
 # GUI.SVG Recipes
 
+**Live recreation lessons:** [SVG Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html) · [primitive geometry and SVG foundations](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#foundations) · [GUI.SVG adapter](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg) · [data-driven Physics/FSM visuals](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#data-driven). The live Pages guide is the tutorial destination; the recipes below are source/evidence references.
+
 A visual index organized by the packages and repositories each example actually uses. Each entry has a two-sentence summary and one link to its full walkthrough or source.
 
 ## GUI.SVG only
@@ -10,13 +12,13 @@ A visual index organized by the packages and repositories each example actually 
 
 Define a small semantic `GuiNode` tree and turn it into inspectable SVG markup with GUI.SVG. The first generated artifact exposed a clipped panel that basic XML checks missed. The corrected generator now verifies stroke-aware bounds, and the artifact from [run 39454324734](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/39454324734) has been visually reviewed: the full rounded panel fits inside the viewBox. The package job passed; a later, separate WPF test-host crash remains tracked independently.
 
-[**Read Recipe 01 — Primitive geometry**](recipes/01-primitive-geometry.md)
+[**Live SVG tutorial — foundations and geometry**](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#foundations) · [**Read Recipe 01 — Primitive geometry**](recipes/01-primitive-geometry.md)
 
 ### Recipe 02 — Cartesian coordinates and f(x) = x²
 
 The generator builds a Cartesian coordinate system and computes 33 samples from the function before handing the semantic scene to GUI.SVG. The artifact from [workflow run 39452760590](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/39452760590) was visually reviewed; that review found formula/curve overlap, the legend was moved to the right, and the revised SVG generation and structural checks passed CI.
 
-[**Read Recipe 02 — Cartesian coordinates and sampled function**](recipes/02-coordinate-functions.md)
+[**Live SVG tutorial — data-driven diagrams**](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#data-driven) · [**Read Recipe 02 — Cartesian coordinates and sampled function**](recipes/02-coordinate-functions.md)
 
 ### Recipe 04 — Animated scene
 
@@ -24,7 +26,7 @@ The generator builds a Cartesian coordinate system and computes 33 samples from 
 
 Explore reusable SVG definitions, filters, and declarative animation, including a filled star moving along a referenced path. The animation is interpreted by a compatible SVG viewer; it is not an FSM_API clock or proof of GPU rendering.
 
-[**Read Recipe 04 — Animated scene**](recipes/04-animated-scene.md)
+[**Live SVG tutorial — animation and GUI.SVG**](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg) · [**Read Recipe 04 — Animated scene**](recipes/04-animated-scene.md)
 
 ## GUI Core + GUI.SVG + Physics run data
 
@@ -32,7 +34,7 @@ Explore reusable SVG definitions, filters, and declarative animation, including 
 
 Physics generates a bounded, seeded point set and exports its actual coordinates into a versioned JSON run record; GUI.SVG consumes that record without regenerating the points. The consumer verifies the record identity, count, bounds, and every rendered marker against the source data, so the image is a manifestation of Physics output rather than a mock-up.
 
-[**Read Recipe 05 — Physics seeded point set**](recipes/05-seeded-point-set.md)
+[**Live SVG tutorial — data-driven diagrams**](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#data-driven) · [**Read Recipe 05 — Physics seeded point set**](recipes/05-seeded-point-set.md)
 
 ### Recipe 03 — Projectile trajectory from a recorded Physics run
 

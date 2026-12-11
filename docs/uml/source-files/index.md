@@ -1,5 +1,7 @@
 # Solution-level source-derived UML inventory
 
+**How to read and recreate these diagrams:** [Open the UML SVG chapter in the live Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#uml). It explains the source-to-model-to-diagram path and the limits of source-derived evidence.
+
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
 - Source revision: `53f6cb823eec036337737da27aef02765caec076`
 - Scope: maintained product projects under `src/`; tests, samples, tooling, and documentation projects are deliberately excluded.
