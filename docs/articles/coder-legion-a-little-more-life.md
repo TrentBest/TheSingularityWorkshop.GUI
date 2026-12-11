@@ -39,7 +39,11 @@ The Abandoned Mine means something quite different: an earlier idea or creation 
 
 ## Badges can carry meaning, not just branding
 
-The animated moniker is the Workshop's visual signature and entry point to the source ecosystem. The CoderLegion badge is the community doorway: it takes readers to the Workshop profile. The Sith Policy badge has a different job—it reports the result of a specific repository-governance check and links to the workflow that produces the evidence.
+The animated moniker is the Workshop's visual signature and entry point to the source ecosystem. The CoderLegion badge is the community doorway: it takes readers to the Workshop profile.
+
+<p align="center"><a href="https://coderlegion.com/user/The+Singularity+Workshop"><img src="https://coderlegion.com/cl_badge_logo1.png" alt="The Singularity Workshop on CoderLegion" height="48" /></a></p>
+
+The Sith Policy badge has a different job—it reports the result of a specific repository-governance check and links to the workflow that produces the evidence.
 
 The Sith Policy asks one narrow question: does the repository have exactly the two permanent branches, `development` and `master`? It does not measure build health, code quality, or whether a project is operational.
 
