@@ -5,89 +5,98 @@
   </a>
 </p>
 
-<p align="center">
-  <a href="https://coderlegion.com/user/The+Singularity+Workshop">
-    <img src="https://coderlegion.com/cl_badge_logo1.png" alt="Join The Singularity Workshop on CoderLegion" height="42" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/workflows/sith-policy.yml">
-    <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/master/assets/sith-policy.svg" alt="Sith Policy branch compliance badge" width="440" />
-  </a>
-</p>
-
 # A Little GUI, a Lot of Life
 
-I've been having entirely too much fun making interfaces come alive.
+Across The Singularity Workshop, SVGs do more than decorate a page. We use them to communicate identity, show whether a worksite is active or deliberately retired, explain architecture and data transformations, expose policy states, and make complicated systems easier to see. This is a rapid tour of a few different ways we use vector graphics to help ourselves—and other developers—understand what our technology is doing.
 
-A few things from the Workshop that make me grin:
+The examples range from hand-authored animated scenes to workflow-generated badges and visualizations derived from real system state. Each one has a practical field-guide chapter showing how to recreate the visual technique.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/weekend-workshop.svg" alt="An animated maker-world with a rocket, robot, controller, growing plant, sparks, and conveyor." width="100%" />
-</p>
-
-A tiny maker-world, full of things in motion. Because sometimes an interface should feel less like a form and more like an invitation.
+## A workshop should look like an invitation
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/operational-mine.svg" alt="An animated underground mine with illuminated tunnels, moving conveyors, ore, fans, and machinery." width="100%" />
+  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/weekend-workshop.svg" alt="An animated maker-world with orbiting ideas, a rocket, robot, controller, growing plant, sparks, and conveyor." width="100%" />
 </p>
 
-And its other side: a mine that has come alive. There's also an [abandoned version](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/assets/abandoned-mine.svg). Same world, very different story.
+This is a hand-authored maker-world: a little factory of ideas, with recognizable objects and motion that make the scene feel welcoming. It is illustration, not a screenshot of a running application and not output from the GUI.SVG adapter.
+
+**[Tutorial: recreate the Weekend Workshop SVG](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#weekend-workshop)**
+
+## A visual language for work that continues—and work that is preserved
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/living-event-horizons.svg" alt="Generated Renderer and FSM_API representation states with animated state markers." width="100%" />
+  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/operational-mine.svg" alt="The Workshop's active underground mine." width="100%" />
 </p>
 
-This one is more than decoration. Its representation markers come from generated Renderer computation-machine state; the animation is presentation layered over that snapshot, not live telemetry.
+The Operational Mine represents a repository that is alive and eligible for continued development. Its lights, machinery, conveyors, and moving ore say: this is an active worksite.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/renderer-composition.svg" alt="Animated explanation of observer-relative selection, representation buckets, and RenderFrame assembly." width="100%" />
+  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/abandoned-mine.svg" alt="The Workshop's sealed and preserved abandoned mine." width="100%" />
 </p>
 
-And here's the bigger idea behind Renderer: select the work that matters to an observer, organize it by representation, and assemble a platform-neutral frame for a host to consume.
+The Abandoned Mine means something quite different: an earlier idea or creation is preserved as history, but deliberately retired from further agent development. It is not deleted, worthless, or simply broken—and it is not an invitation for an LLM to reopen the work. This vocabulary grew from a practical need to keep valuable history without accidentally resurrecting work the owner had chosen to close. Developers can create their own visual language for the states and boundaries that matter to them.
 
-## The little engine behind the pictures
+**[Tutorial: Operational Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#operational-mine)** · **[Tutorial: Abandoned Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#abandoned-mine)**
 
-[GUI.SVG](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/SVG_ADAPTER.md) takes a semantic GUI description and gives it an SVG manifestation. Gradients, patterns, clipping, reusable symbols, filters, and animation can all be part of that visual language.
+## Badges can carry meaning, not just branding
 
-The [adapter gallery](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/assets/svg-adapter-gallery.svg) is a generated example, not a hand-drawn screenshot. The [GUI gallery](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/Gallery.md) has more.
+The animated moniker is the Workshop's visual signature and entry point to the source ecosystem. The CoderLegion badge is the community doorway: it takes readers to the Workshop profile. The Sith Policy badge has a different job—it reports the result of a specific repository-governance check and links to the workflow that produces the evidence.
 
-## Reading the Workshop badges
+The Sith Policy asks one narrow question: does the repository have exactly the two permanent branches, `development` and `master`? It does not measure build health, code quality, or whether a project is operational.
 
-The animated moniker is the Workshop's visual signature. It links to the GitHub organization profile, so readers can move from the article into the source ecosystem.
+<p align="center">
+  <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/workflows/sith-policy.yml">
+    <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/master/assets/sith-policy.svg" alt="Current live GUI Sith Policy branch-governance badge; follow it for the latest evaluation." width="440" />
+  </a>
+</p>
 
-The CoderLegion badge is the community doorway. It links to The Singularity Workshop's CoderLegion profile, where readers can follow the articles and join the conversation.
+If the workflow cannot obtain a reliable branch inventory, the result is **UNVERIFIED**. No pass or fail is claimed.
 
-The Sith Policy badge is different: it is a live repository-governance indicator, generated by the repository's Sith Policy workflow and linked to that workflow for its evidence.
+<p align="center"><img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-unverified.svg" alt="UNVERIFIED state example: the training ground is veiled." width="440" /></p>
 
-It has three conceptual states:
+If the inventory is available but the branch set is not exactly `development` and `master`, the result is **NON-COMPLIANT**.
 
-- **UNVERIFIED — evaluation pending.** The workflow could not obtain a reliable branch inventory, so it cannot make a compliance claim. The placeholder badge on `development` is explicitly marked as evaluation pending.
-- **NON-COMPLIANT — failed.** The workflow successfully inspected the branch inventory, but it did not find exactly `development` and `master`. The badge reports the observed branch count and shows an empty training ground.
-- **COMPLIANT — passed.** The workflow found exactly those two branches. The training-ground scene becomes active, with the Sith Lord and apprentice dueling.
+<p align="center"><img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-non-compliant.svg" alt="NON-COMPLIANT state example: the training ground is empty." width="440" /></p>
 
-The workflow's actual status strings are `UNVERIFIED`, `NON-COMPLIANT`, and `COMPLIANT`. The badge is not a generic build-success indicator: it evaluates the permanent branch policy. It also fails the workflow when the policy is not satisfied.
+If the inventory confirms exactly those two branches, the result is **COMPLIANT**: the Sith Lord and apprentice duel in the training ground.
 
-The badge image in this article deliberately points to the generated asset on `master`, the repository's published/default-branch surface. The `development` copy is a placeholder until the workflow publishes evaluated evidence to the default branch.
+<p align="center"><img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-compliant.svg" alt="COMPLIANT state example: the Sith Lord and apprentice duel." width="440" /></p>
 
-At the time this article was updated, the `master` badge reported **NON-COMPLIANT: 7 branches; exactly 2 required**. That is a real failed evaluation, not a decorative warning. Legacy branches are surfaced for owner review; the workflow does not delete them.
+Those three illustrations explain the possible states; they are not three simultaneous live readings. Only the linked generated badge reports the repository's current result. The workflow does not delete legacy branches—it exposes the evidence for owner review.
 
-The Workshop's branch discipline is:
+**[Tutorial: Sith Policy badge and its three states](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#sith-policy)**
 
-- Exactly two branches: `development` and `master`. No third branch—temporary or permanent.
-- `development` is the active workbench: current implementation, dependency source, and source-based integration.
-- `master` is the deliberately promoted, immutable published state. For package repositories, that is the NuGet release state—not a place for experiments.
-- No feature, fix, experiment, or release branches. Work directly on `development`.
-- Legacy branches are surfaced for owner review; don't mass-delete them blindly.
-- A green build is not permission to publish. Promotion and release remain deliberate, owner-controlled steps.
+## SVG can be a user interface projection
 
-We call it the Sith policy. The animated moniker is the welcome mat; the CoderLegion badge is the community invitation; the Sith badge is the bouncer.
-  
-## What if the article itself could be an app?
+<p align="center">
+  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/svg-adapter-gallery.svg" alt="Gallery generated by the GUI.SVG adapter." width="100%" />
+</p>
 
-The next experiment is to put a small interactive Workshop experience directly inside an article: an SVG scene with play/pause, reset, a few sliders, and a state readout. The fox-and-sheepdog simulation is a natural candidate.
+GUI.SVG takes a semantic GUI description and gives it an SVG manifestation. This gallery is generated by the actual adapter; it is not a hand-drawn mock-up. That distinction matters: the SVG is the output of a renderer translating GUI meaning into a visual representation.
 
-The likely web technology is an HTML `iframe`: it can host a separately deployed app inside an article. Whether CoderLegion permits arbitrary iframe markup (rather than only supported embeds) still needs a live test, and the app host must allow framing. So this is a direction we're exploring—not a claim that an interactive app is already embedded here.
+**[Tutorial: GUI.SVG adapter and generated gallery](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#gui-svg)**
 
-For now, the scenes above are ready to explore, and the code is there to inspect. We're still building. There is plenty more life to put into this thing.
+## SVG can explain data and system behavior
 
-**[Explore TheSingularityWorkshop.GUI](https://github.com/TrentBest/TheSingularityWorkshop.GUI)** · **[Join us on CoderLegion](https://coderlegion.com/user/The+Singularity+Workshop)**
+<p align="center">
+  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/living-event-horizons.svg" alt="Generated Renderer computation-machine representation states." width="100%" />
+</p>
+
+This Renderer visualization shows five computation machines advanced through FSM/API execution to their requested representations: Semantic, Aggregate, Distant, Near, and Interactive. The underlying representation states come from generated execution results. The glow and pulse are presentation layered over that snapshot—not live telemetry.
+
+**[Tutorial: data-driven SVG and Renderer event horizons](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#event-horizons)**
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/renderer-composition.svg" alt="Renderer composition showing observer-relative selection, representation buckets, selected work and RenderFrame assembly." width="100%" />
+</p>
+
+The composition view explains how Renderer selects work relative to an observer, organizes representations into near, mid, and far buckets, and assembles a platform-neutral RenderFrame for a host adapter. Its animated pulses are illustrative; they do not claim to be a live runtime trace.
+
+**[Tutorial: Renderer composition and RenderFrame handoff](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#renderer-composition)**
+
+---
+
+The field guide continues beyond these examples, from SVG foundations and badge families to UML and the wider SVG fleet. The point is not that every SVG should look alike. It is that a carefully chosen visual can make an idea, a boundary, or a system state much easier to understand.
+
+**[Explore the Workshop SVG Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html)** · **[GUI repository](https://github.com/TrentBest/TheSingularityWorkshop.GUI)** · **[CoderLegion profile](https://coderlegion.com/user/The+Singularity+Workshop)**
+
+**AI elbow grease and Jazz hands.**
