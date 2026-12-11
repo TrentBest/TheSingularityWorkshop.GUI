@@ -91,15 +91,24 @@ jobs:
           test -s _site/samples/demonstrations/index.html
           grep -F 'GUI.SVG Demonstrations' _site/samples/demonstrations/index.html
           test -s _site/tutorials/index.html
-          for chapter in foundations weekend-workshop operational-mine abandoned-mine sith-policy badge-families gui-svg data-driven uml event-horizons renderer-composition fleet-map; do
+          for chapter in foundations weekend-workshop operational-mine abandoned-mine sith-policy badge-families gui-svg data-driven uml event-horizons renderer-composition workshop-moniker universe-scale-journey fsm-cos-composition ciai-authority-boundary living-city-atlas ontology-nine-layers laboratory-lifecycle publication-lineage renderer-frame-inspector creator-network economy-boundary experience-manifestations fleet-map; do
             grep -F "id=\"$chapter\"" _site/tutorials/index.html
           done
           for badge in sith-unverified.svg sith-non-compliant.svg sith-compliant.svg; do
             test -s "_site/tutorials/assets/$badge"
           done
-          for chapter in weekend-workshop operational-mine abandoned-mine sith-policy event-horizons renderer-composition; do
-            grep -F "tutorials/index.html#$chapter" _site/docs/articles/weekend-what-are-you-building.md
-          done
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          article = Path("_site/docs/articles/coder-legion-a-little-more-life.md").read_text(encoding="utf-8")
+          guide = Path("_site/tutorials/index.html").read_text(encoding="utf-8")
+          anchors = set(re.findall(r'id="([^"]+)"', guide))
+          links = re.findall(r'tutorials/index[.]html#([a-z0-9-]+)', article)
+          missing = sorted(set(links) - anchors)
+          if not links or missing:
+              raise SystemExit(f"Article tutorial destinations missing from the guide: {missing}")
+          print(f"Verified {len(set(links))} distinct article tutorial destinations.")
+          PY
 
       - name: Stamp Jazz Hands onto every published HTML page
         shell: bash

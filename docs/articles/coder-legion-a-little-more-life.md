@@ -13,11 +13,11 @@ The examples range from hand-authored animated scenes to workflow-generated badg
 
 ## A workshop should look like an invitation
 
+The first scene is a maker-world: ideas orbit the headline while a rocket, robot, controller, growing plant, sparks, and conveyor make the invitation feel alive. Its layered groups, gradients, filters, and declarative motion are all part of the SVG composition. This is a hand-authored illustration—not a screenshot of a running application and not output from the GUI.SVG adapter.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/weekend-workshop.svg" alt="An animated maker-world with orbiting ideas, a rocket, robot, controller, growing plant, sparks, and conveyor." width="100%" />
 </p>
-
-This is a hand-authored maker-world: a little factory of ideas, with recognizable objects and motion that make the scene feel welcoming. It is illustration, not a screenshot of a running application and not output from the GUI.SVG adapter.
 
 **[Tutorial: recreate the Weekend Workshop SVG](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#weekend-workshop)**
 
@@ -33,7 +33,7 @@ The Operational Mine represents a repository that is alive and eligible for cont
   <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/abandoned-mine.svg" alt="The Workshop's sealed and preserved abandoned mine." width="100%" />
 </p>
 
-The Abandoned Mine means something quite different: an earlier idea or creation is preserved as history, but deliberately retired from further agent development. It is not deleted, worthless, or simply broken—and it is not an invitation for an LLM to reopen the work. This vocabulary grew from a practical need to keep valuable history without accidentally resurrecting work the owner had chosen to close. Developers can create their own visual language for the states and boundaries that matter to them.
+The Abandoned Mine means something quite different: an earlier idea or creation is preserved as history, but deliberately retired from further agent development. It is not deleted, worthless, or simply broken—and it is not an invitation for an LLM to reopen the work. I created repositories in earlier years and sometimes never committed the work back; some of those ideas were effectively lost even though I still wanted to hold on to what they represented. The Abandoned Mine lets me preserve that history while keeping my LLMs from continuing work I have intentionally closed. The Operational Mine says “this worksite is alive”; the Abandoned Mine says “this idea is retained, but the worksite is closed.” Some projects have a genuinely trinary nature, and a simple active/inactive label cannot express every distinction. My mine markers are a badge vocabulary customized for my own workflow and vision—not a universal taxonomy I expect anyone else to reuse. Another developer can use the same technology to invent their own badge system, document their own distinctions, and codify the boundaries their agents should respect. The customization is the story.
 
 **[Tutorial: Operational Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#operational-mine)** · **[Tutorial: Abandoned Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#abandoned-mine)**
 
@@ -140,6 +140,27 @@ SingularityLaboratories turns inquiry into a loop: question, method, design, cha
 StoryBuilder uses a lineage diagram to show that a correction is a new immutable edition, not a rewrite of the original. Issuance is also kept separate from delivery, receipt, and observer knowledge.
 
 **[Tutorial: in-world publication lineage](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#publication-lineage)**
+
+
+## Publication, commerce, and experience composition
+
+CreatorNetwork's diagram separates a versioned publication from replaceable content hosts and discovery providers, while many independent clients consume the same publication. It makes the stable contract visible without tying the creator to one provider.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/development/docs/assets/creator-network-overview.svg" alt="Creator identity and versioned publication connected to replaceable content hosts, discovery providers and clients." width="100%" /></p>
+
+**[Tutorial: CreatorNetwork publication architecture](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#creator-network)**
+
+Economy's responsibility diagram keeps the Experience's presentation, inventory, and policy separate from shared commerce vocabulary, execution choices, and outcome reconciliation.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Economy/development/docs/assets/economy-boundary.svg" alt="Economy responsibility boundary between Experience policy, shared commerce vocabulary, execution, and reconciliation." width="100%" /></p>
+
+**[Tutorial: Economy responsibility boundary](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#economy-boundary)**
+
+Experiences uses a diagram to show one shared Experience definition feeding a manifest/configuration that FSM_COS can compose for browser, native, and VR presentations. The image explains the composition path; it does not claim complete parity across hosts.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Experiences/development/docs/assets/experience-manifestations.svg" alt="One Experience definition composed into browser, native and VR manifestations." width="100%" /></p>
+
+**[Tutorial: Experience manifestations](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#experience-manifestations)**
 
 ---
 
