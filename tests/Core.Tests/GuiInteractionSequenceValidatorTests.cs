@@ -87,6 +87,34 @@ public sealed class GuiInteractionSequenceValidatorTests
     }
 
     [Fact]
+    public void Validator_reset_session_releases_active_interactions_and_replay_tombstones()
+    {
+        var validator = new GuiInteractionSequenceValidator();
+        AssertAccepted(validator, Intent(GuiInteractionPhase.Begin, 0));
+        AssertAccepted(validator, Intent(GuiInteractionPhase.Commit, 1));
+
+        validator.ResetSession();
+
+        // A new session may reuse an interaction ID, but it must begin a fresh lifecycle.
+        AssertRejected(validator, Intent(GuiInteractionPhase.Update, 2),
+            GuiInteractionSequenceRejection.UnknownInteraction);
+        AssertAccepted(validator, Intent(GuiInteractionPhase.Begin, 3));
+        AssertAccepted(validator, Intent(GuiInteractionPhase.Update, 4));
+    }
+
+    [Fact]
+    public void Validator_reset_session_discards_active_interaction_state()
+    {
+        var validator = new GuiInteractionSequenceValidator();
+        AssertAccepted(validator, Intent(GuiInteractionPhase.Begin, 0));
+
+        validator.ResetSession();
+
+        AssertRejected(validator, Intent(GuiInteractionPhase.Update, 1),
+            GuiInteractionSequenceRejection.UnknownInteraction);
+    }
+
+    [Fact]
     public void Validator_rejects_null_intent()
     {
         var validator = new GuiInteractionSequenceValidator();
