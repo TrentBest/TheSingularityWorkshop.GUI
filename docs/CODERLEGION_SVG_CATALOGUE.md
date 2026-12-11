@@ -1,66 +1,65 @@
 # Workshop SVG Showcase Catalogue
 
-Working inventory for the CoderLegion rapid-fire SVG article and its live Pages tutorial series. This is a strategic survey of visual roles across the ecosystem, not an exhaustive UML catalogue.
+Working inventory for the CoderLegion rapid-fire SVG article and the live Pages tutorial pathway. Snapshot surveyed from repository trees on 2026-12-11. This is a strategic survey of visual roles, not an exhaustive UML catalogue.
 
 ## Editorial rule
 
 The article moves quickly: **short context → SVG → live Pages tutorial**. Each example should demonstrate a distinct communication job or visual technique. Group near-identical examples. Do not turn every generated UML class diagram into an article/tutorial.
 
-Repository paths identify ownership and source. They are not tutorial destinations. The article links only to verified, deployed Pages tutorial chapters.
+Repository paths identify ownership and source. They are not tutorial destinations. The article links only to deployed, verified Pages tutorial chapters.
 
-## Candidate sequence and families
+## Current article sequence
 
-| Visual role | Owner / source asset | What it communicates | Editorial treatment |
+| Article beat | Owning source | What it communicates | Pages tutorial chapter |
 |---|---|---|---|
-| Workshop identity | Renderer: docs/assets/moniker.svg | Animated Workshop identity mark | Opening moniker; identity/brand tutorial |
-| Creative invitation | GUI: docs/assets/weekend-workshop.svg | Maker-world: ideas, rocket, robot, controller, plant, sparks, conveyor | First full example; composition, gradients, layering and motion |
-| Operational state | GUI: docs/assets/operational-mine.svg | Active mine with lit tunnels, conveyors, ore, fans and machinery | Pair with abandoned mine |
-| Preserved state | GUI: docs/assets/abandoned-mine.svg | Mine as abandoned/preserved rather than operational | Contrast with active mine; state storytelling |
-| Character/action study | GUI: docs/assets/fox-sheepdog-10x10.svg | Movement and behavior in a bounded space | Behavioral concept illustration |
-| Semantic boundary | GUI: docs/assets/concepts/gui-semantic-boundary.svg | Semantic GUI intent versus platform manifestation | Architectural boundary without UML overload |
-| Living concept | GUI: docs/assets/concepts/living-energy-vortex.svg | Animated conceptual visualization | Distinguish illustrative motion from telemetry |
-| Adapter output | GUI: docs/assets/svg-adapter-gallery.svg | Actual GUI.SVG adapter-generated output | SVG as a GUI manifestation |
-| Governance badge | GUI: assets/sith-policy.svg and workflow states | UNVERIFIED, NON-COMPLIANT, COMPLIANT | Three-state visual mini-sequence |
-| Autonomous status | GUI: assets/autonomous-design/*.svg | Working, review, unavailable, dependency-ready/waiting/failed/unknown, off | Group as a coherent status-badge family |
-| Renderer representation | Renderer: docs/assets/living-event-horizons.svg | Five computation machines advanced through FSM/API to Semantic, Aggregate, Distant, Near and Interactive representations | Generated state snapshot; glow/pulse is presentation, not live telemetry |
-| Renderer composition | Renderer: docs/assets/renderer-composition.svg | Observer-relative selection, representation buckets, selected work and RenderFrame handoff | Explain pipeline with one visual |
-| Frame inspection | Renderer: docs/assets/render-frame-inspector.svg | Inspectable RenderFrame representation | Compact technical example |
-| Visualize showcase | Visualize: docs/assets/visualize-showcase.svg | Visualize's visual domain | Generated/visualized output; confirm claims with owner |
-| Living showcase | Visualize: docs/assets/living-showcase.svg | Living scene/visualization | Include only if distinct from showcase |
-| Universe-scale journey | Visualize: docs/assets/universe-scale-journey.svg | Scale transition and spatial representation | Strong visual storytelling candidate |
-| Geometry preview | Visualize: docs/assets/hemisphere-normals-preview.svg | Surface orientation and normals | SVG explaining geometric data |
-| Micro-bundle composition | FSM_COS: docs/assets/fsm-cos-overview.svg | FSM_COS purpose and composition boundary | Plain-language assembly role |
-| Runtime assembly | FSM_COS: docs/assets/runtime-assembly-handoff.svg | Handoff from composed bundle to runtime host | Pair only if distinct from overview |
-| Dependency resolution | FSM_COS: docs/assets/dependency-resolution.svg | Dependency resolution through composition | Process example |
-| Micro-bundle cartridge | FSM_COS: docs/assets/microbundle-cartridge.svg | Micro-bundle as assembled deliverable | Assembly metaphor |
-| Ecosystem map | CiAi: docs/assets/ci-ai-ecosystem-map.svg | Relationships among ecosystem components | Cross-repository structure |
-| Evidence flow | CiAi: docs/assets/ci-ai-evidence-flow.svg | Evidence through autonomous development | Process example; verify current terminology |
-| Authority boundary | CiAi: docs/assets/ci-ai-authority-boundary.svg | Automated work versus owner-controlled authority | Safety/governance example |
-| Creator Network | CreatorNetwork: docs/assets/creator-network-overview.svg | Creator-facing production/distribution domain | Domain illustration |
-| AnyApp composition | AnyApp: docs/assets/anyapp-composition.svg | Local application/compute composition | Local compute concept |
-| City arrival | SingularityCity: assets/images/singularity-city-arrival.svg | Arrival into a persistent city experience | Environment/experience visual |
-| Living city atlas | SingularityCity: assets/images/living-city-atlas.svg | City-scale map and spatial information | SVG as map/atlas |
-| Underground system | FSM_Dungeon: docs/assets/underground-environment-system-map.svg | Underground environment composition | World/system map |
-| Economy boundary | Economy: docs/assets/economy-boundary.svg | Economic domain boundary | Short domain illustration |
-| Ontology layers | Ontology: docs/nine-layer-model.svg | Nine-layer semantic model | Conceptual architecture |
-| Semantic resolution | Ontology: docs/semantic-resolution.svg | Resolution of semantic references | Process/meaning illustration |
-| Laboratory lifecycle | SingularityLaboratories: docs/assets/laboratory-lifecycle.svg | Laboratory lifecycle and state progression | State/process example |
-| Campus map | SingularityLaboratories: docs/assets/teaching-research-campus-map.svg | Teaching/research campus spatial organization | Map/wayfinding |
-| Experience manifestations | Experiences: docs/assets/experience-manifestations.svg | Ways experiences are manifested | Cross-domain experience visual |
-| Casino floor | Experiences: docs/assets/casino-floor.svg | In-world floor/space representation | Environment/layout |
-| Publication lineage | StoryBuilder: docs/assets/InWorldPublicationLineage.svg | Publication lineage and provenance | Editorial/publishing visual |
-| Story-forge evidence | StoryBuilder: docs/assets/story-forge-evidence-wall.svg | Evidence assembled into a story | Narrative/presentation visual |
-| Story-forge temporal model | StoryBuilder: docs/assets/story-forge-temporal-model.svg | Time and continuity in StoryBuilder | Temporal storytelling |
+| Workshop moniker | Renderer: `docs/assets/moniker.svg` | Animated Workshop identity and entry point | Identity chapter still to be added |
+| Weekend Workshop | GUI: `docs/assets/weekend-workshop.svg` | Hand-authored maker-world: ideas, rocket, robot, controller, plant, sparks and conveyor | `#weekend-workshop` |
+| Operational Mine | GUI: `docs/assets/operational-mine.svg` | Repository alive and eligible for continued development | `#operational-mine` |
+| Abandoned Mine | GUI: `docs/assets/abandoned-mine.svg` | Earlier idea preserved as history, deliberately retired from further agent development | `#abandoned-mine` |
+| CoderLegion profile badge | External CoderLegion asset | Community identity and profile doorway | Badge-family chapter |
+| Sith Policy badge family | GUI workflow and `site/tutorials/assets/sith-*.svg` | UNVERIFIED, NON-COMPLIANT, COMPLIANT branch-policy outcomes | `#sith-policy` |
+| GUI.SVG adapter gallery | GUI: `docs/assets/svg-adapter-gallery.svg` | SVG generated by the actual semantic GUI adapter | `#gui-svg` |
+| Living Event Horizons | Renderer: `docs/assets/living-event-horizons.svg` | Five Renderer computation machines advanced through FSM/API to Semantic, Aggregate, Distant, Near and Interactive representations | `#event-horizons` |
+| Renderer Composition | Renderer: `docs/assets/renderer-composition.svg` | Observer-relative selection, representation buckets and platform-neutral RenderFrame handoff | `#renderer-composition` |
 
-## Confirmed repository families
+The current CoderLegion article is `docs/articles/coder-legion-a-little-more-life.md`. It has been rewritten to this rapid-fire sequence and no longer contains the iframe experiment.
 
-The initial development-tree survey confirmed SVG assets in GUI, Renderer, Visualize, FSM_COS, CiAi, CreatorNetwork, AnyApp, SingularityCity, FSM_Dungeon, Economy, Ontology, SingularityLaboratories, Experiences, StoryBuilder, and Gauntlet.
+## Verified SVG tree inventory
 
-GUI also contains a large generated UML SVG family; Visualize contains generated primitive-gallery SVGs. Catalogue these as families, but do not automatically expand each generated class/primitive into its own article item. Continue surveying the remaining installed repositories before freezing the selection.
+The counts below are the number of `.svg` files found in each surveyed branch. The GUI total includes generated UML class diagrams; the “non-UML” examples distinguish the more editorially useful visual families. These are tree observations, not claims that every asset is actively used or published.
+
+| Repository | Branch surveyed | SVG count | Representative exact paths / families |
+|---|---:|---:|---|
+| GUI | development | 140 total; 21 outside UML | `docs/assets/weekend-workshop.svg`, `operational-mine.svg`, `abandoned-mine.svg`, `concepts/gui-semantic-boundary.svg`, `concepts/living-energy-vortex.svg`, `fox-sheepdog-10x10.svg`, `svg-adapter-gallery.svg`, `assets/autonomous-design/*.svg`, `site/tutorials/assets/sith-*.svg`, `samples/demonstrations/01-primitive-geometry.svg` |
+| Renderer | development | 5 | `docs/assets/moniker.svg`, `living-event-horizons.svg`, `renderer-composition.svg`, `render-frame-inspector.svg` |
+| Visualize | development | 19 | `docs/assets/living-showcase.svg`, `visualize-showcase.svg`, `universe-scale-journey.svg`, `hemisphere-normals-preview.svg`, `dividers/*.svg`, `samples/PrimitiveGallery/generated/*.svg` |
+| FSM_COS | development | 35 total; 31 outside UML | `docs/assets/fsm-cos-domain-map.svg`, `fsm-cos-overview.svg`, `fsm-cos-system.svg`, `fsm-cos-preflight.svg`, `composition-boundary.svg`, `dependency-resolution.svg`, `arbitration-convergence.svg`, `runtime-assembly-handoff.svg`, `runtime-manifest-pipeline.svg`, `microbundle-cartridge.svg`, section dividers/markers |
+| CiAi | development | 14 | `docs/assets/ci-ai-ecosystem-map.svg`, `ci-ai-evidence-flow.svg`, `ci-ai-authority-boundary.svg`, `ci-ai-five-cogs.svg`, `ci-ai-onboarding-boundary.svg`, `coderlegion-ci-before.svg`, `coderlegion-ci-after.svg`, exact-SHA and test-evidence visuals |
+| CreatorNetwork | development | 4 | `docs/assets/creator-network-overview.svg`, `site/assets/creator-network-mark.svg`, `site/assets/favicon.svg` |
+| SingularityCity | development | 18 | `assets/images/singularity-city-arrival.svg`, `living-city-atlas.svg`, `greenhollow-living-map-study.svg`, `map-tile-atlas.svg`, `mall-management-and-tenancy.svg`, proof/review lifecycle and book covers |
+| Economy | development | 8 | `docs/assets/economy-boundary.svg`, economic ontology, markets, organized play, project finance, simulated economies, currency/casino book covers |
+| Ontology | development | 5 | `docs/address-space.svg`, `nine-layer-model.svg`, `ontology-boundary.svg`, `semantic-resolution.svg` |
+| SingularityLaboratories | development | 12 | `docs/assets/laboratory-domain-map.svg`, `laboratory-facility-system.svg`, `laboratory-lifecycle.svg`, `teaching-research-campus-map.svg`, staff roles, sourcebook LODs and book covers |
+| Experiences | development | 20 total; 15 outside UML | `docs/assets/experience-manifestations.svg`, `casino-floor.svg`, `story-forge-evidence-wall.svg`, `story-forge-temporal-model.svg`, DroneConstruction architecture/vision board, chemistry/fluid-dynamics floors, Lenny visual assets |
+| StoryBuilder | development | 4 | `docs/assets/InWorldPublicationLineage.svg`, `story-forge-evidence-wall.svg`, `story-forge-temporal-model.svg` |
+| Gauntlet | development | 2 | `docs/assets/badges/surps-participation.svg` plus policy badge |
+
+### Repositories that need branch/source clarification
+
+The installed repositories `AnyApp` and `FSM_Dungeon` were found, but their `master` trees contained only the standard Sith Policy badge; no additional SVG family was found on that surveyed ref. Do not claim the previously proposed AnyApp composition or Dungeon environment SVG paths exist. Revisit only if their active development trees or another authoritative source provides those assets.
+
+### Generated families
+
+- GUI: 140 SVGs total, including extensive source-derived UML class diagrams. The 21 non-UML items include authored illustrations, badges, concepts, and one primitive-geometry demonstration.
+- Visualize: 19 SVGs, including generated primitive-gallery examples. Use a representative primitive sample, not every generated point/line image.
+- FSM_COS: 35 SVGs, including 4 UML/class-diagram files, a broad architecture/tutorial divider family, and runtime-composition visuals.
+- Experiences: 20 SVGs, including five UML/agent-task assets and 15 non-UML visual assets.
+
+Generated UML should be discoverable through a separate catalogue/gallery, but not dominate the CoderLegion article.
 
 ## Tutorial contract
 
-Every selected image or deliberately grouped family gets a stable tutorial chapter on a deployed GitHub Pages experience. Each tutorial must:
+Every selected image or deliberately grouped family gets a stable chapter on a deployed GitHub Pages experience. Each tutorial must:
 
 1. Identify the owning repository and exact source asset.
 2. Explain what the visual communicates and who it serves.
@@ -83,35 +82,22 @@ Repository Markdown may support a tutorial; it is not the tutorial destination.
 
 - **UNVERIFIED** — branch inventory unavailable; no pass/fail conclusion.
 - **NON-COMPLIANT** — inventory obtained, exact two-branch policy failed.
-- **COMPLIANT** — inventory confirms exactly development and master.
+- **COMPLIANT** — inventory confirms exactly `development` and `master`.
 
-Show all three state illustrations as a mini-sequence. Only the current generated badge may be described as live status; other state artwork must be labelled as illustrative unless independently emitted by the live workflow.
+The GUI tutorial includes separate explanatory state SVGs. The live badge on `master` is authoritative for current status; the three tutorial illustrations are not simultaneous live results.
 
-## Implemented GUI Pages tutorial path
+## Deployment and verification
 
-The GUI-owned live field guide is now published at:
-https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html
+GUI Pages workflow assembles the field guide under `site/tutorials/index.html`. The latest article commit's Pages workflow was still pending when this catalogue was updated. The deployed route is intended to be:
 
-Its article-linked chapters cover SVG foundations, Weekend Workshop, Operational Mine, Abandoned Mine, Sith Policy's three states, GUI.SVG, data-driven SVG, UML diagrams, Living Event Horizons, and Renderer Composition. It also contains a badge-family lesson and a fleet map that routes the wider SVG families to their relevant recreation tracks.
+`https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html`
 
-The weekend article was rewritten at `docs/articles/weekend-what-are-you-building.md` using the requested sequence: animated moniker, title, concise overall opening, first SVG transition and tutorial, then each subsequent SVG with its own context/image/tutorial, Sith states interleaved with their explanations, and concise ecosystem signoff.
+Do not mark the public URL verified until the Pages workflow succeeds and the live route is checked. A successful build artifact alone is not proof of deployment.
 
-- GUI Pages build and deployment succeeded for commit `84a07daef291717e755d1fc3c2c9fb95cb5c7ad5` (run [48884496717](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/48884496717)).
-- The follow-up fleet-map build exposed one unresolved local asset reference (`../assets/sith-policy.svg`); the page is being corrected to use the authoritative master-branch live badge URL before redeployment.
-- Renderer shared-chapter review is requested in [Renderer issue #41](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/41).
-- Ecosystem-wide owner coordination is tracked in [StoryBuilder issue #46](https://github.com/TrentBest/StoryBuilder/issues/46).
+## Remaining work
 
-The exact tutorial route is in the deployed artifact; direct HTTP reachability could not be checked from the current execution environment, so retain deployment evidence separately from browser acceptance.
-
-## Deployment boundary
-
-The repository owner has explicitly authorized GUI Pages publication from `development` pushes after build and resource validation. Pull requests remain build/validation only. Manual dispatch remains available. This authorization applies only to GUI Pages; it does not authorize package releases, branch promotion, or deployment of another repository.
-
-## Status
-
-- Initial multi-repository tree survey: complete for repositories listed above.
-- Exhaustive ecosystem survey: open.
-- Final article selection: pending curation.
-- GUI article and initial Pages tutorial chapters: implemented; first deployment succeeded; follow-up fleet-map deployment awaits correction/revalidation.
-- Cross-repository owner tutorials: coordination opened through StoryBuilder issue #46; Renderer review requested through issue #41.
-- CoderLegion article rewrite: pending verified tutorial destinations.
+- Expand the survey to the rest of the installed repositories and record exact branch/ref for each.
+- Add a dedicated moniker/identity chapter; current article moniker is a Renderer-owned asset.
+- Add tutorial chapters for distinct GUI semantic-boundary, living-energy-vortex, fox/sheepdog, Visualize geometry/scene, FSM_COS composition, CiAi evidence/authority, City maps, Ontology layers, Laboratory lifecycle, Experiences, and StoryBuilder publication visuals as selected.
+- Give each owning repository an accurate technical review and cross-link.
+- Verify Pages publication and all article destinations before external CoderLegion publication.
