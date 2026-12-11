@@ -116,3 +116,8 @@ gestures work on a visitor's hardware. Those require separate browser/device acc
   <em>Making software meaning visible to people.</em><br />
   <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI">Repository</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/START_HERE.md">Explore GUI</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues">Issues and ideas</a>
 </p>
+
+
+## Owner-authorized development publication
+
+The repository owner has explicitly authorized the GUI Pages experience to publish from `development` without a separate per-run approval. The Pages workflow therefore deploys a successfully validated artifact after a push to `development`. Pull requests remain build/validation only. Manual dispatch remains available for an explicitly requested build/deploy run. This permission applies to GUI Pages publication only; it does not authorize package releases, branch promotion, or deployment of another repository.

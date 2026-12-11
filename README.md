@@ -46,6 +46,10 @@ Describe interface intent in the Core model, then pass it to an adapter. The rep
 
 Start with the [Explore the GUI guide](docs/START_HERE.md), inspect the [generated SVG gallery](docs/assets/svg-adapter-gallery.svg), and follow the [semantic-tree-to-SVG use case](docs/USE_CASES/01-SEMANTIC-TREE-TO-SVG.md). The [committed type inventory and source-derived UML](docs/uml/source-files/index.md) is a deeper technical reference; build and test the adapter you intend to use.
 
+## SVG learning path
+
+The [live SVG Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html) teaches how to recreate the Workshop's featured SVGs and progresses from basic geometry to animation, GUI.SVG output, data-backed exhibits, UML diagrams, and cross-repository Renderer visuals. The guide is the tutorial destination; source files and repository documentation remain supporting references.
+
 ## SVG demonstration samples
 
 Browse the [Markdown-first SVG recipe gallery](samples/demonstrations/GALLERY.md), where each entry embeds its SVG preview, explains what it proves, identifies the packages actually consumed, and links to a deeper implementation walkthrough. The [scrollable card view](samples/demonstrations/index.html) is a convenience; the [demonstration index and evidence plan](samples/demonstrations/README.md) tracks the progressive proof ladder.

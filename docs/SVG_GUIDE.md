@@ -1,5 +1,7 @@
 # GUI.SVG Guide
 
+> **Live learning path:** [Open the SVG Field Guide on GitHub Pages](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html). It includes progressive chapters and a specific recreation lesson for every featured Weekend article SVG.
+
 > **Status:** implementation guide for the current SVG adapter contract. This document describes the source and tests on `development`; it does not assert that every example or feature has been verified in every browser.
 
 GUI.SVG converts a platform-neutral `GuiNode` snapshot into a standalone SVG XML document. It is an adapter and serializer, not an animation clock, an FSM_API execution loop, or a GPU renderer.
