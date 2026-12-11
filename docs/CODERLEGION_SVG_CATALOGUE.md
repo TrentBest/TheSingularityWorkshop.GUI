@@ -86,18 +86,20 @@ Repository Markdown may support a tutorial; it is not the tutorial destination.
 
 The GUI tutorial includes separate explanatory state SVGs. The live badge on `master` is authoritative for current status; the three tutorial illustrations are not simultaneous live results.
 
-## Deployment and verification
+## Tutorial workbench and deployment verification
 
-GUI Pages workflow assembles the field guide under `site/tutorials/index.html`. The expanded 33-chapter Field Guide was deployed successfully by Pages run [48889364173](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/48889364173); both the build and deploy jobs succeeded. The guide contains 33 chapter-level return links to the article, and all 25 article tutorial links resolve to existing chapter IDs in the deployed source. The deployed route is:
+GUI Pages assembles the learning experience from `site/tutorials/index.html` and the local `site/tutorials/lab.js` runner. The guide now has 33 chapter-linked runnable SVG lessons. Each chapter launches its matching starter in one shared workbench with an editable SVG source pane, sandboxed live preview, reset, copy, and download actions. The exercises teach SVG construction and visual communication; cross-repository diagrams remain teaching models and do not claim to execute or replace the owning repository's implementation. The Pages workflow runs `node --check` and verifies all 33 chapter/lesson pairs before uploading the artifact.
+
+The CoderLegion article remains a curated 25-destination gallery; its destinations are checked against chapter IDs during the Pages build. The deployed route is:
 
 `https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html`
 
-The GitHub Pages deployment job completed successfully. A separate direct HTTP probe of the public route was unavailable during this check, so deployment-job success is the verification evidence recorded here.
+A successful build/deploy run is required before calling this workbench live. Record the exact source SHA and run URL after that deployment completes; do not use a prior run as evidence for the current workbench.
 
 ## Remaining work
 
 - Expand the survey to the rest of the installed repositories and record exact branch/ref for each.
-- Obtain owner review for the deployed Visualize surface-normals preview, FSM_COS dependency-order and arbitration chapters, CiAi evidence-flow chapter, and StoryBuilder temporal-model and evidence-wall chapters.
+- Obtain owner review for the Visualize surface-normals preview, FSM_COS dependency-order and arbitration lessons, CiAi evidence-flow lesson, and StoryBuilder temporal-model and evidence-wall lessons. Their interactive SVG exercises are teaching models pending source-owner review.
 - Select any further Visualize geometry, CiAi five-cogs, FSM_COS handoff, and map/domain chapters only after each owner confirms that the visual teaches a distinct concept and supplies its source/generation path.
 - Obtain technical review from each owning repository and verify every final Pages route.
 - Verify Pages publication and all article destinations before external CoderLegion publication.
