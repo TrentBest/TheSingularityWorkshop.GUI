@@ -26,7 +26,7 @@ The current CoderLegion article is `docs/articles/coder-legion-a-little-more-lif
 
 ## Verified SVG tree inventory
 
-The counts below are the number of `.svg` files found in each surveyed branch. The GUI total includes generated UML class diagrams; the “non-UML” examples distinguish the more editorially useful visual families. These are tree observations, not claims that every asset is actively used or published.
+The counts below are the number of `.svg` files found in each surveyed branch. The listed repository counts total **286 SVG files** (not counting assets outside these surveyed repositories/refs). The GUI total includes generated UML class diagrams; the “non-UML” examples distinguish the more editorially useful visual families. These are tree observations, not claims that every asset is actively used or published.
 
 | Repository | Branch surveyed | SVG count | Representative exact paths / families |
 |---|---:|---:|---|
