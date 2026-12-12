@@ -411,7 +411,7 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <section class="chapter" id="bar-chart-renderer">
 <div class="chapter-head"><div><div class="level">GUI Core + GUI.SVG · chart manifestation</div><h2>Turn chart data into an accessible SVG artifact.</h2></div><span class="pill">Runnable implementation lab</span></div>
 <p>This is a real end-to-end GUI example: Core defines chart meaning and observations; GUI.SVG turns the supported subset into an SVG document. The sample uses quarterly revenue values <code>42, null, 58, 73</code>. Q2 is intentionally missing. It must remain a gap—not be silently converted to zero.</p>
-<figure><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/bar-chart-gallery.svg" alt="Generated quarterly categorical bar chart with a visible gap for missing Q2 data"><figcaption>Generated chart artifact. This file is produced by the C# sample and checked by the package workflow; it is not a hand-drawn mock-up.</figcaption></figure>
+<figure><img src="assets/bar-chart-gallery.svg" alt="Generated quarterly categorical bar chart with a visible gap for missing Q2 data"><figcaption>Generated chart artifact. This file is produced by the C# sample and checked by the package workflow; it is not a hand-drawn mock-up.</figcaption></figure>
 <h3>Run the generator</h3>
 <div class="steps">
 <div class="step"><b>1 · Read the neutral model.</b> Inspect <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/src/Core/BarChartDefinition.cs">BarChartDefinition</a>. Categories, series, nullable values, labels and units describe data; they do not prescribe the SVG's paint or layout.</div>
