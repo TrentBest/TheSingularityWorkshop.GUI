@@ -49,6 +49,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted)}.
 <nav class="toc" aria-label="Tutorial chapters">
 <a href="#foundations">01 · SVG foundations</a><a href="#weekend-workshop">02 · Weekend Workshop</a><a href="#operational-mine">03 · Operational Mine</a><a href="#abandoned-mine">04 · Abandoned Mine</a><a href="#sith-policy">05 · Sith Policy badges</a><a href="#gui-svg">06 · GUI.SVG adapter</a><a href="#data-driven">07 · Data-driven SVG</a><a href="#uml">08 · UML diagrams</a><a href="#event-horizons">09 · Event Horizons</a><a href="#renderer-composition">10 · Renderer composition</a><a href="#visualize-surface-normals">visualize surface normals</a><a href="#fsm-cos-dependency-order">fsm cos dependency order</a><a href="#fsm-cos-arbitration">fsm cos arbitration</a><a href="#ciai-evidence-flow">ciai evidence flow</a><a href="#storybuilder-temporal-model">storybuilder temporal model</a><a href="#storybuilder-evidence-wall">storybuilder evidence wall</a><a href="#badge-families">Badge families</a><a href="#fleet-map">SVG fleet map</a><a href="#workshop-moniker">Workshop moniker</a><a href="#universe-scale-journey">Universe scale</a><a href="#fsm-cos-composition">FSM_COS</a><a href="#ciai-authority-boundary">CiAi authority</a><a href="#living-city-atlas">City atlas</a><a href="#ontology-nine-layers">Ontology</a><a href="#laboratory-lifecycle">Laboratory lifecycle</a><a href="#publication-lineage">Publication lineage</a><a href="#renderer-frame-inspector">Frame inspector</a><a href="#creator-network">CreatorNetwork</a><a href="#economy-boundary">Economy</a><a href="#experience-manifestations">Experiences</a><a href="#fox-sheepdog">Fox/sheepdog</a><a href="#semantic-boundary">Semantic boundary</a><a href="#energy-vortex">Energy vortex</a>
 <a href="#interaction-session-reset">interaction session reset</a>
+<a href="#bar-chart-renderer">chart data → SVG</a>
 </nav>
 </div></div></header>
 <main class="wrap">
@@ -404,6 +405,26 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <h3>Practice in the workbench</h3>
 <p>Change the three-stage picture: add a producer-quiescence gate before reset, then show fresh IDs on the new-session side. Keep active entries and terminal tombstones separate in your labels. Your diagram should make the safety precondition visible rather than presenting reset as a magic cleanup button.</p>
 <div class="actions"><a class="primary" href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/src/Core/GuiInteractionSequenceValidator.cs">Inspect implementation ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/GUI_LIFECYCLE.md">Read lifecycle contract ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/tests/Core.Tests/GuiInteractionSequenceValidatorTests.cs">Inspect executable tests ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
+</section>
+
+<section class="chapter" id="bar-chart-renderer">
+<div class="chapter-head"><div><div class="level">GUI Core + GUI.SVG · chart manifestation</div><h2>Turn chart data into an accessible SVG artifact.</h2></div><span class="pill">Runnable implementation lab</span></div>
+<p>This is a real end-to-end GUI example: Core defines chart meaning and observations; GUI.SVG turns the supported subset into an SVG document. The sample uses quarterly revenue values <code>42, null, 58, 73</code>. Q2 is intentionally missing. It must remain a gap—not be silently converted to zero.</p>
+<figure><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/bar-chart-gallery.svg" alt="Generated quarterly categorical bar chart with a visible gap for missing Q2 data"><figcaption>Generated chart artifact. This file is produced by the C# sample and checked by the package workflow; it is not a hand-drawn mock-up.</figcaption></figure>
+<h3>Run the generator</h3>
+<div class="steps">
+<div class="step"><b>1 · Read the neutral model.</b> Inspect <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/src/Core/BarChartDefinition.cs">BarChartDefinition</a>. Categories, series, nullable values, labels and units describe data; they do not prescribe the SVG's paint or layout.</div>
+<div class="step"><b>2 · Inspect the adapter boundary.</b> <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/src/SVG/BarChartSvgRenderer.cs">BarChartSvgRenderer</a> supports single-series vertical categorical bars, positive and negative values, missing observations and accessible summaries. It explicitly rejects multiple series until grouped/stacked semantics are defined.</div>
+<div class="step"><b>3 · Generate the artifact.</b> Run this from the repository root. The command writes a real SVG to <code>artifacts/bar-chart-gallery.svg</code>.</div>
+</div>
+<pre><code>dotnet run --project samples/BarChartGallery/BarChartGallery.csproj --configuration Release -- ./artifacts/bar-chart-gallery.svg</code></pre>
+<h3>Verify the renderer contract</h3>
+<p>Run the focused tests. They parse the result as XML and check accessible metadata, labels, missing-value behavior, negative values around zero, empty states, XML-safe IDs, unsupported multi-series input, declared capabilities, and text escaping.</p>
+<pre><code>dotnet test tests/SVG.Tests/TheSingularityWorkshop.GUI.SVG.Tests.csproj --filter FullyQualifiedName~BarChartSvgRendererTests</code></pre>
+<h3>Know what this does not promise</h3>
+<p>This is a static, non-interactive chart artifact. Grouped/stacked bars, line/time-series, pie/donut, scatter, range-band and gauge renderers are not implemented by this adapter. Core's broader data model does not authorize the SVG adapter to invent their visual semantics. No Blazor/WPF parity or live data binding is implied.</p>
+<div class="actions"><a class="primary" href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/CHARTING.md">Read the capability matrix ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/samples/BarChartGallery/Program.cs">Inspect runnable sample ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/tests/SVG.Tests/BarChartSvgRendererTests.cs">Inspect executable tests ↗</a></div>
 <p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
 </section>
 
