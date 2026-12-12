@@ -48,6 +48,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted)}.
 </div>
 <nav class="toc" aria-label="Tutorial chapters">
 <a href="#foundations">01 · SVG foundations</a><a href="#weekend-workshop">02 · Weekend Workshop</a><a href="#operational-mine">03 · Operational Mine</a><a href="#abandoned-mine">04 · Abandoned Mine</a><a href="#sith-policy">05 · Sith Policy badges</a><a href="#gui-svg">06 · GUI.SVG adapter</a><a href="#data-driven">07 · Data-driven SVG</a><a href="#uml">08 · UML diagrams</a><a href="#event-horizons">09 · Event Horizons</a><a href="#renderer-composition">10 · Renderer composition</a><a href="#visualize-surface-normals">visualize surface normals</a><a href="#fsm-cos-dependency-order">fsm cos dependency order</a><a href="#fsm-cos-arbitration">fsm cos arbitration</a><a href="#ciai-evidence-flow">ciai evidence flow</a><a href="#storybuilder-temporal-model">storybuilder temporal model</a><a href="#storybuilder-evidence-wall">storybuilder evidence wall</a><a href="#badge-families">Badge families</a><a href="#fleet-map">SVG fleet map</a><a href="#workshop-moniker">Workshop moniker</a><a href="#universe-scale-journey">Universe scale</a><a href="#fsm-cos-composition">FSM_COS</a><a href="#ciai-authority-boundary">CiAi authority</a><a href="#living-city-atlas">City atlas</a><a href="#ontology-nine-layers">Ontology</a><a href="#laboratory-lifecycle">Laboratory lifecycle</a><a href="#publication-lineage">Publication lineage</a><a href="#renderer-frame-inspector">Frame inspector</a><a href="#creator-network">CreatorNetwork</a><a href="#economy-boundary">Economy</a><a href="#experience-manifestations">Experiences</a><a href="#fox-sheepdog">Fox/sheepdog</a><a href="#semantic-boundary">Semantic boundary</a><a href="#energy-vortex">Energy vortex</a>
+<a href="#interaction-session-reset">interaction session reset</a>
 </nav>
 </div></div></header>
 <main class="wrap">
@@ -387,6 +388,25 @@ dotnet run --project samples/SvgGallery/SvgGallery.csproj -- ./svg-adapter-galle
 <h3>Recreate the technique</h3><p>Treat every card as a distinct record type with a stable identifier. Label each connecting edge with the relationship it asserts, and retain source/provenance details on the evidence node. Use spatial grouping to aid reading, but never let proximity replace an explicit relationship.</p>
 <div class="actions"><a class="primary" href="https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/docs/assets/story-forge-evidence-wall.svg">Open exact SVG source</a><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/assets/story-forge-evidence-wall.svg">Inspect owner repository ↗</a></div>
 </section>
+<section class="chapter" id="interaction-session-reset">
+<div class="chapter-head"><div><div class="level">GUI Core · interaction protocol</div><h2>Close the session. Release the replay history.</h2></div><span class="pill">Source-backed lab</span></div>
+<p>A semantic interaction has a lifecycle: <code>Begin</code>, zero or more strictly increasing <code>Update</code> events, then <code>Commit</code> or <code>Cancel</code>. The Core validator remembers active interactions and terminal IDs so an old begin cannot silently reopen a completed interaction. That history belongs to a bounded host session—not forever.</p>
+<figure><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/concepts/gui-semantic-boundary.svg" alt="Conceptual GUI boundary between semantic intent and platform manifestations"><figcaption>Context illustration only. The runnable exercise below models validator-session memory; it is not a live runtime trace.</figcaption></figure>
+<h3>Run the proof in the repository</h3>
+<div class="steps">
+<div class="step"><b>1 · Inspect the contract.</b> Open <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/src/Core/GuiInteractionSequenceValidator.cs">GuiInteractionSequenceValidator.cs</a>. Notice that <code>ResetSession()</code> clears the dictionary under the same lock used by <code>TryAccept()</code>.</div>
+<div class="step"><b>2 · Read the regression tests.</b> The tests prove both active interaction state and terminal replay tombstones are released. They also require a fresh interaction ID in the new session: <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/tests/Core.Tests/GuiInteractionSequenceValidatorTests.cs">GuiInteractionSequenceValidatorTests.cs</a>.</div>
+<div class="step"><b>3 · Run the focused suite.</b> From the repository root, run the command below. A passing result means the protocol cases in this test class passed; it does not prove a host has correctly quiesced its producers.</div>
+</div>
+<pre><code>dotnet test tests/Core.Tests/TheSingularityWorkshop.GUI.Core.Tests.csproj --filter FullyQualifiedName~GuiInteractionSequenceValidatorTests</code></pre>
+<h3>Understand the boundary before changing code</h3>
+<p>The host must stop or otherwise prevent old producers from submitting events before it calls <code>ResetSession()</code>. The validator cannot identify a delayed event from an old session if a producer reuses the same ID after reset. Use fresh IDs in a new session. This helper is protocol bookkeeping—not authentication, target resolution, permission enforcement, hit testing, or domain execution.</p>
+<h3>Practice in the workbench</h3>
+<p>Change the three-stage picture: add a producer-quiescence gate before reset, then show fresh IDs on the new-session side. Keep active entries and terminal tombstones separate in your labels. Your diagram should make the safety precondition visible rather than presenting reset as a magic cleanup button.</p>
+<div class="actions"><a class="primary" href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/src/Core/GuiInteractionSequenceValidator.cs">Inspect implementation ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/GUI_LIFECYCLE.md">Read lifecycle contract ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/tests/Core.Tests/GuiInteractionSequenceValidatorTests.cs">Inspect executable tests ↗</a></div>
+<p class="small"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/articles/coder-legion-a-little-more-life.md">← Return to the CoderLegion article</a></p>
+</section>
+
 <section id="tutorial-lab" aria-labelledby="lab-title">
 <div class="eyebrow">THE WORKSHOP · INTERACTIVE LEARNING BAY</div>
 <h2 id="lab-title">Don't just read the SVG. Operate it.</h2>
