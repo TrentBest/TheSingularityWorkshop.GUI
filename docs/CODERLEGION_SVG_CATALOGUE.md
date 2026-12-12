@@ -22,7 +22,7 @@ Repository paths identify ownership and source. They are not tutorial destinatio
 | Living Event Horizons | Renderer: `docs/assets/living-event-horizons.svg` | Five Renderer computation machines advanced through FSM/API to Semantic, Aggregate, Distant, Near and Interactive representations | `#event-horizons` |
 | Renderer Composition | Renderer: `docs/assets/renderer-composition.svg` | Observer-relative selection, representation buckets and platform-neutral RenderFrame handoff | `#renderer-composition` |
 
-The current CoderLegion article is `docs/articles/coder-legion-a-little-more-life.md`. It is a rapid-fire tour spanning GUI, Renderer, Visualize, FSM_COS, CiAi, SingularityCity, Ontology, SingularityLaboratories, StoryBuilder, CreatorNetwork, Economy, and Experiences. Its 25 distinct tutorial destinations match chapter anchors in the 33-chapter GUI Field Guide source; it no longer contains the iframe experiment.
+The current CoderLegion article is `docs/articles/coder-legion-a-little-more-life.md`. It is a rapid-fire tour spanning GUI, Renderer, Visualize, FSM_COS, CiAi, SingularityCity, Ontology, SingularityLaboratories, StoryBuilder, CreatorNetwork, Economy, and Experiences. Its 25 distinct tutorial destinations match chapter anchors in the 34-chapter GUI Field Guide source; it no longer contains the iframe experiment.
 
 ## Verified SVG tree inventory
 
@@ -88,7 +88,7 @@ The GUI tutorial includes separate explanatory state SVGs. The live badge on `ma
 
 ## Tutorial workbench and deployment verification
 
-GUI Pages assembles the learning experience from `site/tutorials/index.html` and the local `site/tutorials/lab.js` runner. The guide now has 33 chapter-linked runnable SVG lessons. Each chapter launches its matching starter in one shared workbench with an editable SVG source pane, sandboxed live preview, reset, copy, and download actions. The exercises teach SVG construction and visual communication; cross-repository diagrams remain teaching models and do not claim to execute or replace the owning repository's implementation. The Pages workflow runs `node --check` and verifies all 33 chapter/lesson pairs before uploading the artifact.
+GUI Pages assembles the learning experience from `site/tutorials/index.html` and the local `site/tutorials/lab.js` runner. The guide now has 34 chapter-linked runnable SVG lessons. Each chapter launches its matching starter in one shared workbench with an editable SVG source pane, sandboxed live preview, reset, copy, and download actions. The exercises teach SVG construction and visual communication; cross-repository diagrams remain teaching models and do not claim to execute or replace the owning repository's implementation. The Pages workflow runs `node --check` and verifies all 34 chapter/lesson pairs before uploading the artifact.
 
 The CoderLegion article remains a curated 25-destination gallery; its destinations are checked against chapter IDs during the Pages build. The deployed route is:
 
