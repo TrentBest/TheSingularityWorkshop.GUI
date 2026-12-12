@@ -36,30 +36,24 @@ The CoderLegion badge is a community doorway to the Workshop profile. The live S
 
 The three outcomes are **UNVERIFIED**, **NON-COMPLIANT**, and **COMPLIANT**. These are state examples, not simultaneous live readings. The workflow reports evidence; branch changes remain with the repository owner.
 
-<table>
+<table width="100%">
   <tbody>
     <tr>
-      <td width="45%" align="center">
-        <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-unverified.svg" alt="UNVERIFIED state example" width="360" />
-      </td>
-      <td width="55%">
+      <td align="center">
+        <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-unverified.svg" alt="UNVERIFIED state example" width="85%" /><br /><br />
         <strong>UNVERIFIED</strong> — Branch inventory is unavailable, so policy compliance cannot be confirmed from current workflow data.
       </td>
     </tr>
     <tr>
-      <td width="45%" align="center">
-        <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-non-compliant.svg" alt="NON-COMPLIANT state example" width="360" />
-      </td>
-      <td width="55%">
+      <td align="center">
+        <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-non-compliant.svg" alt="NON-COMPLIANT state example" width="85%" /><br /><br />
         <strong>NON-COMPLIANT</strong> — Branch inventory is available, but the repository branches differ from having strictly <code>development</code> and <code>master</code>.
       </td>
     </tr>
     <tr>
-      <td width="45%" align="center">
-        <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-compliant.svg" alt="COMPLIANT state example" width="360" />
-      </td>
-      <td width="55%">
-        <strong>COMPLIANT</strong> — Branch inventory confirms the repository has exactly the permanent <code>development</code> and <code>master</code> branches.
+      <td align="center">
+        <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-compliant.svg" alt="COMPLIANT state example" width="85%" /><br /><br />
+        <strong>COMPLIANT</strong> — Branch inventory confirms the repository has strictly the permanent <code>development</code> and <code>master</code> branches.
       </td>
     </tr>
   </tbody>
