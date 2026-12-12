@@ -15,17 +15,17 @@ The Workshop moniker is our animated signature. Renderer keeps the letters as te
 
 The Weekend Workshop is an invitation into the maker-world: orbiting ideas, a rocket, robot, controller, growing plant, sparks, and conveyor. It is a hand-authored animated illustration, not a screenshot or GUI.SVG output.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/tutorials/assets/weekend-workshop.svg" alt="Animated maker-world with orbiting ideas, rocket, robot, controller, growing plant, sparks, and conveyor" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/weekend-workshop.svg" alt="Animated maker-world with orbiting ideas, rocket, robot, controller, growing plant, sparks, and conveyor" width="100%" /></p>
 
 **[Tutorial: Weekend Workshop SVG](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#weekend-workshop)**
 
 The Operational Mine marks a repository alive and eligible for continued development. The Abandoned Mine preserves an idea as history while explicitly retiring it from further agent development; it does not mean deleted, worthless, or broken. These are Workshop-specific lifecycle markers, not a universal taxonomy.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/tutorials/assets/operational-mine.svg" alt="Operational Mine: active underground worksite" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/operational-mine.svg" alt="Operational Mine: active underground worksite" width="100%" /></p>
 
 **[Tutorial: Operational Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#operational-mine)**
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/tutorials/assets/abandoned-mine.svg" alt="Abandoned Mine: preserved and sealed worksite" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/abandoned-mine.svg" alt="Abandoned Mine: preserved and sealed worksite" width="100%" /></p>
 
 **[Tutorial: Abandoned Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#abandoned-mine)**
 
