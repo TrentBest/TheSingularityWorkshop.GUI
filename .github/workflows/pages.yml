@@ -90,6 +90,20 @@ jobs:
           test -s _site/assets/autonomous-design/dependency-unknown.svg
           test -s _site/samples/demonstrations/index.html
           grep -F 'GUI.SVG Demonstrations' _site/samples/demonstrations/index.html
+          mkdir -p _site/tutorials/assets
+          dotnet run --project samples/BarChartGallery/BarChartGallery.csproj --configuration Release -- ./_site/tutorials/assets/bar-chart-gallery.svg
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          svg = ET.parse("_site/tutorials/assets/bar-chart-gallery.svg").getroot()
+          ns = {"svg": "http://www.w3.org/2000/svg"}
+          assert svg.tag == "{http://www.w3.org/2000/svg}svg"
+          description = svg.find("svg:desc", ns)
+          assert description is not None and "Q2: missing" in description.text
+          bars = svg.findall(".//svg:rect[@data-category-id]", ns)
+          assert [bar.attrib["data-category-id"] for bar in bars] == ["q1", "q3", "q4"]
+          print("Verified generated chart SVG: accessible description + missing Q2 remains a gap.")
+          PY
           test -s _site/tutorials/index.html
           test -s _site/tutorials/lab.js
           node --check _site/tutorials/lab.js
