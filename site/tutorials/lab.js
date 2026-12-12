@@ -34,7 +34,8 @@ const lessons=[
 ["ciai-evidence-flow","CiAi evidence flow","Preserve commit identity through CI observation and evidence packaging.","Add a job/step; keep evidence separate from permission.","evidence"],
 ["storybuilder-temporal-model","StoryBuilder temporal model","Separate world chronology, reader order and edition coverage.","Reorder a chapter without changing world time.","temporal"],
 ["storybuilder-evidence-wall","StoryBuilder evidence wall","Connect typed records with provenance-bearing claims.","Add a labeled relationship and source reference.","evidencewall"],
-["interaction-session-reset","Interaction validation sessions","Bound active interactions and replay tombstones to a host-managed session.","Add a producer-quiescence gate before reset and use fresh IDs afterward.","session"]
+["interaction-session-reset","Interaction validation sessions","Bound active interactions and replay tombstones to a host-managed session.","Add a producer-quiescence gate before reset and use fresh IDs afterward.","session"],
+["bar-chart-renderer","Chart data to SVG","Manifest a neutral categorical chart model as accessible SVG and preserve missing values.","Add a category, keep missing distinct from zero, and label the chart.","chart"]
 ];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -68,6 +69,7 @@ case "scale":[190,135,85,42].forEach((r,i)=>a+='<circle cx="380" cy="210" r="'+r
 case "city":a='<path d="M80 330V210H150V155H215V235H280V120H350V220H425V165H500V245H585V185H670V330Z" fill="#23465c" stroke="#8cebd0" stroke-width="3"/>'+line(80,340,680,340,"#f4c779")+text(270,385,"Systems map · conceptual");break;
 case "layers":for(let i=0;i<9;i++)a+=box(130+i*5,70+i*34,500-i*10,25,"Layer "+(i+1),"#8cebd0");break;
 case "loop":a=box(270,75,220,58,"Question","#8cebd0")+box(510,180,180,58,"Evidence","#a9d8ff")+box(270,290,220,58,"Correction","#f4c779")+'<path d="M490 105Q650 100 600 180M600 238Q620 330 490 320M270 320Q110 320 170 150" fill="none" stroke="#8cebd0" stroke-width="4" stroke-dasharray="8 6"/>';break;
+case "chart":a='<path d="M95 70V320H690" fill="none" stroke="#b8c9d8" stroke-width="3"/>';[42,null,58,73].forEach((v,i)=>{const x=165+i*135;if(v===null){a+='<path d="M'+(x-28)+' 315h56" stroke="#f4c779" stroke-width="5" stroke-dasharray="6 5"/>'+text(x-16,285,"MISSING",13);}else{const h=v*2.7;a+='<rect x="'+(x-28)+'" y="'+(315-h)+'" width="56" height="'+h+'" rx="6" fill="#8cebd0"/>'+text(x-12,310-h,String(v),15);}a+=text(x-12,355,"Q"+(i+1),16);});a+=text(110,45,"QUARTERLY REVENUE · TEACHING MODEL",17);break;
 case "session":a=box(48,105,190,170,"OLD SESSION","#a9d8ff")+box(285,105,190,170,"QUIESCE + RESET","#f4c779")+box(522,105,190,170,"NEW SESSION","#8cebd0")+line(238,190,285,190)+line(475,190,522,190)+text(62,305,"Active entries",15)+text(62,330,"Replay tombstones",15)+text(315,305,"Clear atomically",15)+text(540,305,"Fresh interaction IDs",15)+text(540,330,"New sequence",15);break;
 case "normals":a='<path d="M150 300L380 120L610 300Z" fill="#24516a" stroke="#8cebd0" stroke-width="3"/>';[260,380,500].forEach((x,i)=>a+='<path d="M'+x+' '+[215,190,215][i]+'v-90m-10 12l10 -12l10 12" fill="none" stroke="#f4c779" stroke-width="5"/>');a+=text(280,365,"Surface + direction vectors");break;
 default:a=box(150,120,460,180,"SVG lesson","#8cebd0");
