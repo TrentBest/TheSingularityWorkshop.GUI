@@ -134,7 +134,7 @@ Visualize's hemisphere preview makes vertex-normal directions visible against te
 
 **[Tutorial: Visualize surface normals](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#visualize-surface-normals)**
 
-FSM_COS resolves and validates the complete reachable dependency graph before loading bundles. The pictured C → B → D → A order is illustrative, not a live runtime trace.
+The **Finite State Machine Compute Operating System (FSM_COS)** resolves and validates the complete reachable dependency graph before loading bundles. The pictured C → B → D → A order is illustrative, not a live runtime trace.
 
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.FSM_COS/development/docs/assets/dependency-resolution.svg" alt="FSM_COS dependency resolution order" width="100%" /></p>
 
@@ -168,6 +168,39 @@ StoryBuilder's evidence wall connects source notes, events, characters, and clai
 
 This is a selection, not an inventory of every Workshop SVG. The [SVG Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html) is the companion learning path; source repositories remain the authority for their implementations and technical details.
 
+
+## Meet the repositories behind the gallery
+
+The diagrams are windows into working projects, not standalone illustrations. If a name is unfamiliar, start with that project's README: it explains the repository's purpose, boundaries, and current implementation.
+
+- [Renderer — observer-facing rendering and visibility](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/README.md)
+- [GUI — semantic interface and interaction boundary](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/README.md)
+- [Visualize — visual-scene and geometry tooling](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/README.md)
+- [Finite State Machine Compute Operating System (FSM_COS) — composition and assembly](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/README.md)
+- [CiAi — autonomous development pipeline and evidence](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/blob/development/README.md)
+- [SingularityCity — persistent world experience](https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/README.md)
+- [Ontology — world and concept model](https://github.com/TrentBest/TheSingularityWorkshop.Ontology/blob/development/README.md)
+- [SingularityLaboratories — laboratory lifecycle](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/blob/development/README.md)
+- [StoryBuilder — narrative and evidence orchestration](https://github.com/TrentBest/StoryBuilder/blob/development/README.md)
+- [CreatorNetwork — creator tools and network](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/README.md)
+- [Economy — shared commerce and outcome reconciliation](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/README.md)
+- [Experiences — experience definitions and manifestations](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/README.md)
+
+
 **[Explore the Workshop SVG Field Guide](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html)** · **[GUI repository](https://github.com/TrentBest/TheSingularityWorkshop.GUI)** · **[CoderLegion profile](https://coderlegion.com/user/The+Singularity+Workshop)**
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center">
+  <a href="https://github.com/TrentBest" aria-label="Visit The Singularity Workshop on GitHub">
+    <img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" />
+  </a><br />
+  <strong>The Singularity Workshop</strong><br />
+  <em>Forging Software for the Singularity.</em><br />
+  <a href="https://github.com/TrentBest">GitHub</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI">GUI repository</a> · <a href="https://coderlegion.com/user/The+Singularity+Workshop">CoderLegion</a>
+</p>
+
+**Published via The Singularity Workshop** · [Join the CoderLegion community](https://coderlegion.com/user/The+Singularity+Workshop)
 
 **AI elbow grease and Jazz hands.**
