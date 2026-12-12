@@ -15,17 +15,17 @@ The Workshop moniker is our animated signature. Renderer keeps the letters as te
 
 The Weekend Workshop is an invitation into the maker-world: orbiting ideas, a rocket, robot, controller, growing plant, sparks, and conveyor. It is a hand-authored animated illustration, not a screenshot or GUI.SVG output.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/weekend-workshop.svg" alt="Animated maker-world with orbiting ideas, rocket, robot, controller, growing plant, sparks, and conveyor" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/tutorials/assets/weekend-workshop.svg" alt="Animated maker-world with orbiting ideas, rocket, robot, controller, growing plant, sparks, and conveyor" width="100%" /></p>
 
 **[Tutorial: Weekend Workshop SVG](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#weekend-workshop)**
 
 The Operational Mine marks a repository alive and eligible for continued development. The Abandoned Mine preserves an idea as history while explicitly retiring it from further agent development; it does not mean deleted, worthless, or broken. These are Workshop-specific lifecycle markers, not a universal taxonomy.
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/operational-mine.svg" alt="Operational Mine: active underground worksite" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/tutorials/assets/operational-mine.svg" alt="Operational Mine: active underground worksite" width="100%" /></p>
 
 **[Tutorial: Operational Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#operational-mine)**
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/abandoned-mine.svg" alt="Abandoned Mine: preserved and sealed worksite" width="100%" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/tutorials/assets/abandoned-mine.svg" alt="Abandoned Mine: preserved and sealed worksite" width="100%" /></p>
 
 **[Tutorial: Abandoned Mine](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#abandoned-mine)**
 
@@ -34,9 +34,36 @@ The CoderLegion badge is a community doorway to the Workshop profile. The live S
 <p align="center"><a href="https://coderlegion.com/user/The+Singularity+Workshop"><img src="https://coderlegion.com/cl_badge_logo1.png" alt="The Singularity Workshop on CoderLegion" height="48" /></a></p>
 <p align="center"><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/workflows/sith-policy.yml"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/master/assets/sith-policy.svg" alt="Live GUI Sith Policy branch-governance result; follow for current evaluation" width="440" /></a></p>
 
-The three outcomes are **UNVERIFIED** (inventory unavailable), **NON-COMPLIANT** (inventory available but branches differ from policy), and **COMPLIANT** (exactly `development` and `master`). These are state examples, not simultaneous live readings. The workflow reports evidence; branch changes remain with the repository owner.
+The three outcomes are **UNVERIFIED**, **NON-COMPLIANT**, and **COMPLIANT**. These are state examples, not simultaneous live readings. The workflow reports evidence; branch changes remain with the repository owner.
 
-<p align="center"><img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-unverified.svg" alt="UNVERIFIED state example" width="32%" /> <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-non-compliant.svg" alt="NON-COMPLIANT state example" width="32%" /> <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-compliant.svg" alt="COMPLIANT state example" width="32%" /></p>
+<table>
+  <tbody>
+    <tr>
+      <td width="45%" align="center">
+        <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-unverified.svg" alt="UNVERIFIED state example" width="360" />
+      </td>
+      <td width="55%">
+        <strong>UNVERIFIED</strong> — Branch inventory is unavailable, so policy compliance cannot be confirmed from current workflow data.
+      </td>
+    </tr>
+    <tr>
+      <td width="45%" align="center">
+        <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-non-compliant.svg" alt="NON-COMPLIANT state example" width="360" />
+      </td>
+      <td width="55%">
+        <strong>NON-COMPLIANT</strong> — Branch inventory is available, but the repository branches differ from having strictly <code>development</code> and <code>master</code>.
+      </td>
+    </tr>
+    <tr>
+      <td width="45%" align="center">
+        <img src="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/assets/sith-compliant.svg" alt="COMPLIANT state example" width="360" />
+      </td>
+      <td width="55%">
+        <strong>COMPLIANT</strong> — Branch inventory confirms the repository has exactly the permanent <code>development</code> and <code>master</code> branches.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 **[Tutorial: Sith Policy badge and its three states](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#sith-policy)**
 
