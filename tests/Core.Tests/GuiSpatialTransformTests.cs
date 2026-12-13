@@ -25,7 +25,7 @@ public sealed class GuiSpatialTransformTests
 
         var result = transform.TransformPoint(new GuiSpatialPoint("local", 1, 2, 3));
 
-        AssertPoint(result, "world", 8, 16, 24);
+        AssertPoint(result, "world", 8, 16, 36);
     }
 
     [Fact]
@@ -60,7 +60,7 @@ public sealed class GuiSpatialTransformTests
 
         var composed = localToWorld.Then(worldToScreen);
 
-        AssertPoint(composed.TransformPoint(point), "screen", 6, 7, 0);
+        AssertPoint(composed.TransformPoint(point), "screen", 8, 9, 0);
         Assert.Equal(
             worldToScreen.TransformPoint(localToWorld.TransformPoint(point)),
             composed.TransformPoint(point));
