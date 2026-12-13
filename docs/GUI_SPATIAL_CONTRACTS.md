@@ -44,11 +44,13 @@ The semantic model should distinguish, where needed:
         -> surface space
         -> platform manifestation space
 
-A transform maps one space to another without changing semantic identity.
+A transform maps one space to another without changing semantic identity. Core now provides `GuiSpatialTransform`, an immutable mapping with explicit source/destination space IDs, destination-space translation, normalized quaternion rotation, and positive finite **uniform** scale. Its point operation applies scale, then rotation, then translation. `Then` composes mappings in explicit first-this-then-next order, and `Inverse` produces the reverse mapping. Both operations preserve the named-space boundary and reject disconnected inputs.
 
-The eventual contract must define translation, rotation, scale, composition, inversion, precision, invalid transforms, and deterministic behavior.
+The first implementation deliberately uses uniform scale: it is closed under composition with rotation and translation without silently introducing shear. It does not define physical units, axis-up conventions, a coordinate-space registry, non-uniform scale, shear, a transform graph, or platform projection. Quaternion rotation follows right-handed algebra; callers still own agreement about the meaning of their named spaces.
 
-Status: Coordinate primitives implemented; full semantic transform contract proposed.
+**Evidence:** `src/Core/GuiSpatialTransform.cs` and `tests/Core.Tests/GuiSpatialTransformTests.cs` cover identity, scale/rotation/translation order, inverse round-tripping, composition order, mismatched spaces, and invalid inputs.
+
+Status: Named-space point/orientation primitives and uniform-scale TRS mapping implemented/tested; general affine and transform-graph contracts proposed.
 
 ## 4. The 2D domain
 
