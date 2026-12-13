@@ -67,6 +67,38 @@ public sealed class GuiSpatialTransformTests
     }
 
     [Fact]
+    public void Composition_multiplies_rotations_in_first_then_next_order()
+    {
+        var quarterTurn = new GuiOrientation(0, 0, Math.Sqrt(0.5), Math.Sqrt(0.5));
+        var localToWorld = new GuiSpatialTransform(
+            "local", "world",
+            new GuiSpatialPoint("world", 0, 0, 0),
+            quarterTurn);
+        var worldToScreen = new GuiSpatialTransform(
+            "world", "screen",
+            new GuiSpatialPoint("screen", 0, 0, 0),
+            quarterTurn);
+
+        var result = localToWorld.Then(worldToScreen)
+            .TransformPoint(new GuiSpatialPoint("local", 1, 0, 0));
+
+        AssertPoint(result, "screen", -1, 0, 0);
+    }
+
+    [Fact]
+    public void Transform_rejects_non_finite_result_from_numeric_overflow()
+    {
+        var transform = new GuiSpatialTransform(
+            "local", "world",
+            new GuiSpatialPoint("world", 0, 0, 0),
+            GuiOrientation.Identity,
+            scale: 2);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            transform.TransformPoint(new GuiSpatialPoint("local", double.MaxValue, 0, 0)));
+    }
+
+    [Fact]
     public void Composition_requires_matching_coordinate_spaces()
     {
         var first = Identity("local");
