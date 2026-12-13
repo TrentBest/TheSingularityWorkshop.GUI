@@ -16,7 +16,7 @@ The platform-neutral model and recursive builder primitives for The Singularity 
 - Typed `TextInputDefinition`, `SelectDefinition`, and `ToggleDefinition` value controls with stable host command IDs.
 - `BadgeDefinition` and ordered immutable `BadgeSet` for semantic document badges.
 - `GuiInteractionIntent` and `GuiInteractionSequenceValidator` for validated, platform-neutral interaction request lifecycles.
-- `GuiSpatialPoint`, `GuiOrientation`, `GuiObserverState`, `GuiViewportMetrics`, and `GuiViewportCapabilities` for explicit-space observer and viewport contracts.
+- `GuiSpatialPoint`, `GuiOrientation`, `GuiSpatialTransform`, `GuiObserverState`, `GuiViewportMetrics`, and `GuiViewportCapabilities` for named-space transforms, observer state, and viewport contracts.
 - Explicit repository-relative or HTTPS `GuiAssetReference` and `GuiLinkReference` values.
 - Tree lookup through `Find` and `TryFind`.
 
