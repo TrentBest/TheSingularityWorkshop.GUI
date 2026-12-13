@@ -66,8 +66,6 @@ public sealed record GuiSpatialTransform
     /// <summary>Transforms a point from the declared source space into the destination space.</summary>
     public GuiSpatialPoint TransformPoint(GuiSpatialPoint point)
     {
-        ArgumentNullException.ThrowIfNull(point);
-
         if (!point.IsValid
             || !string.Equals(point.CoordinateSpaceId, SourceSpaceId, StringComparison.Ordinal))
             throw new ArgumentException(
