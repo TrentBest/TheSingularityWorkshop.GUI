@@ -3,7 +3,7 @@
 
 # Semantic Observers and Views
 
-> Status: immutable observer-state and viewport-metrics contracts implemented. This is not a complete camera controller, transform graph, renderer adapter, or multi-view synchronization runtime.
+> Status: immutable observer-state, viewport-metrics, and named-space uniform-scale transform contracts implemented. This is not a complete camera controller, transform graph, renderer adapter, or multi-view synchronization runtime.
 
 ## An observer is not a panel
 
@@ -50,6 +50,12 @@ An immutable observer snapshot with:
 
 Projection parameters are mutually exclusive and validated. The observer does not contain a native camera, viewport handle, graphics resource, or rendering callback.
 
+### `GuiSpatialTransform`
+
+An immutable mapping between explicitly named coordinate spaces. It applies positive finite uniform scale, normalized quaternion rotation, then destination-space translation. `TransformPoint` rejects points that do not belong to the declared source space. `Then` composes mappings in first-this-then-next order; `Inverse` maps back to the source space. Uniform scale keeps composition representable without introducing shear.
+
+This is a first executable transform contract, not a complete spatial algebra. It does not define units, axis-up conventions, non-uniform scale, shear, a registry/graph of spaces, or 2D viewport projection. Named-space conventions remain an agreement between the producer and host.
+
 ### `GuiViewportMetrics`
 
 An immutable size snapshot that connects a stable viewport identity to an observer:
@@ -90,6 +96,8 @@ var closeupViewport = new GuiViewportMetrics(
 ```
 
 Each viewport has its own measured aspect ratio. A host may also present the same observer in more than one viewport; viewport identity and observer identity are deliberately separate.
+
+A named-space transform can now be used to convert points between host-defined spaces before a semantic intent is created. It does not itself route pointer events, perform hit testing, or authorize the resulting request.
 
 ### `GuiViewportCapabilities`
 
