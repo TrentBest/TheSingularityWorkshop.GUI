@@ -1,7 +1,7 @@
 # Solution-level source-derived UML inventory
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Source revision: `35159a9094b3cdec803882e8bc34124ae4eeda15`
+- Source revision: `d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d`
 - Scope: maintained product projects under `src/`; tests, samples, tooling, and documentation projects are deliberately excluded.
 - Evidence: each project is restored and built in Release, loaded with MSBuild/Roslyn, checked for compiler errors, and reconciled against the exact build output by assembly identity and type metadata inventory.
 - Framework policy: each included project must currently declare exactly one literal target framework. Multi-targeted projects fail closed until per-framework output partitioning is implemented.
@@ -9,7 +9,7 @@
 
 | Project | Types | Compiler-symbol relationships | Inventory | Type pages |
 |---|---:|---:|---|---|
-| `src/Core/TheSingularityWorkshop.GUI.Core.csproj` | 68 | 217 | [Core inventory](Core/inventory.md) | [Core type pages](Core/index.md) |
+| `src/Core/TheSingularityWorkshop.GUI.Core.csproj` | 69 | 233 | [Core inventory](Core/inventory.md) | [Core type pages](Core/index.md) |
 | `src/Blazor/TheSingularityWorkshop.GUI.Blazor.csproj` | 6 | 84 | [Blazor inventory](Blazor/inventory.md) | [Blazor type pages](Blazor/index.md) |
 | `src/WPF/TheSingularityWorkshop.GUI.WPF.csproj` | 23 | 72 | [WPF inventory](WPF/inventory.md) | [WPF type pages](WPF/index.md) |
 | `src/SVG/TheSingularityWorkshop.GUI.SVG.csproj` | 13 | 56 | [SVG inventory](SVG/inventory.md) | [SVG type pages](SVG/index.md) |

@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`35159a9094b3cdec803882e8bc34124ae4eeda15`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/35159a9094b3cdec803882e8bc34124ae4eeda15)
+- Revision: [`d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint`
 - Metadata name: `GuiSpatialPoint`
@@ -19,35 +19,39 @@
 
 ## Source declarations
 
-- [`src/Core/GuiSpatialPoint.cs:12-48`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L12-48)
+- [`src/Core/GuiSpatialPoint.cs:12-48`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L12-48)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.CoordinateSpaceId` | [`src/Core/GuiSpatialPoint.cs:33-33`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L33-33) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.CoordinateSpaceId.get` | [`src/Core/GuiSpatialPoint.cs:33-33`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L33-33) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.GuiSpatialPoint(string, double, double, double)` | [`src/Core/GuiSpatialPoint.cs:15-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L15-30) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.IsValid` | [`src/Core/GuiSpatialPoint.cs:45-47`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L45-47) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.IsValid.get` | [`src/Core/GuiSpatialPoint.cs:45-47`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L45-47) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.X` | [`src/Core/GuiSpatialPoint.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L36-36) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.X.get` | [`src/Core/GuiSpatialPoint.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L36-36) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.Y` | [`src/Core/GuiSpatialPoint.cs:39-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L39-39) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.Y.get` | [`src/Core/GuiSpatialPoint.cs:39-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L39-39) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.Z` | [`src/Core/GuiSpatialPoint.cs:42-42`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L42-42) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.Z.get` | [`src/Core/GuiSpatialPoint.cs:42-42`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L42-42) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.CoordinateSpaceId` | [`src/Core/GuiSpatialPoint.cs:33-33`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L33-33) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.CoordinateSpaceId.get` | [`src/Core/GuiSpatialPoint.cs:33-33`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L33-33) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.GuiSpatialPoint(string, double, double, double)` | [`src/Core/GuiSpatialPoint.cs:15-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L15-30) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.IsValid` | [`src/Core/GuiSpatialPoint.cs:45-47`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L45-47) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.IsValid.get` | [`src/Core/GuiSpatialPoint.cs:45-47`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L45-47) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.X` | [`src/Core/GuiSpatialPoint.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L36-36) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.X.get` | [`src/Core/GuiSpatialPoint.cs:36-36`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L36-36) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.Y` | [`src/Core/GuiSpatialPoint.cs:39-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L39-39) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.Y.get` | [`src/Core/GuiSpatialPoint.cs:39-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L39-39) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.Z` | [`src/Core/GuiSpatialPoint.cs:42-42`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L42-42) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint.Z.get` | [`src/Core/GuiSpatialPoint.cs:42-42`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L42-42) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint>` | `External` | [`src/Core/GuiSpatialPoint.cs:12-48`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiSpatialPoint.cs#L12-48) |
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:102-102`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiInteractionIntent.cs#L102-102) |
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiObserverState` | `Resolved` | [`src/Core/GuiObserverState.cs:88-88`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiObserverState.cs#L88-88) |
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurface` | `Resolved` | [`src/Core/GuiWorldSurface.cs:61-61`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiWorldSurface.cs#L61-61) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiInteractionIntent.cs#L54-84) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiObserverState` | `Resolved` | [`src/Core/GuiObserverState.cs:26-79`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiObserverState.cs#L26-79) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurface` | `Resolved` | [`src/Core/GuiWorldSurface.cs:20-52`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/35159a9094b3cdec803882e8bc34124ae4eeda15/src/Core/GuiWorldSurface.cs#L20-52) |
+| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.GuiSpatialPoint>` | `External` | [`src/Core/GuiSpatialPoint.cs:12-48`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialPoint.cs#L12-48) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:102-102`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiInteractionIntent.cs#L102-102) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiObserverState` | `Resolved` | [`src/Core/GuiObserverState.cs:88-88`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiObserverState.cs#L88-88) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialTransform` | `Resolved` | [`src/Core/GuiSpatialTransform.cs:58-58`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialTransform.cs#L58-58) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurface` | `Resolved` | [`src/Core/GuiWorldSurface.cs:61-61`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiWorldSurface.cs#L61-61) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent` | `Resolved` | [`src/Core/GuiInteractionIntent.cs:54-84`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiInteractionIntent.cs#L54-84) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiObserverState` | `Resolved` | [`src/Core/GuiObserverState.cs:26-79`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiObserverState.cs#L26-79) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialTransform` | `Resolved` | [`src/Core/GuiSpatialTransform.cs:67-85`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialTransform.cs#L67-85) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialTransform` | `Resolved` | [`src/Core/GuiSpatialTransform.cs:24-49`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialTransform.cs#L24-49) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiSpatialTransform` | `Resolved` | [`src/Core/GuiSpatialTransform.cs:67-85`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiSpatialTransform.cs#L67-85) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurface` | `Resolved` | [`src/Core/GuiWorldSurface.cs:20-52`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/d0dd68a2e9e83bf4c2727194ca1424c75a76cd6d/src/Core/GuiWorldSurface.cs#L20-52) |
 
 [Back to the generated type index](index.md)
 

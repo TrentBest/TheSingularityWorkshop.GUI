@@ -89,6 +89,8 @@ Core/TheSingularityWorkshop-Workshop-Gui-GuiSelectOption-544605d955.md
 Core/TheSingularityWorkshop-Workshop-Gui-GuiSelectOption-544605d955.svg
 Core/TheSingularityWorkshop-Workshop-Gui-GuiSpatialPoint-d724640c4c.md
 Core/TheSingularityWorkshop-Workshop-Gui-GuiSpatialPoint-d724640c4c.svg
+Core/TheSingularityWorkshop-Workshop-Gui-GuiSpatialTransform-875c25eaad.md
+Core/TheSingularityWorkshop-Workshop-Gui-GuiSpatialTransform-875c25eaad.svg
 Core/TheSingularityWorkshop-Workshop-Gui-GuiViewportCapabilities-80bc2bb22d.md
 Core/TheSingularityWorkshop-Workshop-Gui-GuiViewportCapabilities-80bc2bb22d.svg
 Core/TheSingularityWorkshop-Workshop-Gui-GuiViewportCapability-4c13e7b088.md
