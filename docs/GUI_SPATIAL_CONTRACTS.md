@@ -255,6 +255,33 @@ The desired end state is:
 
 The adapter may be sophisticated. Core should remain semantically precise.
 
+## 21. Adaptive layout, viewport fit, and intentional overflow
+
+Core now defines immutable typed layout intent in `src/Core/GuiLayoutIntent.cs`:
+
+- `GuiLayoutAxis` validates optional minimum, preferred, and maximum logical dimensions plus non-negative grow/shrink intent. Its axis resolver preserves declared bounds and never silently clips content when the minimum exceeds available space.
+- `GuiLayoutIntent` combines width and height constraints with container direction, cross-axis alignment, wrapping, overflow policy, and spacing.
+- Enumerations distinguish visible, scroll, clip, and collapse overflow, and distinguish no-wrap from wrap.
+
+**Evidence:** `tests/Core.Tests/GuiLayoutIntentTests.cs` covers constraint ordering and validation, preferred/intrinsic sizing, grow/shrink behavior, minimum preservation, and container intent.
+
+`GuiNode` now carries this intent as an optional typed property, and `GuiBuilder.WithLayout(...)` snapshots it into immutable trees. Re-composition through `Child(GuiNode)` preserves the intent; legacy nodes and builders remain valid with no layout declaration. The string-valued `Properties` bag remains separate and is not used to encode layout constraints. Tests cover builder snapshot behavior and child-node composition.
+
+This is an executable Core allocation foundation, not a complete adaptive layout engine. `GuiLayoutAxis.Resolve` resolves one axis in isolation; `GuiLayoutPlanner` performs deterministic recursive vertical/horizontal stack planning, including sibling grow/shrink allocation, min/max bounds, spacing, cross-axis alignment, adapter-supplied intrinsic dimensions, and overflow reporting. It does not measure text, calculate line breaks, implement wrapping, select device breakpoints, or enact scroll/clip/collapse behavior. Hosts still provide usable viewport measurements (including safe-area/system-chrome deductions) and own resize observation. Adapters must map or explicitly report unsupported intent; no device-pixel breakpoints belong in Core.
+
+Status: Typed intent, immutable node integration, and nested stack allocation implemented/tested; intrinsic text measurement remains adapter-supplied, while wrapping, breakpoint selection, native overflow behavior, and adapter manifestation/conformance remain outstanding.
+
+
+### 21.1 Deterministic nested layout planning
+
+\`GuiLayoutPlanner\` now consumes a \`GuiNode\` tree, a host-measured \`GuiViewportMetrics\` snapshot, and optional adapter-supplied \`GuiIntrinsicSize\` measurements. It produces an immutable renderer-neutral tree of logical rectangles in source-child order. Vertical and horizontal stacks allocate preferred/intrinsic main-axis sizes, distribute available space according to grow weights, shrink toward declared minimums, apply cross-axis alignment, and retain spacing. Nested containers are planned recursively.
+
+The planner deliberately does not estimate text metrics or line breaks. An adapter supplies measured intrinsic dimensions for content whose geometry depends on typography or platform rendering. The planner reports content extents and \`HasOverflow\`; it does not enact scrolling, clipping, collapse, or native layout. Hosts remain responsible for safe-area deductions and rerunning the planner after viewport changes. \`GuiLayoutWrap.Wrap\` currently fails explicitly with \`NotSupportedException\` rather than pretending that line breaking is implemented.
+
+**Evidence:** \`src/Core/GuiLayoutPlanner.cs\` and \`tests/Core.Tests/GuiLayoutPlannerTests.cs\` cover nested vertical placement, adapter-provided intrinsic dimensions, minimum-size overflow reporting, weighted horizontal growth and shrinkage, and cross-axis centering. The planner is a deterministic Core allocation pass, not yet an adapter-conformance claim.
+
+Status: Deterministic nested stack planning implemented/tested for vertical and horizontal layouts; line wrapping and platform manifestation remain outstanding.
+
 ## Relationship to the documentation
 
 Ideal GUI defines the destination.
