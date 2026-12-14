@@ -128,6 +128,50 @@ public sealed class GuiLayoutPlannerTests
     }
 
     [Fact]
+    public void Horizontal_wrap_stretches_children_to_their_track_not_the_full_viewport()
+    {
+        var root = GuiBuilder.Create("Panel", "root")
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Horizontal,
+                wrap: GuiLayoutWrap.Wrap, spacing: 4))
+            .Child("Panel", "one", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
+            .Child("Panel", "two", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
+            .Child("Panel", "three", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
+            .Build();
+
+        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("portrait", "observer", 130, 50));
+
+        Assert.Equal(20, plan.Root.Children[0].Bounds.Height);
+        Assert.Equal(20, plan.Root.Children[2].Bounds.Height);
+        Assert.Equal(24, plan.Root.Children[2].Bounds.Y);
+        Assert.Equal(44, plan.Root.ContentHeight);
+    }
+
+    [Fact]
+    public void Vertical_wrap_stretches_children_to_their_track_not_the_full_viewport()
+    {
+        var root = GuiBuilder.Create("Panel", "root")
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Vertical,
+                wrap: GuiLayoutWrap.Wrap, spacing: 4))
+            .Child("Panel", "one", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 30), height: new GuiLayoutAxis(preferred: 40))))
+            .Child("Panel", "two", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 30), height: new GuiLayoutAxis(preferred: 40))))
+            .Child("Panel", "three", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 30), height: new GuiLayoutAxis(preferred: 40))))
+            .Build();
+
+        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("wide", "observer", 70, 90));
+
+        Assert.Equal(30, plan.Root.Children[0].Bounds.Width);
+        Assert.Equal(30, plan.Root.Children[2].Bounds.Width);
+        Assert.Equal(34, plan.Root.Children[2].Bounds.X);
+        Assert.Equal(64, plan.Root.ContentWidth);
+    }
+
+    [Fact]
     public void Horizontal_planner_distributes_growth_by_sibling_weights()
     {
         var root = GuiBuilder.Create("Panel", "root")
