@@ -106,12 +106,11 @@ public sealed record GuiLayoutAxis
         basis = Math.Min(Maximum ?? double.MaxValue, basis);
 
         if (available > basis && Grow > 0d)
-            return Math.Min(Maximum ?? double.MaxValue, basis + (available - basis) * Grow / Math.Max(1d, Grow));
+            return Math.Min(Maximum ?? double.MaxValue, available);
 
         if (available < basis && Shrink > 0d)
         {
-            var candidate = basis - (basis - available) * Math.Min(1d, Shrink);
-            return Math.Max(Minimum ?? 0d, candidate);
+            return Math.Max(Minimum ?? 0d, available);
         }
 
         return basis;
