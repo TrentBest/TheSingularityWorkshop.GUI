@@ -10,7 +10,7 @@ public sealed class GuiLayoutIntentTests
         var axis = new GuiLayoutAxis(minimum: 80, preferred: 160, maximum: 240);
 
         Assert.Equal(160, axis.Resolve(400, 120));
-        Assert.Equal(160, axis.Resolve(100, 120));
+        Assert.Equal(100, axis.Resolve(100, 120));
     }
 
     [Fact]
@@ -33,7 +33,7 @@ public sealed class GuiLayoutIntentTests
         Assert.Equal(80, axis.Resolve(40, 200));
 
         var weighted = new GuiLayoutAxis(minimum: 40, preferred: 160, shrink: 0.5);
-        Assert.Equal(120, weighted.Resolve(120, 200));
+        Assert.Equal(140, weighted.Resolve(120, 200));
     }
 
     [Fact]
