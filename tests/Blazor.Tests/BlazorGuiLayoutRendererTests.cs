@@ -65,7 +65,10 @@ public sealed class BlazorGuiLayoutRendererTests
     public void Renderer_applies_planned_geometry_to_typed_controls()
     {
         var field = new GuiNode("TextInput", "search", text: "Search",
-            control: new TextInputDefinition("", "search.change"));
+            control: new TextInputDefinition("", "search.change"),
+            layout: new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 120),
+                height: new GuiLayoutAxis(preferred: 24)));
         var root = GuiBuilder.Create("Panel", "root")
             .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Vertical,
                 alignment: GuiLayoutAlignment.Stretch))
@@ -81,7 +84,7 @@ public sealed class BlazorGuiLayoutRendererTests
             && frame.ElementName == "input");
         Assert.Contains(frames, frame => frame.FrameType == RenderTreeFrameType.Attribute
             && frame.AttributeName == "style"
-            && frame.AttributeValue?.ToString()?.Contains("left:0px;top:0px;width:200px;height:0px", StringComparison.Ordinal) == true);
+            && frame.AttributeValue?.ToString()?.Contains("left:0px;top:0px;width:200px;height:24px", StringComparison.Ordinal) == true);
     }
 
     [Fact]
