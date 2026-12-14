@@ -132,10 +132,10 @@ public sealed record GuiLayoutAxis
 
 /// <summary>Platform-neutral layout intent for a GUI node or container.</summary>
 /// <remarks>
-The Core contract expresses meaning only. Hosts measure usable logical space and own resize
+/// The Core contract expresses meaning only. Hosts measure usable logical space and own resize
 /// observation; adapters translate this intent into platform layout behavior and report
 /// unsupported capabilities rather than silently changing meaning.
-</remarks>
+/// </remarks>
 public sealed record GuiLayoutIntent
 {
     /// <summary>Creates immutable layout intent.</summary>
