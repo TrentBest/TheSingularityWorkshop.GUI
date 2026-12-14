@@ -209,6 +209,7 @@ public static class GuiLayoutPlanner
             var shrinkWeights = new double[count];
             var crossMinimums = new double[count];
             var crossMaximums = new double[count];
+            var crossSizes = new double[count];
             var lineMain = intent.Spacing * Math.Max(0, count - 1);
             var lineCross = 0d;
 
