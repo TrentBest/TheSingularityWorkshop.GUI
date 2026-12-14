@@ -81,7 +81,7 @@ public sealed class GuiLayoutPlannerTests
         Assert.Equal(new GuiLayoutRectangle(0, 0, 60, 20), plan.Root.Children[0].Bounds);
         Assert.Equal(new GuiLayoutRectangle(64, 0, 60, 20), plan.Root.Children[1].Bounds);
         Assert.Equal(new GuiLayoutRectangle(0, 24, 60, 20), plan.Root.Children[2].Bounds);
-        Assert.Equal(124, plan.Root.ContentHeight);
+        Assert.Equal(44, plan.Root.ContentHeight);
         Assert.True(plan.Root.HasOverflow);
     }
 
