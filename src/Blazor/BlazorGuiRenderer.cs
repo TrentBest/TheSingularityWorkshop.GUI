@@ -190,14 +190,15 @@ public static class BlazorGuiRenderer
                 builder.OpenElement(0, "input");
                 builder.AddAttribute(1, "id", node.Id);
                 if (node.Properties.TryGetValue("class", out var textClass)) builder.AddAttribute(2, "class", textClass);
-                builder.AddAttribute(3, "type", "text");
-                builder.AddAttribute(4, "value", text.Value);
-                if (!string.IsNullOrWhiteSpace(node.Text)) builder.AddAttribute(5, "aria-label", node.Text);
-                if (text.Placeholder is not null) builder.AddAttribute(6, "placeholder", text.Placeholder);
-                if (text.IsReadOnly || dispatcher is null) builder.AddAttribute(7, "readonly", true);
-                AddValidationAttributes(builder, text.ValidationMessage);
+                if (node.Properties.TryGetValue("style", out var textStyle)) builder.AddAttribute(3, "style", textStyle);
+                builder.AddAttribute(4, "type", "text");
+                builder.AddAttribute(5, "value", text.Value);
+                if (!string.IsNullOrWhiteSpace(node.Text)) builder.AddAttribute(6, "aria-label", node.Text);
+                if (text.Placeholder is not null) builder.AddAttribute(7, "placeholder", text.Placeholder);
+                if (text.IsReadOnly || dispatcher is null) builder.AddAttribute(8, "readonly", true);
+                AddValidationAttributes(builder, text.ValidationMessage, 9, 10);
                 if (dispatcher is not null)
-                    builder.AddAttribute(10, "onchange", EventCallback.Factory.Create<ChangeEventArgs>(
+                    builder.AddAttribute(11, "onchange", EventCallback.Factory.Create<ChangeEventArgs>(
                         eventReceiver ?? dispatcher, args => dispatcher(text.ChangeCommandId, args.Value?.ToString())));
                 builder.CloseElement();
                 break;
@@ -206,20 +207,21 @@ public static class BlazorGuiRenderer
                 builder.OpenElement(0, "select");
                 builder.AddAttribute(1, "id", node.Id);
                 if (node.Properties.TryGetValue("class", out var selectClass)) builder.AddAttribute(2, "class", selectClass);
-                if (!string.IsNullOrWhiteSpace(node.Text)) builder.AddAttribute(3, "aria-label", node.Text);
-                builder.AddAttribute(4, "value", select.SelectedOptionId);
-                if (select.IsReadOnly || dispatcher is null) builder.AddAttribute(5, "disabled", true);
-                AddValidationAttributes(builder, select.ValidationMessage);
+                if (node.Properties.TryGetValue("style", out var selectStyle)) builder.AddAttribute(3, "style", selectStyle);
+                if (!string.IsNullOrWhiteSpace(node.Text)) builder.AddAttribute(4, "aria-label", node.Text);
+                builder.AddAttribute(5, "value", select.SelectedOptionId);
+                if (select.IsReadOnly || dispatcher is null) builder.AddAttribute(6, "disabled", true);
+                AddValidationAttributes(builder, select.ValidationMessage, 7, 8);
                 if (dispatcher is not null)
-                    builder.AddAttribute(10, "onchange", EventCallback.Factory.Create<ChangeEventArgs>(
+                    builder.AddAttribute(9, "onchange", EventCallback.Factory.Create<ChangeEventArgs>(
                         eventReceiver ?? dispatcher, args => dispatcher(select.ChangeCommandId, args.Value?.ToString())));
                 foreach (var option in select.Options)
                 {
-                    builder.OpenElement(11, "option");
-                    builder.AddAttribute(12, "value", option.Id);
-                    builder.AddAttribute(13, "selected",
+                    builder.OpenElement(10, "option");
+                    builder.AddAttribute(11, "value", option.Id);
+                    builder.AddAttribute(12, "selected",
                         string.Equals(option.Id, select.SelectedOptionId, StringComparison.Ordinal));
-                    builder.AddContent(14, option.Label);
+                    builder.AddContent(13, option.Label);
                     builder.CloseElement();
                 }
                 builder.CloseElement();
@@ -230,10 +232,11 @@ public static class BlazorGuiRenderer
                 builder.AddAttribute(1, "id", node.Id);
                 builder.AddAttribute(2, "type", "checkbox");
                 if (node.Properties.TryGetValue("class", out var toggleClass)) builder.AddAttribute(3, "class", toggleClass);
-                if (!string.IsNullOrWhiteSpace(node.Text)) builder.AddAttribute(4, "aria-label", node.Text);
-                builder.AddAttribute(5, "checked", toggle.IsChecked);
-                if (toggle.IsReadOnly || dispatcher is null) builder.AddAttribute(6, "disabled", true);
-                AddValidationAttributes(builder, toggle.ValidationMessage);
+                if (node.Properties.TryGetValue("style", out var toggleStyle)) builder.AddAttribute(4, "style", toggleStyle);
+                if (!string.IsNullOrWhiteSpace(node.Text)) builder.AddAttribute(5, "aria-label", node.Text);
+                builder.AddAttribute(6, "checked", toggle.IsChecked);
+                if (toggle.IsReadOnly || dispatcher is null) builder.AddAttribute(7, "disabled", true);
+                AddValidationAttributes(builder, toggle.ValidationMessage, 8, 9);
                 if (dispatcher is not null)
                     builder.AddAttribute(10, "onchange", EventCallback.Factory.Create<ChangeEventArgs>(
                         eventReceiver ?? dispatcher, args => dispatcher(toggle.ChangeCommandId,
@@ -243,12 +246,16 @@ public static class BlazorGuiRenderer
         }
     }
 
-    private static void AddValidationAttributes(RenderTreeBuilder builder, string? validationMessage)
+    private static void AddValidationAttributes(
+        RenderTreeBuilder builder,
+        string? validationMessage,
+        int invalidSequence,
+        int titleSequence)
     {
         if (string.IsNullOrWhiteSpace(validationMessage))
             return;
-        builder.AddAttribute(8, "aria-invalid", "true");
-        builder.AddAttribute(9, "title", validationMessage);
+        builder.AddAttribute(invalidSequence, "aria-invalid", "true");
+        builder.AddAttribute(titleSequence, "title", validationMessage);
     }
 
     private static string ResolveTag(string kind) => kind switch
