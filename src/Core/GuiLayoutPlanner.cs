@@ -87,6 +87,8 @@ public static class GuiLayoutPlanner
         IReadOnlyDictionary<string, GuiIntrinsicSize>? intrinsicSizes)
     {
         var intent = node.Layout ?? new GuiLayoutIntent();
+        if (intent.Wrap != GuiLayoutWrap.None)
+            throw new NotSupportedException("Wrapped line allocation is not supported by this planner yet.");
         var children = node.Children;
         if (children.Count == 0)
             return new GuiLayoutPlanNode(node.Id, bounds, intent.Overflow,
