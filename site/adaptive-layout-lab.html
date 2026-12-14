@@ -86,7 +86,7 @@ function render(){
   const cross=direction==="horizontal"?tileHeight:item;
   const available=direction==="horizontal"?width:height;
   if(trackMain>0&&trackMain+gap+main>available){maxMain=Math.max(maxMain,trackMain);totalCross+=trackCross+gap;cursorCross=totalCross;cursorMain=0;trackMain=0;trackCross=0;tracks++}
-  if(trackMain>0)cursorMain+=gap;
+  if(trackMain>0){cursorMain+=gap;trackMain+=gap;}
   tiles.push({i,x:direction==="horizontal"?cursorMain:cursorCross,y:direction==="horizontal"?cursorCross:cursorMain,w:direction==="horizontal"?main:cross,h:direction==="horizontal"?cross:main});
   cursorMain+=main;trackMain+=main;trackCross=Math.max(trackCross,cross);
  }
