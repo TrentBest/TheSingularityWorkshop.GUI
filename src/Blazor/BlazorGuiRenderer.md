@@ -6,11 +6,17 @@
 **Purpose:** map the implementation file to its human-authored contract and UML/use-case documentation.
 
 - **Implementation:** [BlazorGuiRenderer.cs](BlazorGuiRenderer.cs)
+- **Adaptive layout implementation:** [BlazorGuiLayoutRenderer.cs](BlazorGuiLayoutRenderer.cs)
+- **Adaptive layout contract:** [ADAPTIVE_LAYOUT.md](ADAPTIVE_LAYOUT.md)
 - **API contract:** [BlazorGuiRenderer contract](../../docs/api/Blazor/BlazorGuiRenderer.md)
 - **UML and use cases:** [BlazorGuiRendererUML.md](../../docs/uml/BlazorGuiRendererUML.md)
-- **Tests:** [BlazorGuiRendererTests.cs](../../tests/Blazor.Tests/BlazorGuiRendererTests.cs) and [BlazorGuiRendererConformanceTests.cs](../../tests/Blazor.Tests/BlazorGuiRendererConformanceTests.cs)
+- **Tests:** [BlazorGuiRendererTests.cs](../../tests/Blazor.Tests/BlazorGuiRendererTests.cs), [BlazorGuiRendererConformanceTests.cs](../../tests/Blazor.Tests/BlazorGuiRendererConformanceTests.cs), and [BlazorGuiLayoutRendererTests.cs](../../tests/Blazor.Tests/BlazorGuiLayoutRendererTests.cs)
 
-This adapter converts a Core `GuiNode` tree into a Blazor `RenderFragment`. Its implemented guarantees include null-root validation, unique IDs, a 256-level depth ceiling, ordered child rendering, and a deliberately small node-kind-to-HTML-tag mapping. It does not define a complete host lifecycle or sanitize arbitrary model input.
+The base adapter converts a Core `GuiNode` tree into a Blazor `RenderFragment`. Its implemented guarantees include null-root validation, unique IDs, a 256-level depth ceiling, ordered child rendering, typed control dispatch through explicit host callbacks, and optional host-owned `Viewport` delegation.
+
+The adaptive-layout companion consumes a matching Core `GuiLayoutPlan`, validates node identity and child order, and maps logical rectangles to CSS-pixel geometry. It does not own browser measurement, resize observation, intrinsic text measurement, planner reruns, or host refresh lifecycle. See the adaptive layout contract for the exact boundary.
+
+Neither renderer is a complete application host or a sanitizer for arbitrary model input.
 
 ---
 
