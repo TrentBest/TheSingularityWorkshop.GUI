@@ -76,7 +76,7 @@ public sealed class GuiLayoutPlannerTests
                 width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
             .Build();
 
-        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("narrow", "observer", 130, 100));
+        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("narrow", "observer", 130, 30));
 
         Assert.Equal(new GuiLayoutRectangle(0, 0, 60, 20), plan.Root.Children[0].Bounds);
         Assert.Equal(new GuiLayoutRectangle(64, 0, 60, 20), plan.Root.Children[1].Bounds);
@@ -118,7 +118,7 @@ public sealed class GuiLayoutPlannerTests
                 width: new GuiLayoutAxis(preferred: 30), height: new GuiLayoutAxis(preferred: 40))))
             .Build();
 
-        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("short", "observer", 100, 90));
+        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("short", "observer", 30, 90));
 
         Assert.Equal(new GuiLayoutRectangle(0, 0, 30, 40), plan.Root.Children[0].Bounds);
         Assert.Equal(new GuiLayoutRectangle(0, 44, 30, 40), plan.Root.Children[1].Bounds);
