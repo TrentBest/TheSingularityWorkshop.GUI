@@ -128,3 +128,4 @@ public sealed class GuiLayoutPlannerTests
 
         Assert.Equal(new GuiLayoutRectangle(0, 40, 40, 20), plan.Root.Children[0].Bounds);
     }
+}
