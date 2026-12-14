@@ -271,6 +271,17 @@ This is the first semantic contract slice, not a complete adaptive layout engine
 
 Status: Typed axis/container intent and immutable `GuiNode` integration implemented/tested; recursive layout, intrinsic text measurement, sibling allocation, nested planning, and adapter manifestation/conformance remain proposed.
 
+
+### 21.1 Deterministic nested layout planning
+
+\`GuiLayoutPlanner\` now consumes a \`GuiNode\` tree, a host-measured \`GuiViewportMetrics\` snapshot, and optional adapter-supplied \`GuiIntrinsicSize\` measurements. It produces an immutable renderer-neutral tree of logical rectangles in source-child order. Vertical and horizontal stacks allocate preferred/intrinsic main-axis sizes, distribute available space according to grow weights, shrink toward declared minimums, apply cross-axis alignment, and retain spacing. Nested containers are planned recursively.
+
+The planner deliberately does not estimate text metrics or line breaks. An adapter supplies measured intrinsic dimensions for content whose geometry depends on typography or platform rendering. The planner reports content extents and \`HasOverflow\`; it does not enact scrolling, clipping, collapse, or native layout. Hosts remain responsible for safe-area deductions and rerunning the planner after viewport changes. \`GuiLayoutWrap.Wrap\` currently fails explicitly with \`NotSupportedException\` rather than pretending that line breaking is implemented.
+
+**Evidence:** \`src/Core/GuiLayoutPlanner.cs\` and \`tests/Core.Tests/GuiLayoutPlannerTests.cs\` cover nested vertical placement, adapter-provided intrinsic dimensions, and minimum-size overflow reporting. The planner is a deterministic Core allocation pass, not yet an adapter-conformance claim.
+
+Status: Deterministic nested stack planning implemented/tested for vertical and horizontal layouts; line wrapping and platform manifestation remain outstanding.
+
 ## Relationship to the documentation
 
 Ideal GUI defines the destination.
