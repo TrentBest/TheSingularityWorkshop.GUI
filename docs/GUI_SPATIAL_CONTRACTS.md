@@ -255,6 +255,33 @@ The desired end state is:
 
 The adapter may be sophisticated. Core should remain semantically precise.
 
+## 21. Adaptive layout, viewport fit, and intentional overflow
+
+A presentation surface has finite usable space, and that space changes. The GUI must be able to describe a composition that adapts to the constraints of the viewport or nested region in which it is manifested.
+
+The goal is **content-aware adaptation**, not global scaling. When space becomes constrained, a layout should first reduce unnecessary decorative spacing, reflow columns and related regions, and use compact arrangements while preserving readable content and reachable essential actions. It must also account for height: a short landscape viewport can be just as constrained as a narrow portrait viewport.
+
+The contract must distinguish:
+
+- **available space** — host-measured logical width and height after host chrome, system UI, and applicable safe-area insets have been accounted for;
+- **layout constraints** — validated minimum, preferred, and maximum dimensions, plus explicit flexibility and alignment intent;
+- **reflow** — changing composition (for example, side-by-side regions becoming a single column) without changing semantic identity or content meaning;
+- **overflow policy** — whether content wraps, scrolls, clips, collapses, or remains fixed, with clipping never silently hiding required information;
+- **nested constraints** — a panel or viewport can be more constrained than the root surface and must adapt to its own available region;
+- **accessibility pressure** — text scaling, localization expansion, keyboard/focus order, and usable control sizes must participate in layout decisions.
+
+A long document, gallery, table, or diagnostic view may intentionally scroll. The requirement is that the scroll region and fixed/reachable actions are deliberate. Not every experience must fit above the fold.
+
+### Current implementation boundary
+
+Core currently provides `GuiViewportMetrics` as a validated snapshot of host-measured logical width and height, with a derived aspect ratio. It does not currently define a general layout-constraint model, responsive reflow algorithm, breakpoint contract, or overflow policy. It does not own host resize observation. Those capabilities must not be implied by viewport measurement alone.
+
+The future contract should remain platform-neutral: Core describes semantic constraints and intent; Blazor, WPF, SVG, and other adapters map that intent to their own layout mechanisms and report unsupported or approximate behavior explicitly. Core must not acquire DOM, CSS, WPF, or renderer-specific measurement dependencies. Phone/tablet pixel breakpoints should not be hard-coded into Core; adaptation should be driven by the actual available constraints and declared semantic intent.
+
+The design and evidence work is tracked in [issue #103 — adaptive layout and viewport-fit contracts](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/103).
+
+**Status:** Viewport measurement implemented/tested; adaptive constraints, content-aware reflow, and overflow semantics proposed. Adapter parity and physical-device acceptance remain unverified.
+
 ## Relationship to the documentation
 
 Ideal GUI defines the destination.
