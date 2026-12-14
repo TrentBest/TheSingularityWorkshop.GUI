@@ -230,7 +230,8 @@ public sealed class GuiLayoutPlannerTests
     public void Nested_horizontal_wrap_preserves_source_order_and_exact_fit_before_starting_next_row()
     {
         var wrapped = GuiBuilder.Create("Panel", "wrapped")
-            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Horizontal,
+            .WithLayout(new GuiLayoutIntent(width: new GuiLayoutAxis(preferred: 124),
+                height: new GuiLayoutAxis(preferred: 40), direction: GuiLayoutDirection.Horizontal,
                 alignment: GuiLayoutAlignment.Start, wrap: GuiLayoutWrap.Wrap, spacing: 4))
             .Child("Panel", "one", child => child.WithLayout(new GuiLayoutIntent(
                 width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 10))))
@@ -241,9 +242,7 @@ public sealed class GuiLayoutPlannerTests
 
         var root = GuiBuilder.Create("Panel", "root")
             .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Vertical))
-            .Child(wrapped.WithLayout(new GuiLayoutIntent(
-                width: new GuiLayoutAxis(preferred: 124),
-                height: new GuiLayoutAxis(preferred: 40))))
+            .Child(wrapped)
             .Build();
 
         var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("nested", "observer", 124, 60));
