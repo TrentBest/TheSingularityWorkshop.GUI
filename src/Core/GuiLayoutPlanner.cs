@@ -229,7 +229,10 @@ public static class GuiLayoutPlanner
                 shrinkWeights[j] = mainAxis.Shrink;
                 crossMinimums[j] = crossAxis.Minimum ?? 0d;
                 crossMaximums[j] = crossAxis.Maximum ?? double.MaxValue;
-                crossSizes[j] = crossAxis.Resolve(availableCross, intrinsicCross);
+                // A wrapped track is sized from child intent/intrinsic content, not the full viewport.
+                // Cross-axis growth is applied only by the track-local stretch pass below.
+                crossSizes[j] = Math.Clamp(crossAxis.Preferred ?? intrinsicCross,
+                    crossMinimums[j], crossMaximums[j]);
                 lineMain += sizes[j];
                 lineCross = Math.Max(lineCross, crossSizes[j]);
             }
