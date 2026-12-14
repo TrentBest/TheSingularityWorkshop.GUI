@@ -225,4 +225,35 @@ public sealed class GuiLayoutPlannerTests
 
         Assert.Equal(new GuiLayoutRectangle(0, 40, 40, 20), plan.Root.Children[0].Bounds);
     }
+
+    [Fact]
+    public void Nested_horizontal_wrap_preserves_source_order_and_exact_fit_before_starting_next_row()
+    {
+        var wrapped = GuiBuilder.Create("Panel", "wrapped")
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Horizontal,
+                alignment: GuiLayoutAlignment.Start, wrap: GuiLayoutWrap.Wrap, spacing: 4))
+            .Child("Panel", "one", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 10))))
+            .Child("Panel", "two", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 10))))
+            .Child("Panel", "three", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 10))));
+
+        var root = GuiBuilder.Create("Panel", "root")
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Vertical))
+            .Child(wrapped.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 124),
+                height: new GuiLayoutAxis(preferred: 40))))
+            .Build();
+
+        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("nested", "observer", 124, 60));
+        var nested = plan.Root.Children[0];
+
+        Assert.Equal(new GuiLayoutRectangle(0, 0, 124, 40), nested.Bounds);
+        Assert.Equal(new GuiLayoutRectangle(0, 0, 60, 10), nested.Children[0].Bounds);
+        Assert.Equal(new GuiLayoutRectangle(64, 0, 60, 10), nested.Children[1].Bounds);
+        Assert.Equal(new GuiLayoutRectangle(0, 14, 60, 10), nested.Children[2].Bounds);
+        Assert.Equal(24, nested.ContentHeight);
+        Assert.False(nested.HasOverflow);
+    }
 }
