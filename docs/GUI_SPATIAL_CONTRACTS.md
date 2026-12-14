@@ -255,6 +255,20 @@ The desired end state is:
 
 The adapter may be sophisticated. Core should remain semantically precise.
 
+## 21. Adaptive layout, viewport fit, and intentional overflow
+
+Core now defines immutable typed layout intent in `src/Core/GuiLayoutIntent.cs`:
+
+- `GuiLayoutAxis` validates optional minimum, preferred, and maximum logical dimensions plus non-negative grow/shrink intent. Its axis resolver preserves declared bounds and never silently clips content when the minimum exceeds available space.
+- `GuiLayoutIntent` combines width and height constraints with container direction, cross-axis alignment, wrapping, overflow policy, and spacing.
+- Enumerations distinguish visible, scroll, clip, and collapse overflow, and distinguish no-wrap from wrap.
+
+**Evidence:** `tests/Core.Tests/GuiLayoutIntentTests.cs` covers constraint ordering and validation, preferred/intrinsic sizing, grow/shrink behavior, minimum preservation, and container intent.
+
+This is the first semantic contract slice, not a complete adaptive layout engine. The current resolver operates on one axis at a time; it does not yet allocate weighted space among sibling nodes, measure text, calculate line breaks, construct nested layout plans, or choose breakpoints. Width and height are represented independently, but the recursive composition algorithm remains future work. Hosts still provide usable viewport measurements (including safe-area/system-chrome deductions) and own resize observation. Adapters must map or explicitly report unsupported intent; no device-pixel breakpoints belong in Core.
+
+Status: Typed axis and container intent implemented/tested; recursive layout, intrinsic text measurement, sibling allocation, nested planning, and adapter conformance remain proposed.
+
 ## Relationship to the documentation
 
 Ideal GUI defines the destination.
