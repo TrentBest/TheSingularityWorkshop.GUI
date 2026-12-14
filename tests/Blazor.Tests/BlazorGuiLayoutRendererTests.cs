@@ -62,6 +62,29 @@ public sealed class BlazorGuiLayoutRendererTests
     }
 
     [Fact]
+    public void Renderer_applies_planned_geometry_to_typed_controls()
+    {
+        var field = new GuiNode("TextInput", "search", text: "Search",
+            control: new TextInputDefinition("", "search.change"));
+        var root = GuiBuilder.Create("Panel", "root")
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Vertical,
+                alignment: GuiLayoutAlignment.Stretch))
+            .Child(field)
+            .Build();
+        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("form", "reader", 200, 100));
+        var builder = new RenderTreeBuilder();
+
+        BlazorGuiLayoutRenderer.Render(root, plan)(builder);
+
+        var frames = builder.GetFrames().Array;
+        Assert.Contains(frames, frame => frame.FrameType == RenderTreeFrameType.Element
+            && frame.ElementName == "input");
+        Assert.Contains(frames, frame => frame.FrameType == RenderTreeFrameType.Attribute
+            && frame.AttributeName == "style"
+            && frame.AttributeValue?.ToString()?.Contains("left:0px;top:0px;width:200px;height:0px", StringComparison.Ordinal) == true);
+    }
+
+    [Fact]
     public void Renderer_maps_scroll_and_clip_but_rejects_implicit_collapse()
     {
         var scroll = GuiBuilder.Create("Panel", "scroll")
