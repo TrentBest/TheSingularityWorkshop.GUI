@@ -138,7 +138,7 @@ public sealed class GuiLayoutPlannerTests
             .Child("Panel", "two", child => child.WithLayout(new GuiLayoutIntent(
                 width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
             .Child("Panel", "three", child => child.WithLayout(new GuiLayoutIntent(
-                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20, grow: 1))))
             .Build();
 
         var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("portrait", "observer", 130, 50));
@@ -160,7 +160,7 @@ public sealed class GuiLayoutPlannerTests
             .Child("Panel", "two", child => child.WithLayout(new GuiLayoutIntent(
                 width: new GuiLayoutAxis(preferred: 30), height: new GuiLayoutAxis(preferred: 40))))
             .Child("Panel", "three", child => child.WithLayout(new GuiLayoutIntent(
-                width: new GuiLayoutAxis(preferred: 30), height: new GuiLayoutAxis(preferred: 40))))
+                width: new GuiLayoutAxis(preferred: 30, grow: 1), height: new GuiLayoutAxis(preferred: 40))))
             .Build();
 
         var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("wide", "observer", 70, 90));
