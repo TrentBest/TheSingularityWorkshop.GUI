@@ -15,4 +15,10 @@ The adapter:
 
 The host remains responsible for measuring the usable viewport (including safe-area/system-chrome deductions), observing resize, re-running the planner, and deciding when to publish a refreshed render tree. Core does not measure fonts or select device breakpoints.
 
+## Observatory instrument
+
+The Pages showcase includes an [interactive adaptive-layout instrument](../../site/adaptive-layout-lab.html). It visualizes a deliberately limited equal-size child wrapping scenario in browser JavaScript so visitors can inspect viewport changes, track formation, logical rectangles, and overflow reporting.
+
+The instrument is a teaching model, not execution of the .NET Core planner. It does not prove that the browser host observes its own viewport, measures text, invokes `GuiLayoutPlanner.Create`, or refreshes an application render tree. The implementation evidence remains the Core and Blazor source plus their tests. The exhibit explicitly identifies this boundary and links to those sources.
+
 This is a first manifestation slice, not complete responsive parity. It does not implement native text measurement, typographic line breaking, accessibility-driven reordering, animation, WPF layout, SVG adaptive widgets, or physical-device acceptance. The adapter tests prove render-tree attributes and coordinate mapping; browser/device verification remains separate evidence.
