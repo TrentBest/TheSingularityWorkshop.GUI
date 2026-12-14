@@ -85,9 +85,9 @@ public sealed record GuiLayoutAxis
     public double? Preferred { get; }
     /// <summary>Gets the optional upper bound.</summary>
     public double? Maximum { get; }
-    /// <summary>Gets the non-negative share weight used when expanding into spare space.</summary>
+    /// <summary>Gets the non-negative growth participation weight; sibling allocation is performed by a future layout pass.</summary>
     public double Grow { get; }
-    /// <summary>Gets the non-negative share weight used when shrinking under pressure.</summary>
+    /// <summary>Gets the non-negative shrink participation weight; sibling allocation is performed by a future layout pass.</summary>
     public double Shrink { get; }
 
     /// <summary>Resolves this axis against available space and an intrinsic content size.</summary>
@@ -110,7 +110,8 @@ public sealed record GuiLayoutAxis
 
         if (available < basis && Shrink > 0d)
         {
-            return Math.Max(Minimum ?? 0d, available);
+            var candidate = basis - (basis - available) * Math.Min(1d, Shrink);
+            return Math.Max(Minimum ?? 0d, candidate);
         }
 
         return basis;
