@@ -87,8 +87,8 @@ public static class GuiLayoutPlanner
         IReadOnlyDictionary<string, GuiIntrinsicSize>? intrinsicSizes)
     {
         var intent = node.Layout ?? new GuiLayoutIntent();
-        if (intent.Wrap != GuiLayoutWrap.None)
-            throw new NotSupportedException("Wrapped line allocation is not supported by this planner yet.");
+        if (intent.Wrap == GuiLayoutWrap.Wrap)
+            return BuildWrapped(node, bounds, intrinsicSizes, intent);
         var children = node.Children;
         if (children.Count == 0)
             return new GuiLayoutPlanNode(node.Id, bounds, intent.Overflow,
@@ -157,6 +157,127 @@ public static class GuiLayoutPlanner
 
         var contentWidth = horizontal ? contentMain : maxCross;
         var contentHeight = horizontal ? maxCross : contentMain;
+        return new GuiLayoutPlanNode(node.Id, bounds, intent.Overflow, contentWidth, contentHeight, plans);
+    }
+
+
+    private static GuiLayoutPlanNode BuildWrapped(GuiNode node, GuiLayoutRectangle bounds,
+        IReadOnlyDictionary<string, GuiIntrinsicSize>? intrinsicSizes, GuiLayoutIntent intent)
+    {
+        var children = node.Children;
+        if (children.Count == 0)
+            return new GuiLayoutPlanNode(node.Id, bounds, intent.Overflow,
+                Intrinsic(node, intrinsicSizes).Width, Intrinsic(node, intrinsicSizes).Height,
+                Array.Empty<GuiLayoutPlanNode>());
+
+        var horizontal = intent.Direction == GuiLayoutDirection.Horizontal;
+        var availableMain = horizontal ? bounds.Width : bounds.Height;
+        var availableCross = horizontal ? bounds.Height : bounds.Width;
+        var groups = new List<List<int>> { new() };
+        var groupMain = 0d;
+
+        for (var i = 0; i < children.Count; i++)
+        {
+            var childIntent = children[i].Layout ?? new GuiLayoutIntent();
+            var axis = horizontal ? childIntent.Width : childIntent.Height;
+            var measured = Intrinsic(children[i], intrinsicSizes);
+            var intrinsic = horizontal ? measured.Width : measured.Height;
+            var basis = Math.Clamp(axis.Preferred ?? intrinsic, axis.Minimum ?? 0d, axis.Maximum ?? double.MaxValue);
+            var proposed = groupMain + (groups[^1].Count == 0 ? 0d : intent.Spacing) + basis;
+            if (groups[^1].Count > 0 && proposed > availableMain)
+            {
+                groups.Add(new List<int>());
+                groupMain = 0d;
+            }
+            if (groups[^1].Count > 0) groupMain += intent.Spacing;
+            groups[^1].Add(i);
+            groupMain += basis;
+        }
+
+        var plans = new List<GuiLayoutPlanNode>(children.Count);
+        var crossCursor = horizontal ? bounds.Y : bounds.X;
+        var maxMainExtent = 0d;
+        var totalCrossExtent = 0d;
+
+        foreach (var group in groups)
+        {
+            var count = group.Count;
+            var sizes = new double[count];
+            var minimums = new double[count];
+            var maximums = new double[count];
+            var weights = new double[count];
+            var shrinkWeights = new double[count];
+            var crossMinimums = new double[count];
+            var crossMaximums = new double[count];
+            var crossSizes = new double[count];
+            var lineMain = intent.Spacing * Math.Max(0, count - 1);
+            var lineCross = 0d;
+
+            for (var j = 0; j < count; j++)
+            {
+                var child = children[group[j]];
+                var childIntent = child.Layout ?? new GuiLayoutIntent();
+                var measured = Intrinsic(child, intrinsicSizes);
+                var mainAxis = horizontal ? childIntent.Width : childIntent.Height;
+                var crossAxis = horizontal ? childIntent.Height : childIntent.Width;
+                var intrinsicMain = horizontal ? measured.Width : measured.Height;
+                var intrinsicCross = horizontal ? measured.Height : measured.Width;
+                minimums[j] = mainAxis.Minimum ?? 0d;
+                maximums[j] = mainAxis.Maximum ?? double.MaxValue;
+                sizes[j] = Math.Clamp(mainAxis.Preferred ?? intrinsicMain, minimums[j], maximums[j]);
+                weights[j] = mainAxis.Grow;
+                shrinkWeights[j] = mainAxis.Shrink;
+                crossMinimums[j] = crossAxis.Minimum ?? 0d;
+                crossMaximums[j] = crossAxis.Maximum ?? double.MaxValue;
+                // A wrapped track is sized from child intent/intrinsic content, not the full viewport.
+                // Cross-axis growth is applied only by the track-local stretch pass below.
+                crossSizes[j] = Math.Clamp(crossAxis.Preferred ?? intrinsicCross,
+                    crossMinimums[j], crossMaximums[j]);
+                lineMain += sizes[j];
+                lineCross = Math.Max(lineCross, crossSizes[j]);
+            }
+
+            // Stretch is relative to this wrapped track, not the entire container.
+            // Otherwise every row/column would consume the full cross-axis viewport.
+            if (intent.Alignment == GuiLayoutAlignment.Stretch)
+            {
+                for (var j = 0; j < count; j++)
+                {
+                    crossSizes[j] = Math.Clamp(lineCross, crossMinimums[j], crossMaximums[j]);
+                    lineCross = Math.Max(lineCross, crossSizes[j]);
+                }
+            }
+
+            if (lineMain < availableMain)
+                Distribute(sizes, maximums, weights, availableMain - lineMain, grow: true);
+            else if (lineMain > availableMain)
+                Distribute(sizes, minimums, shrinkWeights, lineMain - availableMain, grow: false);
+
+            var mainCursor = horizontal ? bounds.X : bounds.Y;
+            for (var j = 0; j < count; j++)
+            {
+                var child = children[group[j]];
+                var crossOffset = intent.Alignment switch
+                {
+                    GuiLayoutAlignment.Center => (lineCross - crossSizes[j]) / 2d,
+                    GuiLayoutAlignment.End => lineCross - crossSizes[j],
+                    _ => 0d
+                };
+                var childBounds = horizontal
+                    ? new GuiLayoutRectangle(mainCursor, crossCursor + crossOffset, sizes[j], crossSizes[j])
+                    : new GuiLayoutRectangle(crossCursor + crossOffset, mainCursor, crossSizes[j], sizes[j]);
+                plans.Add(Build(child, childBounds, intrinsicSizes));
+                mainCursor += sizes[j] + intent.Spacing;
+            }
+
+            maxMainExtent = Math.Max(maxMainExtent, sizes.Sum() + intent.Spacing * Math.Max(0, count - 1));
+            crossCursor += lineCross + intent.Spacing;
+            totalCrossExtent += lineCross + intent.Spacing;
+        }
+
+        if (groups.Count > 0) totalCrossExtent = Math.Max(0d, totalCrossExtent - intent.Spacing);
+        var contentWidth = horizontal ? maxMainExtent : totalCrossExtent;
+        var contentHeight = horizontal ? totalCrossExtent : maxMainExtent;
         return new GuiLayoutPlanNode(node.Id, bounds, intent.Overflow, contentWidth, contentHeight, plans);
     }
 

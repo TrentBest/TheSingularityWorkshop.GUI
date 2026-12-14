@@ -85,9 +85,9 @@ public sealed record GuiLayoutAxis
     public double? Preferred { get; }
     /// <summary>Gets the optional upper bound.</summary>
     public double? Maximum { get; }
-    /// <summary>Gets the non-negative growth participation weight; sibling allocation is performed by a future layout pass.</summary>
+    /// <summary>Gets the non-negative growth participation weight used by the parent layout planner.</summary>
     public double Grow { get; }
-    /// <summary>Gets the non-negative shrink participation weight; sibling allocation is performed by a future layout pass.</summary>
+    /// <summary>Gets the non-negative shrink participation weight used by the parent layout planner.</summary>
     public double Shrink { get; }
 
     /// <summary>Resolves this axis against available space and an intrinsic content size.</summary>

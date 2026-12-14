@@ -1,0 +1,39 @@
+name: Core layout validation
+
+on:
+  push:
+    branches:
+      - development
+      - "feature/**"
+  pull_request:
+    branches:
+      - development
+      - "feature/**"
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    name: Build and test renderer-neutral Core
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned commit SHA
+
+      - name: Check workflow action references are immutable
+        run: python3 scripts/check-workflow-action-pins.py
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # pinned commit SHA
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore Core tests
+        run: dotnet restore tests/Core.Tests/TheSingularityWorkshop.GUI.Core.Tests.csproj
+
+      - name: Build Core
+        run: dotnet build src/Core/TheSingularityWorkshop.GUI.Core.csproj --configuration Release --no-restore
+
+      - name: Test Core
+        run: dotnet test tests/Core.Tests/TheSingularityWorkshop.GUI.Core.Tests.csproj --configuration Release --no-restore
