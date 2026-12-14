@@ -63,16 +63,69 @@ public sealed class GuiLayoutPlannerTests
     }
 
     [Fact]
-    public void Planner_rejects_wrap_until_line_break_allocation_is_supported()
+    public void Horizontal_wrap_moves_children_to_a_new_row_when_width_is_exhausted()
     {
         var root = GuiBuilder.Create("Panel", "root")
-            .WithLayout(new GuiLayoutIntent(wrap: GuiLayoutWrap.Wrap))
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Horizontal,
+                alignment: GuiLayoutAlignment.Start, wrap: GuiLayoutWrap.Wrap, spacing: 4))
+            .Child("Panel", "one", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
+            .Child("Panel", "two", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
+            .Child("Panel", "three", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
             .Build();
 
-        Assert.Throws<NotSupportedException>(() => GuiLayoutPlanner.Create(root,
-            new GuiViewportMetrics("viewport", "observer", 100, 100)));
+        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("narrow", "observer", 130, 100));
+
+        Assert.Equal(new GuiLayoutRectangle(0, 0, 60, 20), plan.Root.Children[0].Bounds);
+        Assert.Equal(new GuiLayoutRectangle(64, 0, 60, 20), plan.Root.Children[1].Bounds);
+        Assert.Equal(new GuiLayoutRectangle(0, 24, 60, 20), plan.Root.Children[2].Bounds);
+        Assert.Equal(124, plan.Root.ContentHeight);
+        Assert.True(plan.Root.HasOverflow);
     }
 
+    [Fact]
+    public void Horizontal_wrap_keeps_children_on_one_row_when_wide_enough()
+    {
+        var root = GuiBuilder.Create("Panel", "root")
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Horizontal,
+                alignment: GuiLayoutAlignment.Start, wrap: GuiLayoutWrap.Wrap, spacing: 4))
+            .Child("Panel", "one", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
+            .Child("Panel", "two", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 60), height: new GuiLayoutAxis(preferred: 20))))
+            .Build();
+
+        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("wide", "observer", 200, 100));
+
+        Assert.Equal(2, plan.Root.Children.Count);
+        Assert.Equal(new GuiLayoutRectangle(64, 0, 60, 20), plan.Root.Children[1].Bounds);
+        Assert.False(plan.Root.HasOverflow);
+    }
+
+    [Fact]
+    public void Vertical_wrap_moves_children_to_a_new_column_when_height_is_exhausted()
+    {
+        var root = GuiBuilder.Create("Panel", "root")
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Vertical,
+                alignment: GuiLayoutAlignment.Start, wrap: GuiLayoutWrap.Wrap, spacing: 4))
+            .Child("Panel", "one", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 30), height: new GuiLayoutAxis(preferred: 40))))
+            .Child("Panel", "two", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 30), height: new GuiLayoutAxis(preferred: 40))))
+            .Child("Panel", "three", child => child.WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 30), height: new GuiLayoutAxis(preferred: 40))))
+            .Build();
+
+        var plan = GuiLayoutPlanner.Create(root, new GuiViewportMetrics("short", "observer", 100, 90));
+
+        Assert.Equal(new GuiLayoutRectangle(0, 0, 30, 40), plan.Root.Children[0].Bounds);
+        Assert.Equal(new GuiLayoutRectangle(0, 44, 30, 40), plan.Root.Children[1].Bounds);
+        Assert.Equal(new GuiLayoutRectangle(34, 0, 30, 40), plan.Root.Children[2].Bounds);
+        Assert.Equal(64, plan.Root.ContentWidth);
+        Assert.True(plan.Root.HasOverflow);
+    }
 
     [Fact]
     public void Horizontal_planner_distributes_growth_by_sibling_weights()
