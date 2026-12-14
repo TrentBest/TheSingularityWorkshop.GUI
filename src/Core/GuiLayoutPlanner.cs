@@ -207,7 +207,8 @@ public static class GuiLayoutPlanner
             var maximums = new double[count];
             var weights = new double[count];
             var shrinkWeights = new double[count];
-            var crossSizes = new double[count];
+            var crossMinimums = new double[count];
+            var crossMaximums = new double[count];
             var lineMain = intent.Spacing * Math.Max(0, count - 1);
             var lineCross = 0d;
 
@@ -225,11 +226,22 @@ public static class GuiLayoutPlanner
                 sizes[j] = Math.Clamp(mainAxis.Preferred ?? intrinsicMain, minimums[j], maximums[j]);
                 weights[j] = mainAxis.Grow;
                 shrinkWeights[j] = mainAxis.Shrink;
+                crossMinimums[j] = crossAxis.Minimum ?? 0d;
+                crossMaximums[j] = crossAxis.Maximum ?? double.MaxValue;
                 crossSizes[j] = crossAxis.Resolve(availableCross, intrinsicCross);
-                if (intent.Alignment == GuiLayoutAlignment.Stretch)
-                    crossSizes[j] = Math.Clamp(availableCross, crossAxis.Minimum ?? 0d, crossAxis.Maximum ?? double.MaxValue);
                 lineMain += sizes[j];
                 lineCross = Math.Max(lineCross, crossSizes[j]);
+            }
+
+            // Stretch is relative to this wrapped track, not the entire container.
+            // Otherwise every row/column would consume the full cross-axis viewport.
+            if (intent.Alignment == GuiLayoutAlignment.Stretch)
+            {
+                for (var j = 0; j < count; j++)
+                {
+                    crossSizes[j] = Math.Clamp(lineCross, crossMinimums[j], crossMaximums[j]);
+                    lineCross = Math.Max(lineCross, crossSizes[j]);
+                }
             }
 
             if (lineMain < availableMain)
