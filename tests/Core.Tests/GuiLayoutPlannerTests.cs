@@ -73,3 +73,59 @@ public sealed class GuiLayoutPlannerTests
             new GuiViewportMetrics("viewport", "observer", 100, 100)));
     }
 }
+
+
+    [Fact]
+    public void Horizontal_planner_distributes_growth_by_sibling_weights()
+    {
+        var root = GuiBuilder.Create("Panel", "root")
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Horizontal, alignment: GuiLayoutAlignment.Start))
+            .Child("Panel", "one", child => child
+                .WithLayout(new GuiLayoutIntent(width: new GuiLayoutAxis(preferred: 40, grow: 1))))
+            .Child("Panel", "two", child => child
+                .WithLayout(new GuiLayoutIntent(width: new GuiLayoutAxis(preferred: 60, grow: 3))))
+            .Build();
+
+        var plan = GuiLayoutPlanner.Create(root,
+            new GuiViewportMetrics("wide", "observer", 200, 80));
+
+        Assert.Equal(65, plan.Root.Children[0].Bounds.Width);
+        Assert.Equal(135, plan.Root.Children[1].Bounds.Width);
+        Assert.Equal(65, plan.Root.Children[1].Bounds.X);
+    }
+
+    [Fact]
+    public void Horizontal_planner_shrinks_siblings_toward_their_minimums()
+    {
+        var root = GuiBuilder.Create("Panel", "root")
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Horizontal, alignment: GuiLayoutAlignment.Start))
+            .Child("Panel", "one", child => child
+                .WithLayout(new GuiLayoutIntent(width: new GuiLayoutAxis(minimum: 50, preferred: 100))))
+            .Child("Panel", "two", child => child
+                .WithLayout(new GuiLayoutIntent(width: new GuiLayoutAxis(minimum: 60, preferred: 100))))
+            .Build();
+
+        var plan = GuiLayoutPlanner.Create(root,
+            new GuiViewportMetrics("compact", "observer", 150, 80));
+
+        Assert.Equal(75, plan.Root.Children[0].Bounds.Width);
+        Assert.Equal(75, plan.Root.Children[1].Bounds.Width);
+        Assert.Equal(75, plan.Root.Children[1].Bounds.X);
+    }
+
+    [Fact]
+    public void Horizontal_planner_applies_center_cross_axis_alignment()
+    {
+        var root = GuiBuilder.Create("Panel", "root")
+            .WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Horizontal, alignment: GuiLayoutAlignment.Center))
+            .Child("Panel", "content", child => child
+                .WithLayout(new GuiLayoutIntent(
+                    width: new GuiLayoutAxis(preferred: 40),
+                    height: new GuiLayoutAxis(preferred: 20))))
+            .Build();
+
+        var plan = GuiLayoutPlanner.Create(root,
+            new GuiViewportMetrics("landscape", "observer", 200, 100));
+
+        Assert.Equal(new GuiLayoutRectangle(0, 40, 40, 20), plan.Root.Children[0].Bounds);
+    }
