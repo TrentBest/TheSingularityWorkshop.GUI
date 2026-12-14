@@ -19,10 +19,26 @@ public static class BlazorGuiLayoutRenderer
     {
         ArgumentNullException.ThrowIfNull(root);
         ArgumentNullException.ThrowIfNull(plan);
-        ValidatePlan(root, plan.Root);
+        return BlazorGuiRenderer.Render(CreateProjectedTree(root, plan));
+    }
 
-        var projected = Apply(root, plan.Root, parentX: 0d, parentY: 0d, isRoot: true);
-        return BlazorGuiRenderer.Render(projected);
+    /// <summary>Renders a planned tree while delegating semantic Viewport nodes to a host-owned surface.</summary>
+    public static RenderFragment Render(
+        GuiNode root,
+        GuiLayoutPlan plan,
+        Func<GuiNode, RenderFragment?> hostedSurfaceRenderer)
+    {
+        ArgumentNullException.ThrowIfNull(root);
+        ArgumentNullException.ThrowIfNull(plan);
+        ArgumentNullException.ThrowIfNull(hostedSurfaceRenderer);
+        return BlazorGuiRenderer.RenderWithHostedSurface(
+            CreateProjectedTree(root, plan), hostedSurfaceRenderer);
+    }
+
+    private static GuiNode CreateProjectedTree(GuiNode root, GuiLayoutPlan plan)
+    {
+        ValidatePlan(root, plan.Root);
+        return Apply(root, plan.Root, parentX: 0d, parentY: 0d, isRoot: true);
     }
 
     private static void ValidatePlan(GuiNode node, GuiLayoutPlanNode plan)
