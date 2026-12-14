@@ -118,10 +118,10 @@ public static class GuiLayoutPlanner
         }
 
         if (total < usableMain)
-            Distribute(bases, maximums, weights, usableMain - total, grow: true, children, horizontal);
+            Distribute(bases, maximums, weights, usableMain - total, grow: true);
         else if (total > usableMain)
             Distribute(bases, minimums, children.Select(c => (horizontal ? c.Layout?.Width : c.Layout?.Height)?.Shrink ?? 1d).ToArray(),
-                total - usableMain, grow: false, children, horizontal);
+                total - usableMain, grow: false);
 
         var plans = new List<GuiLayoutPlanNode>(children.Count);
         var cursor = horizontal ? bounds.X : bounds.Y;
@@ -136,8 +136,7 @@ public static class GuiLayoutPlanner
             var intrinsicCross = horizontal ? measured.Height : measured.Width;
             var cross = crossAxis.Resolve(crossAvailable, intrinsicCross);
             if (intent.Alignment == GuiLayoutAlignment.Stretch)
-                cross = crossAxis.Resolve(crossAvailable, crossAvailable);
-            cross = Math.Min(cross, Math.Max(crossAvailable, crossAxis.Minimum ?? 0d));
+                cross = Math.Clamp(crossAvailable, crossAxis.Minimum ?? 0d, crossAxis.Maximum ?? double.MaxValue);
             var offset = intent.Alignment switch
             {
                 GuiLayoutAlignment.Center => (crossAvailable - cross) / 2d,
@@ -156,15 +155,13 @@ public static class GuiLayoutPlanner
 
         var contentWidth = horizontal ? contentMain : maxCross;
         var contentHeight = horizontal ? maxCross : contentMain;
-        return new GuiLayoutPlanNode(node.Id, bounds, intent.Overflow,
-            Math.Max(bounds.Width, contentWidth), Math.Max(bounds.Height, contentHeight), plans);
+        return new GuiLayoutPlanNode(node.Id, bounds, intent.Overflow, contentWidth, contentHeight, plans);
     }
 
     private static GuiIntrinsicSize Intrinsic(GuiNode node, IReadOnlyDictionary<string, GuiIntrinsicSize>? sizes) =>
         sizes is not null && sizes.TryGetValue(node.Id, out var size) ? size : new GuiIntrinsicSize(0, 0);
 
-    private static void Distribute(double[] sizes, double[] limits, double[] weights, double amount,
-        bool grow, IReadOnlyList<GuiNode> nodes, bool horizontal)
+    private static void Distribute(double[] sizes, double[] limits, double[] weights, double amount, bool grow)
     {
         var remaining = amount;
         for (var pass = 0; pass < sizes.Length && remaining > 0.000001d; pass++)
