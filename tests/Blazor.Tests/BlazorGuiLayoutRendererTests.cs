@@ -110,6 +110,33 @@ public sealed class BlazorGuiLayoutRendererTests
     }
 
     [Fact]
+    public void Renderer_keeps_host_owned_viewport_delegation_inside_the_layout_plan()
+    {
+        var viewport = new GuiNode("Viewport", "scene", text: "Live scene");
+        var plan = GuiLayoutPlanner.Create(viewport,
+            new GuiViewportMetrics("scene-viewport", "observer", 320, 180));
+        var builder = new RenderTreeBuilder();
+        GuiNode? delegated = null;
+
+        BlazorGuiLayoutRenderer.Render(viewport, plan, node =>
+        {
+            delegated = node;
+            return surface => surface.AddContent(0, "host-owned scene");
+        })(builder);
+
+        var frames = builder.GetFrames().Array;
+        Assert.Equal("scene", delegated?.Id);
+        Assert.Contains(frames, frame => frame.FrameType == RenderTreeFrameType.Attribute
+            && frame.AttributeName == "data-gui-viewport"
+            && Equals(frame.AttributeValue, "true"));
+        Assert.Contains(frames, frame => frame.FrameType == RenderTreeFrameType.Attribute
+            && frame.AttributeName == "style"
+            && frame.AttributeValue?.ToString()?.Contains("width:320px;height:180px", StringComparison.Ordinal) == true);
+        Assert.Contains(frames, frame => frame.FrameType == RenderTreeFrameType.Text
+            && frame.TextContent == "host-owned scene");
+    }
+
+    [Fact]
     public void Renderer_rejects_a_plan_from_a_different_tree()
     {
         var first = GuiBuilder.Create("Panel", "first").Build();
