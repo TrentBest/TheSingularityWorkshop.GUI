@@ -18,7 +18,8 @@ public sealed class GuiNode
         string? source = null,
         IReadOnlyDictionary<string, string>? properties = null,
         IEnumerable<GuiNode>? children = null,
-        GuiControlDefinition? control = null)
+        GuiControlDefinition? control = null,
+        GuiLayoutIntent? layout = null)
     {
         if (string.IsNullOrWhiteSpace(kind))
             throw new ArgumentException("GUI node kind is required.", nameof(kind));
@@ -40,6 +41,7 @@ public sealed class GuiNode
             || control is ToggleDefinition && kind != "Toggle")
             throw new ArgumentException("The control definition must match the GUI node kind.", nameof(control));
         Control = control;
+        Layout = layout;
 
         Properties = new ReadOnlyDictionary<string, string>(
             new Dictionary<string, string>(
@@ -65,6 +67,8 @@ public sealed class GuiNode
     public string? Source { get; }
     /// <summary>Gets the typed semantic value-control definition, when this node represents a value control.</summary>
     public GuiControlDefinition? Control { get; }
+    /// <summary>Gets the optional typed layout intent for this node.</summary>
+    public GuiLayoutIntent? Layout { get; }
     /// <summary>Gets a read-only snapshot of this node's string-valued properties.</summary>
     public IReadOnlyDictionary<string, string> Properties { get; }
     /// <summary>Gets the read-only, ordered child nodes.</summary>

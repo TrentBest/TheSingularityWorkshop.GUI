@@ -23,6 +23,37 @@ public sealed class GuiBuilderTests
     }
 
     [Fact]
+    public void WithLayout_is_preserved_in_immutable_node_snapshot()
+    {
+        var intent = new GuiLayoutIntent(
+            width: new GuiLayoutAxis(minimum: 240, preferred: 480, grow: 1),
+            direction: GuiLayoutDirection.Horizontal,
+            wrap: GuiLayoutWrap.Wrap,
+            overflow: GuiLayoutOverflow.Scroll,
+            spacing: 16);
+        var builder = GuiBuilders.Panel("responsive-panel").WithLayout(intent);
+
+        var first = builder.Build();
+        builder.WithLayout(new GuiLayoutIntent(direction: GuiLayoutDirection.Vertical));
+        var second = builder.Build();
+
+        Assert.Same(intent, first.Layout);
+        Assert.Equal(GuiLayoutDirection.Vertical, second.Layout!.Direction);
+        Assert.Equal(240, first.Layout!.Width.Minimum);
+    }
+
+    [Fact]
+    public void Child_node_composition_preserves_layout_intent()
+    {
+        var intent = new GuiLayoutIntent(height: new GuiLayoutAxis(minimum: 120));
+        var child = GuiBuilders.Panel("child").WithLayout(intent).Build();
+
+        var root = GuiBuilder.Create("Panel", "root").Child(child).Build();
+
+        Assert.Same(intent, root.Children[0].Layout);
+    }
+
+    [Fact]
     public void WithOnClick_records_a_stable_command_identity()
     {
         var node = GuiBuilders.Button("create-scene", "Create Scene")
