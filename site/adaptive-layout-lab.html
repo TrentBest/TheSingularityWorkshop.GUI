@@ -73,7 +73,7 @@ let direction="horizontal";
 function render(){
  const width=+controls.width.value,height=+controls.height.value,count=+controls.count.value,item=+controls["item-width"].value,gap=+controls.spacing.value;
  ids.forEach(id=>outputs[id+"-value"].textContent=controls[id].value);
- const scale=Math.min(viewport.clientWidth/width,viewport.clientHeight/height);
+ const availableWidth=Math.max(120,viewport.parentElement.clientWidth-36),availableHeight=Math.max(160,viewport.parentElement.clientHeight-36);\n const scale=Math.min(availableWidth/width,availableHeight/height,900/width);
  const shownWidth=width*scale,shownHeight=height*scale;
  viewport.style.width=shownWidth+"px";viewport.style.height=shownHeight+"px";
  viewport.setAttribute("aria-label", "Illustrative "+direction+" wrapping layout with "+count+" children in a "+width+" by "+height+" logical viewport.");
