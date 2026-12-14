@@ -265,9 +265,11 @@ Core now defines immutable typed layout intent in `src/Core/GuiLayoutIntent.cs`:
 
 **Evidence:** `tests/Core.Tests/GuiLayoutIntentTests.cs` covers constraint ordering and validation, preferred/intrinsic sizing, grow/shrink behavior, minimum preservation, and container intent.
 
+`GuiNode` now carries this intent as an optional typed property, and `GuiBuilder.WithLayout(...)` snapshots it into immutable trees. Re-composition through `Child(GuiNode)` preserves the intent; legacy nodes and builders remain valid with no layout declaration. The string-valued `Properties` bag remains separate and is not used to encode layout constraints. Tests cover builder snapshot behavior and child-node composition.
+
 This is the first semantic contract slice, not a complete adaptive layout engine. The current resolver operates on one axis at a time; it does not yet allocate weighted space among sibling nodes, measure text, calculate line breaks, construct nested layout plans, or choose breakpoints. Width and height are represented independently, but the recursive composition algorithm remains future work. Hosts still provide usable viewport measurements (including safe-area/system-chrome deductions) and own resize observation. Adapters must map or explicitly report unsupported intent; no device-pixel breakpoints belong in Core.
 
-Status: Typed axis and container intent implemented/tested; recursive layout, intrinsic text measurement, sibling allocation, nested planning, and adapter conformance remain proposed.
+Status: Typed axis/container intent and immutable `GuiNode` integration implemented/tested; recursive layout, intrinsic text measurement, sibling allocation, nested planning, and adapter manifestation/conformance remain proposed.
 
 ## Relationship to the documentation
 
