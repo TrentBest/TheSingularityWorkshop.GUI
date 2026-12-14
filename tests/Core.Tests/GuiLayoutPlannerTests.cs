@@ -72,7 +72,6 @@ public sealed class GuiLayoutPlannerTests
         Assert.Throws<NotSupportedException>(() => GuiLayoutPlanner.Create(root,
             new GuiViewportMetrics("viewport", "observer", 100, 100)));
     }
-}
 
 
     [Fact]
