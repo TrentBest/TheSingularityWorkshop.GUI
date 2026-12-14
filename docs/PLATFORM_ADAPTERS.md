@@ -20,7 +20,7 @@ Treat these as distinct evidence levels. A project build establishes that the pr
 
 ## Adaptive layout intent and current adapter status
 
-Core now carries typed `GuiLayoutIntent` on immutable `GuiNode` snapshots and can produce a deterministic `GuiLayoutPlan` from host-measured logical viewport metrics plus optional adapter-supplied intrinsic sizes. The plan describes logical rectangles, nested vertical/horizontal stack allocation, sibling growth/shrinkage, alignment, and overflow extents. It does not measure text, wrap lines, observe resize events, or enact native overflow behavior.
+Core now carries typed `GuiLayoutIntent` on immutable `GuiNode` snapshots and can produce a deterministic `GuiLayoutPlan` from host-measured logical viewport metrics plus optional adapter-supplied intrinsic sizes. The plan describes logical rectangles, nested vertical/horizontal stack allocation, sibling growth/shrinkage, alignment, explicit child wrapping into rows/columns, and overflow extents. It does not measure text or infer typographic line breaks, observe resize events, or enact native overflow behavior.
 
 **The current platform renderers do not yet consume `GuiLayoutPlan` or manifest `GuiLayoutIntent`.** Blazor's compatibility property forwarding is not responsive layout support. WPF's existing mappings for selected legacy width/height/margin/padding/orientation properties are not proof that it honors the new typed intent. SVG remains a static output path and does not provide interactive scrolling or adaptive widget behavior. Therefore no adapter is currently claimed to provide end-to-end responsive manifestation of the new Core layout contract.
 
