@@ -2,7 +2,7 @@
 
 **Snapshot branch:** `feature/gui-blazor-layout-manifestation`  
 **Implementation candidate:** [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft, targeting `development`.  
-**Latest candidate head:** `f86a8531c51745f04e98b857a80a046e1fe526d1`.
+**Latest candidate head:** `05a87e8dd1cbebd5c56425cd9996ba0de79207cf` (documentation/evidence refresh; exact-head checks complete).
 
 ## Current branch policy result
 
@@ -797,3 +797,14 @@ The Package GUI run passed all test/package jobs, clean-consumer restore/use, an
 The adaptive-layout PR cluster remains a consolidation candidate, not a cleanup authorization. The file-footprint overlap described above is not semantic equivalence. Owner disposition plus fresh ancestry/content review is still required before any PR closure or branch deletion.
 
 Real-browser acceptance for `GuiAdaptiveLayoutView` and real WPF host-resize acceptance remain open. StoryBuilder has received the GUI handoff, but no canonical GUI destination, scene/beat IDs, or authored visitor passage has been returned in the latest observed issue comments. No canonical IDs are invented here.
+
+
+## Exact-head refresh — 2026-12-15, `05a87e8dd1cbebd5c56425cd9996ba0de79207cf`
+
+The earlier `f86a853` evidence checkpoint is superseded. All eight PR workflows now pass on exact head `05a87e8`: Core layout validation, Solution-derived UML inventory, Physics Contact Impulse SVG, Build and deploy GUI showcase, Documentation quality, Package GUI, CiAi Commit Evidence, and Source-derived diagrams. Push Core layout validation also passes. Push Sith Policy fails closed because the branch inventory remains 15 (13 feature branches plus `development` and `master`), against the exact-two-branch requirement. The policy was not weakened and no branch or PR was changed.
+
+Package GUI's tests, adapter conformance, package creation, clean-consumer verification, and Blazor observer-asset check succeeded; `publish_nuget` was skipped. The Pages build/evidence validation/artifact upload succeeded; `deploy` was skipped. Neither workflow published anything.
+
+The live PR #109 remains open and draft. Its Blazor component tests use a test renderer and fake JS interop; they do not establish real-browser ResizeObserver/DOM acceptance. Real-browser acceptance and real WPF host-resize acceptance remain open. StoryBuilder #21 has the existing GUI handoff but no returned canonical destination/scene/beat identities or authored passage. No canonical IDs are invented.
+
+No merge, release, Pages deployment, NuGet publication, workflow dispatch, branch deletion, or `master` mutation occurred.
