@@ -27,7 +27,7 @@ The component:
 6. manifests the plan with `BlazorGuiLayoutRenderer`; and
 7. disconnects the observer and releases JS interop references when disposed.
 
-A hidden or zero-sized container remains in the `awaiting-measurement` state. When it becomes measurable, ResizeObserver supplies the next positive dimensions and the component creates the first plan. Parameter changes re-run planning against the latest positive measurement. The component rejects stale observer identities and avoids redundant replans for sub-hundredth-pixel changes.
+A hidden or zero-sized container remains in the `awaiting-measurement` state. When it becomes measurable, ResizeObserver supplies the next positive dimensions and the component creates the first plan. Parameter changes re-run planning against the latest positive measurement. Measurements are deduplicated both in the browser bridge and the .NET component; each component instance owns its own observer and callback target.
 
 The ResizeObserver module is packaged as a Blazor static web asset at `_content/TheSingularityWorkshop.GUI.Blazor/gui-layout-observer.js`; consumers do not need to copy a sample script into their own application.
 
