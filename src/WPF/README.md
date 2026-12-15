@@ -34,7 +34,7 @@ The `WpfGuiRenderer` currently supports:
 
 Without a dispatcher, typed value controls are deliberately non-mutating: text input is read-only and selection/toggle controls are disabled. WPF's native TextBox has no built-in placeholder-text property, so the current adapter exposes the placeholder through Tag/ToolTip metadata; a theme-specific visible watermark remains future work. Validation text is exposed through automation help text/ToolTip metadata, not a complete validation framework.
 
-The WPF adapter is not a cross-platform renderer and does not own application windows, domain state, command authorization, persistence, or execution lifecycle. Broader accessibility, focus/keyboard, resource lifecycle, and cross-adapter parity remain separate verification work.
+The WPF adapter is not a cross-platform renderer and does not own application windows, domain state, command authorization, persistence, or execution lifecycle. `WpfGuiLayoutRenderer` consumes a plan supplied by the host; it does not measure text, observe window resize, calculate safe-area deductions, or rerun the Core planner. The host must provide fresh viewport/intrinsic measurements and request a new plan when the usable area changes. Broader accessibility, focus/keyboard, resource lifecycle, and cross-adapter parity remain separate verification work.
 
 ## Host theme resources
 
