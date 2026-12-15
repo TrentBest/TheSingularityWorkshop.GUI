@@ -9,7 +9,7 @@ The WPF project provides Windows-native manifestation and builder support for th
 **Project target:** `.NET 10.0-windows`  
 **Package version in project:** `0.1.0`
 
-See the [GUI.WPF Guide](../../docs/WPF_GUIDE.md) and [WpfGuiRenderer contract](WpfGuiRenderer.md) for the current semantic boundary and verification scope.
+See the [GUI.WPF Guide](../../docs/WPF_GUIDE.md), [WpfGuiRenderer contract](WpfGuiRenderer.md), and [WpfGuiLayoutRenderer contract](WpfGuiLayoutRenderer.md) for the current semantic boundary and verification scope.
 
 ## What it is
 
