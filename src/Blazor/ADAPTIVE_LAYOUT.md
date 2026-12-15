@@ -1,8 +1,43 @@
 # Adaptive layout in Blazor
 
-`BlazorGuiLayoutRenderer` is the first adapter manifestation of Core's renderer-neutral adaptive layout plan.
+Blazor now has two explicit adaptive-layout surfaces:
 
-The host measures a usable logical viewport, constructs `GuiViewportMetrics`, optionally supplies intrinsic measurements (including text dimensions measured by the host), and calls `GuiLayoutPlanner.Create`. It then passes the same semantic `GuiNode` tree and resulting `GuiLayoutPlan` to `BlazorGuiLayoutRenderer.Render`.
+- `BlazorGuiLayoutRenderer` manifests an already-created Core plan as positioned DOM elements.
+- `GuiAdaptiveLayoutView` is the host component that measures its own content box, creates/recreates the Core plan, and refreshes the Blazor render tree when the measured size changes.
+
+## Host lifecycle
+
+Use `GuiAdaptiveLayoutView` when the browser container itself should drive layout:
+
+```razor
+<GuiAdaptiveLayoutView
+    Root="semanticTree"
+    ViewportId="main"
+    ObserverId="primary"
+    IntrinsicSizes="measuredContent" />
+```
+
+The component:
+
+1. renders a measurable, full-size host element;
+2. imports the adapter's packaged ResizeObserver module after the first interactive render;
+3. observes the element's content box and ignores zero, invalid, or unchanged dimensions;
+4. constructs `GuiViewportMetrics` from positive CSS-pixel dimensions;
+5. calls `GuiLayoutPlanner.Create` with the current semantic tree and optional host-supplied intrinsic sizes;
+6. manifests the plan with `BlazorGuiLayoutRenderer`; and
+7. disconnects the observer and releases JS interop references when disposed.
+
+A hidden or zero-sized container remains in the `awaiting-measurement` state. When it becomes measurable, ResizeObserver supplies the next positive dimensions and the component creates the first plan. Parameter changes re-run planning against the latest positive measurement. The component rejects stale observer identities and avoids redundant replans for sub-hundredth-pixel changes.
+
+The ResizeObserver module is packaged as a Blazor static web asset at `_content/TheSingularityWorkshop.GUI.Blazor/gui-layout-observer.js`; consumers do not need to copy a sample script into their own application.
+
+## Measurement and ownership boundaries
+
+The component measures the element's CSS-pixel content box. The surrounding application remains responsible for sizing the component's containing layout region and for any safe-area/system-chrome deductions outside the element. It does not yet perform intrinsic text measurement: supply `GuiIntrinsicSize` values when content-aware sizing is needed. It does not infer typographic line breaks or device breakpoints.
+
+The host remains authoritative for semantic state, intrinsic measurements, command allow-listing and authorization, and any hosted scene surface. A supplied `HostedSurfaceRenderer` continues to delegate semantic `Viewport` nodes to the host. GUI does not own the scene, renderer, or GPU lifecycle.
+
+## Plan manifestation
 
 The adapter:
 - verifies that every plan node matches the corresponding semantic node identity and child count/order;
@@ -13,12 +48,10 @@ The adapter:
 - rejects `Collapse` because the adapter cannot infer which content is non-essential; and
 - offers a host-surface overload so semantic `Viewport` nodes continue to delegate to the host-owned Visualize/canvas surface inside the planned geometry.
 
-The host remains responsible for measuring the usable viewport (including safe-area/system-chrome deductions), observing resize, re-running the planner, and deciding when to publish a refreshed render tree. Core does not measure fonts or select device breakpoints.
-
 ## Observatory instrument
 
 The Pages showcase includes an [interactive adaptive-layout instrument](../../site/adaptive-layout-lab.html). It visualizes a deliberately limited equal-size child wrapping scenario in browser JavaScript so visitors can inspect viewport changes, track formation, logical rectangles, and overflow reporting.
 
-The instrument is a teaching model, not execution of the .NET Core planner. It does not prove that the browser host observes its own viewport, measures text, invokes `GuiLayoutPlanner.Create`, or refreshes an application render tree. The implementation evidence remains the Core and Blazor source plus their tests. The exhibit explicitly identifies this boundary and links to those sources.
+The instrument is a teaching model, not execution of the .NET Core planner. It does not prove the browser host's ResizeObserver lifecycle or text measurement. The implementation evidence remains the Core and Blazor source plus their tests. The exhibit explicitly identifies this boundary and links to those sources.
 
-This is a first manifestation slice, not complete responsive parity. It does not implement native text measurement, typographic line breaking, accessibility-driven reordering, animation, WPF layout, SVG adaptive widgets, or physical-device acceptance. The adapter tests prove render-tree attributes and coordinate mapping; browser/device verification remains separate evidence.
+This is a first responsive host slice, not complete adaptive parity. It does not implement native text measurement, typographic line breaking, accessibility-driven reordering, device breakpoints, WPF layout, SVG adaptive widgets, cross-adapter parity, or physical-device acceptance.
