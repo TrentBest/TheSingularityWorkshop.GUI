@@ -38,7 +38,7 @@ The planner's logical units are interpreted as CSS pixels by this adapter. The h
 
 ## Host responsibilities and explicit limits
 
-The host must measure usable viewport dimensions (including safe-area/system-chrome deductions), supply intrinsic sizes when required, observe resize, rerun `GuiLayoutPlanner.Create`, and publish a refreshed fragment/tree. This adapter does **not** observe browser resize, measure text, calculate typographic line breaks, choose device breakpoints, or initiate rerendering. A static plan manifestation is not proof of end-to-end responsive behavior.
+The host must size the containing region, account for safe-area/system-chrome deductions outside the component, and supply intrinsic sizes when required. When using `BlazorGuiLayoutRenderer` directly, the host also supplies updated viewport metrics, reruns `GuiLayoutPlanner.Create`, and publishes the refreshed fragment/tree. When using `GuiAdaptiveLayoutView`, the component observes its own browser content box with the packaged ResizeObserver module, reruns the planner, and refreshes the render tree. The renderer alone does not observe resize; neither path measures text, calculates typographic line breaks, or chooses device breakpoints. A component-level implementation and render-tree tests are not a substitute for real consuming-host/browser acceptance.
 
 The renderer is not an HTML sanitizer or browser security policy. The application remains responsible for deciding which properties, URL schemes, sources, and content may enter the model. Command identifiers are declarations, not permissions; the host owns allow-listing, validation, authorization, and domain changes.
 
