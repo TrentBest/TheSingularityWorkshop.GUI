@@ -20,7 +20,10 @@ public sealed class GuiAdaptiveLayoutView : ComponentBase, IAsyncDisposable
 {
     private const string ObserverModulePath = "./_content/TheSingularityWorkshop.GUI.Blazor/gui-layout-observer.js";
 
-    private readonly ElementReference _container;
+    private ElementReference _container;
+
+    [Inject]
+    private IJSRuntime JS { get; set; } = default!;
     private IJSObjectReference? _module;
     private IJSObjectReference? _observer;
     private DotNetObjectReference<GuiAdaptiveLayoutView>? _self;
