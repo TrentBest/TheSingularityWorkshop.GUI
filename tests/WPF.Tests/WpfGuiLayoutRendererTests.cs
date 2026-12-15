@@ -82,12 +82,11 @@ public sealed class WpfGuiLayoutRendererTests
                     overflow: GuiLayoutOverflow.Scroll))
                 .Child("Panel", "nested", child => child
                     .WithLayout(new GuiLayoutIntent(
+                        width: new GuiLayoutAxis(minimum: 60, preferred: 60),
+                        height: new GuiLayoutAxis(preferred: 20),
                         direction: GuiLayoutDirection.Horizontal,
                         alignment: GuiLayoutAlignment.Start,
                         overflow: GuiLayoutOverflow.Visible))
-                    .WithLayout(new GuiLayoutIntent(
-                        width: new GuiLayoutAxis(minimum: 60, preferred: 60),
-                        height: new GuiLayoutAxis(preferred: 20)))
                     .Child("Text", "wide-content", text => text
                         .Text("Wide")
                         .WithLayout(new GuiLayoutIntent(
