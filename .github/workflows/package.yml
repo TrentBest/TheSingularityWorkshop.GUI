@@ -399,6 +399,462 @@ jobs:
             unzip -p "$package" "$nuspec" | grep -q '<readme>README.md</readme>'
           done
 
+      - name: Verify the Blazor ResizeObserver static web asset is packaged
+        shell: bash
+        run: |
+          set -euo pipefail
+          package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.Blazor.*.nupkg' -print -quit)"
+          test -n "$package" && test -s "$package"
+          entries="$(unzip -Z1 "$package")"
+          grep -E -q '^staticwebassets/(.*/)?gui-layout-observer[.]js        shell: bash
+        run: |
+          set -euo pipefail
+          for id in TheSingularityWorkshop.GUI.Core TheSingularityWorkshop.GUI.Blazor TheSingularityWorkshop.GUI.Markdown TheSingularityWorkshop.GUI.WPF TheSingularityWorkshop.GUI.SVG; do
+            package="$(find ./packages -maxdepth 1 -type f -name "${id}.*.nupkg" -print -quit)"
+            test -n "$package" && test -s "$package"
+            nuspec="$(unzip -Z1 "$package" | grep -E '[.]nuspec$' | head -n 1)"
+            test -n "$nuspec"
+            metadata="$(unzip -p "$package" "$nuspec")"
+            entries="$(unzip -Z1 "$package")"
+            grep -q '<license type="expression">MIT</license>' <<< "$metadata"
+            grep -q '<readme>README.md</readme>' <<< "$metadata"
+            grep -Fxq 'README.md' <<< "$entries"
+            if [[ "$id" == "TheSingularityWorkshop.GUI.WPF" ]]; then
+              tfm="net10.0-windows7.0"
+            else
+              tfm="net10.0"
+            fi
+            grep -Fq "lib/$tfm/" <<< "$entries"
+            grep -E -q "^lib/$tfm/[^/]+[.]dll$" <<< "$entries"
+            grep -E -q "^lib/$tfm/[^/]+[.]xml$" <<< "$entries"
+          done
+
+      - name: Verify GUI.SVG package documentation and gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.SVG.*.nupkg' -print -quit)"
+          test -n "$package" && test -s "$package"
+          unzip -l "$package" > ./artifacts/gui-svg-package-contents.txt
+          grep -q 'README.md' ./artifacts/gui-svg-package-contents.txt
+          grep -q 'docs/SVG_ADAPTER.md' ./artifacts/gui-svg-package-contents.txt
+          grep -q 'docs/assets/svg-adapter-gallery.svg' ./artifacts/gui-svg-package-contents.txt
+
+      - name: Verify clean consumer can restore and use packed packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ./artifacts/gui-clean-consumer
+          core_package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.Core.*.nupkg' -print -quit)"
+          blazor_package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.Blazor.*.nupkg' -print -quit)"
+          svg_package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.SVG.*.nupkg' -print -quit)"
+          markdown_package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.Markdown.*.nupkg' -print -quit)"
+          test -n "$core_package" && test -n "$blazor_package" && test -n "$svg_package" && test -n "$markdown_package"
+          core_version="$(basename "$core_package" .nupkg)"
+          core_version="${core_version#TheSingularityWorkshop.GUI.Core.}"
+          blazor_version="$(basename "$blazor_package" .nupkg)"
+          blazor_version="${blazor_version#TheSingularityWorkshop.GUI.Blazor.}"
+          svg_version="$(basename "$svg_package" .nupkg)"
+          svg_version="${svg_version#TheSingularityWorkshop.GUI.SVG.}"
+          markdown_version="$(basename "$markdown_package" .nupkg)"
+          markdown_version="${markdown_version#TheSingularityWorkshop.GUI.Markdown.}"
+          cat > ./artifacts/gui-clean-consumer/Consumer.csproj <<EOF
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net10.0</TargetFramework>
+              <ImplicitUsings>enable</ImplicitUsings>
+              <Nullable>enable</Nullable>
+            </PropertyGroup>
+            <ItemGroup>
+              <PackageReference Include="TheSingularityWorkshop.GUI.Core" Version="${core_version}" />
+              <PackageReference Include="TheSingularityWorkshop.GUI.Blazor" Version="${blazor_version}" />
+              <PackageReference Include="TheSingularityWorkshop.GUI.SVG" Version="${svg_version}" />
+              <PackageReference Include="TheSingularityWorkshop.GUI.Markdown" Version="${markdown_version}" />
+            </ItemGroup>
+          </Project>
+          EOF
+          cat > ./artifacts/gui-clean-consumer/Program.cs <<'EOF'
+          using TheSingularityWorkshop.Workshop.Gui;
+          using TheSingularityWorkshop.Workshop.Gui.Markdown;
+          using TheSingularityWorkshop.Workshop.Gui.Svg;
+
+          var tree = GuiBuilder.Create("Panel", "root")
+              .Child("Button", "save", button => button.Text("Save"))
+              .Build();
+          _ = BlazorGuiRenderer.Render(tree);
+
+          var scene = GuiBuilder.Create("svg-scene", "scene")
+              .Child("svg-circle", "marker", marker => marker
+                  .Property("cx", "50").Property("cy", "50").Property("r", "4"))
+              .Build();
+          var svg = new SvgGuiRenderer().Render(scene);
+          if (!svg.Contains("<svg", StringComparison.Ordinal))
+              throw new InvalidOperationException("SVG package did not emit an SVG document.");
+
+          var badges = BadgeSet.Empty.WithBadge(new BadgeDefinition(
+              "lod-1",
+              BadgeRole.Classification,
+              "LOD 1",
+              "LOD 1 classification badge",
+              GuiAssetReference.Repository("docs/assets/lod-1.svg")));
+          var markdown = new MarkdownBadgeRenderer().Render(
+              badges,
+              new MarkdownDocumentTarget("docs/books/book.md"));
+          if (!markdown.Markdown.Contains("../assets/lod-1.svg", StringComparison.Ordinal))
+              throw new InvalidOperationException("Markdown package did not resolve the badge relative to its document.");
+          Console.WriteLine("Clean package consumer passed.");
+          EOF
+          dotnet restore ./artifacts/gui-clean-consumer/Consumer.csproj --source ./packages --source https://api.nuget.org/v3/index.json
+          dotnet run --project ./artifacts/gui-clean-consumer/Consumer.csproj --configuration Release --no-restore
+      - name: Upload NuGet package artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # pinned commit SHA
+        with:
+          name: gui-nuget-packages
+          path: ./packages/*.nupkg
+          if-no-files-found: error
+
+  test-wpf:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned commit SHA
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # pinned commit SHA
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test WPF renderer
+        run: dotnet test tests/WPF.Tests/TheSingularityWorkshop.GUI.WPF.Tests.csproj --configuration Release
+
+      - name: Pack Core and WPF for archive-only consumer verification
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path ./packages, ./artifacts/wpf-package-consumer | Out-Null
+          dotnet pack src/Core/TheSingularityWorkshop.GUI.Core.csproj --configuration Release --output ./packages
+          if ($LASTEXITCODE -ne 0) { throw "Core package creation failed." }
+          dotnet pack src/WPF/TheSingularityWorkshop.GUI.WPF.csproj --configuration Release -p:EnableWindowsTargeting=true --output ./packages
+          if ($LASTEXITCODE -ne 0) { throw "WPF package creation failed." }
+          $corePackage = Get-ChildItem ./packages/TheSingularityWorkshop.GUI.Core.*.nupkg | Select-Object -First 1
+          $wpfPackage = Get-ChildItem ./packages/TheSingularityWorkshop.GUI.WPF.*.nupkg | Select-Object -First 1
+          if (-not $corePackage -or -not $wpfPackage) { throw "Core or WPF package archive is missing." }
+          $coreVersion = $corePackage.BaseName.Substring("TheSingularityWorkshop.GUI.Core.".Length)
+          $wpfVersion = $wpfPackage.BaseName.Substring("TheSingularityWorkshop.GUI.WPF.".Length)
+          $projectContent = @"
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net10.0-windows</TargetFramework>
+              <UseWPF>true</UseWPF>
+              <ImplicitUsings>enable</ImplicitUsings>
+              <Nullable>enable</Nullable>
+            </PropertyGroup>
+            <ItemGroup>
+              <PackageReference Include="TheSingularityWorkshop.GUI.Core" Version="$coreVersion" />
+              <PackageReference Include="TheSingularityWorkshop.GUI.WPF" Version="$wpfVersion" />
+            </ItemGroup>
+          </Project>
+          "@
+          $projectContent | Set-Content -Encoding utf8 ./artifacts/wpf-package-consumer/Consumer.csproj
+          $programContent = @"
+          using System;
+          using System.Windows;
+          using System.Windows.Controls;
+          using TheSingularityWorkshop.Workshop.Gui;
+          using TheSingularityWorkshop.GUI.WPF;
+
+          internal static class Program
+          {
+              [STAThread]
+              private static int Main()
+              {
+                  var tree = GuiBuilder.Create("Panel", "root")
+                      .Child("Button", "save", button => button.Text("Save"))
+                      .Build();
+                  var rendered = WpfGuiRenderer.Render(tree);
+                  if (rendered is not Border)
+                      throw new InvalidOperationException("WPF package did not render the root panel as a Border.");
+                  Console.WriteLine("WPF archive-only consumer passed.");
+                  return 0;
+              }
+          }
+          "@
+          $programContent | Set-Content -Encoding utf8 ./artifacts/wpf-package-consumer/Program.cs
+          $packageSource = (Resolve-Path ./packages).Path
+          # Restore exclusively from packed Core/WPF archives: this proves the consumer has no repository project references or external package-feed fallback.
+          dotnet restore ./artifacts/wpf-package-consumer/Consumer.csproj --source $packageSource
+          if ($LASTEXITCODE -ne 0) { throw "WPF package-only consumer restore failed." }
+          dotnet run --project ./artifacts/wpf-package-consumer/Consumer.csproj --configuration Release --no-restore
+          if ($LASTEXITCODE -ne 0) { throw "WPF package-only consumer failed." }
+
+  publish_nuget:
+    needs:
+      - test-and-package
+      - test-wpf
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true && false }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Enforce Sith branch inventory before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/branches?per_page=100" --jq '.[].name' | LC_ALL=C sort)"
+          expected="$(printf '%s\n' development master | LC_ALL=C sort)"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::Sith policy requires exactly the remote branches master and development."
+            printf 'Observed branches:\n%s\n' "$actual"
+            exit 1
+          fi
+          echo "Sith branch inventory verified: master and development only."
+
+      - name: Download NuGet package artifacts
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # pinned commit SHA
+        with:
+          name: gui-nuget-packages
+          path: ./packages
+
+      - name: Authenticate with NuGet Trusted Publishing
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # pinned commit SHA
+        id: login
+        with:
+          user: TheSingularityWorkshop
+
+      - name: Publish packages to NuGet.org
+        run: dotnet nuget push "./packages/*.nupkg" --source "https://api.nuget.org/v3/index.json" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --skip-duplicate
+ <<< "$entries"
+          grep -E -q '^build/.*[.]props        shell: bash
+        run: |
+          set -euo pipefail
+          for id in TheSingularityWorkshop.GUI.Core TheSingularityWorkshop.GUI.Blazor TheSingularityWorkshop.GUI.Markdown TheSingularityWorkshop.GUI.WPF TheSingularityWorkshop.GUI.SVG; do
+            package="$(find ./packages -maxdepth 1 -type f -name "${id}.*.nupkg" -print -quit)"
+            test -n "$package" && test -s "$package"
+            nuspec="$(unzip -Z1 "$package" | grep -E '[.]nuspec$' | head -n 1)"
+            test -n "$nuspec"
+            metadata="$(unzip -p "$package" "$nuspec")"
+            entries="$(unzip -Z1 "$package")"
+            grep -q '<license type="expression">MIT</license>' <<< "$metadata"
+            grep -q '<readme>README.md</readme>' <<< "$metadata"
+            grep -Fxq 'README.md' <<< "$entries"
+            if [[ "$id" == "TheSingularityWorkshop.GUI.WPF" ]]; then
+              tfm="net10.0-windows7.0"
+            else
+              tfm="net10.0"
+            fi
+            grep -Fq "lib/$tfm/" <<< "$entries"
+            grep -E -q "^lib/$tfm/[^/]+[.]dll$" <<< "$entries"
+            grep -E -q "^lib/$tfm/[^/]+[.]xml$" <<< "$entries"
+          done
+
+      - name: Verify GUI.SVG package documentation and gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.SVG.*.nupkg' -print -quit)"
+          test -n "$package" && test -s "$package"
+          unzip -l "$package" > ./artifacts/gui-svg-package-contents.txt
+          grep -q 'README.md' ./artifacts/gui-svg-package-contents.txt
+          grep -q 'docs/SVG_ADAPTER.md' ./artifacts/gui-svg-package-contents.txt
+          grep -q 'docs/assets/svg-adapter-gallery.svg' ./artifacts/gui-svg-package-contents.txt
+
+      - name: Verify clean consumer can restore and use packed packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ./artifacts/gui-clean-consumer
+          core_package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.Core.*.nupkg' -print -quit)"
+          blazor_package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.Blazor.*.nupkg' -print -quit)"
+          svg_package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.SVG.*.nupkg' -print -quit)"
+          markdown_package="$(find ./packages -maxdepth 1 -type f -name 'TheSingularityWorkshop.GUI.Markdown.*.nupkg' -print -quit)"
+          test -n "$core_package" && test -n "$blazor_package" && test -n "$svg_package" && test -n "$markdown_package"
+          core_version="$(basename "$core_package" .nupkg)"
+          core_version="${core_version#TheSingularityWorkshop.GUI.Core.}"
+          blazor_version="$(basename "$blazor_package" .nupkg)"
+          blazor_version="${blazor_version#TheSingularityWorkshop.GUI.Blazor.}"
+          svg_version="$(basename "$svg_package" .nupkg)"
+          svg_version="${svg_version#TheSingularityWorkshop.GUI.SVG.}"
+          markdown_version="$(basename "$markdown_package" .nupkg)"
+          markdown_version="${markdown_version#TheSingularityWorkshop.GUI.Markdown.}"
+          cat > ./artifacts/gui-clean-consumer/Consumer.csproj <<EOF
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net10.0</TargetFramework>
+              <ImplicitUsings>enable</ImplicitUsings>
+              <Nullable>enable</Nullable>
+            </PropertyGroup>
+            <ItemGroup>
+              <PackageReference Include="TheSingularityWorkshop.GUI.Core" Version="${core_version}" />
+              <PackageReference Include="TheSingularityWorkshop.GUI.Blazor" Version="${blazor_version}" />
+              <PackageReference Include="TheSingularityWorkshop.GUI.SVG" Version="${svg_version}" />
+              <PackageReference Include="TheSingularityWorkshop.GUI.Markdown" Version="${markdown_version}" />
+            </ItemGroup>
+          </Project>
+          EOF
+          cat > ./artifacts/gui-clean-consumer/Program.cs <<'EOF'
+          using TheSingularityWorkshop.Workshop.Gui;
+          using TheSingularityWorkshop.Workshop.Gui.Markdown;
+          using TheSingularityWorkshop.Workshop.Gui.Svg;
+
+          var tree = GuiBuilder.Create("Panel", "root")
+              .Child("Button", "save", button => button.Text("Save"))
+              .Build();
+          _ = BlazorGuiRenderer.Render(tree);
+
+          var scene = GuiBuilder.Create("svg-scene", "scene")
+              .Child("svg-circle", "marker", marker => marker
+                  .Property("cx", "50").Property("cy", "50").Property("r", "4"))
+              .Build();
+          var svg = new SvgGuiRenderer().Render(scene);
+          if (!svg.Contains("<svg", StringComparison.Ordinal))
+              throw new InvalidOperationException("SVG package did not emit an SVG document.");
+
+          var badges = BadgeSet.Empty.WithBadge(new BadgeDefinition(
+              "lod-1",
+              BadgeRole.Classification,
+              "LOD 1",
+              "LOD 1 classification badge",
+              GuiAssetReference.Repository("docs/assets/lod-1.svg")));
+          var markdown = new MarkdownBadgeRenderer().Render(
+              badges,
+              new MarkdownDocumentTarget("docs/books/book.md"));
+          if (!markdown.Markdown.Contains("../assets/lod-1.svg", StringComparison.Ordinal))
+              throw new InvalidOperationException("Markdown package did not resolve the badge relative to its document.");
+          Console.WriteLine("Clean package consumer passed.");
+          EOF
+          dotnet restore ./artifacts/gui-clean-consumer/Consumer.csproj --source ./packages --source https://api.nuget.org/v3/index.json
+          dotnet run --project ./artifacts/gui-clean-consumer/Consumer.csproj --configuration Release --no-restore
+      - name: Upload NuGet package artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # pinned commit SHA
+        with:
+          name: gui-nuget-packages
+          path: ./packages/*.nupkg
+          if-no-files-found: error
+
+  test-wpf:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned commit SHA
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # pinned commit SHA
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test WPF renderer
+        run: dotnet test tests/WPF.Tests/TheSingularityWorkshop.GUI.WPF.Tests.csproj --configuration Release
+
+      - name: Pack Core and WPF for archive-only consumer verification
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path ./packages, ./artifacts/wpf-package-consumer | Out-Null
+          dotnet pack src/Core/TheSingularityWorkshop.GUI.Core.csproj --configuration Release --output ./packages
+          if ($LASTEXITCODE -ne 0) { throw "Core package creation failed." }
+          dotnet pack src/WPF/TheSingularityWorkshop.GUI.WPF.csproj --configuration Release -p:EnableWindowsTargeting=true --output ./packages
+          if ($LASTEXITCODE -ne 0) { throw "WPF package creation failed." }
+          $corePackage = Get-ChildItem ./packages/TheSingularityWorkshop.GUI.Core.*.nupkg | Select-Object -First 1
+          $wpfPackage = Get-ChildItem ./packages/TheSingularityWorkshop.GUI.WPF.*.nupkg | Select-Object -First 1
+          if (-not $corePackage -or -not $wpfPackage) { throw "Core or WPF package archive is missing." }
+          $coreVersion = $corePackage.BaseName.Substring("TheSingularityWorkshop.GUI.Core.".Length)
+          $wpfVersion = $wpfPackage.BaseName.Substring("TheSingularityWorkshop.GUI.WPF.".Length)
+          $projectContent = @"
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net10.0-windows</TargetFramework>
+              <UseWPF>true</UseWPF>
+              <ImplicitUsings>enable</ImplicitUsings>
+              <Nullable>enable</Nullable>
+            </PropertyGroup>
+            <ItemGroup>
+              <PackageReference Include="TheSingularityWorkshop.GUI.Core" Version="$coreVersion" />
+              <PackageReference Include="TheSingularityWorkshop.GUI.WPF" Version="$wpfVersion" />
+            </ItemGroup>
+          </Project>
+          "@
+          $projectContent | Set-Content -Encoding utf8 ./artifacts/wpf-package-consumer/Consumer.csproj
+          $programContent = @"
+          using System;
+          using System.Windows;
+          using System.Windows.Controls;
+          using TheSingularityWorkshop.Workshop.Gui;
+          using TheSingularityWorkshop.GUI.WPF;
+
+          internal static class Program
+          {
+              [STAThread]
+              private static int Main()
+              {
+                  var tree = GuiBuilder.Create("Panel", "root")
+                      .Child("Button", "save", button => button.Text("Save"))
+                      .Build();
+                  var rendered = WpfGuiRenderer.Render(tree);
+                  if (rendered is not Border)
+                      throw new InvalidOperationException("WPF package did not render the root panel as a Border.");
+                  Console.WriteLine("WPF archive-only consumer passed.");
+                  return 0;
+              }
+          }
+          "@
+          $programContent | Set-Content -Encoding utf8 ./artifacts/wpf-package-consumer/Program.cs
+          $packageSource = (Resolve-Path ./packages).Path
+          # Restore exclusively from packed Core/WPF archives: this proves the consumer has no repository project references or external package-feed fallback.
+          dotnet restore ./artifacts/wpf-package-consumer/Consumer.csproj --source $packageSource
+          if ($LASTEXITCODE -ne 0) { throw "WPF package-only consumer restore failed." }
+          dotnet run --project ./artifacts/wpf-package-consumer/Consumer.csproj --configuration Release --no-restore
+          if ($LASTEXITCODE -ne 0) { throw "WPF package-only consumer failed." }
+
+  publish_nuget:
+    needs:
+      - test-and-package
+      - test-wpf
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true && false }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Enforce Sith branch inventory before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/branches?per_page=100" --jq '.[].name' | LC_ALL=C sort)"
+          expected="$(printf '%s\n' development master | LC_ALL=C sort)"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::Sith policy requires exactly the remote branches master and development."
+            printf 'Observed branches:\n%s\n' "$actual"
+            exit 1
+          fi
+          echo "Sith branch inventory verified: master and development only."
+
+      - name: Download NuGet package artifacts
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # pinned commit SHA
+        with:
+          name: gui-nuget-packages
+          path: ./packages
+
+      - name: Authenticate with NuGet Trusted Publishing
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # pinned commit SHA
+        id: login
+        with:
+          user: TheSingularityWorkshop
+
+      - name: Publish packages to NuGet.org
+        run: dotnet nuget push "./packages/*.nupkg" --source "https://api.nuget.org/v3/index.json" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --skip-duplicate
+ <<< "$entries"
+
       - name: Verify all package license, README, target framework, and XML documentation metadata
         shell: bash
         run: |
