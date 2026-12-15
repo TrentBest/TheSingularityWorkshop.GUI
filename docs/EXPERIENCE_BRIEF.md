@@ -166,7 +166,7 @@ The 3D Pages scene should be a GUI showcase, not a GUI-owned game engine. Use an
 
 **Local exhibit name:** Interface Observatory (proposed; not a StoryBuilder canonical destination).  
 **Implementation review:** [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft, targeting `development`.  
-**Latest documentation/evidence head:** `f86a8531c51745f04e98b857a80a046e1fe526d1`.
+**Latest fully validated source/evidence checkpoint:** `05a87e8dd1cbebd5c56425cd9996ba0de79207cf`; subsequent commits are documentation-only and separately gated by exact-head CI.
 
 The PR head passed all eight pull-request workflows: Physics Contact Impulse SVG, Core layout validation, Documentation quality, Build and deploy GUI showcase, Source-derived diagrams, Solution-derived UML inventory, Package GUI, and CiAi Commit Evidence. The Core layout push validation also passed. The Pages workflow result validates an artifact build; its deployment gate was not invoked by this work.
 
