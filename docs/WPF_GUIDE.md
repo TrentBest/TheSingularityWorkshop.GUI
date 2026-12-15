@@ -31,6 +31,7 @@ The WPF adapter targets `net10.0-windows` and is tested on Windows. The package 
 The current `src/WPF` project includes:
 
 - `WpfGuiRenderer` for rendering supported Core nodes to native WPF controls, including typed `TextInput`, `Select`, and `Toggle` controls.
+- `WpfGuiLayoutRenderer` for applying a matching Core `GuiLayoutPlan` as nested native Canvas geometry, including explicit visible, clipped, and scrollable overflow behavior.
 - Native layout/building surfaces including Canvas, Grid, Dock, Stack, UniformGrid, Wrap, and panel builders.
 - Native window and identity/configuration support through `WpfWindowBuilder`, `WpfGuiIdentity`, and `GuiConfiguration` / `GuiMode`.
 - WPF-native numeric and enum value-control builders.
