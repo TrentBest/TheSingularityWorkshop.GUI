@@ -1,3 +1,50 @@
+# Live branch and adaptive-layout reconciliation — 2026-12-15
+
+**Snapshot branch:** `feature/gui-blazor-layout-manifestation`  
+**Implementation candidate:** [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft, targeting `development`.  
+**Candidate head at checkpoint:** `95408e3f8338d63f613a7a09178061f80f22f305`.
+
+## Current branch policy result
+
+The live inventory at this checkpoint is **15 branches**: `development`, `master`, and 13 feature branches. The exact Sith target is two branches, so Sith Policy correctly fails closed. Do not weaken the policy or delete branches to make the check pass.
+
+The 13 feature branches map to open draft PRs:
+- #91 `feature/gui-90-deterministic-svg-graph`
+- #93 `feature/gui-92-adp-course-visualization`
+- #104 `feature/gui-adaptive-layout-contract`
+- #109 `feature/gui-blazor-layout-manifestation`
+- #107 `feature/gui-deterministic-layout-planner`
+- #101 `feature/gui-domain-coverage-adp-slices`
+- #95 `feature/gui-interactive-visualization`
+- #106 `feature/gui-layout-node-integration`
+- #108 `feature/gui-layout-wrapping`
+- #98 `feature/gui-pages-visualize-source-pin`
+- #99 `feature/gui-spatial-contract-evidence`
+- #102 `feature/gui-storybuilder-field-guide-accuracy`
+- #105 `feature/gui-typed-adaptive-layout-core`
+
+## Adaptive-layout PR cluster
+
+PRs #104, #105, #106, #107, and #108 have changed-file footprints wholly contained in PR #109's changed-file set at the prior comparison checkpoint. This is evidence of overlapping file scope, **not proof that every patch is semantically identical or that all branch-only content is preserved**. PR #108 is based on the #107 feature branch, not directly on `development`.
+
+PR #109 is the natural consolidated review candidate for the adaptive-layout stack because it contains the integrated typed intent, node integration, deterministic planner, wrapping, and Blazor/WPF manifestation. Before closing any PR or deleting any branch, recheck the live PR diffs and ancestry, verify any unique content, and obtain explicit owner disposition. No PR was closed and no branch was deleted in this checkpoint.
+
+## Exact-head validation
+
+On PR #109 head `95408e3f8338d63f613a7a09178061f80f22f305`, all eight pull-request workflows passed: Physics Contact Impulse SVG, Core layout validation, Documentation quality, Build and deploy GUI showcase, Source-derived diagrams, Solution-derived UML inventory, Package GUI, and CiAi Commit Evidence. The Core layout push workflow passed. The separate Sith Policy push workflow failed solely on the 15-branch inventory.
+
+The Pages workflow success is artifact build/validation evidence; it is not a deployment claim. Real Blazor browser-host acceptance and real WPF host-resize acceptance remain open.
+
+## Preservation and authority
+
+- Continue implementation on the existing feature branch while PR #109 remains under review; target `development` for active integration.
+- Preserve `master`; no merge, reset, force-update, or promotion is authorized.
+- Do not close or merge draft PRs as a shortcut to branch cleanup.
+- Do not delete branches. The owner performs deletion after explicit PR disposition and fresh ancestry/content checks.
+- Keep Pages deployment, NuGet publication, and releases gated for explicit owner authorization.
+
+---
+
 # UML nested-card integration checkpoint — 2026-11-25 21:33 UTC
 
 **Implementation/test head before this ledger update:** `cdc3ba066fae7590fce1f6bc5ad0c0396721abe6`  
