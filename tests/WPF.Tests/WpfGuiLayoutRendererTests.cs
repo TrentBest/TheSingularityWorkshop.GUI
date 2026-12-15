@@ -199,6 +199,45 @@ public sealed class WpfGuiLayoutRendererTests
         });
     }
 
+    [Fact]
+    public void Renderer_propagates_visible_overflow_through_multiple_nested_levels()
+    {
+        RunOnSta(() =>
+        {
+            var root = GuiBuilder.Create("Panel", "root")
+                .WithLayout(new GuiLayoutIntent(
+                    direction: GuiLayoutDirection.Horizontal,
+                    alignment: GuiLayoutAlignment.Start,
+                    overflow: GuiLayoutOverflow.Scroll))
+                .Child("Panel", "first-level", child => child
+                    .WithLayout(new GuiLayoutIntent(
+                        width: new GuiLayoutAxis(minimum: 60, preferred: 60),
+                        height: new GuiLayoutAxis(preferred: 20),
+                        direction: GuiLayoutDirection.Horizontal,
+                        alignment: GuiLayoutAlignment.Start,
+                        overflow: GuiLayoutOverflow.Visible))
+                    .Child("Panel", "second-level", nested => nested
+                        .WithLayout(new GuiLayoutIntent(
+                            width: new GuiLayoutAxis(minimum: 40, preferred: 40),
+                            height: new GuiLayoutAxis(preferred: 16),
+                            direction: GuiLayoutDirection.Horizontal,
+                            alignment: GuiLayoutAlignment.Start,
+                            overflow: GuiLayoutOverflow.Visible))
+                        .Child("Text", "deep-content", text => text
+                            .Text("Deep content")
+                            .WithLayout(new GuiLayoutIntent(
+                                width: new GuiLayoutAxis(minimum: 180, preferred: 180),
+                                height: new GuiLayoutAxis(preferred: 12))))))
+                .Build();
+            var plan = GuiLayoutPlanner.Create(root,
+                new GuiViewportMetrics("narrow", "observer", 80, 40));
+
+            var rendered = Assert.IsType<ScrollViewer>(WpfGuiLayoutRenderer.Render(root, plan));
+            var content = Assert.IsType<Canvas>(rendered.Content);
+            Assert.Equal(180, content.Width);
+        });
+    }
+
     private static void RunOnSta(Action action)
     {
         Exception? failure = null;
