@@ -16,7 +16,8 @@ A Blazor manifestation adapter for the renderer-neutral GUI model.
 - `RenderWithValueDispatcher(GuiNode, Action<string, string?>)` dispatches typed TextInput, Select, and Toggle changes as stable command ID plus string value.
 - The event-receiver overload of `RenderWithValueDispatcher` lets a host component participate in Blazor's event lifecycle and re-render after handling a change.
 - `RenderWithHostedSurface` delegates a semantic `Viewport` node to a host-supplied render fragment. The host may provide Visualize, canvas, or another presentation surface without transferring scene ownership to GUI.
-- `BlazorGuiLayoutRenderer.Render(GuiNode, GuiLayoutPlan)` manifests a Core layout plan as CSS-pixel geometry. Its overload with a hosted-surface renderer preserves host-owned `Viewport` content inside the planned tree.\n- `GuiAdaptiveLayoutView` measures its own browser content box with ResizeObserver, replans on usable size changes, refreshes the render tree, and releases its observer during async disposal.
+- `BlazorGuiLayoutRenderer.Render(GuiNode, GuiLayoutPlan)` manifests a Core layout plan as CSS-pixel geometry. Its overload with a hosted-surface renderer preserves host-owned `Viewport` content inside the planned tree.
+- `GuiAdaptiveLayoutView` measures its own browser content box with ResizeObserver, replans on usable size changes, refreshes the render tree, and releases its observer during async disposal.
 
 ## Adaptive layout manifestation
 
