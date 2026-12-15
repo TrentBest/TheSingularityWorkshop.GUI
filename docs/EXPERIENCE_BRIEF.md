@@ -166,7 +166,7 @@ The 3D Pages scene should be a GUI showcase, not a GUI-owned game engine. Use an
 
 **Local exhibit name:** Interface Observatory (proposed; not a StoryBuilder canonical destination).  
 **Implementation review:** [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft, targeting `development`.  
-**Exact source head:** `95408e3f8338d63f613a7a09178061f80f22f305`.
+**Latest documentation/evidence head:** `f86a8531c51745f04e98b857a80a046e1fe526d1`.
 
 The PR head passed all eight pull-request workflows: Physics Contact Impulse SVG, Core layout validation, Documentation quality, Build and deploy GUI showcase, Source-derived diagrams, Solution-derived UML inventory, Package GUI, and CiAi Commit Evidence. The Core layout push validation also passed. The Pages workflow result validates an artifact build; its deployment gate was not invoked by this work.
 
@@ -192,3 +192,14 @@ The repository currently has 15 branches (13 feature branches plus `development`
   <em>Making software meaning visible to people.</em><br />
   <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI">Repository</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/START_HERE.md">Explore GUI</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues">Issues and ideas</a>
 </p>
+
+
+### Exact-head refresh — `f86a8531c51745f04e98b857a80a046e1fe526d1`
+
+The exact-head PR workflow set is now complete: all eight workflows passed (Core layout validation, Documentation quality, Physics Contact Impulse SVG, Build and deploy GUI showcase, Package GUI, Source-derived diagrams, Solution-derived UML inventory, and CiAi Commit Evidence). The push Core layout validation passed. The separate push Sith Policy workflow failed closed because the repository still has 15 branches rather than exactly `development` and `master`.
+
+The Package GUI run completed its Core, Blazor, Markdown, SVG, and WPF test/package work, shared adapter-conformance tests, clean-consumer package verification, and Blazor static-web-asset verification successfully. Its `publish_nuget` job was skipped. The Pages run built, validated, and uploaded the exact-source artifact successfully; its deploy job was skipped. These are CI/artifact results, not a public Pages deployment or NuGet publication.
+
+The Blazor implementation currently uses a real browser `ResizeObserver` module and a .NET JS-invokable callback. The existing component tests exercise callback behavior with a test renderer and fake `IJSRuntime`; they do not launch a browser or prove actual DOM geometry. Real consuming-browser acceptance (including hidden-to-visible, resize/replan, rendered DOM geometry, and disposal) remains open. Real WPF host-resize acceptance also remains open. The source contract and tests are evidence of implementation behavior, not a substitute for those host-level tests.
+
+StoryBuilder issue #21 has the GUI handoff comment, but no GUI-specific canonical destination/scene/beat assignment or authored passage has been returned in the latest observed comments. **Interface Observatory remains a local proposal**, not shared canon. GUI will continue to consume only StoryBuilder-assigned identities and passage.
