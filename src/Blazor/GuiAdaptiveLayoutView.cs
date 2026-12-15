@@ -98,14 +98,14 @@ public sealed class GuiAdaptiveLayoutView : ComponentBase, IAsyncDisposable
         _module = await JS.InvokeAsync<IJSObjectReference>("import", ObserverModulePath);
         _self = DotNetObjectReference.Create(this);
         _observer = await _module.InvokeAsync<IJSObjectReference>(
-            "observe", _container, _self, ObserverId);
+            "observe", _container, _self);
     }
 
     /// <summary>Receives a browser ResizeObserver measurement for this component's content box.</summary>
     [JSInvokable]
-    public Task OnViewportResized(string observerId, double width, double height)
+    public Task OnViewportResized(double width, double height)
     {
-        if (_disposed || !string.Equals(observerId, ObserverId, StringComparison.Ordinal))
+        if (_disposed)
             return Task.CompletedTask;
         if (!double.IsFinite(width) || !double.IsFinite(height) || width <= 0d || height <= 0d)
             return Task.CompletedTask;
