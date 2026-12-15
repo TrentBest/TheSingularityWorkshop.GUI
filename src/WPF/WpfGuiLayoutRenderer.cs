@@ -89,6 +89,23 @@ public static class WpfGuiLayoutRenderer
 
         var contentWidth = Math.Max(bounds.Width, plan.ContentWidth);
         var contentHeight = Math.Max(bounds.Height, plan.ContentHeight);
+        for (var i = 0; i < plan.Children.Count; i++)
+        {
+            var childPlan = plan.Children[i];
+            var childX = childPlan.Bounds.X - bounds.X;
+            var childY = childPlan.Bounds.Y - bounds.Y;
+            // Visible descendant overflow contributes to an ancestor ScrollViewer's extent.
+            // A child that scrolls or clips contains its own overflow within its assigned bounds.
+            var childWidth = childPlan.Overflow == GuiLayoutOverflow.Visible
+                ? Math.Max(childPlan.Bounds.Width, childPlan.ContentWidth)
+                : childPlan.Bounds.Width;
+            var childHeight = childPlan.Overflow == GuiLayoutOverflow.Visible
+                ? Math.Max(childPlan.Bounds.Height, childPlan.ContentHeight)
+                : childPlan.Bounds.Height;
+            contentWidth = Math.Max(contentWidth, childX + childWidth);
+            contentHeight = Math.Max(contentHeight, childY + childHeight);
+        }
+
         var content = new Canvas
         {
             Width = plan.Overflow == GuiLayoutOverflow.Scroll ? contentWidth : bounds.Width,
@@ -100,10 +117,10 @@ public static class WpfGuiLayoutRenderer
         Canvas.SetTop(visual, 0);
         content.Children.Add(visual);
 
-        foreach (var childPlan in plan.Children)
+        for (var i = 0; i < plan.Children.Count; i++)
         {
-            var child = node.Children[content.Children.Count - 1];
-            var renderedChild = BuildNode(child, childPlan, commandDispatcher, controlDispatcher);
+            var childPlan = plan.Children[i];
+            var renderedChild = BuildNode(node.Children[i], childPlan, commandDispatcher, controlDispatcher);
             Canvas.SetLeft(renderedChild, childPlan.Bounds.X - bounds.X);
             Canvas.SetTop(renderedChild, childPlan.Bounds.Y - bounds.Y);
             content.Children.Add(renderedChild);
