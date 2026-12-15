@@ -202,7 +202,7 @@ The Package GUI run completed its Core, Blazor, Markdown, SVG, and WPF test/pack
 
 The Blazor implementation currently uses a real browser `ResizeObserver` module and a .NET JS-invokable callback. The existing component tests exercise callback behavior with a test renderer and fake `IJSRuntime`; they do not launch a browser or prove actual DOM geometry. Real consuming-browser acceptance (including hidden-to-visible, resize/replan, rendered DOM geometry, and disposal) remains open. Real WPF host-resize acceptance also remains open. The source contract and tests are evidence of implementation behavior, not a substitute for those host-level tests.
 
-StoryBuilder issue #21 has the GUI handoff comment, but no GUI-specific canonical destination/scene/beat assignment or authored passage has been returned in the latest observed comments. **Interface Observatory remains a local proposal**, not shared canon. GUI will continue to consume only StoryBuilder-assigned identities and passage.
+StoryBuilder coordination confirms that the existing **Interface Observatory** destination is to be retained; do not create a parallel destination or competing route ID. The GUI handoff still requests the exact canonical place/logical-scene/revision identities, ordered authored beat roster, manifest snapshot/digest/retrieval revision, and authored visitor passage. No such detailed assignment or passage has been returned in the latest observed comments. GUI will consume the existing StoryBuilder destination record and any further StoryBuilder-assigned identities; it will not mint substitutes or edit the shared register.
 
 
 ### Exact-head validation refresh — `05a87e8dd1cbebd5c56425cd9996ba0de79207cf` — 2026-12-15
