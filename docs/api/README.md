@@ -13,6 +13,7 @@ This is the entry point for source-grounded per-type documentation and UML class
 - [CoordinateSystemUtilities](Core/CoordinateSystemUtilities.md) — clamping, range mapping, distance calculation, and source-grounded UML SVG.
 - [GuiNode](Core/GuiNode.md) — immutable GUI tree node, snapshot contract, and iterative lookup behavior.
 - [GuiBuilder](Core/GuiBuilder.md) — recursive semantic builder, immutable output contract, and host-neutral command identity.
+- [WpfGuiLayoutRenderer](WPF/WpfGuiLayoutRenderer.md) — WPF manifestation of Core layout plans, overflow mapping, and host dispatch boundaries.
 
 ## Coverage policy
 
