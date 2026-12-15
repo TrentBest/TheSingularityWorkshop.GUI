@@ -81,6 +81,7 @@ Passing WPF tests demonstrates only the contracts those tests exercise. It does 
 
 - [WPF project README](../src/WPF/README.md)
 - [WpfGuiLayoutRenderer contract](api/WPF/WpfGuiLayoutRenderer.md)
+- [WpfGuiLayoutRenderer source companion](../src/WPF/WpfGuiLayoutRenderer.md)
 - [WPF Builder Pattern Audit](WPF_BUILDER_PATTERN_AUDIT.md)
 - [Platform Adapters](PLATFORM_ADAPTERS.md)
 - [GUI Model](GUI_MODEL.md)
