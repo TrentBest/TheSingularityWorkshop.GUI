@@ -54,7 +54,7 @@ The base renderer consumes Core's `GuiNode`; its output type is Blazor's `Render
 - Neither renderer owns application state, routing, persistence, or host lifecycle.
 - Unknown kinds currently fall back to `div`; this is not a guarantee of semantic equivalence.
 - The layout adapter interprets logical plan units as CSS pixels; the host must use consistent logical units for viewport and intrinsic measurements.
-- Browser resize observation, text measurement, typographic line breaking, device breakpoint selection, and planner reruns remain host responsibilities.
+- `GuiAdaptiveLayoutView` owns browser resize observation and planner reruns for its measured Blazor content box; direct `BlazorGuiLayoutRenderer` consumers must supply updated plans. The host still owns outer container sizing, safe-area deductions, and intrinsic text measurements. Typographic line breaking and device breakpoint selection are not implemented.
 - The renderer does not define an allow-list for arbitrary properties or URL schemes. Treat model input as untrusted until the consuming application applies its policy.
 - See the [authored API contract](../api/Blazor/BlazorGuiRenderer.md), [base implementation](../../src/Blazor/BlazorGuiRenderer.cs), [layout implementation](../../src/Blazor/BlazorGuiLayoutRenderer.cs), and [tests](../../tests/Blazor.Tests/BlazorGuiRendererTests.cs).
 
