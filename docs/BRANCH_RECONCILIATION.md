@@ -2,7 +2,7 @@
 
 **Snapshot branch:** `feature/gui-blazor-layout-manifestation`  
 **Implementation candidate:** [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft, targeting `development`.  
-**Candidate head at checkpoint:** `95408e3f8338d63f613a7a09178061f80f22f305`.
+**Latest candidate head:** `f86a8531c51745f04e98b857a80a046e1fe526d1`.
 
 ## Current branch policy result
 
@@ -31,9 +31,9 @@ PR #109 is the natural consolidated review candidate for the adaptive-layout sta
 
 ## Exact-head validation
 
-On PR #109 head `95408e3f8338d63f613a7a09178061f80f22f305`, all eight pull-request workflows passed: Physics Contact Impulse SVG, Core layout validation, Documentation quality, Build and deploy GUI showcase, Source-derived diagrams, Solution-derived UML inventory, Package GUI, and CiAi Commit Evidence. The Core layout push workflow passed. The separate Sith Policy push workflow failed solely on the 15-branch inventory.
+On PR #109 head `f86a8531c51745f04e98b857a80a046e1fe526d1`, all eight pull-request workflows passed: Physics Contact Impulse SVG, Core layout validation, Documentation quality, Build and deploy GUI showcase, Source-derived diagrams, Solution-derived UML inventory, Package GUI, and CiAi Commit Evidence. The Core layout push workflow passed. The separate Sith Policy push workflow failed closed because the repository still has 15 branches, not the required two.
 
-The Pages workflow success is artifact build/validation evidence; it is not a deployment claim. Real Blazor browser-host acceptance and real WPF host-resize acceptance remain open.
+The Pages workflow success is exact-source artifact build/validation evidence; its deploy job was skipped. The Package GUI workflow passed clean-consumer verification; its NuGet publication job was skipped. Real Blazor browser-host acceptance and real WPF host-resize acceptance remain open.
 
 ## Preservation and authority
 
@@ -786,3 +786,14 @@ This checkpoint records the owner’s renewed direction to make GUI conform to O
 - The Pages workflow remains manual-dispatch-only for deployment. No dispatch or deployment was initiated.
 
 **Disposition:** continue implementation and evidence preservation on `development`; leave `master` untouched. The next cleanup phase requires explicit PR dispositions for the remaining open drafts. Once each PR is closed or otherwise dispositioned and its useful content is confirmed preserved or rejected, re-enumerate branches and present one exact **READY FOR OWNER DELETION** batch. The owner performs branch deletion. No PR state, branch ref, protection setting, package publication, or deployment was changed in this checkpoint.
+
+
+## Exact-head refresh — 2026-12-15, `f86a8531c51745f04e98b857a80a046e1fe526d1`
+
+The eight PR workflows are complete and green. Push Core layout validation is green. Push Sith Policy is red because the live branch count remains 15 (13 feature branches plus `development` and `master`). Its log reports the required-two-branch policy violation; the policy was not weakened and no branches or PRs were changed.
+
+The Package GUI run passed all test/package jobs, clean-consumer restore/use, and packaged Blazor observer-asset verification. NuGet publication was skipped. The Pages run passed build, evidence-manifest validation, and artifact upload; deployment was skipped. Neither result authorizes or represents publication.
+
+The adaptive-layout PR cluster remains a consolidation candidate, not a cleanup authorization. The file-footprint overlap described above is not semantic equivalence. Owner disposition plus fresh ancestry/content review is still required before any PR closure or branch deletion.
+
+Real-browser acceptance for `GuiAdaptiveLayoutView` and real WPF host-resize acceptance remain open. StoryBuilder has received the GUI handoff, but no canonical GUI destination, scene/beat IDs, or authored visitor passage has been returned in the latest observed issue comments. No canonical IDs are invented here.
