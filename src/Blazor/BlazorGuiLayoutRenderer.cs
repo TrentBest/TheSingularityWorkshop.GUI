@@ -8,9 +8,9 @@ namespace TheSingularityWorkshop.Workshop.Gui;
 
 /// <summary>Manifests a renderer-neutral layout plan as positioned Blazor elements.</summary>
 /// <remarks>
-/// The host supplies viewport measurements and reruns the planner after resize. This adapter
-/// applies the resulting logical rectangles as CSS-pixel geometry; it does not observe resize,
-/// measure text, or infer safe-area insets.
+/// This adapter applies an already-created plan as CSS-pixel geometry. It does not itself
+/// observe resize, measure text, or infer safe-area insets. Use <see cref="GuiAdaptiveLayoutView"/>
+/// when the Blazor host should own the ResizeObserver-to-Core-planner lifecycle.
 /// </remarks>
 public static class BlazorGuiLayoutRenderer
 {
