@@ -43,6 +43,8 @@ This adapter does not own a resize observer, a window lifecycle, device breakpoi
 
 ## Source and executable evidence
 
+The Windows layout-renderer tests also verify that a planned tree containing a semantic TextInput and actionable Button preserves both typed-value dispatch and activation-command dispatch through the adapter; layout manifestation does not replace or bypass the host-owned dispatch boundary.
+
 - [Implementation](../../../src/WPF/WpfGuiLayoutRenderer.cs)
 - [Source companion](../../../src/WPF/WpfGuiLayoutRenderer.md)
 - [Windows contract tests](../../../tests/WPF.Tests/WpfGuiLayoutRendererTests.cs)
