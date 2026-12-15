@@ -17,7 +17,7 @@
 
 ## Evidence
 
-The Windows test suite covers planned geometry, node identity, child ordering, scroll and clip behavior, collapse rejection, and plan/tree mismatch. See [the API contract](../../docs/api/WPF/WpfGuiLayoutRenderer.md) and [the tests](../../tests/WPF.Tests/WpfGuiLayoutRendererTests.cs).
+The Windows test suite covers planned geometry, node identity, child ordering, scroll and clip behavior, collapse rejection, plan/tree mismatch, and preservation of host-owned Button activation plus typed TextInput value dispatch through the layout renderer. See [the API contract](../../docs/api/WPF/WpfGuiLayoutRenderer.md) and [the tests](../../tests/WPF.Tests/WpfGuiLayoutRendererTests.cs).
 
 ## Deliberate limits
 
