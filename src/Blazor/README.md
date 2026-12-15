@@ -110,7 +110,7 @@ var fragment = BlazorGuiRenderer.RenderWithHostedSurface(
 - Duplicate IDs within a rendered tree and trees deeper than 256 edges are rejected.
 - A `Viewport` requires a host-supplied renderer; returning null is an error. GUI does not implement the scene or GPU backend.
 - Typed-control command IDs are declarations, not permissions. Hosts must explicitly allow-list commands, validate values, authorize callers, and apply domain changes.
-- Adaptive layout manifestation applies a supplied plan only. Host measurement, resize observation, planner reruns, and refreshed rendering are not implemented by this adapter.
+- `BlazorGuiLayoutRenderer` applies an existing plan; `GuiAdaptiveLayoutView` adds the Blazor host measurement, ResizeObserver, planner-rerun, and render-refresh lifecycle. Browser integration/device acceptance and cross-adapter parity remain outstanding.
 - Broad cross-adapter parity remains unresolved.
 
 ## Documentation
