@@ -71,6 +71,39 @@ public sealed class WpfGuiLayoutRendererTests
     }
 
     [Fact]
+    public void Renderer_includes_nested_visible_overflow_in_ancestor_scroll_extent()
+    {
+        RunOnSta(() =>
+        {
+            var root = GuiBuilder.Create("Panel", "root")
+                .WithLayout(new GuiLayoutIntent(
+                    direction: GuiLayoutDirection.Horizontal,
+                    alignment: GuiLayoutAlignment.Start,
+                    overflow: GuiLayoutOverflow.Scroll))
+                .Child("Panel", "nested", child => child
+                    .WithLayout(new GuiLayoutIntent(
+                        direction: GuiLayoutDirection.Horizontal,
+                        alignment: GuiLayoutAlignment.Start,
+                        overflow: GuiLayoutOverflow.Visible))
+                    .WithLayout(new GuiLayoutIntent(
+                        width: new GuiLayoutAxis(minimum: 60, preferred: 60),
+                        height: new GuiLayoutAxis(preferred: 20)))
+                    .Child("Text", "wide-content", text => text
+                        .Text("Wide")
+                        .WithLayout(new GuiLayoutIntent(
+                            width: new GuiLayoutAxis(minimum: 120, preferred: 120),
+                            height: new GuiLayoutAxis(preferred: 16)))))
+                .Build();
+            var plan = GuiLayoutPlanner.Create(root,
+                new GuiViewportMetrics("narrow", "observer", 80, 40));
+
+            var rendered = Assert.IsType<ScrollViewer>(WpfGuiLayoutRenderer.Render(root, plan));
+            var content = Assert.IsType<Canvas>(rendered.Content);
+            Assert.Equal(120, content.Width);
+        });
+    }
+
+    [Fact]
     public void Renderer_clips_only_when_clip_overflow_is_declared()
     {
         RunOnSta(() =>
