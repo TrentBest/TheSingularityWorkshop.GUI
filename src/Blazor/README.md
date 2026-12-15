@@ -16,7 +16,7 @@ A Blazor manifestation adapter for the renderer-neutral GUI model.
 - `RenderWithValueDispatcher(GuiNode, Action<string, string?>)` dispatches typed TextInput, Select, and Toggle changes as stable command ID plus string value.
 - The event-receiver overload of `RenderWithValueDispatcher` lets a host component participate in Blazor's event lifecycle and re-render after handling a change.
 - `RenderWithHostedSurface` delegates a semantic `Viewport` node to a host-supplied render fragment. The host may provide Visualize, canvas, or another presentation surface without transferring scene ownership to GUI.
-- `BlazorGuiLayoutRenderer.Render(GuiNode, GuiLayoutPlan)` manifests a Core layout plan as CSS-pixel geometry. Its overload with a hosted-surface renderer preserves host-owned `Viewport` content inside the planned tree.
+- `BlazorGuiLayoutRenderer.Render(GuiNode, GuiLayoutPlan)` manifests a Core layout plan as CSS-pixel geometry. Its overload with a hosted-surface renderer preserves host-owned `Viewport` content inside the planned tree.\n- `GuiAdaptiveLayoutView` measures its own browser content box with ResizeObserver, replans on usable size changes, refreshes the render tree, and releases its observer during async disposal.
 
 ## Adaptive layout manifestation
 
@@ -41,7 +41,7 @@ The adapter:
 - maps `Visible`, `Scroll`, and `Clip` to CSS overflow behavior; and
 - rejects `Collapse` because the adapter cannot infer which content is non-essential.
 
-**This is a manifestation pass, not an automatic responsive host.** It does not observe browser resize, measure text, calculate typographic line breaks, select device breakpoints, or trigger a planner rerun. Those remain host responsibilities. See [adaptive layout details](ADAPTIVE_LAYOUT.md).
+**The host lifecycle is now available through `GuiAdaptiveLayoutView`.** It observes the component's CSS-pixel content box with a packaged ResizeObserver module, ignores hidden/zero-sized measurements, reruns the Core planner when usable dimensions change, refreshes the render tree, and disconnects on disposal. The host still supplies intrinsic text measurements and owns safe-area deductions, semantic state, command authorization, and hosted scene surfaces. See [adaptive layout details](ADAPTIVE_LAYOUT.md).
 
 ## Known node mapping
 
