@@ -148,6 +148,57 @@ public sealed class WpfGuiLayoutRendererTests
         });
     }
 
+    [Fact]
+    public void Renderer_preserves_host_command_and_typed_value_dispatch_after_layout_manifestation()
+    {
+        RunOnSta(() =>
+        {
+            string? activationCommand = null;
+            string? changedCommand = null;
+            string? changedValue = null;
+            var root = GuiBuilder.Create("Panel", "root")
+                .WithLayout(new GuiLayoutIntent(
+                    direction: GuiLayoutDirection.Vertical,
+                    alignment: GuiLayoutAlignment.Start,
+                    spacing: 8))
+                .Child("Button", "publish", child => child
+                    .Text("Publish")
+                    .WithOnClick("story.publish")
+                    .WithLayout(new GuiLayoutIntent(
+                        width: new GuiLayoutAxis(preferred: 100),
+                        height: new GuiLayoutAxis(preferred: 32))))
+                .Child("TextInput", "title", child => child
+                    .WithControl(new TextInputDefinition("Untitled", "story.title.changed"))
+                    .WithLayout(new GuiLayoutIntent(
+                        width: new GuiLayoutAxis(preferred: 160),
+                        height: new GuiLayoutAxis(preferred: 28))))
+                .Build();
+            var plan = GuiLayoutPlanner.Create(root,
+                new GuiViewportMetrics("authoring", "observer", 240, 100));
+
+            var rendered = Assert.IsType<Canvas>(WpfGuiLayoutRenderer.Render(
+                root,
+                plan,
+                command => activationCommand = command,
+                (command, value) =>
+                {
+                    changedCommand = command;
+                    changedValue = value;
+                }));
+            var publishHost = Assert.IsType<Canvas>(rendered.Children[1]);
+            var titleHost = Assert.IsType<Canvas>(rendered.Children[2]);
+            var publish = Assert.IsType<Button>(publishHost.Children[0]);
+            var title = Assert.IsType<TextBox>(titleHost.Children[0]);
+
+            title.Text = "The First Chapter";
+            publish.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+            Assert.Equal("story.title.changed", changedCommand);
+            Assert.Equal("The First Chapter", changedValue);
+            Assert.Equal("story.publish", activationCommand);
+        });
+    }
+
     private static void RunOnSta(Action action)
     {
         Exception? failure = null;
