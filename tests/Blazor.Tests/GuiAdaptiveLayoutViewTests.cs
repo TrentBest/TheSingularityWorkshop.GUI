@@ -127,6 +127,8 @@ public sealed class GuiAdaptiveLayoutViewTests
     {
         public TestRenderer(IServiceProvider services, ILoggerFactory loggerFactory)
             : base(services, loggerFactory) { }
+        public override Microsoft.AspNetCore.Components.Dispatcher Dispatcher { get; } =
+            Microsoft.AspNetCore.Components.Dispatcher.CreateDefault();
 
         public IComponent CreateComponent(Type componentType) => InstantiateComponent(componentType);
         public int AttachRoot(IComponent component) => AssignRootComponentId(component);
