@@ -1,19 +1,36 @@
-<!-- The Singularity Workshop moniker -->
-<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
-
-# GUI Package Release Readiness
-
-
 ## Current evidence checkpoint — 2026-12-15
 
-The current adaptive-layout implementation/documentation review is tracked in [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), whose feature-branch head at this checkpoint is `3743cc0a74f5ac58d159a40fea324ca857cf30aa`.
+The current adaptive-layout implementation and documentation candidate is [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), a draft targeting `development`. Its exact source/documentation head is `5e0f61b624f1651cd2ed4d8fa3deb6916d5a67e7`.
 
-- Package verification passed on implementation head `ed30cbec936c132e798f9468244dd6ccd94b4bdb`: [Package GUI run #49460718557](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49460718557). The run passed Core, Blazor, Markdown, SVG, shared adapter-conformance tests, WPF build/test, package packing, clean-consumer restore/use, and the Blazor ResizeObserver static-web-asset archive assertion. NuGet publication was skipped.
-- Commits after that package run are documentation-only corrections to resize-ownership statements in Platform Adapters, GUI Spatial Contracts, the Blazor API contract, and the Blazor UML guide; no implementation or package inputs changed after the verified package head.
-- Exact-head validation for the latest documentation head is queued, not yet passed. The Pages artifact/deployment state is not established by the package run, and no Pages deployment is claimed.
-- The Blazor host component's resize → Core replan → render-refresh loop is implemented, but real consuming-host/browser acceptance, text measurement, WPF adaptive manifestation, SVG adaptive widgets, cross-adapter parity, and physical-device acceptance remain open.
+### Exact-head pull-request evidence
 
-This checkpoint does not select a release candidate, close the domain-definition gate, approve any package scope/version, or authorize publication.
+All eight pull-request workflows completed successfully for that exact head:
+
+- [Core layout validation #49472994136](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49472994136).
+- [Package GUI #49472994123](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49472994123): Core, Blazor, Markdown, SVG, shared adapter-conformance, and Windows WPF tests/builds passed; package metadata and static-web-asset checks passed; packed packages restored and built in a clean consumer; package artifacts uploaded. NuGet publication was skipped.
+- [Documentation quality #49472994406](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49472994406).
+- [Source-derived diagrams #49472994380](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49472994380).
+- [Solution-derived UML inventory #49472994171](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49472994171).
+- [CiAi Commit Evidence #49472994224](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49472994224).
+- [Physics Contact Impulse SVG #49472994282](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49472994282).
+- [Build and deploy GUI showcase #49472994809](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49472994809): the Pages artifact was assembled, validated, and uploaded successfully; the deploy job was skipped for this pull-request run. This is artifact validation, not a public Pages deployment.
+
+The push-triggered [Core layout validation #49472990818](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49472990818) also passed. The push-triggered [Sith Policy #49472990864](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49472990864) failed because the repository currently has 15 branches: `development`, `master`, and 13 additional feature branches. This is a branch-topology/governance failure, not a source-build failure. Branch cleanup remains owner-controlled; no branch deletion is authorized by this checkpoint.
+
+### Implementation status represented by this candidate
+
+- Core provides typed immutable layout intent and deterministic nested vertical/horizontal planning, including constraints, weighted growth/shrinkage, wrapping, alignment, adapter-supplied intrinsic sizes, and explicit overflow reporting.
+- Blazor validates matching tree/plan identity and order, manifests logical rectangles as CSS geometry, and includes a packaged ResizeObserver component lifecycle for measure → replan → render refresh → observer disposal.
+- WPF validates matching tree/plan identity and order, manifests parent-local geometry through nested Canvas elements, maps visible/clip/scroll behavior, rejects unsupported collapse, and propagates multi-level visible descendant overflow into ancestor scroll extents while containing nested scroll/clip regions.
+- The Pages artifact includes the Observatory and its source-pinned Visualize browser lab; the build validates the artifact evidence manifest and local resources.
+
+### Remaining acceptance and release gates
+
+Real consuming-host/browser acceptance for the Blazor component and a real resizing WPF host remain outstanding. Text measurement and typographic line breaking, localization/text scaling, accessibility/focus behavior, SVG adaptive widgets, physical-device acceptance, and broad cross-adapter capability conformance remain open. Hosts still own usable viewport measurements, safe-area deductions outside the measured region, and intrinsic text measurements.
+
+The GUI domain-definition gate remains **OPEN**. This successful exact-head PR evidence does not establish that the full GUI domain has been accepted, select a release candidate, approve package scope/version/channel, close the release checklist, or authorize publication. The extra feature branches also leave the current Sith Policy gate failed.
+
+No NuGet publication or Pages deployment is claimed by these runs. PR #109 remains a draft; merge, release, branch deletion, and `master` mutation remain separate owner-controlled decisions.
 
 ## .NET 10 compatibility refresh — 2026-11-20
 
