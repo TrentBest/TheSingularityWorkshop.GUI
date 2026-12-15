@@ -162,6 +162,27 @@ The 3D Pages scene should be a GUI showcase, not a GUI-owned game engine. Use an
 
 ---
 
+## Adaptive layout exhibit — exact-head checkpoint — 2026-12-15
+
+**Local exhibit name:** Interface Observatory (proposed; not a StoryBuilder canonical destination).  
+**Implementation review:** [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft, targeting `development`.  
+**Exact source head:** `95408e3f8338d63f613a7a09178061f80f22f305`.
+
+The PR head passed all eight pull-request workflows: Physics Contact Impulse SVG, Core layout validation, Documentation quality, Build and deploy GUI showcase, Source-derived diagrams, Solution-derived UML inventory, Package GUI, and CiAi Commit Evidence. The Core layout push validation also passed. The Pages workflow result validates an artifact build; its deployment gate was not invoked by this work.
+
+The current exhibit demonstrates deterministic semantic layout planning and contrasts Blazor CSS-geometry manifestation with WPF Canvas manifestation. The static browser instrument is a teaching model, not execution of the .NET planner. The .NET component tests use a test renderer and fake JS interop; they do not constitute real-browser acceptance.
+
+**Next acceptance gates (not yet passed):**
+- Real Blazor browser-host test: ResizeObserver measurement reaches the .NET component, positive content-box dimensions trigger replanning, DOM geometry matches the resulting plan, hidden-to-visible transition is handled, and observer/module disposal is verified.
+- Real WPF host test: resize a live WPF host and verify the adapter's manifested geometry and scroll/clip behavior.
+- Text measurement/line breaks, localization/text scaling, accessibility/focus, SVG adaptive widgets, and broader cross-adapter capability conformance remain open.
+
+**StoryBuilder handoff:** the GUI checkpoint and canonical identity request were posted to [StoryBuilder issue #21, comment 7728082719](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7728082719). StoryBuilder owns destination/route, place/scene/revision/beat identities, authored visitor passage, and manifest snapshot. GUI will consume those exact assignments and will not mint substitute IDs or edit the shared register.
+
+The repository currently has 15 branches (13 feature branches plus `development` and `master`). Sith Policy correctly remains fail-closed. No PRs or branches were deleted, no merge/release/NuGet publication occurred, and no Pages deployment was initiated.
+
+---
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center">
   <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI" aria-label="Visit The Singularity Workshop GUI repository">
