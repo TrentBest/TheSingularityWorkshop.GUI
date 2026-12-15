@@ -1,5 +1,5 @@
 // Browser measurement bridge for GuiAdaptiveLayoutView.
-export function observe(element, dotnet, observerId) {
+export function observe(element, dotnet) {
     if (!(element instanceof Element)) {
         throw new TypeError("Adaptive layout observation requires a DOM element.");
     }
@@ -20,7 +20,7 @@ export function observe(element, dotnet, observerId) {
 
         lastWidth = width;
         lastHeight = height;
-        dotnet.invokeMethodAsync("OnViewportResized", observerId, width, height)
+        dotnet.invokeMethodAsync("OnViewportResized", width, height)
             .catch(() => {
                 // The .NET component may have been disposed while a resize was queued.
             });
@@ -35,9 +35,6 @@ export function observe(element, dotnet, observerId) {
     });
 
     observer.observe(element);
-    const initial = element.getBoundingClientRect();
-    publish(initial.width, initial.height);
-
     return {
         dispose() {
             if (disposed) return;
