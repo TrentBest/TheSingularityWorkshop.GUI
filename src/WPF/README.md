@@ -27,6 +27,9 @@ The `WpfGuiRenderer` currently supports:
 - Button activation through a host-supplied `Action<string>` command dispatcher.
 - Typed `TextInput`, `Select`, and `Toggle` controls through a host-supplied value dispatcher.
 - A combined `Render(node, commandDispatcher, controlDispatcher)` overload that routes button activation and value changes from one semantic tree.
+- `WpfGuiLayoutRenderer` applies a matching Core `GuiLayoutPlan` as nested native Canvas geometry, preserving node identity and child order.
+- Adaptive layout maps `Visible` and `Clip` to Canvas behavior, maps `Scroll` to a native `ScrollViewer`, and rejects `Collapse` until non-essential-content semantics exist.
+- Planned rendering overloads preserve the same host-owned command/value dispatch boundaries as `WpfGuiRenderer`.
 - Automation name/help-text metadata for typed controls where supplied by the model.
 
 Without a dispatcher, typed value controls are deliberately non-mutating: text input is read-only and selection/toggle controls are disabled. WPF's native TextBox has no built-in placeholder-text property, so the current adapter exposes the placeholder through Tag/ToolTip metadata; a theme-specific visible watermark remains future work. Validation text is exposed through automation help text/ToolTip metadata, not a complete validation framework.
