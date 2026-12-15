@@ -143,12 +143,14 @@ public sealed class GuiAdaptiveLayoutView : ComponentBase, IAsyncDisposable
         {
             try { await _observer.InvokeVoidAsync("dispose"); }
             catch (JSDisconnectedException) { }
-            await _observer.DisposeAsync();
+            try { await _observer.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
         }
 
         if (_module is not null)
         {
-            await _module.DisposeAsync();
+            try { await _module.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
         }
 
         _self?.Dispose();
