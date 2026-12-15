@@ -3,6 +3,10 @@
 
 # WpfGuiLayoutRenderer — API contract
 
+![WpfGuiLayoutRenderer class diagram](../../assets/uml/classes/WPF/WpfGuiLayoutRenderer.svg)
+
+See [the UML class card and use cases](../../uml/WpfGuiLayoutRendererUML.md) for the verified relationship view.
+
 `WpfGuiLayoutRenderer` manifests a renderer-neutral `GuiLayoutPlan` as native WPF controls. It consumes a semantic `GuiNode` tree and a plan produced by `GuiLayoutPlanner`; it does not calculate layout, observe resize, measure text, or own domain behavior.
 
 ## Public entry points
