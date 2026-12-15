@@ -1,0 +1,134 @@
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using TheSingularityWorkshop.Workshop.Gui;
+using TheSingularityWorkshop.GUI.WPF;
+
+namespace TheSingularityWorkshop.GUI.WPF.Tests;
+
+public sealed class WpfGuiLayoutRendererTests
+{
+    [Fact]
+    public void Renderer_preserves_plan_geometry_identity_and_child_order()
+    {
+        RunOnSta(() =>
+        {
+            var root = GuiBuilder.Create("Panel", "root")
+                .WithLayout(new GuiLayoutIntent(
+                    direction: GuiLayoutDirection.Horizontal,
+                    alignment: GuiLayoutAlignment.Start,
+                    spacing: 8))
+                .Child("Button", "first", child => child
+                    .Text("First")
+                    .WithLayout(new GuiLayoutIntent(
+                        width: new GuiLayoutAxis(preferred: 40),
+                        height: new GuiLayoutAxis(preferred: 20))))
+                .Child("Text", "second", child => child
+                    .Text("Second")
+                    .WithLayout(new GuiLayoutIntent(
+                        width: new GuiLayoutAxis(preferred: 30),
+                        height: new GuiLayoutAxis(preferred: 16))))
+                .Build();
+            var plan = GuiLayoutPlanner.Create(root,
+                new GuiViewportMetrics("main", "observer", 120, 60));
+
+            var rendered = Assert.IsType<Canvas>(WpfGuiLayoutRenderer.Render(root, plan));
+            Assert.Equal(3, rendered.Children.Count);
+            var first = Assert.IsType<Canvas>(rendered.Children[1]);
+            var second = Assert.IsType<Canvas>(rendered.Children[2]);
+            Assert.Equal("first", WpfGuiIdentity.GetNodeId(Assert.IsType<Button>(first.Children[0])));
+            Assert.Equal("second", WpfGuiIdentity.GetNodeId(Assert.IsType<TextBlock>(second.Children[0])));
+            Assert.Equal(0, Canvas.GetLeft(first));
+            Assert.Equal(48, Canvas.GetLeft(second));
+            Assert.Equal(40, first.Width);
+            Assert.Equal(30, second.Width);
+        });
+    }
+
+    [Fact]
+    public void Renderer_uses_scroll_viewer_for_scroll_overflow()
+    {
+        RunOnSta(() =>
+        {
+            var root = GuiBuilder.Create("Panel", "root")
+                .WithLayout(new GuiLayoutIntent(
+                    direction: GuiLayoutDirection.Horizontal,
+                    alignment: GuiLayoutAlignment.Start,
+                    overflow: GuiLayoutOverflow.Scroll))
+                .Child("Panel", "wide", child => child.WithLayout(new GuiLayoutIntent(
+                    width: new GuiLayoutAxis(minimum: 120, preferred: 120),
+                    height: new GuiLayoutAxis(preferred: 20))))
+                .Build();
+            var plan = GuiLayoutPlanner.Create(root,
+                new GuiViewportMetrics("narrow", "observer", 80, 40));
+
+            var rendered = Assert.IsType<ScrollViewer>(WpfGuiLayoutRenderer.Render(root, plan));
+            var content = Assert.IsType<Canvas>(rendered.Content);
+            Assert.Equal(120, content.Width);
+            Assert.Equal(80, rendered.Width);
+            Assert.Equal(ScrollBarVisibility.Auto, rendered.HorizontalScrollBarVisibility);
+        });
+    }
+
+    [Fact]
+    public void Renderer_clips_only_when_clip_overflow_is_declared()
+    {
+        RunOnSta(() =>
+        {
+            var root = GuiBuilder.Create("Panel", "root")
+                .WithLayout(new GuiLayoutIntent(overflow: GuiLayoutOverflow.Clip))
+                .Child("Text", "content", child => child.Text("Content"))
+                .Build();
+            var plan = GuiLayoutPlanner.Create(root,
+                new GuiViewportMetrics("viewport", "observer", 100, 50));
+
+            var rendered = Assert.IsType<Canvas>(WpfGuiLayoutRenderer.Render(root, plan));
+            Assert.True(rendered.ClipToBounds);
+        });
+    }
+
+    [Fact]
+    public void Renderer_rejects_collapse_without_an_explicit_nonessential_content_contract()
+    {
+        RunOnSta(() =>
+        {
+            var root = GuiBuilder.Create("Panel", "root")
+                .WithLayout(new GuiLayoutIntent(overflow: GuiLayoutOverflow.Collapse))
+                .Build();
+            var plan = GuiLayoutPlanner.Create(root,
+                new GuiViewportMetrics("viewport", "observer", 100, 50));
+
+            Assert.Throws<NotSupportedException>(() => WpfGuiLayoutRenderer.Render(root, plan));
+        });
+    }
+
+    [Fact]
+    public void Renderer_rejects_a_plan_for_a_different_semantic_tree()
+    {
+        RunOnSta(() =>
+        {
+            var planned = new GuiNode("Panel", "planned");
+            var different = new GuiNode("Panel", "different");
+            var plan = GuiLayoutPlanner.Create(planned,
+                new GuiViewportMetrics("viewport", "observer", 100, 50));
+
+            Assert.Throws<ArgumentException>(() => WpfGuiLayoutRenderer.Render(different, plan));
+        });
+    }
+
+    private static void RunOnSta(Action action)
+    {
+        Exception? failure = null;
+        var thread = new Thread(() =>
+        {
+            try { action(); }
+            catch (Exception exception) { failure = exception; }
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+
+        if (failure is not null)
+            throw new Xunit.Sdk.XunitException($"STA test action failed: {failure}");
+    }
+}
