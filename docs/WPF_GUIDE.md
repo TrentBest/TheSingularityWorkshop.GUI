@@ -48,6 +48,16 @@ The renderer exposes separate host-owned dispatch channels:
 
 Value payloads are the new text, selected stable option ID, or `true` / `false`. Without a value dispatcher, text input is read-only and selection/toggle controls are disabled. The renderer does not execute commands or authorize callers; the host must allow-list command IDs, validate values, authorize each operation, and update authoritative domain state. The combined-dispatch contract is covered by Windows tests, including mixed Button, TextInput, Select, and Toggle trees.
 
+## Adaptive layout manifestation
+
+`WpfGuiLayoutRenderer.Render(root, plan)` validates that the plan describes the same semantic node identities and child ordering, then positions native WPF manifestations using the planner's logical rectangles. Nested rectangles are converted to parent-local Canvas coordinates. The overloads that accept command and value dispatchers preserve the same host-owned authorization boundary as `WpfGuiRenderer`.
+
+Overflow is explicit: `Visible` permits content outside the region, `Clip` clips at the region boundary, and `Scroll` wraps the planned content in a native `ScrollViewer`. `Collapse` throws `NotSupportedException`; the adapter does not guess which semantic content can be discarded. Tests cover geometry, identity/order, scroll and clip behavior, collapse rejection, and mismatched plans.
+
+This is a plan-manifestation adapter, not a resize observer. The host measures usable viewport dimensions and any intrinsic sizes, calls `GuiLayoutPlanner.Create`, and supplies a fresh plan after window/container changes. WPF does not yet own automatic resize observation, intrinsic text measurement, typographic line breaking, safe-area deduction, or device-breakpoint selection.
+
+See the [WpfGuiLayoutRenderer contract](api/WPF/WpfGuiLayoutRenderer.md) for the public API and evidence boundary.
+
 ## Use the package intentionally
 
 Use Core builders for interface meaning that should remain platform-neutral. Use WPF-native builders when the requirement is specifically Windows desktop behavior, such as native layout, window configuration, or native value controls.
