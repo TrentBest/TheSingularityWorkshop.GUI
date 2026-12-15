@@ -48,6 +48,7 @@ This adapter does not own a resize observer, a window lifecycle, device breakpoi
 - [Windows contract tests](../../../tests/WPF.Tests/WpfGuiLayoutRendererTests.cs)
 - [Core layout planner](../../../src/Core/GuiLayoutPlanner.cs)
 - [WPF adapter guide](../../WPF_GUIDE.md)
+- [UML class card and use cases](../../uml/WpfGuiLayoutRendererUML.md)
 
 ---
 
