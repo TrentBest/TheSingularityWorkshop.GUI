@@ -78,7 +78,7 @@ public sealed class GuiAdaptiveLayoutView : ComponentBase, IAsyncDisposable
         builder.AddAttribute(1, "data-gui-adaptive-layout", "true");
         builder.AddAttribute(2, "data-gui-layout-state", _plan is null ? "awaiting-measurement" : "measured");
         builder.AddAttribute(3, "style",
-            "position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;");
+            "position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:visible;");
         builder.AddElementReferenceCapture(4, element => _container = element);
         if (_plan is not null)
         {
