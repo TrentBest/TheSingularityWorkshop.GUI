@@ -61,15 +61,17 @@ public static class WpfGuiLayoutRenderer
         ArgumentNullException.ThrowIfNull(root);
         ArgumentNullException.ThrowIfNull(plan);
         ValidateTreeAndPlan(root, plan.Root);
+        var contentExtents = CalculateContentExtents(plan.Root);
 
-        return BuildNode(root, plan.Root, commandDispatcher, controlDispatcher);
+        return BuildNode(root, plan.Root, commandDispatcher, controlDispatcher, contentExtents);
     }
 
     private static FrameworkElement BuildNode(
         GuiNode node,
         GuiLayoutPlanNode plan,
         Action<string>? commandDispatcher,
-        Action<string, string?>? controlDispatcher)
+        Action<string, string?>? controlDispatcher,
+        IReadOnlyDictionary<GuiLayoutPlanNode, (double Width, double Height)> contentExtents)
     {
         var shallowNode = new GuiNode(
             node.Kind, node.Id, node.Text, node.Source, node.Properties,
@@ -87,29 +89,12 @@ public static class WpfGuiLayoutRenderer
         visual.Width = bounds.Width;
         visual.Height = bounds.Height;
 
-        var contentWidth = Math.Max(bounds.Width, plan.ContentWidth);
-        var contentHeight = Math.Max(bounds.Height, plan.ContentHeight);
-        for (var i = 0; i < plan.Children.Count; i++)
-        {
-            var childPlan = plan.Children[i];
-            var childX = childPlan.Bounds.X - bounds.X;
-            var childY = childPlan.Bounds.Y - bounds.Y;
-            // Visible descendant overflow contributes to an ancestor ScrollViewer's extent.
-            // A child that scrolls or clips contains its own overflow within its assigned bounds.
-            var childWidth = childPlan.Overflow == GuiLayoutOverflow.Visible
-                ? Math.Max(childPlan.Bounds.Width, childPlan.ContentWidth)
-                : childPlan.Bounds.Width;
-            var childHeight = childPlan.Overflow == GuiLayoutOverflow.Visible
-                ? Math.Max(childPlan.Bounds.Height, childPlan.ContentHeight)
-                : childPlan.Bounds.Height;
-            contentWidth = Math.Max(contentWidth, childX + childWidth);
-            contentHeight = Math.Max(contentHeight, childY + childHeight);
-        }
+        var extent = contentExtents[plan];
 
         var content = new Canvas
         {
-            Width = plan.Overflow == GuiLayoutOverflow.Scroll ? contentWidth : bounds.Width,
-            Height = plan.Overflow == GuiLayoutOverflow.Scroll ? contentHeight : bounds.Height,
+            Width = plan.Overflow == GuiLayoutOverflow.Scroll ? extent.Width : bounds.Width,
+            Height = plan.Overflow == GuiLayoutOverflow.Scroll ? extent.Height : bounds.Height,
             ClipToBounds = plan.Overflow == GuiLayoutOverflow.Clip
         };
 
@@ -120,7 +105,7 @@ public static class WpfGuiLayoutRenderer
         for (var i = 0; i < plan.Children.Count; i++)
         {
             var childPlan = plan.Children[i];
-            var renderedChild = BuildNode(node.Children[i], childPlan, commandDispatcher, controlDispatcher);
+            var renderedChild = BuildNode(node.Children[i], childPlan, commandDispatcher, controlDispatcher, contentExtents);
             Canvas.SetLeft(renderedChild, childPlan.Bounds.X - bounds.X);
             Canvas.SetTop(renderedChild, childPlan.Bounds.Y - bounds.Y);
             content.Children.Add(renderedChild);
@@ -142,6 +127,45 @@ public static class WpfGuiLayoutRenderer
                 $"WPF cannot safely collapse semantic GUI content in node '{node.Id}' without an explicit non-essential-content contract."),
             _ => throw new ArgumentOutOfRangeException(nameof(plan), "Unknown GUI layout overflow policy.")
         };
+    }
+
+    private static IReadOnlyDictionary<GuiLayoutPlanNode, (double Width, double Height)> CalculateContentExtents(
+        GuiLayoutPlanNode root)
+    {
+        var extents = new Dictionary<GuiLayoutPlanNode, (double Width, double Height)>();
+        var pending = new Stack<(GuiLayoutPlanNode Node, bool Expanded)>();
+        pending.Push((root, false));
+
+        while (pending.Count > 0)
+        {
+            var (node, expanded) = pending.Pop();
+            if (!expanded)
+            {
+                pending.Push((node, true));
+                for (var i = node.Children.Count - 1; i >= 0; i--)
+                    pending.Push((node.Children[i], false));
+                continue;
+            }
+
+            var width = Math.Max(node.Bounds.Width, node.ContentWidth);
+            var height = Math.Max(node.Bounds.Height, node.ContentHeight);
+            foreach (var child in node.Children)
+            {
+                // Visible descendants contribute their full recursively manifested extent.
+                // Scroll and clip children contain overflow within their assigned bounds.
+                var childExtent = child.Overflow == GuiLayoutOverflow.Visible
+                    ? extents[child]
+                    : (child.Bounds.Width, child.Bounds.Height);
+                var childX = child.Bounds.X - node.Bounds.X;
+                var childY = child.Bounds.Y - node.Bounds.Y;
+                width = Math.Max(width, childX + childExtent.Width);
+                height = Math.Max(height, childY + childExtent.Height);
+            }
+
+            extents.Add(node, (width, height));
+        }
+
+        return extents;
     }
 
     private static void ValidateTreeAndPlan(GuiNode root, GuiLayoutPlanNode plan)
