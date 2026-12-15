@@ -9,7 +9,7 @@ The adapter:
 - preserves the original semantic IDs, text, resources, controls, properties, and child order;
 - emits a positioned root container and absolutely positioned descendants using the planner's logical rectangles as CSS-pixel geometry;
 - converts nested plan coordinates to parent-local CSS offsets;
-- maps `Visible`, `Scroll`, and `Clip` to CSS overflow behavior; and
+- maps `Visible`, `Scroll`, and `Clip` to CSS overflow behavior;
 - rejects `Collapse` because the adapter cannot infer which content is non-essential; and
 - offers a host-surface overload so semantic `Viewport` nodes continue to delegate to the host-owned Visualize/canvas surface inside the planned geometry.
 
