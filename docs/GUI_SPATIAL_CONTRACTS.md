@@ -280,7 +280,7 @@ The planner deliberately does not estimate text metrics or line breaks. An adapt
 
 **Evidence:** \`src/Core/GuiLayoutPlanner.cs\` and \`tests/Core.Tests/GuiLayoutPlannerTests.cs\` cover nested vertical placement, adapter-provided intrinsic dimensions, minimum-size overflow reporting, weighted horizontal growth and shrinkage, cross-axis centering, narrow/wide horizontal wrapping, short-height vertical wrapping, and track-local stretch sizing for both directions. The planner is a deterministic Core allocation pass, not yet an adapter-conformance claim.
 
-Status: Deterministic nested stack planning implemented/tested for vertical and horizontal layouts; typographic text line breaking and platform manifestation remain outstanding; explicit child-track wrapping is implemented/tested.
+Status: Deterministic nested stack planning implemented/tested for vertical and horizontal layouts; Blazor and WPF have initial tested plan-manifestation paths; typographic text line breaking, WPF resize lifecycle, SVG adaptive widgets, and cross-adapter conformance remain outstanding; explicit child-track wrapping is implemented/tested.
 
 ## Relationship to the documentation
 
