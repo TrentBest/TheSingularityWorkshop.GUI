@@ -55,3 +55,12 @@ The Pages showcase includes an [interactive adaptive-layout instrument](../../si
 The instrument is a teaching model, not execution of the .NET Core planner. It does not prove the browser host's ResizeObserver lifecycle or text measurement. The implementation evidence remains the Core and Blazor source plus their tests. The exhibit explicitly identifies this boundary and links to those sources.
 
 This is a first responsive host slice, not complete adaptive parity. It does not implement native text measurement, typographic line breaking, accessibility-driven reordering, device breakpoints, WPF layout, SVG adaptive widgets, cross-adapter parity, or physical-device acceptance.
+
+
+## Real-browser acceptance
+
+The Bot Studio sample contains a loopback-only CI route at `/adaptive-layout-acceptance`. The Package GUI workflow starts the actual Blazor Server host and runs `tests/browser/adaptive-layout-acceptance.mjs` with pinned Playwright 1.57.0 and Chromium.
+
+The browser scenario mounts the component in a hidden host, verifies the initial `awaiting-measurement` state, reveals it and observes the first CSS geometry, changes its width while hidden and verifies a fresh plan after reveal, resizes it while visible, then unmounts it and verifies the observer disconnect. This traverses the real browser ResizeObserver, JS interop, .NET planner, and rendered DOM rather than substituting a fake `IJSRuntime`.
+
+The harness was added at candidate source head `ef0785cd7189f631e29fdfb2c35f3d3d2e80ace6`; Package GUI run [#49693499423](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49693499423) was queued at the time of this documentation update. **No browser pass is claimed until that exact-source run succeeds.** The route is loopback-only and is not part of the public Pages experience. Live WPF window resize acceptance remains separate and open.
