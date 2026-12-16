@@ -40,12 +40,10 @@ try {
     const adaptive = page.locator("[data-gui-adaptive-layout]");
     const root = page.locator("#acceptance-root");
 
-    await assert.doesNotReject(async () => {
-        await page.waitForFunction(() => {
-            const element = document.querySelector("[data-gui-adaptive-layout]");
-            return element && element.dataset.guiLayoutState === "awaiting-measurement";
-        }, null, { timeout: 15000 });
-    }, "hidden host should mount before its first positive measurement");
+    await page.waitForFunction(() => {
+        const element = document.querySelector("[data-gui-adaptive-layout]");
+        return element && element.dataset.guiLayoutState === "awaiting-measurement";
+    }, null, { timeout: 15000 });
 
     await page.locator("#reveal-host").click();
     await page.waitForFunction(() => {
