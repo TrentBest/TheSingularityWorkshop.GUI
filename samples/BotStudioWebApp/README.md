@@ -61,3 +61,8 @@ The match-profile editor is composed from the public `GUI.Core` semantic control
 - opponent and difficulty use stable-ID `SelectDefinition` options.
 
 The component supplies itself as the Blazor event receiver so accepted UI changes update the component's local configuration and re-render the semantic tree. The host handler allow-lists each command and validates every incoming option/value. These controls only edit an in-memory match profile: they do not start a match, issue bot commands, or imply that a selected strategy is executable. The authenticated bot bridge remains read-only.
+
+
+### CI-only adaptive-layout browser acceptance
+
+The sample also exposes `/adaptive-layout-acceptance` for the repository's loopback-only Playwright test. It is intended for the Package GUI workflow, which launches the host locally and verifies the actual Blazor `ResizeObserver` → .NET layout planner → DOM geometry lifecycle, including hidden-to-visible reflow and observer cleanup. This is a test fixture, not an operational Bot Studio feature or a public Pages route. The test source is `tests/browser/adaptive-layout-acceptance.mjs`.
