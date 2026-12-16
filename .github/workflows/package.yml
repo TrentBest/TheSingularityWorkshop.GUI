@@ -98,7 +98,7 @@ jobs:
         run: |
           set -euo pipefail
           ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://127.0.0.1:5055 \
-            dotnet run --no-build --configuration Release --project samples/BotStudioWebApp/BotStudioWebApp.csproj \
+            dotnet run --no-launch-profile --no-build --configuration Release --project samples/BotStudioWebApp/BotStudioWebApp.csproj \
             > /tmp/gui-adaptive-layout-host.log 2>&1 &
           echo $! > /tmp/gui-adaptive-layout-host.pid
           for attempt in $(seq 1 60); do
