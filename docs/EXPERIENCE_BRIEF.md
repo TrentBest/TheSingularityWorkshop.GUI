@@ -92,6 +92,19 @@ The following is a dated source observation, not a live status feed:
 - GUI issue [#97](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/97) tracks the evidence projection. StoryBuilder's destination handoff is recorded in [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7501148245); StoryBuilder has been asked to review and, when its criteria are met, add the destination to its roster/register with `canonicalRoute: null` and partial/unverified readiness.
 - No live status feed, runtime observation, browser/device acceptance, public-route health, or post-snapshot publication is claimed. Artifact success is not deployment; skipped deployment is neither success nor failure.
 
+## Current verification checkpoint — 2026-12-16
+
+This is the current PR evidence checkpoint, not a live status feed. The adaptive-layout implementation and its documentation are under review in [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), targeting `development`. The implementation head at this checkpoint was `c2ff5029b880b4e78756bef5f253a5180bee0eca`; the workflow-only runner correction is commit [`dd0a448`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/dd0a448eb211d8fe52c44a206c5c15c80f5cc9cf).
+
+- Exact-head [Package GUI #49695153948](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49695153948) failed before browser acceptance: the job built the Blazor sample successfully, but Playwright 1.57.0 could not install Chromium on the runner's Ubuntu 26.04 image. The Chromium install step failed; the host startup and browser assertions were skipped. The Windows WPF job passed. No Blazor browser acceptance pass is claimed.
+- The package workflow's browser-acceptance job is now pinned to `ubuntu-24.04` in [commit `dd0a448`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/dd0a448eb211d8fe52c44a206c5c15c80f5cc9cf). Exact-head workflows for this correction were queued/in progress when this note was written; no rerun result is inferred.
+- Exact-head [Pages build #49695154320](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49695154320) passed site assembly, source-derived SVG generation, evidence-manifest validation, and artifact upload. The `github-pages` artifact (ID `16954227577`) is a build artifact; the deploy job was skipped. No public deployment is claimed.
+- Exact-head [CiAi Commit Evidence #49695153829](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49695153829) failed closed because the authoritative Package GUI run failed. Its observation report records the failed required-workflow state; it does not waive the failed provider check.
+- Sith Policy remains blocked by 15 branches: 13 feature branches plus `development` and `master`. This is a preservation/reconciliation issue for owner review; no branch was deleted.
+- StoryBuilder coordination is tracked in [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21), including the GUI handoff. **Interface Observatory** remains a proposed GUI-local exhibit name, not a canonical StoryBuilder destination. StoryBuilder owns destination registration and scene/route/beat identities.
+
+The successful Pages artifact is useful evidence of an assembled showcase, but not of browser acceptance or public availability. No merge, release, NuGet publication, Pages deployment, branch deletion, or `master` mutation is included in this checkpoint.
+
 ## Open implementation work
 
 1. Extend the domain map from inventory to owner-accepted, testable contract; reconcile charting, interaction/lifecycle, cross-adapter differences, spatial/immersive intent, resource safety, and Core platform neutrality against source and executable tests.
