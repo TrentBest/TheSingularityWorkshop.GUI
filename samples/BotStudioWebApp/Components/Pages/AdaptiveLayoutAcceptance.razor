@@ -20,7 +20,7 @@
     <p id="host-state" role="status">Host: @(_hostVisible ? "visible" : "hidden") · Width: @_hostWidth px · Component: @(_mounted ? "mounted" : "unmounted")</p>
 
     <div id="layout-host"
-         style="display:@(_hostVisible ? "block" : "none");width:@(_hostWidth)px;height:260px;max-width:100%;border:1px solid #789;padding:0;overflow:hidden;">
+         style="display:@(_hostVisible ? "block" : "none");width:@(_hostWidth)px;height:260px;max-width:100%;border:0;padding:0;overflow:hidden;box-sizing:content-box;">
         @if (_mounted)
         {
             <GuiAdaptiveLayoutView Root="_root" ViewportId="browser-acceptance" ObserverId="playwright" />
