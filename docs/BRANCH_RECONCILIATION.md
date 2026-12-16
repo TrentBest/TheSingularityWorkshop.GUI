@@ -2,7 +2,8 @@
 
 **Snapshot branch:** `feature/gui-blazor-layout-manifestation`  
 **Implementation candidate:** [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft, targeting `development`.  
-**Latest candidate head:** `7bd13d83dd3a4eeb3f07b9f6d8b89aa39804a916` (browser acceptance host/test and documentation refresh; exact-head CI pending).  
+**Latest candidate source head:** `ef0785cd7189f631e29fdfb2c35f3d3d2e80ace6` (browser acceptance host/test implementation).  
+**Latest documentation/evidence head:** `c9944d6bfcd756d4b00d1589fe3e8b4b8dfa436b` (browser acceptance and StoryBuilder status documentation; exact-head CI pending).  
 **Latest fully validated implementation/evidence checkpoint:** `05a87e8dd1cbebd5c56425cd9996ba0de79207cf`.  
 **Latest completed implementation/evidence checkpoint:** `05a87e8dd1cbebd5c56425cd9996ba0de79207cf`.
 
