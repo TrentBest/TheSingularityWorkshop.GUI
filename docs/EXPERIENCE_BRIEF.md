@@ -1,10 +1,10 @@
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
-# GUI Experience Brief — Semantic Observatory
+# GUI Experience Brief — Interface Observatory
 
 **Owner:** TheSingularityWorkshop.GUI  
-**Experience identity:** **The Semantic Observatory / Interaction Gallery**  
+**Local experience identity:** **Interface Observatory** (proposed local exhibit name; StoryBuilder owns canonical destination identity and registration).  
 **Coordination authority:** StoryBuilder owns shared Workshop narrative continuity, visitor passage, and the destination register.  
 **Local implementation authority:** GUI owns semantic presentation, interaction representation, adapters, local demonstrations, tests, and technical evidence.
 
