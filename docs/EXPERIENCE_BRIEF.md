@@ -202,7 +202,7 @@ The Package GUI run completed its Core, Blazor, Markdown, SVG, and WPF test/pack
 
 The Blazor implementation currently uses a real browser `ResizeObserver` module and a .NET JS-invokable callback. The existing component tests exercise callback behavior with a test renderer and fake `IJSRuntime`; they do not launch a browser or prove actual DOM geometry. Real consuming-browser acceptance (including hidden-to-visible, resize/replan, rendered DOM geometry, and disposal) remains open. Real WPF host-resize acceptance also remains open. The source contract and tests are evidence of implementation behavior, not a substitute for those host-level tests.
 
-StoryBuilder coordination confirms that the existing **Interface Observatory** destination is to be retained; do not create a parallel destination or competing route ID. The GUI handoff still requests the exact canonical place/logical-scene/revision identities, ordered authored beat roster, manifest snapshot/digest/retrieval revision, and authored visitor passage. No such detailed assignment or passage has been returned in the latest observed comments. GUI will consume the existing StoryBuilder destination record and any further StoryBuilder-assigned identities; it will not mint substitutes or edit the shared register.
+The GUI-owned local exhibit remains named **Interface Observatory**, but a fresh read of StoryBuilder's development destination register at revision `bfd3d80eedcf23b56e47e7ac1e465e650d3bd886` found no GUI-owned or Interface Observatory destination record. The existing handoff in [StoryBuilder issue #21, comment 7728082719](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7728082719) requests StoryBuilder's canonical destination/route, place/scene/revision/beat identities, manifest snapshot, and authored visitor passage. This remains unassigned in the shared register. GUI will preserve its local exhibit name, consume only StoryBuilder-assigned identities, and will not mint a substitute ID or edit the shared register.
 
 
 ### Exact-head validation refresh — `05a87e8dd1cbebd5c56425cd9996ba0de79207cf` — 2026-12-15
@@ -216,3 +216,17 @@ The previous `f86a853` checkpoint has now been superseded by this documentation-
 - Pages showcase build, source/evidence validation, and artifact upload succeeded; its deploy job was skipped. This is not a Pages deployment.
 
 The Blazor source still uses the packaged browser `ResizeObserver` module and .NET callback. Component tests exercise the controlled Blazor renderer and fake JS interop, not a real browser. Browser-host acceptance and live WPF host-resize acceptance remain open. The StoryBuilder #21 handoff remains pending canonical GUI destination/scene/beat identities and authored visitor passage; **Interface Observatory remains a local proposal**.
+
+
+### Real-browser acceptance harness — 2026-12-16
+
+The Blazor adaptive-layout slice now has a real consuming-host acceptance fixture, not only fake JS interop tests:
+
+- Loopback-only route: `/adaptive-layout-acceptance` in `samples/BotStudioWebApp`.
+- Browser test: `tests/browser/adaptive-layout-acceptance.mjs`, using Playwright 1.57.0 and Chromium.
+- Package GUI workflow builds the existing Blazor Server host, launches it on loopback, and exercises initial hidden measurement, reveal, hidden resize followed by reveal/replan, visible resize and CSS geometry, and component unmount/ResizeObserver disconnect.
+- The fixture is a CI test host, not a public feature, Pages route, or deployment.
+
+The exact-source Package GUI run [#49693499423](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49693499423) was queued when this checkpoint was written. **The browser acceptance is implemented but not yet passed**; do not close the acceptance gate until that run completes successfully. The existing WPF tests still exercise adapter manifestation rather than a live resizing WPF window.
+
+**Candidate source head:** `ef0785cd7189f631e29fdfb2c35f3d3d2e80ace6`. Subsequent documentation updates will require their own exact-head CI.
