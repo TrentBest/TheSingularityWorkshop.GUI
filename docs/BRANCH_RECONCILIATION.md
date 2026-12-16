@@ -809,3 +809,12 @@ Package GUI's tests, adapter conformance, package creation, clean-consumer verif
 The live PR #109 remains open and draft. Its Blazor component tests use a test renderer and fake JS interop; they do not establish real-browser ResizeObserver/DOM acceptance. Real-browser acceptance and real WPF host-resize acceptance remain open. StoryBuilder #21 has the existing GUI handoff but no returned canonical destination/scene/beat identities or authored passage. No canonical IDs are invented.
 
 No merge, release, Pages deployment, NuGet publication, workflow dispatch, branch deletion, or `master` mutation occurred.
+
+
+## Real-browser acceptance added — 2026-12-16
+
+The adaptive-layout PR now includes a loopback-only Blazor acceptance route at `/adaptive-layout-acceptance` in the Bot Studio sample and a Playwright 1.57.0/Chromium test at `tests/browser/adaptive-layout-acceptance.mjs`. The Package GUI workflow builds and starts the actual Blazor Server host, then tests hidden initial measurement, reveal, resize while hidden followed by a fresh plan, visible resize/DOM geometry, and observer disconnect on unmount.
+
+Exact-head Package GUI run [#49693499423](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49693499423) was queued at this snapshot. This is an added acceptance harness, **not yet a passing browser result**. The harness is loopback-only and is not a public Pages route.
+
+StoryBuilder's development destination register was read at revision `bfd3d80eedcf23b56e47e7ac1e465e650d3bd886`; it contains no GUI-owned or Interface Observatory destination record. The local exhibit name remains Interface Observatory, while canonical destination/route/scene/beat identity and visitor passage remain StoryBuilder-owned and unassigned. The existing handoff remains [issue #21 comment 7728082719](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7728082719). No competing ID was created.
