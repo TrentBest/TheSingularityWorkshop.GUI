@@ -2,6 +2,22 @@
 
 The roadmap follows the Land of Idealism: define the semantic boundary first, prove it with tests and a real application, then add platform manifestations and runtime composition.
 
+## Spatial contract implementation checkpoint — 2026-12-17
+
+- [x] Define initial viewport capability terminology and explicit Supported / Unsupported / Unknown reporting in Core (`GuiViewportCapabilities`); repository-wide capability negotiation remains open.
+- [x] Define the initial platform-neutral interaction-intent and lifecycle-validation contract (`GuiInteractionIntent`, `GuiInteractionSequenceValidator`); physical input acquisition, target resolution, authorization, and dispatch remain host-owned/open.
+- [x] Define immutable world-space GUI surface placement (`GuiWorldSurface`); scene attachment, rendering, hit testing, and device acceptance remain open.
+- [x] Define initial observer/camera identity, pose, and validated perspective/orthographic projection parameters (`GuiObserverState`); camera lifecycle and adapter projection application remain open.
+- [x] Define initial viewport/observer snapshots (`GuiViewportMetrics`, `GuiObserverState`) and the host-owned Blazor viewport presentation slot; full viewport mapping, synchronization, and immersive host lifecycle remain open.
+- [x] Implement typed adaptive layout intent, recursive nested stack planning, deterministic row/column wrapping, and overflow reporting in Core; Blazor and WPF host manifestations have exact-head acceptance for their documented lifecycle and overflow cases.
+- [ ] Define the broader semantic input vocabulary, routing, target resolution, and host authorization boundary.
+- [ ] Complete coordinate-transform graph semantics, general affine/non-uniform transforms, and adapter mapping.
+- [ ] Complete projection mapping/application and real renderer/host observer lifecycle.
+- [ ] Prove world-space GUI interaction through a real host-owned scene with an FSM_UserIO-backed path and browser/headset evidence.
+- [ ] Complete intrinsic text measurement, typographic line breaking, localization/text scaling, accessibility/focus, and broad cross-adapter layout conformance.
+
+These checkboxes describe the current partial contracts, not completion of the spatial GUI domain. The full evidence boundary is maintained in [Full GUI Domain Coverage](docs/FULL_GUI_DOMAIN_COVERAGE.md) and [Spatial GUI Contracts](docs/GUI_SPATIAL_CONTRACTS.md).
+
 ## Phase 0 — define the ideal
 
 - [x] Define GUI as an extrinsic interface layer
