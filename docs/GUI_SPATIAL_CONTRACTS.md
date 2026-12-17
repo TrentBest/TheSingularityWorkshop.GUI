@@ -257,6 +257,19 @@ The adapter may be sophisticated. Core should remain semantically precise.
 
 ## 21. Adaptive layout, viewport fit, and intentional overflow
 
+A presentation surface has finite usable space, and that space changes. The goal is **content-aware adaptation**, not global scaling: when space is constrained, a composition should reflow related regions and reduce non-essential spacing while preserving readable content and reachable essential actions. Height constraints matter as much as width constraints; a short landscape viewport can be as constrained as a narrow portrait viewport.
+
+The contract distinguishes:
+
+- **Available space:** host-measured logical width and height after host chrome, system UI, and applicable safe-area insets are accounted for.
+- **Layout constraints:** validated minimum, preferred, and maximum dimensions plus explicit flexibility and alignment intent.
+- **Reflow:** changing composition (for example, side-by-side regions becoming a single column) without changing semantic identity or content meaning.
+- **Overflow policy:** explicit wrap, scroll, clip, collapse, or visible behavior; clipping must never silently hide required information.
+- **Nested constraints:** a panel or viewport may be more constrained than the root surface and adapts to its own available region.
+- **Accessibility pressure:** text scaling, localization expansion, keyboard/focus order, and usable control sizes participate in layout decisions.
+
+Long documents, galleries, tables, and diagnostic views may intentionally scroll. The scroll region and fixed/reachable actions must be deliberate; not every experience must fit above the fold.
+
 Core now defines immutable typed layout intent in `src/Core/GuiLayoutIntent.cs`:
 
 - `GuiLayoutAxis` validates optional minimum, preferred, and maximum logical dimensions plus non-negative grow/shrink intent. Its axis resolver preserves declared bounds and never silently clips content when the minimum exceeds available space.
@@ -269,7 +282,7 @@ Core now defines immutable typed layout intent in `src/Core/GuiLayoutIntent.cs`:
 
 This is an executable Core allocation foundation, not a complete adaptive layout engine. `GuiLayoutAxis.Resolve` resolves one axis in isolation; `GuiLayoutPlanner` performs deterministic recursive vertical/horizontal stack planning, including sibling grow/shrink allocation, min/max bounds, spacing, cross-axis alignment, adapter-supplied intrinsic dimensions, and overflow reporting. It does not measure text, calculate typographic line breaks, select device breakpoints, or enact scroll/clip/collapse behavior. When `GuiLayoutWrap.Wrap` is declared, it now groups children into deterministic additional rows (horizontal direction) or columns (vertical direction) when the next preferred/intrinsic item would exceed the available main axis. Hosts still provide usable viewport measurements (including safe-area/system-chrome deductions) and adapter-supplied intrinsic sizes. For Blazor, `GuiAdaptiveLayoutView` owns ResizeObserver observation of its own content box; other adapters or direct planner consumers must supply their own measurement/update lifecycle. Adapters must map or explicitly report unsupported intent; no device-pixel breakpoints belong in Core.
 
-Status: Typed intent, immutable node integration, and nested stack allocation/wrapping are implemented/tested. Blazor has a tested `GuiLayoutPlan` manifestation to CSS geometry, including visible/scroll/clip overflow mapping and explicit collapse rejection. `GuiAdaptiveLayoutView` adds the Blazor content-box ResizeObserver lifecycle, Core replanning, render refresh, and async observer disposal; real consuming-host/browser acceptance remains outstanding. WPF has a tested `WpfGuiLayoutRenderer` manifestation to nested Canvas geometry, with `Visible`/`Clip`/`Scroll` mapping and explicit `Collapse` rejection; the WPF host must supply measurements and rerun the planner after resize. Intrinsic text measurement, typographic line breaking, breakpoint selection, WPF resize lifecycle, SVG adaptive widgets, and cross-adapter conformance remain outstanding.
+Status: Typed intent, immutable node integration, nested stack allocation/wrapping, and overflow reporting are implemented/tested. Blazor manifests matching plans to CSS geometry, maps `Visible`/`Scroll`/`Clip`, rejects `Collapse`, and its `GuiAdaptiveLayoutView` owns content-box ResizeObserver measurement, Core replanning, render refresh, and async observer disposal; real consuming-host Chromium acceptance passed hidden-to-visible measurement, hidden resize/replan, visible DOM/CSS geometry assertions, and observer disconnection on unmount. WPF manifests matching plans through nested Canvas geometry, maps `Visible`/`Clip`/`Scroll`, rejects `Collapse`, and its optional `WpfGuiAdaptiveLayoutView` owns `Loaded`/`SizeChanged` measurement and Core replanning. Exact-head Windows acceptance passed all 77 tests, including collapsed-to-visible/window resize and nested ScrollViewer extent/scrollbar plus nested Canvas clip behavior. Intrinsic text measurement, typographic line breaking, localization/text scaling, safe-area deduction by the containing host, SVG adaptive widgets, accessibility/focus, and broad cross-adapter conformance remain outstanding.
 
 
 ### 21.1 Deterministic nested layout planning
@@ -280,7 +293,7 @@ The planner deliberately does not estimate text metrics or line breaks. An adapt
 
 **Evidence:** \`src/Core/GuiLayoutPlanner.cs\` and \`tests/Core.Tests/GuiLayoutPlannerTests.cs\` cover nested vertical placement, adapter-provided intrinsic dimensions, minimum-size overflow reporting, weighted horizontal growth and shrinkage, cross-axis centering, narrow/wide horizontal wrapping, short-height vertical wrapping, and track-local stretch sizing for both directions. The planner is a deterministic Core allocation pass, not yet an adapter-conformance claim.
 
-Status: Deterministic nested stack planning implemented/tested for vertical and horizontal layouts; Blazor and WPF have initial tested plan-manifestation paths; typographic text line breaking, WPF resize lifecycle, SVG adaptive widgets, and cross-adapter conformance remain outstanding; explicit child-track wrapping is implemented/tested.
+Status: Deterministic nested stack planning and explicit child-track wrapping are implemented/tested. Blazor Chromium host lifecycle and WPF adaptive host lifecycle—including the tested nested scroll/clip case—have exact-head acceptance. Typographic text line breaking, intrinsic text measurement, localization/text scaling, SVG adaptive widgets, accessibility/focus, and broad cross-adapter conformance remain outstanding.
 
 ## Relationship to the documentation
 
