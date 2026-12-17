@@ -1,3 +1,19 @@
+## Live reconciliation checkpoint — 2026-12-16
+
+This entry supersedes earlier snapshot statements below wherever they describe the current adaptive-layout PR, browser/WPF host acceptance, or branch count. Older sections remain historical records and must not be read as live state.
+
+- **Active candidate:** [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft, base `development`, head branch `feature/gui-blazor-layout-manifestation`.
+- **Exact-source implementation verification:** [`68f4c0c27c0eee48698beeab0535f92c82f482a4`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/68f4c0c27c0eee48698beeab0535f92c82f482a4) passed Package GUI (including 76 Windows WPF tests and real Chromium Blazor acceptance), documentation quality, Core validation, solution UML, source-derived diagrams, Physics Contact Impulse SVG, and CiAi exact-source provenance.
+- **WPF lifecycle:** optional `WpfGuiAdaptiveLayoutView` now owns `Loaded`/`SizeChanged` observation and Core replanning. Its STA collapsed-to-visible/window-resize test is included in the passing 76-test Windows WPF suite. The WPF archive-only consumer passed.
+- **Pages:** exact-head showcase build/artifact validation passed; artifact ID `17076383901`, SHA-256 `6b778c11b63ce7b0adb7c26cbd4cfa6c98f189d469f2790875bfd941e693271d`. The deploy job was skipped; no public deployment is claimed.
+- **StoryBuilder:** [issue #21 update](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7794323225) records the verified GUI evidence. Interface Observatory remains GUI-local; StoryBuilder owns canonical destination, route/place/scene/revision/beat identities, manifest snapshot, and visitor passage. No canonical assignment has been returned or invented.
+- **Live branch inventory:** 15 branches — `development`, `master`, and 13 feature branches. Sith Policy correctly fails closed against the exact-two-branch rule. Do not weaken policy, close PRs, or delete branches as a shortcut; each feature branch still needs owner disposition and content/ancestry reconciliation.
+- **Documentation follow-ups:** `docs/PLATFORM_ADAPTERS.md` (`7aea345`), `docs/FULL_GUI_DOMAIN_COVERAGE.md` (`3cbbb4d`), `docs/RELEASE_READINESS.md` (`495e6cd`), and `docs/EXPERIENCE_BRIEF.md` (`f302161`) now record the host-lifecycle evidence and remaining gaps. The current exact branch head has advanced beyond the implementation verification SHA; run results must be checked against the current head before treating these follow-up docs as verified.
+
+No merge, release, NuGet publication, Pages deployment, branch deletion, workflow dispatch, or `master` mutation occurred.
+
+---
+
 # Live branch and adaptive-layout reconciliation — 2026-12-15
 
 **Snapshot branch:** `feature/gui-blazor-layout-manifestation`  
