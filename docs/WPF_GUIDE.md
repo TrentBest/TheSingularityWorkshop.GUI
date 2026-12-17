@@ -9,10 +9,13 @@ GUI.WPF is the Windows-specific manifestation and native-builder package for the
 The supported semantic path is:
 
 ```text
-GuiNode / Core builders
+GuiNode / Core builders + GuiLayoutPlanner
         |
         v
-   WpfGuiRenderer
+ WpfGuiAdaptiveLayoutView (optional host)
+        |
+        v
+ WpfGuiLayoutRenderer / WpfGuiRenderer
         |
         v
  native WPF controls
@@ -32,6 +35,7 @@ The current `src/WPF` project includes:
 
 - `WpfGuiRenderer` for rendering supported Core nodes to native WPF controls, including typed `TextInput`, `Select`, and `Toggle` controls.
 - `WpfGuiLayoutRenderer` for applying a matching Core `GuiLayoutPlan` as nested native Canvas geometry, including explicit visible, clipped, and scrollable overflow behavior.
+- `WpfGuiAdaptiveLayoutView` as an optional `ContentControl` host that observes `Loaded` and `SizeChanged`, measures positive host dimensions, replans through Core, and manifests the updated plan.
 - Native layout/building surfaces including Canvas, Grid, Dock, Stack, UniformGrid, Wrap, and panel builders.
 - Native window and identity/configuration support through `WpfWindowBuilder`, `WpfGuiIdentity`, and `GuiConfiguration` / `GuiMode`.
 - WPF-native numeric and enum value-control builders.
@@ -54,7 +58,7 @@ Value payloads are the new text, selected stable option ID, or `true` / `false`.
 
 Overflow is explicit: `Visible` permits content outside the region, `Clip` clips at the region boundary, and `Scroll` wraps the planned content in a native `ScrollViewer`. `Collapse` throws `NotSupportedException`; the adapter does not guess which semantic content can be discarded. Tests cover geometry, identity/order, scroll and clip behavior, collapse rejection, and mismatched plans.
 
-This is a plan-manifestation adapter, not a resize observer. The host measures usable viewport dimensions and any intrinsic sizes, calls `GuiLayoutPlanner.Create`, and supplies a fresh plan after window/container changes. WPF does not yet own automatic resize observation, intrinsic text measurement, typographic line breaking, safe-area deduction, or device-breakpoint selection.
+`WpfGuiLayoutRenderer` itself is a plan-manifestation adapter and does not observe resize. For hosts that want this lifecycle packaged, `WpfGuiAdaptiveLayoutView` observes its own `Loaded` and `SizeChanged` events, uses positive `ActualWidth` / `ActualHeight` values (WPF device-independent units) to construct viewport metrics, calls `GuiLayoutPlanner.Create`, and replaces its content with the new manifestation. It waits while collapsed or zero-sized and plans when a positive size becomes available. Callers may provide intrinsic-size measurements; WPF does not yet measure text, perform typographic line breaking, deduct safe areas, or select device breakpoints.
 
 See the [WpfGuiLayoutRenderer contract](api/WPF/WpfGuiLayoutRenderer.md) for the public API and evidence boundary.
 
@@ -66,7 +70,7 @@ Keep WPF types and dependencies inside the WPF adapter. Do not put WPF controls,
 
 ## Verification
 
-The current Windows test project is `tests/WPF.Tests`. It includes renderer conformance coverage, builder tests, and value-control builder tests. The package workflow builds/tests the WPF adapter on Windows; current workflow results must be checked against the exact commit under review.
+The current Windows test project is `tests/WPF.Tests`. It includes renderer conformance coverage, builder tests, value-control builder tests, and an STA window-host test for collapsed-to-visible activation and resize replanning. The package workflow builds/tests the WPF adapter on Windows; current workflow results must be checked against the exact commit under review.
 
 Passing WPF tests demonstrates only the contracts those tests exercise. It does not establish complete adapter parity, a universal accessibility abstraction, portable native-control behavior, or release authorization.
 
