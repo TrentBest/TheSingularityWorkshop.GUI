@@ -1,3 +1,20 @@
+## Current evidence checkpoint — 2026-12-16
+
+The active adaptive-layout candidate remains [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open and draft against `development`. Exact-source implementation verification passed on [`68f4c0c27c0eee48698beeab0535f92c82f482a4`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/68f4c0c27c0eee48698beeab0535f92c82f482a4):
+
+- [Package GUI #2193](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531353): Core 172, Blazor 26, Markdown 7, SVG 95, adapter conformance 9, and Windows WPF 76 tests passed. Real consuming-host Playwright/Chromium acceptance passed; packed-package metadata and clean-consumer checks passed. NuGet publication was skipped.
+- [Documentation quality #597](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531244), [Core layout validation #218](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531269), [Solution-derived UML inventory #1256](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531246), [Physics Contact Impulse SVG #271](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531307), [Source-derived diagrams #1393](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531268), and [CiAi Commit Evidence #744](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531247) all passed.
+- [GUI showcase build #812](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531743) built, validated, and uploaded Pages artifact `github-pages` (ID `17076383901`, 3,680,073 bytes, SHA-256 `6b778c11b63ce7b0adb7c26cbd4cfa6c98f189d469f2790875bfd941e693271d`). Its deploy job was skipped. This is not a public deployment.
+- The Windows WPF suite includes the new STA window-host collapsed-to-visible and resize lifecycle test for optional `WpfGuiAdaptiveLayoutView`; the suite passed all 76 tests. The WPF archive-only consumer passed.
+
+After that exact-source verification, documentation-only alignment commits updated `docs/PLATFORM_ADAPTERS.md` ([`7aea345`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/7aea34593ff7253ceb1df39cc35dbd977056a310)) and `docs/FULL_GUI_DOMAIN_COVERAGE.md` ([`3cbbb4d`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/3cbbb4dd7447a88d2f8c260e5c9e5c76bf574b4b)) to replace stale claims that browser acceptance and WPF host resizing were outstanding. These follow-up documentation commits require their own exact-head quality/evidence verification; the earlier green results are not projected onto them.
+
+The remaining capability work includes broader WPF nested scroll/clip host acceptance, intrinsic text measurement and typographic line breaking, localization/text scaling, accessibility/focus and reachable primary actions, SVG adaptive-widget decisions, and broad cross-adapter capability conformance. The GUI domain-definition gate remains **OPEN**; passing CI does not constitute owner acceptance or release approval.
+
+The live branch inventory remains 15: `development`, `master`, and 13 feature branches. Sith Policy correctly remains fail-closed against the exact-two-branch rule. No branch has been deleted or PR closed as part of this work. PR #109 remains draft; no merge, NuGet publication, Pages deployment, workflow dispatch, release, or `master` mutation has occurred.
+
+---
+
 ## Current evidence checkpoint — 2026-12-15
 
 The adaptive-layout implementation and documentation candidate is [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), an open draft targeting `development`. The latest inspected head is [`9e929a2637114164003f31a5a852c3d01854c2fa`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/9e929a2637114164003f31a5a852c3d01854c2fa).
