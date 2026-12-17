@@ -1,3 +1,19 @@
+<!-- Exact-head checkpoint 025aaa46805618b27f59712449977bf70f9a598f -->
+## Exact-head checkpoint — 2026-12-17 — 025aaa4
+
+The active candidate is [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`. All eight pull-request workflows completed successfully against this exact source head:
+
+- [Package GUI #2200](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120892): Core 172, Blazor 26, Markdown 7, SVG 95, adapter conformance 9, and **WPF 77** tests passed. The new STA WPF host test proves nested ScrollViewer extent/scrollbar behavior and nested Canvas clipping after measurement. Real Chromium Blazor-host acceptance, package metadata, clean-consumer verification, and WPF archive-only consumer verification passed. NuGet publication was skipped.
+- [Documentation quality #604](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120910), [Core layout validation #232](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120863), [Solution-derived UML #1263](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120843), [Source-derived diagrams #1400](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120882), and [Physics Contact Impulse SVG #278](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120874) passed.
+- [CiAi Commit Evidence #751](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120831) passed and uploaded exact-source observation/provenance artifact [17082003684](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120831/artifacts/17082003684), SHA-256 `3821dbc2cc441a0b4fb1a761b2a3d669c5d8ebd9e3318e482e8a94ae6c3708c6`.
+- [Interface Observatory Pages build #819](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979121554) passed. It assembled the full site, verified the Visualize Renderer-policy input, generated the GUI.SVG gallery, stamped Jazz Hands across all 10 HTML pages, validated all local resources, and uploaded artifact [17081139601](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979121554/artifacts/17081139601), 3,683,015 bytes, SHA-256 `06c06215ae6f8d7d4e7168a88108110d3eb31f87434a06a7e6356f69bafeef0f`. The deploy job was skipped; this is not a public deployment.
+
+The push-triggered [Sith Policy #1004](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979115225) correctly failed closed: the live inventory is 15 branches (13 feature branches plus `development` and `master`). No branch was deleted, no PR closed, and the policy was not weakened.
+
+Remaining domain work includes text measurement/typographic line breaking, localization/text scaling, accessibility/focus and reachable primary actions, safe-area/usable-viewport inputs, broader cross-adapter capability conformance, and owner acceptance of the domain definition. The GUI domain-definition gate remains OPEN. StoryBuilder owns shared destination/route/place/scene/revision/beat identities and visitor passage; Interface Observatory remains a GUI-local exhibit name pending StoryBuilder canon. No merge, release, NuGet publication, Pages deployment, workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
 ## Current Interface Observatory checkpoint — 2026-12-16
 
 This section supersedes the earlier adaptive-layout notes below that describe browser-host or WPF live-resize acceptance as outstanding. Those older entries are retained as dated history, not current status.
