@@ -1,4 +1,35 @@
 <!-- Exact-head checkpoint 025aaa46805618b27f59712449977bf70f9a598f -->
+## Feature-branch disposition review — 2026-12-17
+
+Live inventory: 15 branches — `development`, `master`, and 13 feature branches. The following is a preservation-first recommendation based on the current open PRs and changed-file comparisons. It is **not** authorization to close PRs or delete branches.
+
+| PR | Current distinct contribution | Recommended disposition |
+|---|---|---|
+| #91 | Deterministic directed-graph SVG renderer, tests, documentation, and gallery; 7 changed paths are unique to this PR (README overlaps #109). | Preserve as a separate GUI.SVG capability candidate; review/validate independently. |
+| #93 | Evidence-backed machine-course SVG contracts, renderer, tests, and docs; all 5 changed paths are unique to this PR. | Preserve as a separate GUI.SVG capability candidate; review/validate independently. |
+| #95 | Large semantic interaction/observer foundation and Visualize Soldier Field Blazor host; 39 changed paths are unique, with limited overlap in renderer/solution/workflow files. GitHub currently reports it non-mergeable. | Preserve; resolve conflicts and perform a separate domain/consumer review. Not subsumed by #109. |
+| #98 | Immutable Visualize source pin and manual Pages deployment protocol; workflow and deployment guide are unique, while `site/index.html` overlaps #109. GitHub currently reports it non-mergeable. | Preserve until its workflow/pin is reconciled with the current Pages pipeline; deployment remains separately gated. |
+| #99 | Spatial roadmap and contract documentation; `ROADMAP.md` is unique to this PR and its spatial-contract file differs from #109. | The current implementation status has now been reconciled into the #109 roadmap/spatial docs. Review remaining content-level differences before marking superseded. |
+| #101 | ADP domain-map additions: ExecutionHub observation, semantic badge composition, and candidate graph/course capability boundaries; same coverage-map path as #109 but distinct content. | The execution/badge rows and candidate SVG section have now been carried into #109's domain map. Compare the remaining diff before superseding. |
+| #102 | StoryBuilder Field Guide corrections in `site/tutorials/index.html`, unique to this PR. | Preserve for StoryBuilder source-owner re-review; do not fold away its distinct tutorial corrections. |
+| #104 | Adaptive layout/viewport-fit contract prose in the spatial-contract document. | The content-aware adaptation and available-space/reflow/overflow/accessibility definitions have now been added to #109's spatial contract. Confirm remaining hunk equivalence before superseding. |
+| #105 | Typed layout intent Core contract; test file matches #109 and the remaining source difference inspected was limited to stale future-tense XML comments. | Likely superseded by #109 implementation; perform full diff/ancestry check, then owner may close PR/delete branch. |
+| #106 | Typed intent integration into immutable nodes/builders; checked `GuiBuilder`, `GuiNode`, and builder tests match #109 exactly. | Likely superseded by #109 implementation; perform full diff/ancestry check, then owner may close PR/delete branch. |
+| #107 | Earlier nested planner; #109's planner and tests add the subsequent wrapping implementation, and its Blazor project uses the Razor SDK. | Likely superseded by the more complete #109 planner; reconcile docs/project metadata and confirm commit ancestry before retirement. |
+| #108 | Wrapped-layout implementation; checked planner, planner tests, and Core validation workflow match #109 exactly. | Likely superseded by #109; complete the remaining documentation/ancestry audit before retirement. |
+
+### Safe consolidation sequence
+
+1. Keep #109 as the integrated adaptive-layout candidate and finish exact-head validation of its latest documentation updates.
+2. Preserve the unique #91, #93, #95, #98, and #102 work as independent review candidates; adopt them into `development` or explicitly defer them before removing their branches.
+3. Finish content-level reconciliation for #99 and #101 (the current #109 docs now include the identified roadmap status, ExecutionHub/badge rows, and candidate SVG boundary) and confirm no additional unique material remains.
+4. Complete a full diff and commit-ancestry audit for #104–#108. Their file scopes are contained within #109, and representative source/test files match or are superseded, but file overlap alone is not proof that every commit is preserved.
+5. Only after owner-approved merge/adoption/closure of every feature PR should feature branches be removed, leaving exactly `development` and `master`. Do not weaken Sith Policy or delete a branch as a substitute for integrating useful work.
+
+No PR was closed and no branch was deleted during this review.
+
+---
+
 ## Exact-head checkpoint — 2026-12-17 — 025aaa4
 
 The active candidate is [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`. All eight pull-request workflows completed successfully against this exact source head:
