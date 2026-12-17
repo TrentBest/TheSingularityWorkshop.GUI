@@ -70,7 +70,7 @@ Keep WPF types and dependencies inside the WPF adapter. Do not put WPF controls,
 
 ## Verification
 
-The current Windows test project is `tests/WPF.Tests`. It includes renderer conformance coverage, builder tests, value-control builder tests, and an STA window-host test for collapsed-to-visible activation and resize replanning. The package workflow builds/tests the WPF adapter on Windows; current workflow results must be checked against the exact commit under review.
+The current Windows test project is `tests/WPF.Tests`. It includes renderer conformance coverage, builder tests, value-control builder tests, and STA window-host acceptance for collapsed-to-visible activation, resize replanning, and nested scroll/clip manifestation. On implementation head `025aaa46805618b27f59712449977bf70f9a598f`, the Windows suite passed **77/77**; the added nested-host test verifies the ScrollViewer's content extent and horizontal scrollbar, then verifies that a nested clipped Canvas remains at its declared 400-unit viewport while a non-shrinkable 500-unit descendant exceeds it. The WPF archive-only package consumer also passed. The package workflow builds/tests the WPF adapter on Windows; current workflow results must be checked against the exact commit under review.
 
 Passing WPF tests demonstrates only the contracts those tests exercise. It does not establish complete adapter parity, a universal accessibility abstraction, portable native-control behavior, or release authorization.
 
