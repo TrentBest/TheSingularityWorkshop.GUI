@@ -84,7 +84,7 @@ public sealed class WpfGuiAdaptiveLayoutViewTests
                         overflow: GuiLayoutOverflow.Clip))
                     .Child("Panel", "beyond-clip", grandchild => grandchild
                         .WithLayout(new GuiLayoutIntent(
-                            width: new GuiLayoutAxis(preferred: 500),
+                            width: new GuiLayoutAxis(minimum: 500, preferred: 500),
                             height: new GuiLayoutAxis(preferred: 20)))))
                 .Build();
 
