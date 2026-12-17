@@ -1,3 +1,36 @@
+## Current Interface Observatory checkpoint — 2026-12-16
+
+This section supersedes the earlier adaptive-layout notes below that describe browser-host or WPF live-resize acceptance as outstanding. Those older entries are retained as dated history, not current status.
+
+**Local exhibit name:** Interface Observatory (GUI-local; not a StoryBuilder canonical destination).  
+**Implementation PR:** [#109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft/open against `development`.  
+**Exact-source implementation checkpoint:** [`68f4c0c27c0eee48698beeab0535f92c82f482a4`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/68f4c0c27c0eee48698beeab0535f92c82f482a4).
+
+### Verified implementation and host acceptance
+
+- Core owns immutable semantic layout intent and deterministic nested planning; it reports logical rectangles, wrapping tracks, and overflow without platform dependencies or text measurement.
+- Blazor manifests a matching plan as CSS geometry. Real consuming-host Playwright/Chromium acceptance passed hidden-to-visible measurement, hidden resize/replan, visible resize with DOM/CSS geometry assertions, and ResizeObserver disconnection on unmount.
+- WPF manifests a matching plan through native Canvas geometry. Optional `WpfGuiAdaptiveLayoutView` observes `Loaded` and `SizeChanged`, waits for positive host dimensions, replans through Core, and replaces the manifestation. The exact-head Windows suite passed all 76 tests, including the STA window-host collapsed-to-visible/resize lifecycle test. The WPF archive-only consumer passed.
+- Package GUI exact-head verification also passed Core (172), Blazor (26), Markdown (7), SVG (95), and adapter conformance (9) tests; clean package consumer checks passed.
+- Documentation quality, Core validation, solution UML, source-derived diagrams, Physics-backed SVG, and CiAi exact-source provenance passed.
+- The Pages showcase build validated and uploaded artifact `github-pages` ID `17076383901` (SHA-256 `6b778c11b63ce7b0adb7c26cbd4cfa6c98f189d469f2790875bfd941e693271d`). Deployment was skipped. The artifact is not a public site.
+
+Exact workflow evidence is linked from [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109). The subsequent documentation alignment commits (`7aea345`, `3cbbb4d`, and the release-readiness refresh) require their own exact-head CI; the implementation results above are not projected onto those later commits.
+
+### Remaining capability work
+
+The current proof does **not** establish full responsive GUI parity or device acceptance. Remaining work includes real host safe-area/usable-viewport inputs, broader WPF nested scroll/clip host behavior, intrinsic text measurement and typographic line breaking, localization/text scaling, accessibility/focus and reachable primary actions, SVG adaptive-widget scope, and broad cross-adapter capability conformance. The GUI domain-definition gate remains open.
+
+### StoryBuilder coordination
+
+The GUI status update is recorded in [StoryBuilder issue #21, comment 7794323225](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7794323225). StoryBuilder retains authority for the canonical destination/register, route/place/scene/revision/beat identities, manifest snapshot, and authored visitor passage. No canonical ID is assigned here; Interface Observatory remains a GUI-local exhibit name until StoryBuilder provides the shared identity and passage.
+
+### Governance
+
+The repository has 15 branches (13 feature branches plus `development` and `master`), so Sith Policy remains correctly fail-closed. No merge, release, NuGet publication, Pages deployment, branch deletion, workflow dispatch, or `master` mutation occurred.
+
+---
+
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
