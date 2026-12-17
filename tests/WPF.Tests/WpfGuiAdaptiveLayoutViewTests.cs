@@ -67,6 +67,66 @@ public sealed class WpfGuiAdaptiveLayoutViewTests
         });
     }
 
+    [Fact]
+    public void Host_manifests_nested_scroll_and_clip_overflow_after_measurement()
+    {
+        RunOnSta(() =>
+        {
+            var root = GuiBuilder.Create("Panel", "root")
+                .WithLayout(new GuiLayoutIntent(
+                    direction: GuiLayoutDirection.Horizontal,
+                    alignment: GuiLayoutAlignment.Start,
+                    overflow: GuiLayoutOverflow.Scroll))
+                .Child("Panel", "clipped", child => child
+                    .WithLayout(new GuiLayoutIntent(
+                        width: new GuiLayoutAxis(minimum: 400, preferred: 400),
+                        height: new GuiLayoutAxis(preferred: 50),
+                        overflow: GuiLayoutOverflow.Clip))
+                    .Child("Panel", "beyond-clip", grandchild => grandchild
+                        .WithLayout(new GuiLayoutIntent(
+                            width: new GuiLayoutAxis(preferred: 500),
+                            height: new GuiLayoutAxis(preferred: 20)))))
+                .Build();
+
+            var host = new WpfGuiAdaptiveLayoutView(root, "window-content", "primary-observer")
+            {
+                Visibility = Visibility.Visible
+            };
+            var window = new Window
+            {
+                Width = 360,
+                Height = 220,
+                Content = host,
+                ShowInTaskbar = false
+            };
+
+            try
+            {
+                window.Show();
+                window.UpdateLayout();
+
+                var plan = Assert.IsType<GuiLayoutPlan>(host.CurrentPlan);
+                Assert.Equal(GuiLayoutOverflow.Scroll, plan.Root.Overflow);
+
+                var scrollViewer = Assert.IsType<ScrollViewer>(host.Content);
+                var scrollContent = Assert.IsType<Canvas>(scrollViewer.Content);
+                Assert.Equal(ScrollBarVisibility.Auto, scrollViewer.HorizontalScrollBarVisibility);
+                Assert.True(scrollContent.Width > scrollViewer.Width);
+
+                var clippedContent = Assert.IsType<Canvas>(scrollContent.Children[1]);
+                Assert.True(clippedContent.ClipToBounds);
+                Assert.Equal(400, clippedContent.Width);
+
+                var clippedChild = Assert.IsType<Canvas>(clippedContent.Children[1]);
+                Assert.True(clippedChild.Width > clippedContent.Width);
+            }
+            finally
+            {
+                window.Close();
+            }
+        });
+    }
+
     private static void RunOnSta(Action action)
     {
         Exception? failure = null;
