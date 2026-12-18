@@ -1,3 +1,27 @@
+<!-- Exact-head checkpoint dfcb16e94269a9917904ac2f26c58fcd9733ef4c -->
+## Exact-head verification — 2026-12-17 — dfcb16e
+
+Active candidate: [draft PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), against `development`, exact head `dfcb16e94269a9917904ac2f26c58fcd9733ef4c`.
+
+All eight pull-request workflows completed successfully on this exact head:
+
+- [Package GUI #2208](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664955)
+- [Core layout validation #256](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664802)
+- [Documentation quality #612](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664855)
+- [Solution-derived UML #1271](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664759)
+- [Source-derived diagrams #1408](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664760)
+- [Physics Contact Impulse SVG #286](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664767)
+- [CiAi Commit Evidence #759](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664758)
+- [Interface Observatory Pages build #827](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222665250)
+
+Pages #827 assembled the site, validated the artifact and uploaded it successfully. The deploy job was skipped for the pull-request event. This is exact-head artifact evidence, **not** a public Pages deployment. StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) has been updated with the green evidence and a request for canonical destination/route/place/scene/revision/beat identities, atlas placement, and visitor passage. Those identities remain StoryBuilder-owned and pending; GUI will not invent substitutes.
+
+The GUI domain-definition gate remains **OPEN**. In particular, intrinsic text measurement and typographic line breaking, localization/text scaling, accessibility/focus and reachable primary actions, safe-area/usable-viewport inputs, broader cross-adapter capability conformance, and owner acceptance remain open. A green pipeline validates the candidate evidence; it does not imply that these domain decisions are complete.
+
+No merge, public deployment, NuGet release/publication, workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
 <!-- Exact-head checkpoint 025aaa46805618b27f59712449977bf70f9a598f -->
 ## Exact-head checkpoint — 2026-12-17 — 025aaa4
 
