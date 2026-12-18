@@ -1,3 +1,41 @@
+<!-- Exact-head checkpoint 2e0a788d00ffa8bf4508dc059acdaa5bf19e142f -->
+## Live branch and Pages verification — 2026-12-17
+
+Active candidate: [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft against `development`, head `2e0a788d00ffa8bf4508dc059acdaa5bf19e142f`.
+
+### Exact-head verification
+
+All eight PR workflows completed successfully on this exact head. In particular, [Pages run #826](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50206016290) completed the site assembly, Visualize Renderer-policy verification, GUI.SVG gallery generation, Jazz Hands stamping, source-evidence manifest, validator regression tests, artifact validation, and artifact upload. The deploy job was skipped as expected for a pull request. The other seven workflows also completed successfully: Package GUI, Documentation quality, Core layout validation, Solution-derived UML, Source-derived diagrams, Physics Contact Impulse SVG, and CiAi Commit Evidence.
+
+The preceding Pages run #825 exposed a Python test-loader import defect for the hyphenated validator filename. The loader was corrected in commit `2e0a788`; the exact-head rerun passed. This is a verified artifact build, **not** a public deployment. No development-branch deployment is claimed.
+
+### Fresh live inventory and comparison
+
+The live inventory remains 15 branches: `development`, `master`, and 13 feature branches. Comparisons below use `development` as the base and the current PR #109 head as a second reference. A branch being behind #109 is evidence of commit containment, not permission to close its PR or delete it.
+
+| Branch / associated work | Comparison finding | Preservation recommendation |
+|---|---|---|
+| `feature/gui-90-deterministic-svg-graph` (#91) | 32 commits ahead of development, 198 behind; directed-graph renderer, tests, docs, and gallery remain distinct. | Preserve and validate as an independent GUI.SVG capability. |
+| `feature/gui-92-adp-course-visualization` (#93) | 8 ahead, 196 behind; machine-course renderer, model, tests, and docs remain distinct. | Preserve and validate independently. |
+| `feature/gui-interactive-visualization` (#95) | 144 ahead, 180 behind; semantic interaction/observer model and Soldier Field Blazor host remain a substantial distinct contribution. | Preserve; resolve divergence/conflicts and perform separate domain and consumer review. |
+| `feature/gui-pages-visualize-source-pin` (#98) | 5 ahead, 163 behind; Pages workflow/deployment guide changes remain distinct, with a site entry-point overlap. | Preserve until reconciled against the current validated Pages pipeline and immutable Visualize pin. |
+| `feature/gui-spatial-contract-evidence` (#99) | 2 ahead, 100 behind; roadmap and spatial-contract changes remain distinct. | Preserve pending content-level reconciliation; do not infer full adoption from filename overlap. |
+| `feature/gui-domain-coverage-adp-slices` (#101) | 1 ahead, 0 behind; distinct domain-coverage edits remain on the branch. | Preserve pending exact hunk comparison and explicit adoption. |
+| `feature/gui-storybuilder-field-guide-accuracy` (#102) | 1 ahead, 0 behind; tutorial correction remains distinct. | Preserve for StoryBuilder source-owner re-review. |
+| `feature/gui-adaptive-layout-contract` (#104) | 1 ahead, 0 behind; one distinct spatial-contract documentation commit remains. | Preserve pending exact hunk comparison/adoption. |
+| `feature/gui-typed-adaptive-layout-core` (#105) | 0 ahead of current PR #109 head; fully behind it. | Implementation commit ancestry is contained in #109; owner may consider PR/branch retirement only after reviewing the associated PR and confirming no uncommitted discussion or unique material. |
+| `feature/gui-layout-node-integration` (#106) | 0 ahead of current PR #109 head; fully behind it. | Same: source ancestry is contained; retirement remains owner-controlled. |
+| `feature/gui-deterministic-layout-planner` (#107) | 0 ahead of current PR #109 head; fully behind it. | Same: source ancestry is contained; retirement remains owner-controlled. |
+| `feature/gui-layout-wrapping` (#108) | 0 ahead of current PR #109 head; fully behind it. | Same: source ancestry is contained; retirement remains owner-controlled. |
+
+### Current safe disposition
+
+PR #109 is the integrated adaptive-layout candidate and now has green exact-head verification. The four implementation branches #105–#108 are ancestry-contained by its head; this is stronger evidence than the prior file-overlap check. Distinct SVG (#91/#93), interactive visualization (#95), Pages source pin (#98), spatial evidence (#99), domain map (#101), tutorial (#102), and adaptive contract (#104) work remains preserved for independent review/adoption. The two-branch Sith policy remains fail-closed at 15 branches.
+
+No PR was closed, no branch was deleted, and no merge, release, NuGet publication, Pages deployment, workflow dispatch, or `master` mutation occurred.
+
+---
+
 <!-- Exact-head checkpoint 025aaa46805618b27f59712449977bf70f9a598f -->
 ## Feature-branch disposition review — 2026-12-17
 
