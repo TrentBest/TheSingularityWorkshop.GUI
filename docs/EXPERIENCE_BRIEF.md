@@ -86,6 +86,10 @@ The Interface Observatory should go beyond a cinematic wrapper around documentat
 
 The target is a memorable, explorable instrument: cinematic arrival, a living observation field, meaningful visitor control, diegetic technical explanations, and an evidence trail that leads all the way back to source and tests. StoryBuilder owns the canonical visitor journey and authored beats; this brief defines GUI's local technical contribution.
 
+A proposed signature sequence makes that lesson tangible: the visitor approaches a rock until cracks, grains, moss filaments, small insects and drifting dust become inspectable; the near-field working set visibly reallocates as focus moves. The visitor then opens a creator instrument, references a pinned mosquito micro-bundle, changes one instance's scale, and inspects the owning domain's derived feeding, metabolism, waste and flight facts beside the visual result. The world should communicate that the creature changed as a living model, not as a stretched mesh. This is a design target; the biological/physics model, host binding, Renderer/Visualize live path and GPU performance require separate owner evidence before the Pages experience presents them as operational.
+
+The instrument should let the visitor inspect why detail was allocated, what remains retained, which source/observer/configuration revisions produced the current output, and whether a richer representation is pending or safely promoted. Keep that technical instrumentation optional and diegetic; preserve an accessible semantic summary outside the immersive view.
+
 ## What exists today
 
 ### Semantic model and contracts
