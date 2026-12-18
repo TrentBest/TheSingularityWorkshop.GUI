@@ -12,6 +12,9 @@ The roadmap follows the Land of Idealism: define the semantic boundary first, pr
 - [x] Implement typed adaptive layout intent, recursive nested stack planning, deterministic row/column wrapping, and overflow reporting in Core; Blazor and WPF host manifestations have exact-head acceptance for their documented lifecycle and overflow cases.
 - [x] Document the GUI-to-Renderer-to-Visualize adaptive-fidelity ownership and hosted-viewport handoff; this is a specified integration boundary, not proof of an end-to-end pipeline.
 - [ ] Prove one host-owned adaptive-fidelity specimen with authoritative source/observer revisions, a GUI viewport, Renderer-selected representation, Visualize-produced output, and revision-fenced promotion/fallback.
+- [ ] Define a versioned GUI-facing micro-bundle configuration/inspection contract: immutable bundle revision, instance-scoped overrides, typed units/ranges, derived facts, validation, and provenance.
+- [ ] Prove one creator override against an owning domain model (for example, a scaled organism) and display coupled authoritative consequences without embedding domain equations in GUI Core.
+- [ ] Demonstrate a finite near-field detail working set with an inspectable focus/eviction/promotion explanation; Renderer owns policy and Visualize owns assembly.
 - [ ] Define the broader semantic input vocabulary, routing, target resolution, and host authorization boundary.
 - [ ] Complete coordinate-transform graph semantics, general affine/non-uniform transforms, and adapter mapping.
 - [ ] Complete projection mapping/application and real renderer/host observer lifecycle.
