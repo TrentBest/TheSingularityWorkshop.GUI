@@ -10,7 +10,7 @@ This document defines the first executable seam between GUI's semantic presentat
 - **Visualize** executes the selected visual representation, including browser WebGPU work when the browser and device support it.
 - **The host** composes those systems, supplies the surface fragment, routes permitted input, and owns lifecycle and authorization.
 
-The direction is intentionally one-way: GUI offers a place to present an experience-owned surface; it does not take a dependency on Visualize or Renderer.
+The direction is intentionally one-way: GUI offers a place to present an experience-owned surface; it does not take a dependency on Visualize or Renderer. For the broader adaptive-fidelity model—observer-relative representation policy, bucketed incremental image assembly, retained output, and continuity across promotion—see [GUI handoff for hyper-detailed visualization](HYPER_DETAILED_VISUALIZATION_HANDOFF.md). Renderer and Visualize remain the source owners for those respective contracts.
 
 ## Implemented contract
 
@@ -59,6 +59,12 @@ The GUI Pages workflow also assembles a runnable Visualize integration preview:
 
 This static Pages embedding demonstrates the hosting and provenance boundary. It is distinct from the Blazor `RenderWithHostedSurface` unit tests; it does not claim that the static page executes the Blazor adapter. The WebGPU work runs in the visitor's browser/device, not on GitHub Pages.
 
+## Hyper-detailed visualization relationship
+
+The hosted viewport is GUI's presentation seam, not the whole visualization pipeline. The host may connect an observer snapshot and the viewport's stable surface identity to Renderer policy, then pass the selected renderer-neutral frame to Visualize for scene realization and image assembly. The host remains responsible for supplying explicit source/destination mapping, current observer/source revisions, interaction routing, and lifecycle. GUI does not decide Event Horizon thresholds, bucket cadence, cache validity, image composition, or GPU resource residency.
+
+A distant subject can retain meaningful identity and motion while its visual representation is economical; a nearer or explicitly important subject may be promoted to richer detail after prepared output is proven current and view-covering. This is a cross-repository design target, not behavior automatically provided by `RenderWithHostedSurface`.
+
 ## What this does not claim
 
 This seam is not yet a complete spatial GUI contract. It does not establish:
@@ -83,5 +89,8 @@ Core also provides `GuiBuilders.Viewport(id, accessibleLabel)` so callers can cr
 - [GUI spatial domain](../GUI_SPATIAL_DOMAIN.md)
 - [GUI spatial contracts](../GUI_SPATIAL_CONTRACTS.md)
 - [GUI execution model](../GUI_EXECUTION_MODEL.md)
+- [GUI handoff for hyper-detailed visualization](HYPER_DETAILED_VISUALIZATION_HANDOFF.md)
+- [Renderer presentation handoff](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/PRESENTATION_HANDOFF.md)
+- [Visualize bucketed image assembly](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/docs/BUCKETED_IMAGE_ASSEMBLY.md)
 - [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development)
 - [Renderer](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/tree/development)
