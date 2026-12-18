@@ -1,7 +1,7 @@
-<!-- Exact-head checkpoint dfcb16e94269a9917904ac2f26c58fcd9733ef4c -->
-## Exact-head verification — 2026-12-17 — dfcb16e
+<!-- Last fully verified source checkpoint dfcb16e94269a9917904ac2f26c58fcd9733ef4c; later documentation alignment is pending exact-head verification -->
+## Last fully verified implementation checkpoint — 2026-12-17 — dfcb16e
 
-Active candidate: [draft PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), against `development`, exact head `dfcb16e94269a9917904ac2f26c58fcd9733ef4c`.
+The eight workflow results below are tied to the exact source head `dfcb16e94269a9917904ac2f26c58fcd9733ef4c` on draft PR #109 against `development`. Subsequent documentation-only commits add the hyper-detailed visualization handoff, align the README and hosted-viewport contract, and classify the integration in this coverage map and roadmap. Those later changes must pass their own exact-head workflow run before they are described as verified.
 
 All eight pull-request workflows completed successfully on this exact head:
 
