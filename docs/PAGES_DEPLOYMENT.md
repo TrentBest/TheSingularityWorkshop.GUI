@@ -12,20 +12,21 @@ The Pages workflow deliberately separates producing a candidate site from publis
 
 | Event | Build and validate artifact | Deploy to GitHub Pages |
 |---|---:|---:|
-| Push to `development` | Yes | Yes, after build succeeds |
+| Push to `development` | Yes | Yes, after build succeeds (owner-authorized) |
 | Pull request targeting `development` | Yes | No |
 | Manual dispatch with `deploy=false` | Yes | No |
 | Manual dispatch on `development` with `deploy=true` | Yes | Yes, after build succeeds |
 
 A green build means the site artifact passed the repository's build and resource checks.
-It does not by itself mean the site was published. For a push to `development`, the
-deploy job is eligible automatically and runs after the build succeeds. A skipped deploy
-job is expected for pull requests and manual dispatches where the input remains false.
+It does not by itself mean the site was published. A push to `development` is the
+owner-authorized automatic publication path: the deploy job becomes eligible only after
+the build succeeds. A skipped deploy job is expected for pull requests and manual
+dispatches where the input remains false.
 
 ## Publishing procedure
 
 A push to `development` is the normal owner-authorized publication path. A maintainer
-can also request a manual build/deploy run:
+can also request a manual build/deploy run when an explicit rerun is useful:
 
 1. Open **Actions** in the GUI repository.
 2. Select **Build and deploy GUI showcase**.
@@ -92,16 +93,18 @@ The build checks include:
 - required Observatory, capability atlas, lab, badges, SVG, and demonstration files
   are present in the assembled artifact; and
 - `scripts/validate-pages.py` confirms that local HTML resource references resolve
-  within the Pages artifact.
+  within the Pages artifact, local HTML fragment links resolve to real IDs, and IDs
+  are unique within each HTML page. Its focused regression tests run in CI.
 
 These checks do not establish browser/device WebGPU compatibility or prove that camera
 gestures work on a visitor's hardware. Those require separate browser/device acceptance.
 
 ## Safety boundaries
 
-- No workflow push or pull-request event publishes the site.
-- No deployment occurs unless the workflow is dispatched from `development` with
-  `deploy=true`.
+- Pull requests never publish the site.
+- A push to `development` may publish only after the build and validation jobs succeed,
+  under the owner's standing authorization for this repository.
+- A manually requested deployment occurs only from `development` with `deploy=true`.
 - A failed build prevents the deploy job from running.
 - No package release or NuGet publication is implied by a Pages deployment.
 - The `master` branch remains the prior published/released state; this workflow
