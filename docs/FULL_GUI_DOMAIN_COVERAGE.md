@@ -54,6 +54,16 @@ Remaining domain work includes text measurement/typographic line breaking, local
 
 **Not yet demonstrated:** scene attachment, mesh/material generation, rendering, spatial hit testing, pointer/gaze/controller targeting, FSM_UserIO integration, focus/capture lifecycle, accessibility fallback, or browser/headset execution. The descriptor is not an interactive panel implementation. The next proof is a host-owned 3D terminal with one FSM_UserIO-backed interaction path and exact browser/device evidence.
 
+## Hyper-detailed visualization handoff
+
+**Specified integration boundary; end-to-end GUI-hosted pipeline not yet demonstrated.** GUI provides the semantic viewport/panel identity, presentation layout, accessibility/alternate views, interaction intent, and host-facing lifecycle seam. Renderer owns observer-relative Event Horizon and bucket policy, representation/cadence/invalidation decisions, and renderer-neutral frame provenance. Visualize owns scene realization and incremental bucketed image assembly, including retained output. The experience/host owns authoritative source state, observer/source revisions, authorization, and the publication boundary.
+
+The intended fidelity model is multidimensional rather than a binary near/far switch: spatial, temporal, behavioral, interaction, semantic, and composition detail may receive different budgets. A lower-cost representation must preserve required identity and meaning. Promotion to richer output must be revision-valid and cover the current observer view before replacing the existing presentation.
+
+GUI does not own Event Horizon thresholds, bucket scheduling, image bytes, GPU handles, Visualize resource lifetime, or authoritative simulation. Existing GUI viewport/observer/world-surface contracts are integration inputs; they do not prove automatic binding across GUI, Renderer, Visualize, and a live host. The next evidence is a small host-owned specimen with one authoritative source, one observer, one GUI viewport, one Renderer-selected representation, one Visualize-produced output, and a revision-fenced promotion/fallback path.
+
+See [Hyper-Detailed Visualization Handoff](integrations/HYPER_DETAILED_VISUALIZATION_HANDOFF.md), [Renderer presentation handoff](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/PRESENTATION_HANDOFF.md), and [Visualize bucketed image assembly](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/docs/BUCKETED_IMAGE_ASSEMBLY.md).
+
 ## Governing boundary
 
 The GUI is the extrinsic observation and interaction boundary around an experience. It does not own the experience manifest, domain state, or FSM lifecycle. A manifest describes the experience's MicroBundles/configuration; runtime composition belongs to FSM_COS; GUI observes, accepts semantic input, and manifests a view through an adapter.
