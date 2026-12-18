@@ -108,6 +108,7 @@ The code is the case study. The theory documents the argument. The engineering d
 - [GUI Spatial Domain](docs/GUI_SPATIAL_DOMAIN.md) · [World-Space GUI Surfaces](docs/WORLD_SPACE_GUI.md)
 - [GUI Spatial Contracts](docs/GUI_SPATIAL_CONTRACTS.md)
 - [Hyper-Detailed Visualization Handoff](docs/integrations/HYPER_DETAILED_VISUALIZATION_HANDOFF.md)
+- [Creator-Controlled Micro-Bundle Inspection](docs/integrations/CREATOR_MICROBUNDLE_INSPECTION.md)
 - [Semantic Interaction Intents](docs/SEMANTIC_INTERACTION_INTENTS.md)
 - [Semantic Observers](docs/SEMANTIC_OBSERVERS.md)
 - [GUI Visual Reference](docs/GUI_VISUAL_REFERENCE.md)
