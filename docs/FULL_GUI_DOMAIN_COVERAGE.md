@@ -64,6 +64,14 @@ GUI does not own Event Horizon thresholds, bucket scheduling, image bytes, GPU h
 
 See [Hyper-Detailed Visualization Handoff](integrations/HYPER_DETAILED_VISUALIZATION_HANDOFF.md), [Renderer presentation handoff](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/blob/development/docs/PRESENTATION_HANDOFF.md), and [Visualize bucketed image assembly](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/docs/BUCKETED_IMAGE_ASSEMBLY.md).
 
+### Creator micro-bundle configuration and coupled domain consequences
+
+**Proposed GUI contract; not implemented as a runtime capability.** The [creator micro-bundle inspection contract](integrations/CREATOR_MICROBUNDLE_INSPECTION.md) describes a semantic configuration/inspection surface for pinned bundle artifacts and instance-scoped overrides. It requires typed parameters with units/ranges, explicit validation, domain-derived facts, model/configuration provenance, and a visible distinction between creator inputs, derived values, measured runtime values, and illustrative estimates.
+
+The giant-mosquito scenario is a domain-boundary test: changing scale must not be treated as a geometry-only transform. Organism and physics owners must determine the coupled consequences for dimensions, mass/inertia, feeding, metabolism, waste, wing kinematics, flight forces and air interaction. GUI may present those values and semantic controls; it must not implement the equations or become a second micro-bundle registry. Artifact installation/composition, organism behavior, physics, Renderer policy, Visualize assembly, host lifecycle/authorization, and StoryBuilder canon remain separately owned.
+
+The near-field showcase target includes extreme close inspection of rock cracks/grains, fuzzy moss, tiny insects and dust while a finite observer-relative detail working set keeps unrelated regions economical. Renderer owns allocation/eviction/cadence; Visualize owns realization and retained-image composition. GUI's proposed contribution is the semantic inspector and diagnostic presentation. No live biological simulation, flight/fluid solver, production GPU path, or automatic end-to-end integration is claimed.
+
 ## Governing boundary
 
 The GUI is the extrinsic observation and interaction boundary around an experience. It does not own the experience manifest, domain state, or FSM lifecycle. A manifest describes the experience's MicroBundles/configuration; runtime composition belongs to FSM_COS; GUI observes, accepts semantic input, and manifests a view through an adapter.
