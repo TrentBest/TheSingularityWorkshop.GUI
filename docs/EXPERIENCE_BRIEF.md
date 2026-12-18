@@ -73,6 +73,19 @@ The central question is:
 
 The experience must not imply that every adapter has parity, that a static SVG is an executing application, or that GUI owns general-purpose 3D rendering.
 
+## Showcase ambition and reference bar
+
+The exhibit should be judged as an experience, not merely as a technically correct documentation site.
+
+Two Workshop examples establish useful, different standards:
+
+- [FSM_UserIO's BLACKOUT PROTOCOL and interaction exhibits](https://trentbest.github.io/FSM_UserIO/) demonstrate a cinematic first-person field experience alongside focused, hands-on laboratories such as Source Convergence. The GUI exhibit should meet that sense of presence and visitor agency without copying its interaction-domain subject.
+- [ProtocolAI's semantic identity model](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi) demonstrates how one memorable conceptual inversion—the ball falls up—can make an abstract technical boundary intuitive. The GUI exhibit should give its own difficult idea an equally clear, memorable physical metaphor.
+
+The Interface Observatory should go beyond a cinematic wrapper around documentation. Let the visitor alter the observer's viewpoint or intent and watch a subject retain identity while its representation changes fidelity; expose the bucket/provenance instrument only when the visitor asks to inspect why work was refreshed or reused; and make the semantic GUI surface itself part of the experiment. The experience must remain honest about which stages are executable, which are deterministic teaching fixtures, and which still require a real host/device integration.
+
+The target is a memorable, explorable instrument: cinematic arrival, a living observation field, meaningful visitor control, diegetic technical explanations, and an evidence trail that leads all the way back to source and tests. StoryBuilder owns the canonical visitor journey and authored beats; this brief defines GUI's local technical contribution.
+
 ## What exists today
 
 ### Semantic model and contracts
