@@ -123,6 +123,12 @@ The GUI Pages experience can teach this architecture without pretending to own t
 
 The exhibit should be an interactive experiment, not a wall of documentation. Explanatory instruments should be diegetic and optional. The visual sequence and canonical Workshop destination/route/scene/beat identities remain StoryBuilder-owned; GUI supplies the semantic surface, local interaction, adapter manifestations, and technical evidence after StoryBuilder assigns those identities.
 
+## Creator-controlled micro-bundle inspection
+
+A creator-facing configuration surface should make installed capabilities and instance-specific overrides understandable without turning GUI Core into a domain runtime. The [creator micro-bundle inspection contract](CREATOR_MICROBUNDLE_INSPECTION.md) defines the proposed boundary using a giant-mosquito example: the bundle contributes behavior and domain capabilities, an instance carries pinned configuration, and its owning organism/physics systems derive coupled consequences such as dimensions, feeding, metabolism, waste, wing kinematics, flight forces and air interaction.
+
+The same exhibit should let a visitor inspect a rock at nose-to-surface distance—cracks, grains, moss filaments, insects and dust—while the Renderer reallocates a finite near-field detail budget and Visualize incrementally assembles changed output. GUI presents creator controls, derived facts, provenance, focus state and diagnostics; it does not implement the biology, physics, bucket policy or scene assembly. This remains a proposed integration contract until the host and domain owners supply executable, versioned contracts and exact evidence.
+
 ## Acceptance gates still open
 
 This document does not close the GUI domain-definition gate. In particular, the following are not yet demonstrated as one complete GUI-hosted pipeline:
