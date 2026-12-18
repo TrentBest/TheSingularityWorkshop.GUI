@@ -3,13 +3,18 @@
 from __future__ import annotations
 
 import json
-import sys
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate_pages import validate
+validator_path = Path(__file__).with_name("validate-pages.py")
+spec = importlib.util.spec_from_file_location("gui_pages_validator", validator_path)
+if spec is None or spec.loader is None:
+    raise RuntimeError(f"Could not load Pages validator from {validator_path}")
+validator = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(validator)
+validate = validator.validate
 
 
 class PagesValidatorTests(unittest.TestCase):
