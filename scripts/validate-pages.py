@@ -14,9 +14,12 @@ class ResourceParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.references: list[tuple[str, str]] = []
+        self.identifiers: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         for name, value in attrs:
+            if name.lower() == "id" and value:
+                self.identifiers.append(value.strip())
             if name.lower() in {"href", "src", "poster", "data"} and value:
                 self.references.append((name.lower(), value.strip()))
 
@@ -36,13 +39,10 @@ def resolve_reference(root: Path, page: Path, attribute: str, value: str) -> Pat
     return target
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path("_site"))
-    args = parser.parse_args()
-    root = args.root.resolve()
+def validate(root: Path) -> tuple[list[str], int]:
+    root = root.resolve()
     if not root.is_dir():
-        raise SystemExit(f"Pages root does not exist: {root}")
+        raise ValueError(f"Pages root does not exist: {root}")
 
     failures: list[str] = []
     evidence_path = root / "build-evidence.json"
@@ -78,24 +78,63 @@ def main() -> int:
                 raise ValueError("evidenceScope must explain validation and publication limits")
         except (KeyError, TypeError, ValueError, json.JSONDecodeError) as error:
             failures.append(f"build-evidence.json is invalid: {error}")
+
     pages = sorted(root.rglob("*.html"))
     if not pages:
-        raise SystemExit(f"No HTML pages found under {root}")
+        raise ValueError(f"No HTML pages found under {root}")
 
+    documents: dict[Path, ResourceParser] = {}
     for page in pages:
         document = ResourceParser()
         document.feed(page.read_text(encoding="utf-8"))
+        documents[page.resolve()] = document
+        relative = page.relative_to(root)
+        duplicates = sorted({item for item in document.identifiers if document.identifiers.count(item) > 1})
+        for identifier in duplicates:
+            failures.append(f"{relative}: duplicate id={identifier!r}")
+
+    for page in pages:
+        document = documents[page.resolve()]
         for attribute, value in document.references:
+            parsed = urlsplit(value)
+            if parsed.scheme or parsed.netloc:
+                continue
             try:
                 target = resolve_reference(root, page, attribute, value)
             except ValueError as error:
                 failures.append(f"{page.relative_to(root)}: {error}")
                 continue
             if target is not None and not target.is_file():
+                display_target = target.relative_to(root) if target.is_relative_to(root) else target
                 failures.append(
                     f"{page.relative_to(root)}: {attribute}={value!r} "
-                    f"does not resolve to {target.relative_to(root) if target.is_relative_to(root) else target}"
+                    f"does not resolve to {display_target}"
                 )
+                continue
+            if attribute == "href" and parsed.fragment:
+                fragment_target = target if target is not None else page.resolve()
+                if fragment_target.suffix.lower() in {".html", ".htm"}:
+                    target_document = documents.get(fragment_target.resolve())
+                    if target_document is None and fragment_target.is_file():
+                        target_document = ResourceParser()
+                        target_document.feed(fragment_target.read_text(encoding="utf-8"))
+                    if target_document is None or unquote(parsed.fragment) not in target_document.identifiers:
+                        failures.append(
+                            f"{page.relative_to(root)}: href={value!r} "
+                            "targets a missing HTML fragment"
+                        )
+
+    return failures, len(pages)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=Path("_site"))
+    args = parser.parse_args()
+    try:
+        failures, page_count = validate(args.root)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
 
     if failures:
         print("Pages resource validation failed:")
@@ -103,7 +142,10 @@ def main() -> int:
             print(f" - {failure}")
         return 1
 
-    print(f"Pages resource validation passed: {len(pages)} HTML pages, all local resource references resolve.")
+    print(
+        f"Pages validation passed: {page_count} HTML pages, "
+        "all local resources and HTML fragments resolve; IDs are unique per page."
+    )
     return 0
 
 
