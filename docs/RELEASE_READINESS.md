@@ -1,3 +1,20 @@
+<!-- Exact-head checkpoint 8938e131e31befaaee93c0f5f0b9dc4e0220e83c -->
+## Current candidate and evidence checkpoint — 2026-12-18 — 8938e13
+
+The active candidate is [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`, exact head `8938e131e31befaaee93c0f5f0b9dc4e0220e83c`. All eight PR workflows passed on the immediately preceding source head `486fa06ec29b219b6605e67516e54cf65c46b7b1`; the current head adds documentation-only evidence and governance checkpoint updates, and its own eight exact-head workflows are queued. Do not project the previous green result onto this documentation head until its workflows finish.
+
+Previous exact-head Pages run [#838](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421287554) successfully assembled and validated the Interface Observatory artifact, generated the GUI.SVG gallery from the actual adapter, verified the pinned Visualize Renderer policy, included runnable browser demonstrations, stamped Jazz Hands, validated exact-source evidence and local resources, and uploaded the artifact. Deploy was skipped for the PR event; no public deployment is claimed.
+
+The push-triggered Core layout validation #282 passed. Sith Policy #1038 failed closed because the live inventory remains 15 branches (13 feature branches plus `development` and `master`). The exactly-two-branch rule remains intact; no branch was deleted and no PR closed.
+
+**Domain status remains OPEN.** Current implementation includes the immutable renderer-neutral semantic tree, typed text/select/toggle controls with host-dispatched values, initial viewport/observer/world-surface/interaction contracts, deterministic adaptive layout planning, and tested Blazor/WPF plan manifestations and host resize lifecycles. These do not establish full domain coverage. Open gates include intrinsic text measurement/typographic line breaking; localization, Unicode/bidirectional layout and text scaling; accessibility semantics, focus and reachable actions; safe-area/usable viewport inputs; semantic input routing, target resolution and host authorization; general transforms/projection; world-space host interaction; broad adapter conformance; and end-to-end owner-backed adaptive-fidelity and creator micro-bundle specimens.
+
+StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) contains the Interface Observatory handoff. No StoryBuilder-authored response or canonical destination/route/place/scene/revision/beat assignments have been observed. GUI does not mint shared narrative IDs.
+
+No merge, release, NuGet publication, public Pages deployment, privileged workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
 <!-- Exact-head checkpoint 025aaa46805618b27f59712449977bf70f9a598f -->
 ## Exact-head checkpoint — 2026-12-17 — 025aaa4
 
