@@ -119,7 +119,8 @@ public static class BlazorGuiRenderer
             builder.AddAttribute(1, "id", node.Id);
             builder.AddAttribute(2, "role", "region");
             builder.AddAttribute(3, "aria-label",
-                string.IsNullOrWhiteSpace(node.Text) ? "Visualization viewport" : node.Text);
+                node.Accessibility?.AccessibleName
+                ?? (string.IsNullOrWhiteSpace(node.Text) ? "Visualization viewport" : node.Text));
             builder.AddAttribute(4, "data-gui-viewport", "true");
             foreach (var property in node.Properties)
             {
@@ -130,6 +131,7 @@ public static class BlazorGuiRenderer
                     continue;
                 builder.AddAttribute(5, property.Key, property.Value);
             }
+            AddAccessibilityAttributes(builder, node, 7, includeName: false);
             builder.AddContent(6, surface);
             builder.CloseElement();
             return;
@@ -170,6 +172,7 @@ public static class BlazorGuiRenderer
                     _ => commandDispatcher(commandId)));
         }
 
+        AddAccessibilityAttributes(builder, node, 6);
         if (node.Text is not null)
             builder.AddContent(4, node.Text);
 
@@ -190,15 +193,18 @@ public static class BlazorGuiRenderer
                 builder.OpenElement(0, "input");
                 builder.AddAttribute(1, "id", node.Id);
                 if (node.Properties.TryGetValue("class", out var textClass)) builder.AddAttribute(2, "class", textClass);
-                builder.AddAttribute(3, "type", "text");
-                builder.AddAttribute(4, "value", text.Value);
-                if (!string.IsNullOrWhiteSpace(node.Text)) builder.AddAttribute(5, "aria-label", node.Text);
-                if (text.Placeholder is not null) builder.AddAttribute(6, "placeholder", text.Placeholder);
-                if (text.IsReadOnly || dispatcher is null) builder.AddAttribute(7, "readonly", true);
-                AddValidationAttributes(builder, text.ValidationMessage);
+                if (node.Properties.TryGetValue("style", out var textStyle)) builder.AddAttribute(3, "style", textStyle);
+                builder.AddAttribute(4, "type", "text");
+                builder.AddAttribute(5, "value", text.Value);
+                if (!string.IsNullOrWhiteSpace(node.Accessibility?.AccessibleName ?? node.Text))
+                    builder.AddAttribute(6, "aria-label", node.Accessibility?.AccessibleName ?? node.Text);
+                if (text.Placeholder is not null) builder.AddAttribute(7, "placeholder", text.Placeholder);
+                if (text.IsReadOnly || dispatcher is null) builder.AddAttribute(8, "readonly", true);
+                AddValidationAttributes(builder, text.ValidationMessage, 9, 10);
                 if (dispatcher is not null)
-                    builder.AddAttribute(10, "onchange", EventCallback.Factory.Create<ChangeEventArgs>(
+                    builder.AddAttribute(11, "onchange", EventCallback.Factory.Create<ChangeEventArgs>(
                         eventReceiver ?? dispatcher, args => dispatcher(text.ChangeCommandId, args.Value?.ToString())));
+                AddAccessibilityAttributes(builder, node, 12, includeName: false);
                 builder.CloseElement();
                 break;
 
@@ -206,22 +212,25 @@ public static class BlazorGuiRenderer
                 builder.OpenElement(0, "select");
                 builder.AddAttribute(1, "id", node.Id);
                 if (node.Properties.TryGetValue("class", out var selectClass)) builder.AddAttribute(2, "class", selectClass);
-                if (!string.IsNullOrWhiteSpace(node.Text)) builder.AddAttribute(3, "aria-label", node.Text);
-                builder.AddAttribute(4, "value", select.SelectedOptionId);
-                if (select.IsReadOnly || dispatcher is null) builder.AddAttribute(5, "disabled", true);
-                AddValidationAttributes(builder, select.ValidationMessage);
+                if (node.Properties.TryGetValue("style", out var selectStyle)) builder.AddAttribute(3, "style", selectStyle);
+                if (!string.IsNullOrWhiteSpace(node.Accessibility?.AccessibleName ?? node.Text))
+                    builder.AddAttribute(4, "aria-label", node.Accessibility?.AccessibleName ?? node.Text);
+                builder.AddAttribute(5, "value", select.SelectedOptionId);
+                if (select.IsReadOnly || dispatcher is null) builder.AddAttribute(6, "disabled", true);
+                AddValidationAttributes(builder, select.ValidationMessage, 7, 8);
                 if (dispatcher is not null)
-                    builder.AddAttribute(10, "onchange", EventCallback.Factory.Create<ChangeEventArgs>(
+                    builder.AddAttribute(9, "onchange", EventCallback.Factory.Create<ChangeEventArgs>(
                         eventReceiver ?? dispatcher, args => dispatcher(select.ChangeCommandId, args.Value?.ToString())));
                 foreach (var option in select.Options)
                 {
-                    builder.OpenElement(11, "option");
-                    builder.AddAttribute(12, "value", option.Id);
-                    builder.AddAttribute(13, "selected",
+                    builder.OpenElement(10, "option");
+                    builder.AddAttribute(11, "value", option.Id);
+                    builder.AddAttribute(12, "selected",
                         string.Equals(option.Id, select.SelectedOptionId, StringComparison.Ordinal));
-                    builder.AddContent(14, option.Label);
+                    builder.AddContent(13, option.Label);
                     builder.CloseElement();
                 }
+                AddAccessibilityAttributes(builder, node, 14, includeName: false);
                 builder.CloseElement();
                 break;
 
@@ -230,25 +239,56 @@ public static class BlazorGuiRenderer
                 builder.AddAttribute(1, "id", node.Id);
                 builder.AddAttribute(2, "type", "checkbox");
                 if (node.Properties.TryGetValue("class", out var toggleClass)) builder.AddAttribute(3, "class", toggleClass);
-                if (!string.IsNullOrWhiteSpace(node.Text)) builder.AddAttribute(4, "aria-label", node.Text);
-                builder.AddAttribute(5, "checked", toggle.IsChecked);
-                if (toggle.IsReadOnly || dispatcher is null) builder.AddAttribute(6, "disabled", true);
-                AddValidationAttributes(builder, toggle.ValidationMessage);
+                if (node.Properties.TryGetValue("style", out var toggleStyle)) builder.AddAttribute(4, "style", toggleStyle);
+                if (!string.IsNullOrWhiteSpace(node.Accessibility?.AccessibleName ?? node.Text))
+                    builder.AddAttribute(5, "aria-label", node.Accessibility?.AccessibleName ?? node.Text);
+                builder.AddAttribute(6, "checked", toggle.IsChecked);
+                if (toggle.IsReadOnly || dispatcher is null) builder.AddAttribute(7, "disabled", true);
+                AddValidationAttributes(builder, toggle.ValidationMessage, 8, 9);
                 if (dispatcher is not null)
                     builder.AddAttribute(10, "onchange", EventCallback.Factory.Create<ChangeEventArgs>(
                         eventReceiver ?? dispatcher, args => dispatcher(toggle.ChangeCommandId,
                             bool.TryParse(args.Value?.ToString(), out var value) ? value.ToString() : null)));
+                AddAccessibilityAttributes(builder, node, 11, includeName: false);
                 builder.CloseElement();
                 break;
         }
     }
 
-    private static void AddValidationAttributes(RenderTreeBuilder builder, string? validationMessage)
+    private static void AddAccessibilityAttributes(
+        RenderTreeBuilder builder,
+        GuiNode node,
+        int sequence,
+        bool includeName = true)
+    {
+        var accessibility = node.Accessibility;
+        if (accessibility is null) return;
+        if (includeName && accessibility.AccessibleName is not null)
+            builder.AddAttribute(sequence++, "aria-label", accessibility.AccessibleName);
+        if (accessibility.Description is not null)
+            builder.AddAttribute(sequence++, "aria-description", accessibility.Description);
+        if (accessibility.Role is not null)
+            builder.AddAttribute(sequence++, "role", accessibility.Role);
+        if (accessibility.IsHidden)
+        {
+            builder.AddAttribute(sequence++, "aria-hidden", "true");
+            builder.AddAttribute(sequence++, "hidden", true);
+        }
+        if (accessibility.IsFocusable.HasValue)
+            builder.AddAttribute(sequence++, "tabindex",
+                accessibility.IsFocusable.Value ? (accessibility.TabIndex ?? 0) : -1);
+    }
+
+    private static void AddValidationAttributes(
+        RenderTreeBuilder builder,
+        string? validationMessage,
+        int invalidSequence,
+        int titleSequence)
     {
         if (string.IsNullOrWhiteSpace(validationMessage))
             return;
-        builder.AddAttribute(8, "aria-invalid", "true");
-        builder.AddAttribute(9, "title", validationMessage);
+        builder.AddAttribute(invalidSequence, "aria-invalid", "true");
+        builder.AddAttribute(titleSequence, "title", validationMessage);
     }
 
     private static string ResolveTag(string kind) => kind switch

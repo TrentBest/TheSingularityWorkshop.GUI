@@ -9,7 +9,7 @@ The WPF project provides Windows-native manifestation and builder support for th
 **Project target:** `.NET 10.0-windows`  
 **Package version in project:** `0.1.0`
 
-See the [GUI.WPF Guide](../../docs/WPF_GUIDE.md) and [WpfGuiRenderer contract](WpfGuiRenderer.md) for the current semantic boundary and verification scope.
+See the [GUI.WPF Guide](../../docs/WPF_GUIDE.md), [WpfGuiRenderer contract](WpfGuiRenderer.md), and [WpfGuiLayoutRenderer contract](WpfGuiLayoutRenderer.md) for the current semantic boundary and verification scope.
 
 ## What it is
 
@@ -27,11 +27,16 @@ The `WpfGuiRenderer` currently supports:
 - Button activation through a host-supplied `Action<string>` command dispatcher.
 - Typed `TextInput`, `Select`, and `Toggle` controls through a host-supplied value dispatcher.
 - A combined `Render(node, commandDispatcher, controlDispatcher)` overload that routes button activation and value changes from one semantic tree.
+- `WpfGuiLayoutRenderer` applies a matching Core `GuiLayoutPlan` as nested native Canvas geometry, preserving node identity and child order.
+- `WpfGuiAdaptiveLayoutView` is an optional `ContentControl` host that observes `Loaded` and `SizeChanged`, measures its own positive `ActualWidth` / `ActualHeight` in WPF device-independent units, reruns the Core planner, and replaces its manifested content with the new plan.
+- The adaptive host accepts caller-supplied intrinsic-size measurements and optional command/value dispatchers; it does not measure text or authorize domain operations.
+- Adaptive layout maps `Visible` and `Clip` to Canvas behavior, maps `Scroll` to a native `ScrollViewer`, and rejects `Collapse` until non-essential-content semantics exist.
+- Planned rendering overloads preserve the same host-owned command/value dispatch boundaries as `WpfGuiRenderer`.
 - Automation name/help-text metadata for typed controls where supplied by the model.
 
 Without a dispatcher, typed value controls are deliberately non-mutating: text input is read-only and selection/toggle controls are disabled. WPF's native TextBox has no built-in placeholder-text property, so the current adapter exposes the placeholder through Tag/ToolTip metadata; a theme-specific visible watermark remains future work. Validation text is exposed through automation help text/ToolTip metadata, not a complete validation framework.
 
-The WPF adapter is not a cross-platform renderer and does not own application windows, domain state, command authorization, persistence, or execution lifecycle. Broader accessibility, focus/keyboard, resource lifecycle, and cross-adapter parity remain separate verification work.
+The WPF adapter is not a cross-platform renderer and does not own application windows, domain state, command authorization, persistence, or execution lifecycle. `WpfGuiLayoutRenderer` remains a plan-manifestation component; `WpfGuiAdaptiveLayoutView` is the optional host that observes its own `Loaded` / `SizeChanged` lifecycle and replans for positive host dimensions. A collapsed or zero-sized host produces no new plan until a positive size is available. Intrinsic sizes remain caller-supplied; the host does not measure text, calculate safe-area deductions, or choose device breakpoints. Broader accessibility, focus/keyboard, resource lifecycle, and cross-adapter parity remain separate verification work.
 
 ## Host theme resources
 

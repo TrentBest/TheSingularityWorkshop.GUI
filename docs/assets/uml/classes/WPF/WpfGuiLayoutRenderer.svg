@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="700" viewBox="0 0 1080 700" role="img" aria-labelledby="title desc">
+  <title id="title">WpfGuiLayoutRenderer class diagram</title>
+  <desc id="desc">WpfGuiLayoutRenderer consumes a GuiNode tree and GuiLayoutPlan, delegates leaf control construction to WpfGuiRenderer, places native controls on WPF Canvas surfaces, uses ScrollViewer for scroll overflow, and forwards optional host command and value callbacks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1930"/><stop offset="1" stop-color="#07101e"/></linearGradient>
+    <linearGradient id="target" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#174b59"/><stop offset="1" stop-color="#102a43"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8ff0d0"/></marker>
+    <style>
+      .box{fill:#101f35;stroke:#54708e;stroke-width:1.6}.target{fill:url(#target);stroke:#8ff0d0;stroke-width:2.5}
+      .head{fill:#dff9f1;font:700 17px ui-monospace,Consolas,monospace}.body{fill:#c2d2e5;font:13px ui-monospace,Consolas,monospace}
+      .small{fill:#8ff0d0;font:10px ui-monospace,Consolas,monospace;letter-spacing:1.5px}
+      .line{fill:none;stroke:#8ff0d0;stroke-width:1.7;marker-end:url(#arrow)}
+      .relation{fill:#f4cf78;font:11px ui-monospace,Consolas,monospace}
+    </style>
+  </defs>
+  <rect width="1080" height="700" rx="22" fill="url(#bg)"/>
+  <text x="48" y="48" class="small">THE SINGULARITY WORKSHOP / GUI.WPF</text>
+  <text x="48" y="82" class="head" style="font-size:24px">Planned geometry → native manifestation</text>
+
+  <rect class="box" x="55" y="145" width="270" height="150" rx="13"/>
+  <text class="small" x="78" y="174">SEMANTIC INPUT</text>
+  <text class="head" x="78" y="205">GuiNode</text>
+  <text class="body" x="78" y="232">Id · Kind · Properties</text>
+  <text class="body" x="78" y="254">Control · Layout · Children</text>
+  <text class="body" x="78" y="276">immutable ordered tree</text>
+
+  <rect class="box" x="55" y="365" width="270" height="150" rx="13"/>
+  <text class="small" x="78" y="394">PLANNER OUTPUT</text>
+  <text class="head" x="78" y="425">GuiLayoutPlan</text>
+  <text class="body" x="78" y="452">ViewportId · ObserverId</text>
+  <text class="body" x="78" y="474">Root: GuiLayoutPlanNode</text>
+  <text class="body" x="78" y="496">Bounds · Overflow · Children</text>
+
+  <rect class="target" x="400" y="230" width="320" height="245" rx="16"/>
+  <text class="small" x="428" y="263">WPF ADAPTER / STATIC</text>
+  <text class="head" x="428" y="298" style="font-size:20px">WpfGuiLayoutRenderer</text>
+  <path d="M428 315 H692" stroke="#8ff0d066"/>
+  <text class="body" x="428" y="344">+ Render(root, plan)</text>
+  <text class="body" x="428" y="369">+ Render(root, plan, command)</text>
+  <text class="body" x="428" y="394">+ RenderWithValueDispatcher(...)</text>
+  <text class="body" x="428" y="419">- ValidateTreeAndPlan(...)</text>
+  <text class="body" x="428" y="444">- BuildNode(...)</text>
+
+  <rect class="box" x="790" y="120" width="240" height="135" rx="13"/>
+  <text class="small" x="812" y="149">CONTROL FACTORY</text>
+  <text class="head" x="812" y="180">WpfGuiRenderer</text>
+  <text class="body" x="812" y="207">creates shallow</text>
+  <text class="body" x="812" y="229">native controls</text>
+
+  <rect class="box" x="790" y="300" width="240" height="125" rx="13"/>
+  <text class="small" x="812" y="329">POSITIONING SURFACE</text>
+  <text class="head" x="812" y="360">Canvas</text>
+  <text class="body" x="812" y="388">nested local rectangles</text>
+  <text class="body" x="812" y="408">identity + source order</text>
+
+  <rect class="box" x="790" y="470" width="240" height="125" rx="13"/>
+  <text class="small" x="812" y="499">SCROLL OVERFLOW</text>
+  <text class="head" x="812" y="530">ScrollViewer</text>
+  <text class="body" x="812" y="558">content extent from plan</text>
+  <text class="body" x="812" y="578">Clip / Visible stay explicit</text>
+
+  <rect class="box" x="400" y="555" width="320" height="92" rx="13"/>
+  <text class="small" x="428" y="582">OPTIONAL HOST CALLBACKS</text>
+  <text class="body" x="428" y="610">Action&lt;string&gt; · Action&lt;string,string?&gt;</text>
+  <text class="body" x="428" y="631">host authorization remains external</text>
+
+  <path class="line" d="M325 220 C360 220 365 280 400 300"/>
+  <text class="relation" x="340" y="208">root</text>
+  <path class="line" d="M325 440 C365 440 365 410 400 390"/>
+  <text class="relation" x="340" y="458">plan</text>
+  <path class="line" d="M720 280 C755 280 755 185 790 185"/>
+  <text class="relation" x="733" y="208">delegates</text>
+  <path class="line" d="M720 350 H790"/>
+  <text class="relation" x="733" y="338">creates</text>
+  <path class="line" d="M720 430 C760 430 760 530 790 530"/>
+  <text class="relation" x="733" y="478">wraps Scroll</text>
+  <path class="line" d="M560 475 V555"/>
+  <text class="relation" x="574" y="521">forwards</text>
+
+  <text x="48" y="674" class="small">CORE PLANS · WPF MANIFESTS · HOST AUTHORIZES</text>
+</svg>

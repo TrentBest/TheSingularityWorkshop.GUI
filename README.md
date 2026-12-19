@@ -56,7 +56,7 @@ Browse the [Markdown-first SVG recipe gallery](samples/demonstrations/GALLERY.md
 
 ## 🟪 05 Documentation and theory
 
-The [Semantic Observatory Experience Brief](docs/EXPERIENCE_BRIEF.md) · [Full GUI Domain Coverage Map](docs/FULL_GUI_DOMAIN_COVERAGE.md) distinguishes implemented behavior from specified, proposed, unverified, and externally owned capabilities. **Release remains blocked until the GUI domain and its evidence-backed learning path are fully defined and accepted.**
+The [Interface Observatory Experience Brief](docs/EXPERIENCE_BRIEF.md) · [Full GUI Domain Coverage Map](docs/FULL_GUI_DOMAIN_COVERAGE.md) distinguishes implemented behavior from specified, proposed, unverified, and externally owned capabilities. **Release remains blocked until the GUI domain and its evidence-backed learning path are fully defined and accepted.**
 
 [Visual Gallery](docs/GALLERY.md) · [Start Here](docs/START_HERE.md) · [Verified SVG Use Case](docs/USE_CASES/01-SEMANTIC-TREE-TO-SVG.md) · [Full GUI Domain Coverage Map](docs/FULL_GUI_DOMAIN_COVERAGE.md) · [Architecture](docs/ARCHITECTURE.md) · [GUI Model](docs/GUI_MODEL.md) · [Platform Adapters](docs/PLATFORM_ADAPTERS.md) · [SVG Adapter](docs/SVG_ADAPTER.md) · [Charting Contract](docs/CHARTING.md) · [Pages Deployment Protocol](docs/PAGES_DEPLOYMENT.md) · [Source-derived UML](docs/SOURCE_DERIVED_UML.md) · [Generated Type Inventory](docs/uml/source-files/index.md) · [Living UML Architecture](docs/LIVING_UML_ARCHITECTURE.md) · [Per-Type Documentation and UML Standard](docs/CLASS_DOCUMENTATION_STANDARD.md) · [Branding Standard](docs/BRANDING.md) · [Testing](docs/TESTING.md) · [Roadmap](ROADMAP.md) · [Release Closeout](docs/RELEASE_CLOSEOUT.md) · [Release Readiness](docs/RELEASE_READINESS.md) · [Theory Guide](docs/THEORY_GUIDE.md)
 
@@ -107,6 +107,8 @@ The code is the case study. The theory documents the argument. The engineering d
 - [GUI Execution Model](docs/GUI_EXECUTION_MODEL.md)
 - [GUI Spatial Domain](docs/GUI_SPATIAL_DOMAIN.md) · [World-Space GUI Surfaces](docs/WORLD_SPACE_GUI.md)
 - [GUI Spatial Contracts](docs/GUI_SPATIAL_CONTRACTS.md)
+- [Hyper-Detailed Visualization Handoff](docs/integrations/HYPER_DETAILED_VISUALIZATION_HANDOFF.md)
+- [Creator-Controlled Micro-Bundle Inspection](docs/integrations/CREATOR_MICROBUNDLE_INSPECTION.md)
 - [Semantic Interaction Intents](docs/SEMANTIC_INTERACTION_INTENTS.md)
 - [Semantic Observers](docs/SEMANTIC_OBSERVERS.md)
 - [GUI Visual Reference](docs/GUI_VISUAL_REFERENCE.md)
@@ -223,7 +225,7 @@ This is also the foundation for VR: semantic interaction such as Activate, Selec
 
 GUI's Blazor adapter now exposes a host-owned viewport seam. A semantic `Viewport` node reserves a stable, accessible region in the interface tree; the host supplies the Blazor fragment that actually presents the scene. This allows an application to compose Visualize and consume Renderer decisions without making GUI depend on either package or absorb their execution responsibilities.
 
-The first implementation is deliberately narrow. Core now defines immutable semantic interaction requests and lifecycle validation, explicit coordinate-space points, observer pose/projection snapshots, viewport metrics, and descriptive capability reports. These are contracts, not a device-input framework or authorization system: host target resolution, policy enforcement, pointer capture, hit testing, coordinate projection, renderer application, lifecycle integration, and browser GPU behavior remain separate work. See [Semantic Interaction Intents](docs/SEMANTIC_INTERACTION_INTENTS.md), [Semantic Observers](docs/SEMANTIC_OBSERVERS.md), and [Visualize and Renderer: hosted viewport boundary](docs/integrations/VISUALIZE_HOSTED_VIEWPORT.md) for the contract and evidence limits.
+The first implementation is deliberately narrow. Core now defines immutable semantic interaction requests and lifecycle validation, explicit coordinate-space points, observer pose/projection snapshots, viewport metrics, and descriptive capability reports. These are contracts, not a device-input framework or authorization system: host target resolution, policy enforcement, pointer capture, hit testing, coordinate projection, renderer application, lifecycle integration, and browser GPU behavior remain separate work. See [Semantic Interaction Intents](docs/SEMANTIC_INTERACTION_INTENTS.md), [Semantic Observers](docs/SEMANTIC_OBSERVERS.md), [Visualize and Renderer: hosted viewport boundary](docs/integrations/VISUALIZE_HOSTED_VIEWPORT.md), and the [GUI handoff for hyper-detailed visualization](docs/integrations/HYPER_DETAILED_VISUALIZATION_HANDOFF.md) for the contract, cross-repository ownership, and evidence limits.
 
 The [live GUI showcase](https://trentbest.github.io/TheSingularityWorkshop.GUI/) embeds the Visualize Soldier Field WebGPU runner after validating its 45-decision Renderer/FSM policy manifest; the exact Visualize source revision is included in the Pages artifact. This static preview demonstrates the hosting boundary, while the separate Blazor API is covered by render-tree tests. WebGPU execution remains on the visitor's browser/device.
 

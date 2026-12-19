@@ -1,0 +1,52 @@
+@page "/adaptive-layout-acceptance"
+@rendermode InteractiveServer
+@using TheSingularityWorkshop.Workshop.Gui
+
+<PageTitle>Adaptive Layout Browser Acceptance</PageTitle>
+
+<main class="acceptance-shell">
+    <h1>Adaptive layout browser acceptance host</h1>
+    <p>This private loopback sample proves the real Blazor ResizeObserver → .NET planner → DOM manifestation lifecycle.</p>
+
+    <div class="controls">
+        <button id="reveal-host" @onclick="() => _hostVisible = true">Reveal host</button>
+        <button id="hide-host" @onclick="() => _hostVisible = false">Hide host</button>
+        <button id="resize-narrow" @onclick="() => _hostWidth = 320">Set 320px while hidden</button>
+        <button id="resize-wide" @onclick="() => _hostWidth = 560">Set 560px</button>
+        <button id="unmount-layout" @onclick="() => _mounted = false">Unmount component</button>
+        <button id="mount-layout" @onclick="() => _mounted = true">Mount component</button>
+    </div>
+
+    <p id="host-state" role="status">Host: @(_hostVisible ? "visible" : "hidden") · Width: @_hostWidth px · Component: @(_mounted ? "mounted" : "unmounted")</p>
+
+    <div id="layout-host"
+         style="display:@(_hostVisible ? "block" : "none");width:@(_hostWidth)px;height:260px;max-width:100%;border:0;padding:0;overflow:hidden;box-sizing:content-box;">
+        @if (_mounted)
+        {
+            <GuiAdaptiveLayoutView Root="_root" ViewportId="browser-acceptance" ObserverId="playwright" />
+        }
+    </div>
+</main>
+
+@code {
+    private int _hostWidth = 720;
+    private bool _hostVisible;
+    private bool _mounted = true;
+
+    private readonly GuiNode _root = GuiBuilder.Create("Panel", "acceptance-root")
+        .WithLayout(new GuiLayoutIntent(
+            direction: GuiLayoutDirection.Vertical,
+            alignment: GuiLayoutAlignment.Stretch,
+            spacing: 12))
+        .Child("Text", "acceptance-title", child => child
+            .Text("One semantic tree. Measured browser geometry.")
+            .WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 280),
+                height: new GuiLayoutAxis(preferred: 36))))
+        .Child("Button", "acceptance-action", child => child
+            .Text("Layout manifested")
+            .WithLayout(new GuiLayoutIntent(
+                width: new GuiLayoutAxis(preferred: 180),
+                height: new GuiLayoutAxis(preferred: 42))))
+        .Build();
+}

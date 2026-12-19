@@ -16,6 +16,33 @@ A Blazor manifestation adapter for the renderer-neutral GUI model.
 - `RenderWithValueDispatcher(GuiNode, Action<string, string?>)` dispatches typed TextInput, Select, and Toggle changes as stable command ID plus string value.
 - The event-receiver overload of `RenderWithValueDispatcher` lets a host component participate in Blazor's event lifecycle and re-render after handling a change.
 - `RenderWithHostedSurface` delegates a semantic `Viewport` node to a host-supplied render fragment. The host may provide Visualize, canvas, or another presentation surface without transferring scene ownership to GUI.
+- `BlazorGuiLayoutRenderer.Render(GuiNode, GuiLayoutPlan)` manifests a Core layout plan as CSS-pixel geometry. Its overload with a hosted-surface renderer preserves host-owned `Viewport` content inside the planned tree.
+- `GuiAdaptiveLayoutView` measures its own browser content box with ResizeObserver, replans on usable size changes, refreshes the render tree, and releases its observer during async disposal.
+
+## Adaptive layout manifestation
+
+Core's `GuiLayoutPlanner.Create` consumes the semantic tree, a host-measured `GuiViewportMetrics` snapshot, and optional adapter-supplied `GuiIntrinsicSize` values. The resulting immutable `GuiLayoutPlan` contains logical rectangles and overflow intent; the Blazor adapter validates that the plan still matches the source tree before applying it.
+
+```csharp
+var viewport = new GuiViewportMetrics("main", "primary-observer", width: 1280, height: 720);
+var measurements = new Dictionary<string, GuiIntrinsicSize>
+{
+    ["title"] = new GuiIntrinsicSize(360, 48)
+};
+var plan = GuiLayoutPlanner.Create(tree, viewport, measurements);
+var fragment = BlazorGuiLayoutRenderer.Render(tree, plan);
+```
+
+The example uses illustrative host measurements. In a real application, the host measures the usable logical viewport and intrinsic content, then reruns the planner when those measurements change.
+
+The adapter:
+- verifies node identity and child count/order against the plan;
+- preserves semantic IDs, text, resources, controls, properties, and child order;
+- emits a positioned root and absolutely positioned descendants using parent-local offsets;
+- maps `Visible`, `Scroll`, and `Clip` to CSS overflow behavior; and
+- rejects `Collapse` because the adapter cannot infer which content is non-essential.
+
+**The host lifecycle is now available through `GuiAdaptiveLayoutView`.** It observes the component's CSS-pixel content box with a packaged ResizeObserver module, ignores hidden/zero-sized measurements, reruns the Core planner when usable dimensions change, refreshes the render tree, and disconnects on disposal. The host still supplies intrinsic text measurements and owns safe-area deductions, semantic state, command authorization, and hosted scene surfaces. See [adaptive layout details](ADAPTIVE_LAYOUT.md).
 
 ## Known node mapping
 
@@ -84,10 +111,12 @@ var fragment = BlazorGuiRenderer.RenderWithHostedSurface(
 - Duplicate IDs within a rendered tree and trees deeper than 256 edges are rejected.
 - A `Viewport` requires a host-supplied renderer; returning null is an error. GUI does not implement the scene or GPU backend.
 - Typed-control command IDs are declarations, not permissions. Hosts must explicitly allow-list commands, validate values, authorize callers, and apply domain changes.
-- Full lifecycle/resource management, a combined command/value dispatch overload, and broad cross-adapter parity remain unresolved.
+- `BlazorGuiLayoutRenderer` applies an existing plan; `GuiAdaptiveLayoutView` adds the Blazor host measurement, ResizeObserver, planner-rerun, and render-refresh lifecycle. Browser integration/device acceptance and cross-adapter parity remain outstanding.
+- Broad cross-adapter parity remains unresolved.
 
 ## Documentation
 
+- [Adaptive layout details](ADAPTIVE_LAYOUT.md)
 - [Platform adapter guide](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/PLATFORM_ADAPTERS.md)
 - [GUI model contract](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/GUI_MODEL.md)
 - [Testing strategy](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/TESTING.md)

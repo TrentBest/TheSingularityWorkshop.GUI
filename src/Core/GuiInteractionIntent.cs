@@ -57,10 +57,13 @@ public sealed record GuiInteractionIntent
         GuiInteractionKind kind,
         GuiInteractionPhase phase,
         long sequence,
-        GuiSpatialPoint? position = null)
+        GuiSpatialPoint? position = null,
+        string? surfaceId = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(interactionId);
         ArgumentException.ThrowIfNullOrWhiteSpace(targetId);
+        if (surfaceId is not null && string.IsNullOrWhiteSpace(surfaceId))
+            throw new ArgumentException("Surface identity cannot be empty when supplied.", nameof(surfaceId));
 
         if (!Enum.IsDefined(kind))
             throw new ArgumentOutOfRangeException(nameof(kind), "Interaction kind is not defined.");
@@ -81,6 +84,7 @@ public sealed record GuiInteractionIntent
         Phase = phase;
         Sequence = sequence;
         Position = position;
+        SurfaceId = surfaceId;
     }
 
     /// <summary>Gets the stable identity shared by the phases of one interaction.</summary>
@@ -100,4 +104,7 @@ public sealed record GuiInteractionIntent
 
     /// <summary>Gets the optional point in an explicitly identified semantic coordinate space.</summary>
     public GuiSpatialPoint? Position { get; }
+
+    /// <summary>Gets the optional world-space GUI surface identity hosting this interaction.</summary>
+    public string? SurfaceId { get; }
 }

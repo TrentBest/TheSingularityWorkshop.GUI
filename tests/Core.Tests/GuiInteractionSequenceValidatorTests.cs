@@ -66,6 +66,8 @@ public sealed class GuiInteractionSequenceValidatorTests
             GuiInteractionSequenceRejection.TargetMismatch);
         AssertRejected(validator, Intent(GuiInteractionPhase.Update, 1, kind: GuiInteractionKind.Select),
             GuiInteractionSequenceRejection.KindMismatch);
+        AssertRejected(validator, Intent(GuiInteractionPhase.Update, 1, surfaceId: "other-surface"),
+            GuiInteractionSequenceRejection.SurfaceMismatch);
 
         AssertAccepted(validator, Intent(GuiInteractionPhase.Update, 1));
     }
@@ -130,11 +132,13 @@ public sealed class GuiInteractionSequenceValidatorTests
         long sequence,
         string targetId = "target",
         GuiInteractionKind kind = GuiInteractionKind.Move,
-        string interactionId = "drag-1") =>
+        string interactionId = "drag-1",
+        string? surfaceId = "surface-1") =>
         new(interactionId, targetId, kind, phase, sequence,
             kind == GuiInteractionKind.Move
                 ? new GuiSpatialPoint("scene-world", sequence, 0, 0)
-                : null);
+                : null,
+            surfaceId);
 
     private static void AssertAccepted(
         GuiInteractionSequenceValidator validator,

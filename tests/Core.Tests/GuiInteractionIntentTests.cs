@@ -31,6 +31,23 @@ public sealed class GuiInteractionIntentTests
     }
 
     [Fact]
+    public void World_surface_identity_is_optional_but_preserved_when_supplied()
+    {
+        var intent = new GuiInteractionIntent(
+            "activate-1", "arm-control", GuiInteractionKind.Activate,
+            GuiInteractionPhase.Begin, 0, surfaceId: "laboratory-console");
+
+        Assert.Equal("arm-control", intent.TargetId);
+        Assert.Equal("laboratory-console", intent.SurfaceId);
+        Assert.Null(new GuiInteractionIntent(
+            "activate-2", "arm-control", GuiInteractionKind.Activate,
+            GuiInteractionPhase.Begin, 0).SurfaceId);
+        Assert.Throws<ArgumentException>(() => new GuiInteractionIntent(
+            "activate-3", "arm-control", GuiInteractionKind.Activate,
+            GuiInteractionPhase.Begin, 0, surfaceId: " "));
+    }
+
+    [Fact]
     public void Cancelled_move_may_omit_a_final_position()
     {
         var intent = new GuiInteractionIntent(

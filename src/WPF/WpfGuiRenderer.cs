@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Automation;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -365,6 +366,26 @@ public static class WpfGuiRenderer
                     break;
             }
         }
+
+        var accessibility = node.Accessibility;
+        if (accessibility is not null)
+        {
+            if (accessibility.AccessibleName is not null)
+                AutomationProperties.SetName(element, accessibility.AccessibleName);
+            if (accessibility.Description is not null)
+                AutomationProperties.SetHelpText(element, accessibility.Description);
+            if (accessibility.IsFocusable.HasValue)
+            {
+                element.Focusable = accessibility.IsFocusable.Value;
+                if (element is Control focusableControl)
+                    focusableControl.IsTabStop = accessibility.IsFocusable.Value;
+            }
+            if (accessibility.TabIndex.HasValue)
+                KeyboardNavigation.SetTabIndex(element, accessibility.TabIndex.Value);
+            if (accessibility.IsHidden)
+                element.Visibility = Visibility.Collapsed;
+        }
+
     }
 
     private static bool TryDouble(string value, out double result) =>

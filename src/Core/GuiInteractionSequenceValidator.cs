@@ -16,6 +16,8 @@ public enum GuiInteractionSequenceRejection
     TargetMismatch,
     /// <summary>The semantic operation changed during one interaction lifecycle.</summary>
     KindMismatch,
+    /// <summary>The world-space presentation surface changed during one interaction lifecycle.</summary>
+    SurfaceMismatch,
     /// <summary>The producer sequence was not strictly increasing.</summary>
     SequenceNotIncreasing,
     /// <summary>The interaction had already committed or been cancelled.</summary>
@@ -33,7 +35,7 @@ public enum GuiInteractionSequenceRejection
 /// </remarks>
 public sealed class GuiInteractionSequenceValidator
 {
-    private sealed record Entry(string TargetId, GuiInteractionKind Kind, long Sequence, bool IsTerminal);
+    private sealed record Entry(string TargetId, string? SurfaceId, GuiInteractionKind Kind, long Sequence, bool IsTerminal);
 
     private readonly object _sync = new();
     private readonly Dictionary<string, Entry> _entries = new(StringComparer.Ordinal);
@@ -72,7 +74,7 @@ public sealed class GuiInteractionSequenceValidator
                 }
 
                 _entries.Add(intent.InteractionId,
-                    new Entry(intent.TargetId, intent.Kind, intent.Sequence, IsTerminal: false));
+                    new Entry(intent.TargetId, intent.SurfaceId, intent.Kind, intent.Sequence, IsTerminal: false));
                 rejection = GuiInteractionSequenceRejection.None;
                 return true;
             }
@@ -94,6 +96,12 @@ public sealed class GuiInteractionSequenceValidator
             if (!string.Equals(current.TargetId, intent.TargetId, StringComparison.Ordinal))
             {
                 rejection = GuiInteractionSequenceRejection.TargetMismatch;
+                return false;
+            }
+
+            if (!string.Equals(current.SurfaceId, intent.SurfaceId, StringComparison.Ordinal))
+            {
+                rejection = GuiInteractionSequenceRejection.SurfaceMismatch;
                 return false;
             }
 

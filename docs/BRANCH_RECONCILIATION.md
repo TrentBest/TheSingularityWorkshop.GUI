@@ -1,3 +1,214 @@
+<!-- Live governance checkpoint 09d3f4392142b39daaf103094369f208bf9d5ca8 -->
+## Live branch inventory and exact-head evidence — 2026-12-19 — 09d3f43
+
+Active candidate: [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`, head `09d3f4392142b39daaf103094369f208bf9d5ca8`.
+
+The live inventory is 15 branches: `development`, `master`, and these 13 feature branches:
+- `feature/gui-90-deterministic-svg-graph`
+- `feature/gui-92-adp-course-visualization`
+- `feature/gui-adaptive-layout-contract`
+- `feature/gui-blazor-layout-manifestation`
+- `feature/gui-deterministic-layout-planner`
+- `feature/gui-domain-coverage-adp-slices`
+- `feature/gui-interactive-visualization`
+- `feature/gui-layout-node-integration`
+- `feature/gui-layout-wrapping`
+- `feature/gui-pages-visualize-source-pin`
+- `feature/gui-spatial-contract-evidence`
+- `feature/gui-storybuilder-field-guide-accuracy`
+- `feature/gui-typed-adaptive-layout-core`
+
+All eight PR workflows passed on the exact head: Package GUI #2237, Core layout #316, Documentation quality #636, Solution UML #1294, source diagrams #1431, Physics SVG #309, CiAi evidence #785, and Pages #850. Pages artifact [17298429307](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461648072/artifacts/17298429307) was uploaded; deployment was skipped for the PR event. Push Core layout validation passed. Sith Policy failed closed because 15 branches violate the exactly-two-branch rule. No policy was weakened.
+
+Preservation-first disposition remains in force. Four layout implementation branches (#105–#108) are ancestry-contained by PR #109, but branch/PR retirement remains owner-controlled. Distinct SVG (#91/#93), interactive visualization (#95), Pages source pin (#98), spatial evidence (#99), domain map (#101), StoryBuilder tutorial (#102), and adaptive contract (#104) work remains preserved for independent review/adoption. No PR was closed and no branch deleted.
+
+The next domain priority is GUI #110's fully interactive world-space workstation. StoryBuilder #21/#44 and Visualize #30/#52/#62, Renderer #29, and FSM_UserIO #15 have been updated with consumer/ownership handoffs. StoryBuilder has not yet supplied canonical identities or an authored export; GUI will not mint them.
+
+No merge, release, NuGet publication, public Pages deployment, privileged workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
+<!-- Exact-head checkpoint 486fa06ec29b219b6605e67516e54cf65c46b7b1 -->
+## Live governance checkpoint — 2026-12-18 — 486fa06
+
+Active candidate: [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`, exact head `486fa06ec29b219b6605e67516e54cf65c46b7b1`.
+
+The live inventory is 15 branches: `development`, `master`, and these 13 feature branches:
+- `feature/gui-90-deterministic-svg-graph`
+- `feature/gui-92-adp-course-visualization`
+- `feature/gui-adaptive-layout-contract`
+- `feature/gui-blazor-layout-manifestation`
+- `feature/gui-deterministic-layout-planner`
+- `feature/gui-domain-coverage-adp-slices`
+- `feature/gui-interactive-visualization`
+- `feature/gui-layout-node-integration`
+- `feature/gui-layout-wrapping`
+- `feature/gui-pages-visualize-source-pin`
+- `feature/gui-spatial-contract-evidence`
+- `feature/gui-storybuilder-field-guide-accuracy`
+- `feature/gui-typed-adaptive-layout-core`
+
+All eight exact-head PR workflows passed: Package GUI #2219, Core layout #283, Documentation quality #623, Solution UML #1282, source diagrams #1419, Physics SVG #297, CiAi evidence #770, and Pages #838. Pages #838 uploaded a validated artifact; deploy was skipped for the PR event. Push Core layout #282 passed. Push Sith Policy #1038 failed for the expected reason: 15 branches violate the exactly-`development`-and-`master` policy. The policy was not weakened.
+
+Preservation-first disposition remains in force. Four layout implementation branches (#105–#108) are ancestry-contained by PR #109, but branch/PR retirement remains owner-controlled. Distinct SVG (#91/#93), interactive visualization (#95), Pages source pin (#98), spatial evidence (#99), domain map (#101), StoryBuilder tutorial (#102), and adaptive contract (#104) work remains preserved for independent reconciliation. No PR was closed and no branch deleted.
+
+StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) has the Interface Observatory handoff; no StoryBuilder-authored response or canonical identities have been observed. GUI does not mint shared narrative IDs.
+
+No merge, release, NuGet publication, public Pages deployment, privileged workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
+<!-- Exact-head checkpoint 2e0a788d00ffa8bf4508dc059acdaa5bf19e142f -->
+## Live branch and Pages verification — 2026-12-17
+
+Active candidate: [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft against `development`, head `2e0a788d00ffa8bf4508dc059acdaa5bf19e142f`.
+
+### Exact-head verification
+
+All eight PR workflows completed successfully on this exact head. In particular, [Pages run #826](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50206016290) completed the site assembly, Visualize Renderer-policy verification, GUI.SVG gallery generation, Jazz Hands stamping, source-evidence manifest, validator regression tests, artifact validation, and artifact upload. The deploy job was skipped as expected for a pull request. The other seven workflows also completed successfully: Package GUI, Documentation quality, Core layout validation, Solution-derived UML, Source-derived diagrams, Physics Contact Impulse SVG, and CiAi Commit Evidence.
+
+The preceding Pages run #825 exposed a Python test-loader import defect for the hyphenated validator filename. The loader was corrected in commit `2e0a788`; the exact-head rerun passed. This is a verified artifact build, **not** a public deployment. No development-branch deployment is claimed.
+
+### Fresh live inventory and comparison
+
+The live inventory remains 15 branches: `development`, `master`, and 13 feature branches. Comparisons below use `development` as the base and the current PR #109 head as a second reference. A branch being behind #109 is evidence of commit containment, not permission to close its PR or delete it.
+
+| Branch / associated work | Comparison finding | Preservation recommendation |
+|---|---|---|
+| `feature/gui-90-deterministic-svg-graph` (#91) | 32 commits ahead of development, 198 behind; directed-graph renderer, tests, docs, and gallery remain distinct. | Preserve and validate as an independent GUI.SVG capability. |
+| `feature/gui-92-adp-course-visualization` (#93) | 8 ahead, 196 behind; machine-course renderer, model, tests, and docs remain distinct. | Preserve and validate independently. |
+| `feature/gui-interactive-visualization` (#95) | 144 ahead, 180 behind; semantic interaction/observer model and Soldier Field Blazor host remain a substantial distinct contribution. | Preserve; resolve divergence/conflicts and perform separate domain and consumer review. |
+| `feature/gui-pages-visualize-source-pin` (#98) | 5 ahead, 163 behind; Pages workflow/deployment guide changes remain distinct, with a site entry-point overlap. | Preserve until reconciled against the current validated Pages pipeline and immutable Visualize pin. |
+| `feature/gui-spatial-contract-evidence` (#99) | 2 ahead, 100 behind; roadmap and spatial-contract changes remain distinct. | Preserve pending content-level reconciliation; do not infer full adoption from filename overlap. |
+| `feature/gui-domain-coverage-adp-slices` (#101) | 1 ahead, 0 behind; distinct domain-coverage edits remain on the branch. | Preserve pending exact hunk comparison and explicit adoption. |
+| `feature/gui-storybuilder-field-guide-accuracy` (#102) | 1 ahead, 0 behind; tutorial correction remains distinct. | Preserve for StoryBuilder source-owner re-review. |
+| `feature/gui-adaptive-layout-contract` (#104) | 1 ahead, 0 behind; one distinct spatial-contract documentation commit remains. | Preserve pending exact hunk comparison/adoption. |
+| `feature/gui-typed-adaptive-layout-core` (#105) | 0 ahead of current PR #109 head; fully behind it. | Implementation commit ancestry is contained in #109; owner may consider PR/branch retirement only after reviewing the associated PR and confirming no uncommitted discussion or unique material. |
+| `feature/gui-layout-node-integration` (#106) | 0 ahead of current PR #109 head; fully behind it. | Same: source ancestry is contained; retirement remains owner-controlled. |
+| `feature/gui-deterministic-layout-planner` (#107) | 0 ahead of current PR #109 head; fully behind it. | Same: source ancestry is contained; retirement remains owner-controlled. |
+| `feature/gui-layout-wrapping` (#108) | 0 ahead of current PR #109 head; fully behind it. | Same: source ancestry is contained; retirement remains owner-controlled. |
+
+### Current safe disposition
+
+PR #109 is the integrated adaptive-layout candidate and now has green exact-head verification. The four implementation branches #105–#108 are ancestry-contained by its head; this is stronger evidence than the prior file-overlap check. Distinct SVG (#91/#93), interactive visualization (#95), Pages source pin (#98), spatial evidence (#99), domain map (#101), tutorial (#102), and adaptive contract (#104) work remains preserved for independent review/adoption. The two-branch Sith policy remains fail-closed at 15 branches.
+
+No PR was closed, no branch was deleted, and no merge, release, NuGet publication, Pages deployment, workflow dispatch, or `master` mutation occurred.
+
+---
+
+<!-- Exact-head checkpoint 025aaa46805618b27f59712449977bf70f9a598f -->
+## Feature-branch disposition review — 2026-12-17
+
+Live inventory: 15 branches — `development`, `master`, and 13 feature branches. The following is a preservation-first recommendation based on the current open PRs and changed-file comparisons. It is **not** authorization to close PRs or delete branches.
+
+| PR | Current distinct contribution | Recommended disposition |
+|---|---|---|
+| #91 | Deterministic directed-graph SVG renderer, tests, documentation, and gallery; 7 changed paths are unique to this PR (README overlaps #109). | Preserve as a separate GUI.SVG capability candidate; review/validate independently. |
+| #93 | Evidence-backed machine-course SVG contracts, renderer, tests, and docs; all 5 changed paths are unique to this PR. | Preserve as a separate GUI.SVG capability candidate; review/validate independently. |
+| #95 | Large semantic interaction/observer foundation and Visualize Soldier Field Blazor host; 39 changed paths are unique, with limited overlap in renderer/solution/workflow files. GitHub currently reports it non-mergeable. | Preserve; resolve conflicts and perform a separate domain/consumer review. Not subsumed by #109. |
+| #98 | Immutable Visualize source pin and manual Pages deployment protocol; workflow and deployment guide are unique, while `site/index.html` overlaps #109. GitHub currently reports it non-mergeable. | Preserve until its workflow/pin is reconciled with the current Pages pipeline; deployment remains separately gated. |
+| #99 | Spatial roadmap and contract documentation; `ROADMAP.md` is unique to this PR and its spatial-contract file differs from #109. | The current implementation status has now been reconciled into the #109 roadmap/spatial docs. Review remaining content-level differences before marking superseded. |
+| #101 | ADP domain-map additions: ExecutionHub observation, semantic badge composition, and candidate graph/course capability boundaries; same coverage-map path as #109 but distinct content. | The execution/badge rows and candidate SVG section have now been carried into #109's domain map. Compare the remaining diff before superseding. |
+| #102 | StoryBuilder Field Guide corrections in `site/tutorials/index.html`, unique to this PR. | Preserve for StoryBuilder source-owner re-review; do not fold away its distinct tutorial corrections. |
+| #104 | Adaptive layout/viewport-fit contract prose in the spatial-contract document. | The content-aware adaptation and available-space/reflow/overflow/accessibility definitions have now been added to #109's spatial contract. Confirm remaining hunk equivalence before superseding. |
+| #105 | Typed layout intent Core contract; test file matches #109 and the remaining source difference inspected was limited to stale future-tense XML comments. | Likely superseded by #109 implementation; perform full diff/ancestry check, then owner may close PR/delete branch. |
+| #106 | Typed intent integration into immutable nodes/builders; checked `GuiBuilder`, `GuiNode`, and builder tests match #109 exactly. | Likely superseded by #109 implementation; perform full diff/ancestry check, then owner may close PR/delete branch. |
+| #107 | Earlier nested planner; #109's planner and tests add the subsequent wrapping implementation, and its Blazor project uses the Razor SDK. | Likely superseded by the more complete #109 planner; reconcile docs/project metadata and confirm commit ancestry before retirement. |
+| #108 | Wrapped-layout implementation; checked planner, planner tests, and Core validation workflow match #109 exactly. | Likely superseded by #109; complete the remaining documentation/ancestry audit before retirement. |
+
+### Safe consolidation sequence
+
+1. Keep #109 as the integrated adaptive-layout candidate and finish exact-head validation of its latest documentation updates.
+2. Preserve the unique #91, #93, #95, #98, and #102 work as independent review candidates; adopt them into `development` or explicitly defer them before removing their branches.
+3. Finish content-level reconciliation for #99 and #101 (the current #109 docs now include the identified roadmap status, ExecutionHub/badge rows, and candidate SVG boundary) and confirm no additional unique material remains.
+4. Complete a full diff and commit-ancestry audit for #104–#108. Their file scopes are contained within #109, and representative source/test files match or are superseded, but file overlap alone is not proof that every commit is preserved.
+5. Only after owner-approved merge/adoption/closure of every feature PR should feature branches be removed, leaving exactly `development` and `master`. Do not weaken Sith Policy or delete a branch as a substitute for integrating useful work.
+
+No PR was closed and no branch was deleted during this review.
+
+---
+
+## Exact-head checkpoint — 2026-12-17 — 025aaa4
+
+The active candidate is [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`. All eight pull-request workflows completed successfully against this exact source head:
+
+- [Package GUI #2200](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120892): Core 172, Blazor 26, Markdown 7, SVG 95, adapter conformance 9, and **WPF 77** tests passed. The new STA WPF host test proves nested ScrollViewer extent/scrollbar behavior and nested Canvas clipping after measurement. Real Chromium Blazor-host acceptance, package metadata, clean-consumer verification, and WPF archive-only consumer verification passed. NuGet publication was skipped.
+- [Documentation quality #604](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120910), [Core layout validation #232](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120863), [Solution-derived UML #1263](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120843), [Source-derived diagrams #1400](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120882), and [Physics Contact Impulse SVG #278](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120874) passed.
+- [CiAi Commit Evidence #751](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120831) passed and uploaded exact-source observation/provenance artifact [17082003684](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120831/artifacts/17082003684), SHA-256 `3821dbc2cc441a0b4fb1a761b2a3d669c5d8ebd9e3318e482e8a94ae6c3708c6`.
+- [Interface Observatory Pages build #819](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979121554) passed. It assembled the full site, verified the Visualize Renderer-policy input, generated the GUI.SVG gallery, stamped Jazz Hands across all 10 HTML pages, validated all local resources, and uploaded artifact [17081139601](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979121554/artifacts/17081139601), 3,683,015 bytes, SHA-256 `06c06215ae6f8d7d4e7168a88108110d3eb31f87434a06a7e6356f69bafeef0f`. The deploy job was skipped; this is not a public deployment.
+
+The push-triggered [Sith Policy #1004](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979115225) correctly failed closed: the live inventory is 15 branches (13 feature branches plus `development` and `master`). No branch was deleted, no PR closed, and the policy was not weakened.
+
+Remaining domain work includes text measurement/typographic line breaking, localization/text scaling, accessibility/focus and reachable primary actions, safe-area/usable-viewport inputs, broader cross-adapter capability conformance, and owner acceptance of the domain definition. The GUI domain-definition gate remains OPEN. StoryBuilder owns shared destination/route/place/scene/revision/beat identities and visitor passage; Interface Observatory remains a GUI-local exhibit name pending StoryBuilder canon. No merge, release, NuGet publication, Pages deployment, workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
+## Live reconciliation checkpoint — 2026-12-16
+
+This entry supersedes earlier snapshot statements below wherever they describe the current adaptive-layout PR, browser/WPF host acceptance, or branch count. Older sections remain historical records and must not be read as live state.
+
+- **Active candidate:** [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft, base `development`, head branch `feature/gui-blazor-layout-manifestation`.
+- **Exact-source implementation verification:** [`68f4c0c27c0eee48698beeab0535f92c82f482a4`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/68f4c0c27c0eee48698beeab0535f92c82f482a4) passed Package GUI (including 76 Windows WPF tests and real Chromium Blazor acceptance), documentation quality, Core validation, solution UML, source-derived diagrams, Physics Contact Impulse SVG, and CiAi exact-source provenance.
+- **WPF lifecycle:** optional `WpfGuiAdaptiveLayoutView` now owns `Loaded`/`SizeChanged` observation and Core replanning. Its STA collapsed-to-visible/window-resize test is included in the passing 76-test Windows WPF suite. The WPF archive-only consumer passed.
+- **Pages:** exact-head showcase build/artifact validation passed; artifact ID `17076383901`, SHA-256 `6b778c11b63ce7b0adb7c26cbd4cfa6c98f189d469f2790875bfd941e693271d`. The deploy job was skipped; no public deployment is claimed.
+- **StoryBuilder:** [issue #21 update](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7794323225) records the verified GUI evidence. Interface Observatory remains GUI-local; StoryBuilder owns canonical destination, route/place/scene/revision/beat identities, manifest snapshot, and visitor passage. No canonical assignment has been returned or invented.
+- **Live branch inventory:** 15 branches — `development`, `master`, and 13 feature branches. Sith Policy correctly fails closed against the exact-two-branch rule. Do not weaken policy, close PRs, or delete branches as a shortcut; each feature branch still needs owner disposition and content/ancestry reconciliation.
+- **Documentation follow-ups:** `docs/PLATFORM_ADAPTERS.md` (`7aea345`), `docs/FULL_GUI_DOMAIN_COVERAGE.md` (`3cbbb4d`), `docs/RELEASE_READINESS.md` (`495e6cd`), and `docs/EXPERIENCE_BRIEF.md` (`f302161`) now record the host-lifecycle evidence and remaining gaps. The current exact branch head has advanced beyond the implementation verification SHA; run results must be checked against the current head before treating these follow-up docs as verified.
+
+No merge, release, NuGet publication, Pages deployment, branch deletion, workflow dispatch, or `master` mutation occurred.
+
+---
+
+# Live branch and adaptive-layout reconciliation — 2026-12-15
+
+**Snapshot branch:** `feature/gui-blazor-layout-manifestation`  
+**Implementation candidate:** [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft, targeting `development`.  
+**Latest candidate source head:** `ef0785cd7189f631e29fdfb2c35f3d3d2e80ace6` (browser acceptance host/test implementation).  
+**Latest documentation/evidence head:** `c9944d6bfcd756d4b00d1589fe3e8b4b8dfa436b` (browser acceptance and StoryBuilder status documentation; exact-head CI pending).  
+**Latest fully validated implementation/evidence checkpoint:** `05a87e8dd1cbebd5c56425cd9996ba0de79207cf`.  
+**Latest completed implementation/evidence checkpoint:** `05a87e8dd1cbebd5c56425cd9996ba0de79207cf`.
+
+## Current branch policy result
+
+The live inventory at this checkpoint is **15 branches**: `development`, `master`, and 13 feature branches. The exact Sith target is two branches, so Sith Policy correctly fails closed. Do not weaken the policy or delete branches to make the check pass.
+
+The 13 feature branches map to open draft PRs:
+- #91 `feature/gui-90-deterministic-svg-graph`
+- #93 `feature/gui-92-adp-course-visualization`
+- #104 `feature/gui-adaptive-layout-contract`
+- #109 `feature/gui-blazor-layout-manifestation`
+- #107 `feature/gui-deterministic-layout-planner`
+- #101 `feature/gui-domain-coverage-adp-slices`
+- #95 `feature/gui-interactive-visualization`
+- #106 `feature/gui-layout-node-integration`
+- #108 `feature/gui-layout-wrapping`
+- #98 `feature/gui-pages-visualize-source-pin`
+- #99 `feature/gui-spatial-contract-evidence`
+- #102 `feature/gui-storybuilder-field-guide-accuracy`
+- #105 `feature/gui-typed-adaptive-layout-core`
+
+## Adaptive-layout PR cluster
+
+PRs #104, #105, #106, #107, and #108 have changed-file footprints wholly contained in PR #109's changed-file set at the prior comparison checkpoint. This is evidence of overlapping file scope, **not proof that every patch is semantically identical or that all branch-only content is preserved**. PR #108 is based on the #107 feature branch, not directly on `development`.
+
+PR #109 is the natural consolidated review candidate for the adaptive-layout stack because it contains the integrated typed intent, node integration, deterministic planner, wrapping, and Blazor/WPF manifestation. Before closing any PR or deleting any branch, recheck the live PR diffs and ancestry, verify any unique content, and obtain explicit owner disposition. No PR was closed and no branch was deleted in this checkpoint.
+
+## Exact-head validation
+
+On PR #109 head `f86a8531c51745f04e98b857a80a046e1fe526d1`, all eight pull-request workflows passed: Physics Contact Impulse SVG, Core layout validation, Documentation quality, Build and deploy GUI showcase, Source-derived diagrams, Solution-derived UML inventory, Package GUI, and CiAi Commit Evidence. The Core layout push workflow passed. The separate Sith Policy push workflow failed closed because the repository still has 15 branches, not the required two.
+
+The Pages workflow success is exact-source artifact build/validation evidence; its deploy job was skipped. The Package GUI workflow passed clean-consumer verification; its NuGet publication job was skipped. Real Blazor browser-host acceptance and real WPF host-resize acceptance remain open.
+
+## Preservation and authority
+
+- Continue implementation on the existing feature branch while PR #109 remains under review; target `development` for active integration.
+- Preserve `master`; no merge, reset, force-update, or promotion is authorized.
+- Do not close or merge draft PRs as a shortcut to branch cleanup.
+- Do not delete branches. The owner performs deletion after explicit PR disposition and fresh ancestry/content checks.
+- Keep Pages deployment, NuGet publication, and releases gated for explicit owner authorization.
+
+---
+
 # UML nested-card integration checkpoint — 2026-11-25 21:33 UTC
 
 **Implementation/test head before this ledger update:** `cdc3ba066fae7590fce1f6bc5ad0c0396721abe6`  
@@ -739,3 +950,34 @@ This checkpoint records the owner’s renewed direction to make GUI conform to O
 - The Pages workflow remains manual-dispatch-only for deployment. No dispatch or deployment was initiated.
 
 **Disposition:** continue implementation and evidence preservation on `development`; leave `master` untouched. The next cleanup phase requires explicit PR dispositions for the remaining open drafts. Once each PR is closed or otherwise dispositioned and its useful content is confirmed preserved or rejected, re-enumerate branches and present one exact **READY FOR OWNER DELETION** batch. The owner performs branch deletion. No PR state, branch ref, protection setting, package publication, or deployment was changed in this checkpoint.
+
+
+## Exact-head refresh — 2026-12-15, `f86a8531c51745f04e98b857a80a046e1fe526d1`
+
+The eight PR workflows are complete and green. Push Core layout validation is green. Push Sith Policy is red because the live branch count remains 15 (13 feature branches plus `development` and `master`). Its log reports the required-two-branch policy violation; the policy was not weakened and no branches or PRs were changed.
+
+The Package GUI run passed all test/package jobs, clean-consumer restore/use, and packaged Blazor observer-asset verification. NuGet publication was skipped. The Pages run passed build, evidence-manifest validation, and artifact upload; deployment was skipped. Neither result authorizes or represents publication.
+
+The adaptive-layout PR cluster remains a consolidation candidate, not a cleanup authorization. The file-footprint overlap described above is not semantic equivalence. Owner disposition plus fresh ancestry/content review is still required before any PR closure or branch deletion.
+
+Real-browser acceptance for `GuiAdaptiveLayoutView` and real WPF host-resize acceptance remain open. StoryBuilder has received the GUI handoff, but no canonical GUI destination, scene/beat IDs, or authored visitor passage has been returned in the latest observed issue comments. No canonical IDs are invented here.
+
+
+## Exact-head refresh — 2026-12-15, `05a87e8dd1cbebd5c56425cd9996ba0de79207cf`
+
+The earlier `f86a853` evidence checkpoint is superseded. All eight PR workflows now pass on exact head `05a87e8`: Core layout validation, Solution-derived UML inventory, Physics Contact Impulse SVG, Build and deploy GUI showcase, Documentation quality, Package GUI, CiAi Commit Evidence, and Source-derived diagrams. Push Core layout validation also passes. Push Sith Policy fails closed because the branch inventory remains 15 (13 feature branches plus `development` and `master`), against the exact-two-branch requirement. The policy was not weakened and no branch or PR was changed.
+
+Package GUI's tests, adapter conformance, package creation, clean-consumer verification, and Blazor observer-asset check succeeded; `publish_nuget` was skipped. The Pages build/evidence validation/artifact upload succeeded; `deploy` was skipped. Neither workflow published anything.
+
+The live PR #109 remains open and draft. Its Blazor component tests use a test renderer and fake JS interop; they do not establish real-browser ResizeObserver/DOM acceptance. Real-browser acceptance and real WPF host-resize acceptance remain open. StoryBuilder #21 has the existing GUI handoff but no returned canonical destination/scene/beat identities or authored passage. No canonical IDs are invented.
+
+No merge, release, Pages deployment, NuGet publication, workflow dispatch, branch deletion, or `master` mutation occurred.
+
+
+## Real-browser acceptance added — 2026-12-16
+
+The adaptive-layout PR now includes a loopback-only Blazor acceptance route at `/adaptive-layout-acceptance` in the Bot Studio sample and a Playwright 1.57.0/Chromium test at `tests/browser/adaptive-layout-acceptance.mjs`. The Package GUI workflow builds and starts the actual Blazor Server host, then tests hidden initial measurement, reveal, resize while hidden followed by a fresh plan, visible resize/DOM geometry, and observer disconnect on unmount.
+
+Exact-head Package GUI run [#49693499423](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49693499423) was queued at this snapshot. This is an added acceptance harness, **not yet a passing browser result**. The harness is loopback-only and is not a public Pages route.
+
+StoryBuilder's development destination register was read at revision `bfd3d80eedcf23b56e47e7ac1e465e650d3bd886`; it contains no GUI-owned or Interface Observatory destination record. The local exhibit name remains Interface Observatory, while canonical destination/route/scene/beat identity and visitor passage remain StoryBuilder-owned and unassigned. The existing handoff remains [issue #21 comment 7728082719](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7728082719). No competing ID was created.

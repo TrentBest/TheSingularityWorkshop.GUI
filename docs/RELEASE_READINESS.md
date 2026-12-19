@@ -1,7 +1,98 @@
-<!-- The Singularity Workshop moniker -->
-<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+## Exact-head candidate verification — 2026-12-19 — 09d3f43
 
-# GUI Package Release Readiness
+[PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109) remains open/draft against `development`, exact head [`09d3f4392142b39daaf103094369f208bf9d5ca8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/09d3f4392142b39daaf103094369f208bf9d5ca8). All eight PR workflows passed: Package GUI #2237, Core layout #316, Documentation quality #636, Solution UML #1294, source diagrams #1431, Physics SVG #309, CiAi evidence #785, and Pages #850. The Pages artifact was uploaded; deploy was skipped for the PR event. Push Core layout passed; Sith Policy remains fail-closed at 15 branches.
+
+The candidate includes typed initial accessibility semantics and an interaction `SurfaceId` kept separate from `TargetId`, with lifecycle consistency tests. WPF native UI Automation role mapping is explicitly limited to the native element's control type; the platform-neutral role hint is not translated there yet.
+
+**Release remains BLOCKED.** GUI #110's world-space workstation is now the next proving slice, and is not implemented end-to-end. Missing evidence includes a real host-owned scene/display, generic Visualize panel/surface handoff, browser/device input, target hit testing, focus/capture/cancellation, host authorization, domain acknowledgement, refreshed manifestation, and accessible 2D fallback. The exact-two-branch policy is also not satisfied. NuGet publication, master promotion, and public Pages deployment remain unauthorized.
+
+## Accessibility implementation slice — candidate validation pending
+
+PR #109 now contains an initial immutable `GuiAccessibilitySemantics` contract, Blazor/WPF/SVG mappings, and cross-adapter tests. This does not close the accessibility release gate: exact-head CI is pending, and relationships, robust focus management, keyboard routing, assistive-technology acceptance, localization/bidi/scaling, and alternate spatial presentation remain open. See [Accessibility and Alternate Presentation](ACCESSIBILITY_AND_ALTERNATE_PRESENTATION.md).
+
+<!-- Exact-head checkpoint 8938e131e31befaaee93c0f5f0b9dc4e0220e83c -->
+## Current candidate and evidence checkpoint — 2026-12-18 — 8938e13
+
+The active candidate is [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`, exact head `8938e131e31befaaee93c0f5f0b9dc4e0220e83c`. All eight PR workflows passed on the immediately preceding source head `486fa06ec29b219b6605e67516e54cf65c46b7b1`; the current head adds documentation-only evidence and governance checkpoint updates, and its own eight exact-head workflows are queued. Do not project the previous green result onto this documentation head until its workflows finish.
+
+Previous exact-head Pages run [#838](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421287554) successfully assembled and validated the Interface Observatory artifact, generated the GUI.SVG gallery from the actual adapter, verified the pinned Visualize Renderer policy, included runnable browser demonstrations, stamped Jazz Hands, validated exact-source evidence and local resources, and uploaded the artifact. Deploy was skipped for the PR event; no public deployment is claimed.
+
+The push-triggered Core layout validation #282 passed. Sith Policy #1038 failed closed because the live inventory remains 15 branches (13 feature branches plus `development` and `master`). The exactly-two-branch rule remains intact; no branch was deleted and no PR closed.
+
+**Domain status remains OPEN.** Current implementation includes the immutable renderer-neutral semantic tree, typed text/select/toggle controls with host-dispatched values, initial viewport/observer/world-surface/interaction contracts, deterministic adaptive layout planning, and tested Blazor/WPF plan manifestations and host resize lifecycles. These do not establish full domain coverage. Open gates include intrinsic text measurement/typographic line breaking; localization, Unicode/bidirectional layout and text scaling; advanced accessibility semantics, focus management and reachable actions (initial typed semantics are implemented on the candidate but await exact-head validation); safe-area/usable viewport inputs; semantic input routing, target resolution and host authorization; general transforms/projection; world-space host interaction; broad adapter conformance; and end-to-end owner-backed adaptive-fidelity and creator micro-bundle specimens.
+
+StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) contains the Interface Observatory handoff. No StoryBuilder-authored response or canonical destination/route/place/scene/revision/beat assignments have been observed. GUI does not mint shared narrative IDs.
+
+No merge, release, NuGet publication, public Pages deployment, privileged workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
+<!-- Exact-head checkpoint 025aaa46805618b27f59712449977bf70f9a598f -->
+## Exact-head checkpoint — 2026-12-17 — 025aaa4
+
+The active candidate is [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`. All eight pull-request workflows completed successfully against this exact source head:
+
+- [Package GUI #2200](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120892): Core 172, Blazor 26, Markdown 7, SVG 95, adapter conformance 9, and **WPF 77** tests passed. The new STA WPF host test proves nested ScrollViewer extent/scrollbar behavior and nested Canvas clipping after measurement. Real Chromium Blazor-host acceptance, package metadata, clean-consumer verification, and WPF archive-only consumer verification passed. NuGet publication was skipped.
+- [Documentation quality #604](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120910), [Core layout validation #232](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120863), [Solution-derived UML #1263](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120843), [Source-derived diagrams #1400](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120882), and [Physics Contact Impulse SVG #278](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120874) passed.
+- [CiAi Commit Evidence #751](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120831) passed and uploaded exact-source observation/provenance artifact [17082003684](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979120831/artifacts/17082003684), SHA-256 `3821dbc2cc441a0b4fb1a761b2a3d669c5d8ebd9e3318e482e8a94ae6c3708c6`.
+- [Interface Observatory Pages build #819](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979121554) passed. It assembled the full site, verified the Visualize Renderer-policy input, generated the GUI.SVG gallery, stamped Jazz Hands across all 10 HTML pages, validated all local resources, and uploaded artifact [17081139601](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979121554/artifacts/17081139601), 3,683,015 bytes, SHA-256 `06c06215ae6f8d7d4e7168a88108110d3eb31f87434a06a7e6356f69bafeef0f`. The deploy job was skipped; this is not a public deployment.
+
+The push-triggered [Sith Policy #1004](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49979115225) correctly failed closed: the live inventory is 15 branches (13 feature branches plus `development` and `master`). No branch was deleted, no PR closed, and the policy was not weakened.
+
+Remaining domain work includes text measurement/typographic line breaking, localization/text scaling, accessibility/focus and reachable primary actions, safe-area/usable-viewport inputs, broader cross-adapter capability conformance, and owner acceptance of the domain definition. The GUI domain-definition gate remains OPEN. StoryBuilder owns shared destination/route/place/scene/revision/beat identities and visitor passage; Interface Observatory remains a GUI-local exhibit name pending StoryBuilder canon. No merge, release, NuGet publication, Pages deployment, workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
+## Current evidence checkpoint — 2026-12-16
+
+The active adaptive-layout candidate remains [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open and draft against `development`. Exact-source implementation verification passed on [`68f4c0c27c0eee48698beeab0535f92c82f482a4`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/68f4c0c27c0eee48698beeab0535f92c82f482a4):
+
+- [Package GUI #2193](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531353): Core 172, Blazor 26, Markdown 7, SVG 95, adapter conformance 9, and Windows WPF 76 tests passed. Real consuming-host Playwright/Chromium acceptance passed; packed-package metadata and clean-consumer checks passed. NuGet publication was skipped.
+- [Documentation quality #597](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531244), [Core layout validation #218](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531269), [Solution-derived UML inventory #1256](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531246), [Physics Contact Impulse SVG #271](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531307), [Source-derived diagrams #1393](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531268), and [CiAi Commit Evidence #744](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531247) all passed.
+- [GUI showcase build #812](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49965531743) built, validated, and uploaded Pages artifact `github-pages` (ID `17076383901`, 3,680,073 bytes, SHA-256 `6b778c11b63ce7b0adb7c26cbd4cfa6c98f189d469f2790875bfd941e693271d`). Its deploy job was skipped. This is not a public deployment.
+- The Windows WPF suite includes the new STA window-host collapsed-to-visible and resize lifecycle test for optional `WpfGuiAdaptiveLayoutView`; the suite passed all 76 tests. The WPF archive-only consumer passed.
+
+After that exact-source verification, documentation-only alignment commits updated `docs/PLATFORM_ADAPTERS.md` ([`7aea345`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/7aea34593ff7253ceb1df39cc35dbd977056a310)) and `docs/FULL_GUI_DOMAIN_COVERAGE.md` ([`3cbbb4d`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/3cbbb4dd7447a88d2f8c260e5c9e5c76bf574b4b)) to replace stale claims that browser acceptance and WPF host resizing were outstanding. These follow-up documentation commits require their own exact-head quality/evidence verification; the earlier green results are not projected onto them.
+
+The remaining capability work includes broader WPF nested scroll/clip host acceptance, intrinsic text measurement and typographic line breaking, localization/text scaling, accessibility/focus and reachable primary actions, SVG adaptive-widget decisions, and broad cross-adapter capability conformance. The GUI domain-definition gate remains **OPEN**; passing CI does not constitute owner acceptance or release approval.
+
+The live branch inventory remains 15: `development`, `master`, and 13 feature branches. Sith Policy correctly remains fail-closed against the exact-two-branch rule. No branch has been deleted or PR closed as part of this work. PR #109 remains draft; no merge, NuGet publication, Pages deployment, workflow dispatch, release, or `master` mutation has occurred.
+
+---
+
+## Current evidence checkpoint — 2026-12-15
+
+The adaptive-layout implementation and documentation candidate is [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), an open draft targeting `development`. The latest inspected head is [`9e929a2637114164003f31a5a852c3d01854c2fa`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/9e929a2637114164003f31a5a852c3d01854c2fa).
+
+### Exact-head pull-request evidence
+
+All eight pull-request workflows completed successfully for that exact head:
+
+- [Core layout validation #49490490434](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49490490434).
+- [Package GUI #49490490528](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49490490528): package/test and Windows WPF jobs passed.
+- [Documentation quality #49490490575](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49490490575).
+- [Source-derived diagrams #49490490504](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49490490504).
+- [Solution-derived UML inventory #49490490447](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49490490447).
+- [CiAi Commit Evidence #49490490441](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49490490441).
+- [Physics Contact Impulse SVG #49490490438](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49490490438).
+- [Build and deploy GUI showcase #49490491031](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49490491031): the 3,673,313-byte Pages artifact was built, validated, and uploaded (SHA-256 `0b377e5a722e0aca58421c85a827bc2c3ee40c3052917eaa8672dff26e97dd20`); the deploy job was skipped. This is artifact validation, not a public Pages deployment.
+
+The push-triggered [Core layout validation #49490481138](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49490481138) passed. Push-triggered [Sith Policy #49490481085](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/49490481085) failed because the repository still has 15 branches rather than the required `master` and `development`. This is a branch-topology/governance blocker, not a source-build failure. Branch preservation/deletion decisions remain owner-controlled; no branches were deleted.
+
+### Implementation status represented by this candidate
+
+- Core provides typed immutable layout intent and deterministic nested vertical/horizontal planning, including constraints, weighted growth/shrinkage, wrapping, alignment, adapter-supplied intrinsic sizes, and explicit overflow reporting.
+- Blazor validates matching tree/plan identity and order, manifests logical rectangles as CSS geometry, and includes a packaged ResizeObserver component lifecycle for measure → replan → render refresh → observer disposal.
+- WPF validates matching tree/plan identity and order, manifests parent-local geometry through nested Canvas elements, maps visible/clip/scroll behavior, rejects unsupported collapse, and propagates multi-level visible descendant overflow into ancestor scroll extents while containing nested scroll/clip regions.
+- The Pages artifact includes the Observatory and its adaptive-layout exhibit with source/test/documentation links. The browser teaching instrument remains distinct from execution of the .NET planner or native adapters.
+
+### Remaining acceptance and release gates
+
+Real consuming-host/browser acceptance for the Blazor component and a real resizing WPF host remain outstanding. Text measurement and typographic line breaking, localization/text scaling, accessibility/focus behavior, SVG adaptive widgets, physical-device acceptance, and broad cross-adapter capability conformance remain open. Hosts still own usable viewport measurements, safe-area deductions outside the measured region, and intrinsic text measurements.
+
+The GUI domain-definition gate remains **OPEN**. Successful exact-head workflows do not establish that the full GUI domain has been accepted, select a release candidate, approve package scope/version/channel, close the release checklist, or authorize publication. The extra feature branches also leave Sith Policy failed.
+
+No NuGet publication or Pages deployment is claimed by these runs. PR #109 remains a draft; merge, release, branch deletion, and `master` mutation remain separate owner-controlled decisions.
 
 ## .NET 10 compatibility refresh — 2026-11-20
 
@@ -33,7 +124,7 @@ For each capability, record its owner, non-goals, status (**implemented/tested**
 
 **Progress (2026-11-02; documentation-only, partial):** Audited the existing theory path and the related [issue #6: semantic observer/camera views and LOD](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/6). Added [Chapter 8 — Semantic Presentation and Composition](THEORY/08_SEMANTIC_PRESENTATION_AND_COMPOSITION.md), indexed it in the [Theory Guide](THEORY_GUIDE.md), and aligned the [Theory Textbook Map](THEORY_TEXTBOOK_MAP.md) to the eight-chapter sequence. The new chapter maps current Core builders, immutable node snapshots, adapter responsibilities, and test evidence while explicitly keeping camera/view/viewport/LOD capabilities marked as specified or proposed. Source review was against development revision [064ea84](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/064ea84a24bbf3fd045882de3a95ac893989a936); documentation commits are [chapter](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/314b833a2610f0ef3ecc97d10a4bb2ea83389725), [guide index](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/4a2252bd7290c8177f0ea48f3815d288fadbf5cd), and [textbook map](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/64f702ccd3d836429f0370b116d1f1225da154ee). This closes one learning-path slice only; the full domain inventory, remaining chapter review, consumer-facing use cases, and owner acceptance remain open. CI verification for these documentation commits is not yet confirmed.
 
-The existing domain documents are a useful starting point, not acceptance evidence by themselves. The proposed [Full GUI Domain Coverage Map PR #40](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/40) must be reconciled with current `development` source/tests and its stale statuses/PR references refreshed. The governing work item is [issue #63: GUI theory learning path](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/63). **This gate remains open until reviewed and explicitly accepted by the owner.**
+The existing domain documents are a useful starting point, not acceptance evidence by themselves. The earlier [Full GUI Domain Coverage Map PR #40](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/40) was closed without merge. Its reconciliation is being continued in [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), which refreshes the adaptive-layout capability/evidence map and associated adapter documentation against the current implementation. This is one bounded domain slice, not a complete GUI domain definition or owner acceptance. The governing work item remains [issue #63: GUI theory learning path](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/63). **This gate remains open until the full inventory and theory path are reviewed and explicitly accepted by the owner.**
 
 **Review branch:** `development`. **Last recorded readiness estimate: 80% as of 2026-10-22; stale and not a current release decision.** This was a qualitative release-gate estimate, not a test pass percentage. The new pre-release domain-definition gate above supersedes the estimate for decision purposes; do not interpret 80% as current readiness. The increase reflects three verified deliverables: all 69 compiler-backed type pages and 69 UML SVGs are committed with automated regeneration/promotion; WPF has a Windows consumer test that restores and runs from packed Core/WPF archives only; and all 60 explicit SVG renderer node mappings now have representative executable coverage plus a vocabulary-to-test matrix. Human-authored use cases and final candidate validation remain open.
 

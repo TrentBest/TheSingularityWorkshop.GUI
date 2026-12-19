@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="An interactive observatory for deterministic adaptive GUI layout: viewport, wrapping, logical rectangles, and evidence boundaries.">
+<title>Adaptive Layout Instrument · GUI Observatory</title>
+<style>
+:root{color-scheme:dark;--bg:#070b16;--ink:#edf4ff;--muted:#9baec8;--line:#263550;--mint:#8ff0d0;--blue:#91caff;--amber:#f4cf78;--panel:#101a2c;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 68% 12%,#1b3558 0,#0b1428 38%,#070b16 78%)}
+a{color:var(--blue);text-underline-offset:3px}.shell{max-width:1500px;margin:auto;padding:clamp(16px,3vw,42px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}.brand{font:700 11px var(--mono);letter-spacing:.16em;color:var(--mint)}.back{font:11px var(--mono);text-decoration:none}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end;padding:clamp(30px,7vh,80px) 0 34px}.eyebrow,.micro{font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}h1{font-size:clamp(2.8rem,6vw,6rem);line-height:.94;letter-spacing:-.065em;margin:14px 0 18px;max-width:850px}.hero p{max-width:670px;color:#bdcbe0;font-size:clamp(1rem,1.5vw,1.2rem)}.hero-note{border-left:2px solid var(--amber);padding:12px 16px;color:#d9cba7;font-size:13px;background:#f4cf7809}.hero-note strong{display:block;font:11px var(--mono);letter-spacing:.12em;color:var(--amber);margin-bottom:5px}
+.instrument{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.5fr);gap:18px;align-items:stretch}.panel{border:1px solid #3a4c69;background:#0c1628eF;border-radius:18px;box-shadow:0 18px 60px #0005}.controls{padding:22px}.controls h2,.stage-head h2{margin:4px 0 16px;font-size:18px}.control{margin:18px 0}.control-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:12px;color:#c3d2e6}.control output{font:12px var(--mono);color:var(--mint);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--mint);margin:10px 0 0}.segmented{display:flex;gap:7px}.segmented button{flex:1;padding:9px;border:1px solid #3a4c69;border-radius:9px;background:#111f35;color:var(--muted);font:11px var(--mono);cursor:pointer}.segmented button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#8ff0d012}.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}.metric{padding:10px;border:1px solid #2b3e59;border-radius:10px;background:#0a1322}.metric span{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:.1em}.metric strong{display:block;margin-top:3px;font:16px var(--mono);color:var(--ink)}.stage{padding:20px;min-width:0;display:flex;flex-direction:column}.stage-head{display:flex;justify-content:space-between;gap:16px;align-items:start}.stage-head p{font-size:11px;color:var(--muted);margin:0}.badge{font:9px var(--mono);letter-spacing:.1em;border:1px solid #8ff0d066;border-radius:999px;padding:6px 8px;color:var(--mint);white-space:nowrap}
+.viewport-wrap{margin-top:14px;flex:1;min-height:360px;display:grid;place-items:center;padding:18px;border:1px dashed #60799b66;border-radius:14px;background:radial-gradient(ellipse at center,#14274466,transparent 72%)}
+.viewport{position:relative;width:min(100%,900px);aspect-ratio:16/9;max-height:560px;overflow:hidden;border:1px solid #7796bd88;border-radius:10px;background-color:#091323;background-image:linear-gradient(#29405a55 1px,transparent 1px),linear-gradient(90deg,#29405a55 1px,transparent 1px);background-size:24px 24px;box-shadow:inset 0 0 55px #0008,0 12px 38px #0006}
+.viewport[data-overflow=true]{border-color:var(--amber);box-shadow:inset 0 0 55px #0008,0 0 0 1px #f4cf7833}
+.tile{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid #8ff0d0aa;border-radius:8px;background:linear-gradient(145deg,#1b4c5c,#122b48);box-shadow:0 6px 20px #0005;color:#effffb;overflow:hidden;padding:5px;transition:left .22s,top .22s,width .22s,height .22s}.tile b{font:10px var(--mono);color:var(--mint)}.tile small{font:9px var(--mono);color:#b9d2e2;margin-top:4px}.tile .dim{position:absolute;right:4px;bottom:2px;font:8px var(--mono);color:#d7e6f4aa}
+.axis-label{position:absolute;font:8px var(--mono);letter-spacing:.08em;color:#a8bed6aa}.axis-x{left:10px;bottom:5px}.axis-y{right:8px;top:8px;writing-mode:vertical-rl}
+.plan-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.plan-card{border:1px solid #2b3e59;border-radius:10px;padding:11px;background:#0a1322}.plan-card span{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:.1em}.plan-card strong{display:block;margin-top:4px;font:12px var(--mono);color:var(--blue)}
+.explain{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}.explain article{padding:16px;border-top:1px solid #3a4c69;background:#0d1728aa}.explain h3{font:11px var(--mono);letter-spacing:.1em;color:var(--mint);margin:0 0 7px}.explain p{font-size:12px;color:#b6c6db;margin:0}
+.evidence{margin-top:24px;padding:22px;border:1px solid #3a4c69;border-radius:16px;background:#0c1628aa}.evidence h2{font-size:18px;margin:0 0 10px}.evidence p{font-size:12px;color:#b9c9dc;max-width:900px}.evidence nav{display:flex;gap:16px;flex-wrap:wrap;font-size:12px}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font:10px var(--mono);letter-spacing:.08em}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:12px}.instrument{grid-template-columns:1fr}.controls{order:2}.stage{order:1}.viewport-wrap{min-height:260px}.explain{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:14px}.stage{padding:12px}.stage-head{flex-direction:column}.viewport-wrap{padding:8px;min-height:200px}.viewport{aspect-ratio:4/3}.tile b{font-size:8px}.tile small{font-size:7px}.tile .dim{font-size:6px}.plan-strip{grid-template-columns:1fr}.hero{padding-top:34px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.adapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.adapter-card{position:relative;overflow:hidden;padding:20px;border:1px solid #3a4c69;border-radius:16px;background:linear-gradient(145deg,#12233b,#0b1424 72%);box-shadow:0 16px 42px #0004}.adapter-card::after{content:"";position:absolute;right:-38px;top:-46px;width:150px;height:150px;border:1px solid #8ff0d022;border-radius:50%;box-shadow:0 0 0 18px #8ff0d00a,0 0 0 38px #8ff0d008}.adapter-kicker{font:10px var(--mono);letter-spacing:.16em;color:var(--mint)}.adapter-name{margin:7px 0 8px;font-size:clamp(1.35rem,2.5vw,2rem);letter-spacing:-.04em}.adapter-detail{max-width:500px;color:#bdcbe0;font-size:13px}.adapter-status{display:inline-block;margin-top:12px;padding:6px 9px;border:1px solid #f4cf7866;border-radius:999px;color:var(--amber);font:9px var(--mono);letter-spacing:.08em}.adapter-card nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:11px}.adapter-card nav a{position:relative;z-index:1}.adapter-bridge{margin:0 0 14px;padding:12px 16px;border-left:2px solid var(--mint);background:#8ff0d00a;color:#d4e8ed;font:11px var(--mono);letter-spacing:.06em}.adapter-bridge strong{color:var(--mint)}
+@media(max-width:850px){.adapter-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand">✳ THE SINGULARITY WORKSHOP / GUI OBSERVATORY</div><a class="back" href="index.html">← RETURN TO OBSERVATORY</a></header>
+<section class="hero">
+<div><div class="eyebrow">INSTRUMENT 06 · ADAPTIVE LAYOUT</div><h1>One intent.<br>Many geometries.</h1><p>Change the available viewport. Watch a semantic composition reflow into measured logical rectangles. The planner is deterministic; the host supplies the measurements and decides when to ask again.</p></div>
+<div class="hero-note"><strong>EXHIBIT MODE · CLIENT-SIDE REFERENCE</strong>This interactive instrument visualizes a deliberately small wrapping scenario. It is not executing the .NET Core planner or observing your browser viewport. The exact implementation and test evidence are linked below.</div>
+</section>
+<section class="instrument" aria-label="Adaptive layout instrument">
+<aside class="panel controls">
+<div class="micro">CONTROL DECK</div><h2>Configure the viewport</h2>
+<div class="control"><div class="control-head"><label for="width">Logical width</label><output id="width-value" for="width">720</output></div><input id="width" type="range" min="320" max="1200" step="20" value="720"></div>
+<div class="control"><div class="control-head"><label for="height">Logical height</label><output id="height-value" for="height">405</output></div><input id="height" type="range" min="220" max="720" step="10" value="405"></div>
+<div class="control"><div class="control-head"><label for="count">Semantic children</label><output id="count-value" for="count">6</output></div><input id="count" type="range" min="2" max="10" step="1" value="6"></div>
+<div class="control"><div class="control-head"><label for="item-width">Preferred child width</label><output id="item-width-value" for="item-width">190</output></div><input id="item-width" type="range" min="100" max="300" step="10" value="190"></div>
+<div class="control"><div class="control-head"><label for="spacing">Track spacing</label><output id="spacing-value" for="spacing">16</output></div><input id="spacing" type="range" min="0" max="32" step="2" value="16"></div>
+<div class="control"><div class="control-head"><span>Container direction</span></div><div class="segmented"><button type="button" data-direction="horizontal" aria-pressed="true">HORIZONTAL</button><button type="button" data-direction="vertical" aria-pressed="false">VERTICAL</button></div></div>
+<div class="readout"><div class="metric"><span>TRACKS FORMED</span><strong id="tracks">2</strong></div><div class="metric"><span>CONTENT EXTENT</span><strong id="extent">596 × 168</strong></div><div class="metric"><span>OVERFLOW</span><strong id="overflow">NONE</strong></div><div class="metric"><span>PLAN ORDER</span><strong id="order">01 → 06</strong></div></div>
+</aside>
+<div class="panel stage">
+<div class="stage-head"><div><div class="micro">PLANNED SURFACE</div><h2>Logical rectangle field</h2><p id="stage-caption">720 × 405 logical units · horizontal wrapping</p></div><span class="badge" id="state-badge">PLAN WITHIN BOUNDS</span></div>
+<div class="viewport-wrap"><div class="viewport" id="viewport" role="img" aria-label="Illustrative adaptive layout showing six semantic children arranged in measured rectangles"><span class="axis-label axis-x">X → LOGICAL SPACE</span><span class="axis-label axis-y">Y ↓</span></div></div>
+<div class="plan-strip"><div class="plan-card"><span>ALLOCATION POLICY</span><strong id="policy">GREEDY ROW WRAP · SOURCE ORDER</strong></div><div class="plan-card"><span>MEASUREMENT AUTHORITY</span><strong>HOST-SUPPLIED · NOT INFERRED</strong></div></div>
+</div>
+</section>
+<section class="explain">
+<article><h3>01 / SEMANTIC INTENT</h3><p>Nodes declare direction, preferred/minimum/maximum dimensions, growth/shrink intent, wrapping, spacing, and overflow. Identity is independent of position.</p></article>
+<article><h3>02 / DETERMINISTIC PLAN</h3><p>Core consumes the tree and a viewport snapshot, then produces immutable rectangles in source-child order. Intrinsic measurements can be supplied by the adapter.</p></article>
+<article><h3>03 / ADAPTER MANIFESTATION</h3><p>Blazor maps the plan to CSS geometry; WPF maps it to nested native Canvas surfaces. Both preserve the semantic tree, while each adapter owns its platform-specific overflow behavior.</p></article>
+</section>
+<section aria-label="Two platform manifestations">
+<div class="adapter-bridge"><strong>ONE IMMUTABLE PLAN</strong> · TWO NATIVE MANIFESTATIONS · NO CLAIM OF PIXEL PARITY</div>
+<div class="adapter-grid">
+<article class="adapter-card">
+<div class="adapter-kicker">MANIFESTATION 01 / BROWSER</div>
+<h2 class="adapter-name">Blazor · CSS geometry</h2>
+<p class="adapter-detail">The adapter validates the semantic tree against the plan and emits positioned CSS rectangles. The host component measures its content box, observes resize, replans, refreshes the render tree, and disposes its observer.</p>
+<span class="adapter-status">COMPONENT LIFECYCLE IMPLEMENTED · REAL HOST ACCEPTANCE OPEN</span>
+<nav><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/src/Blazor/BlazorGuiLayoutRenderer.cs">Adapter source ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/src/Blazor/GuiAdaptiveLayoutView.cs">Host lifecycle ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/tests/Blazor.Tests/GuiAdaptiveLayoutViewTests.cs">Lifecycle tests ↗</a></nav>
+</article>
+<article class="adapter-card">
+<div class="adapter-kicker">MANIFESTATION 02 / WINDOWS DESKTOP</div>
+<h2 class="adapter-name">WPF · Native Canvas</h2>
+<p class="adapter-detail">The adapter maps nested logical rectangles to native WPF controls. Visible overflow remains visible, clip is enforced at the region, scroll uses a ScrollViewer, and collapse is rejected until content-priority semantics exist.</p>
+<span class="adapter-status">PLAN MANIFESTATION IMPLEMENTED · RESIZE HOST ACCEPTANCE OPEN</span>
+<nav><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/src/WPF/WpfGuiLayoutRenderer.cs">Adapter source ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/docs/api/WPF/WpfGuiLayoutRenderer.md">API contract ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/tests/WPF.Tests/WpfGuiLayoutRendererTests.cs">Windows tests ↗</a></nav>
+</article>
+</div>
+</section>
+<section class="evidence">
+<div class="micro">SOURCE-BOUND EVIDENCE</div><h2>A visualization is not a test result.</h2>
+<p>This exhibit is a client-side teaching model of greedy row/column wrapping for equal preferred-size children. It does not execute the .NET planner, the Blazor component, or WPF controls. It deliberately omits nested allocation, grow/shrink weights, cross-axis alignment, platform text measurement, and native host lifecycle. The implementation claims are backed by the repository source and tests—not by this visualization.</p>
+<nav><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/src/Core/GuiLayoutPlanner.cs">Core planner source ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/tests/Core.Tests/GuiLayoutPlannerTests.cs">Planner tests ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/src/Blazor/BlazorGuiLayoutRenderer.cs">Blazor manifestation ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/src/WPF/WpfGuiLayoutRenderer.cs">WPF manifestation ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/tests/WPF.Tests/WpfGuiLayoutRendererTests.cs">WPF tests ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/feature/gui-blazor-layout-manifestation/src/Blazor/ADAPTIVE_LAYOUT.md">Host boundary ↗</a></nav>
+</section>
+<footer><span>GUI / CORE · ADAPTIVE LAYOUT INSTRUMENT</span><span>MEANING FIRST · MEASUREMENT EXPLICIT · EVIDENCE VISIBLE</span></footer>
+</div>
+<script>
+(()=>{
+const ids=["width","height","count","item-width","spacing"];
+const controls=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+const outputs=Object.fromEntries(ids.map(id=>[id+"-value",document.getElementById(id+"-value")]));
+const viewport=document.getElementById("viewport");
+let direction="horizontal";
+function render(){
+ const width=+controls.width.value,height=+controls.height.value,count=+controls.count.value,item=+controls["item-width"].value,gap=+controls.spacing.value;
+ ids.forEach(id=>outputs[id+"-value"].textContent=controls[id].value);
+ const availableWidth=Math.max(120,viewport.parentElement.clientWidth-36),availableHeight=Math.max(160,viewport.parentElement.clientHeight-36);
+ const scale=Math.min(availableWidth/width,availableHeight/height,900/width);
+ const shownWidth=width*scale,shownHeight=height*scale;
+ viewport.style.width=shownWidth+"px";viewport.style.height=shownHeight+"px";
+ viewport.setAttribute("aria-label", "Illustrative "+direction+" wrapping layout with "+count+" children in a "+width+" by "+height+" logical viewport.");
+ viewport.querySelectorAll(".tile").forEach(n=>n.remove());
+ const tileHeight=72,tiles=[];
+ let cursorMain=0,cursorCross=0,trackMain=0,trackCross=0,tracks=1,maxMain=0,totalCross=0;
+ for(let i=0;i<count;i++){
+  const main=direction==="horizontal"?item:tileHeight;
+  const cross=direction==="horizontal"?tileHeight:item;
+  const available=direction==="horizontal"?width:height;
+  if(trackMain>0&&trackMain+gap+main>available){maxMain=Math.max(maxMain,trackMain);totalCross+=trackCross+gap;cursorCross=totalCross;cursorMain=0;trackMain=0;trackCross=0;tracks++}
+  if(trackMain>0){cursorMain+=gap;trackMain+=gap;}
+  tiles.push({i,x:direction==="horizontal"?cursorMain:cursorCross,y:direction==="horizontal"?cursorCross:cursorMain,w:direction==="horizontal"?main:cross,h:direction==="horizontal"?cross:main});
+  cursorMain+=main;trackMain+=main;trackCross=Math.max(trackCross,cross);
+ }
+ maxMain=Math.max(maxMain,trackMain);totalCross+=trackCross;
+ const contentWidth=direction==="horizontal"?maxMain:totalCross;
+ const contentHeight=direction==="horizontal"?totalCross:maxMain;
+ const overflow=contentWidth>width||contentHeight>height;
+ viewport.dataset.overflow=String(overflow);
+ tiles.forEach(t=>{
+  const el=document.createElement("div");el.className="tile";
+  el.style.left=(t.x/width*100)+"%";el.style.top=(t.y/height*100)+"%";
+  el.style.width=(t.w/width*100)+"%";el.style.height=(t.h/height*100)+"%";
+  const title=document.createElement("b");title.textContent="NODE "+String(t.i+1).padStart(2,"0");
+  const size=document.createElement("small");size.textContent="SEMANTIC CHILD";
+  const dim=document.createElement("span");dim.className="dim";dim.textContent=Math.round(t.w)+"×"+Math.round(t.h);
+  el.append(title,size,dim);viewport.append(el);
+ });
+ document.getElementById("tracks").textContent=tracks;
+ document.getElementById("extent").textContent=Math.round(contentWidth)+" × "+Math.round(contentHeight);
+ document.getElementById("overflow").textContent=overflow?"REPORTED":"NONE";
+ document.getElementById("order").textContent="01 → "+String(count).padStart(2,"0");
+ document.getElementById("stage-caption").textContent=width+" × "+height+" logical units · "+direction+" wrapping";
+ document.getElementById("policy").textContent=(direction==="horizontal"?"GREEDY ROW":"GREEDY COLUMN")+" WRAP · SOURCE ORDER";
+ const badge=document.getElementById("state-badge");badge.textContent=overflow?"CONTENT EXCEEDS BOUNDS":"PLAN WITHIN BOUNDS";badge.style.color=overflow?"var(--amber)":"var(--mint)";badge.style.borderColor=overflow?"#f4cf7888":"#8ff0d066";
+}
+ids.forEach(id=>controls[id].addEventListener("input",render));
+document.querySelectorAll("[data-direction]").forEach(button=>button.addEventListener("click",()=>{direction=button.dataset.direction;document.querySelectorAll("[data-direction]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));render()}));
+if("ResizeObserver"in window)new ResizeObserver(render).observe(viewport.parentElement);
+window.addEventListener("resize",render,{passive:true});
+render();
+})();
+</script>
+</body>
+</html>

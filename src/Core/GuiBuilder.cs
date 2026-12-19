@@ -21,6 +21,22 @@ public sealed class GuiBuilder
     /// <summary>Sets an image source reference.</summary>
     public GuiBuilder Image(string source) { _root.Source = source; return this; }
 
+    /// <summary>Sets immutable, platform-neutral layout intent for this node.</summary>
+    public GuiBuilder WithLayout(GuiLayoutIntent layout)
+    {
+        ArgumentNullException.ThrowIfNull(layout);
+        _root.Layout = layout;
+        return this;
+    }
+
+    /// <summary>Sets immutable, platform-neutral accessibility and focus intent for this node.</summary>
+    public GuiBuilder WithAccessibility(GuiAccessibilitySemantics accessibility)
+    {
+        ArgumentNullException.ThrowIfNull(accessibility);
+        _root.Accessibility = accessibility;
+        return this;
+    }
+
     /// <summary>Sets a typed semantic value-control definition.</summary>
     public GuiBuilder WithControl(GuiControlDefinition control)
     {
@@ -97,7 +113,7 @@ public sealed class GuiBuilder
 
                 built[builder] = new GuiNode(
                     builder.Kind, builder.Id, builder.Text, builder.Source,
-                    builder.Properties, children, builder.Control);
+                    builder.Properties, children, builder.Control, builder.Layout, builder.Accessibility);
                 active.Remove(builder);
                 continue;
             }
@@ -133,7 +149,9 @@ public sealed class GuiBuilder
                 {
                     Text = current.Text,
                     Source = current.Source,
-                    Control = current.Control
+                    Control = current.Control,
+                    Layout = current.Layout,
+                    Accessibility = current.Accessibility
                 };
                 foreach (var property in current.Properties)
                     builder.Properties.Add(property.Key, property.Value);
@@ -169,6 +187,8 @@ public sealed class GuiBuilder
         public string? Text { get; set; }
         public string? Source { get; set; }
         public GuiControlDefinition? Control { get; set; }
+        public GuiLayoutIntent? Layout { get; set; }
+        public GuiAccessibilitySemantics? Accessibility { get; set; }
         public Dictionary<string, string> Properties { get; } = new(StringComparer.Ordinal);
         public List<NodeBuilder> Children { get; } = new();
     }
