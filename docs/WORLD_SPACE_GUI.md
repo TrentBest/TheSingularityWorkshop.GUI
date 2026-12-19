@@ -68,6 +68,16 @@ The intended interaction flow keeps device details outside Core:
 
 A `GuiWorldSurface` is not a hit-test result, permission grant, or command. The `SurfaceId` on an intent is a host-resolved provenance reference, not proof that the target belongs to that surface; the host must validate the binding at dispatch time. A stable target ID is not trusted merely because it came from a GUI tree. The existing `GuiInteractionSequenceValidator` can reject malformed lifecycle sequences, but it is not authentication or authorization.
 
+## Existing source-backed integration foundations
+
+The workstation design should consume existing owner contracts rather than introduce parallel input or camera systems:
+
+- **FSM_UserIO:** its development source provides `SemanticInteraction`, `SemanticObservation`, `SemanticExpression`, `InteractionContext`, `SemanticPayload`, and `SemanticFeedback`. The [First-person semantic interaction host sample](https://github.com/TrentBest/FSM_UserIO/tree/development/samples/FirstPersonInteractionHostSample) demonstrates keyboard/touch movement convergence, separate pointer-relative look, deterministic replay, source-loss neutralization, and host-gated inspection. It is a compile-verified .NET console consumer, not a browser ray/pointer hit-test implementation or trusted device adapter. GUI.Core must not duplicate these contracts or take a dependency on FSM_UserIO.
+- **Visualize:** the development [Soldier Field observer API](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/samples/SoldierField/WebGpuRunner/observer-api.mjs) exposes schema-v1 observer identity, scene/coordinate-space identity, normalized pose, perspective projection, viewport dimensions, multiple observer identities, readiness/capability reporting, and explicit invalid/not-ready results. Its [same-origin host example](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/samples/SoldierField/WebGpuRunner/host-example.html) demonstrates observer control for the existing Soldier Field scene.
+- **Current limitation:** that observer endpoint is tied to the Soldier Field scene. It is not yet a generic world-scene submission API, a panel/surface geometry API, or a mechanism for attaching a live semantic GUI tree to 3D geometry. Visualize tracks broader panel and browser-host work in [issue #30](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/30) and [issue #62](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62); the host-controlled observer work is in [issue #52](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52).
+
+GUI's current candidate adds optional `SurfaceId` provenance to `GuiInteractionIntent`, separate from semantic `TargetId`, and rejects a surface change within one lifecycle. This does not prove that a target belongs to a surface: the host must still resolve and validate that binding, perform hit testing, manage focus/capture/cancellation, authorize the action, and route it to the authoritative domain owner.
+
 ## What remains outside this increment
 
 | Capability | Owner / next proof |
