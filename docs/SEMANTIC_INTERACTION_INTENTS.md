@@ -38,7 +38,7 @@ A point contains finite X/Y/Z coordinates and a required coordinate-space identi
 An immutable request contains:
 
 - `InteractionId` — stable across one interaction lifecycle;
-- `TargetId` — stable target identity (or containing target for placement);
+- `TargetId` — stable semantic control/target identity (or containing target for placement);\n- optional `SurfaceId` — identity of the world-space presentation surface through which the interaction was resolved; it is distinct from `TargetId` and remains stable across one interaction lifecycle;
 - `Kind` — Select, Move, Transform, Place, Remove, or Activate;
 - `Phase` — Begin, Update, Commit, or Cancel;
 - `Sequence` — non-negative producer sequence for stale/out-of-order detection;
@@ -65,7 +65,7 @@ var commit = new GuiInteractionIntent(
     GuiInteractionKind.Move, GuiInteractionPhase.Commit, 2, next);
 ```
 
-All phases retain the same interaction and target identity. The host—not the renderer—must reject a stale target, out-of-order sequence, invalid transform, unauthorized edit, or unsupported operation. A cancellation ends the interaction without requiring a final position.
+All phases retain the same interaction and target identity. When the request originates on a world-space surface, all phases also retain the same optional `SurfaceId`; `GuiInteractionSequenceValidator` rejects a surface change just as it rejects a target or operation change. The host—not the renderer—must reject a stale target, out-of-order sequence, invalid transform, unauthorized edit, or unsupported operation. A cancellation ends the interaction without requiring a final position.
 
 ## Optional lifecycle sequence guard
 
@@ -86,7 +86,7 @@ if (!validator.TryAccept(begin, out var rejection))
 
 This first contract does not yet define:
 
-- physical pointer IDs, buttons, touch contacts, controller poses, or gaze sensors;
+- physical pointer IDs, buttons, touch contacts, controller poses, or gaze sensors;\n- a hit-test result or trusted binding between a surface and a target (the host must resolve and validate that relationship);
 - hit-test algorithms, overlap ordering, pointer capture, or drag routing;
 - coordinate transforms or a universal unit system;
 - authorization, domain mutation, persistence, or undo/redo;
