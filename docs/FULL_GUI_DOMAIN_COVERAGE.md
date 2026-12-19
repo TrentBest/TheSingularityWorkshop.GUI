@@ -73,7 +73,7 @@ Remaining domain work includes text measurement/typographic line breaking, local
 
 **Implemented in Core:** `GuiWorldSurface` describes a stable presentation-surface identity, semantic GUI content-root identity, explicitly space-qualified position, normalized orientation, and positive finite width/height. The same semantic content may be manifested on multiple distinct world surfaces. See [World-Space GUI Surfaces](WORLD_SPACE_GUI.md) and `tests/Core.Tests/GuiWorldSurfaceTests.cs`.
 
-**Not yet demonstrated:** scene attachment, mesh/material generation, rendering, spatial hit testing, pointer/gaze/controller targeting, FSM_UserIO integration, focus/capture lifecycle, accessibility fallback, or browser/headset execution. The descriptor is not an interactive panel implementation. The next proof is a host-owned 3D terminal with one FSM_UserIO-backed interaction path and exact browser/device evidence.
+**Not yet demonstrated:** scene attachment, mesh/material generation, rendering, spatial hit testing, pointer/gaze/controller targeting, FSM_UserIO integration, focus/capture lifecycle, accessibility fallback, or browser/headset execution. The interaction intent now carries an optional surface identity independently of the semantic target, and the lifecycle validator enforces that the pair remains stable; this is identity/protocol groundwork, not a trusted hit-test or host integration. The descriptor is not an interactive panel implementation. The next proof is a host-owned 3D terminal with one FSM_UserIO-backed interaction path and exact browser/device evidence.
 
 ## Hyper-detailed visualization handoff
 
