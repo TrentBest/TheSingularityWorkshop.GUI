@@ -62,11 +62,11 @@ The intended interaction flow keeps device details outside Core:
 1. FSM_UserIO (or another input adapter) observes physical input and publishes a host-level observation.
 2. The host resolves the observation against the active observer, viewport, and world-space surface.
 3. The host performs spatial hit testing and verifies target identity, interaction policy, and authorization.
-4. The host creates a `GuiInteractionIntent` with a stable target ID and an explicitly space-qualified position where required.
+4. The host creates a `GuiInteractionIntent` with a stable semantic target ID, the resolved `SurfaceId`, and an explicitly space-qualified position where required. The optional surface identity is carried independently from the semantic target identity and is held constant across the interaction lifecycle.
 5. The consuming experience validates and applies the requested domain operation.
 6. The host updates the semantic presentation; the renderer manifests the new state.
 
-A `GuiWorldSurface` is not a hit-test result, permission grant, or command. A stable target ID is not trusted merely because it came from a GUI tree. The existing `GuiInteractionSequenceValidator` can reject malformed lifecycle sequences, but it is not authentication or authorization.
+A `GuiWorldSurface` is not a hit-test result, permission grant, or command. The `SurfaceId` on an intent is a host-resolved provenance reference, not proof that the target belongs to that surface; the host must validate the binding at dispatch time. A stable target ID is not trusted merely because it came from a GUI tree. The existing `GuiInteractionSequenceValidator` can reject malformed lifecycle sequences, but it is not authentication or authorization.
 
 ## What remains outside this increment
 
