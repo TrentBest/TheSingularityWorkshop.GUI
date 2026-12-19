@@ -277,6 +277,27 @@ public static class WpfGuiRenderer
         WpfGuiIdentity.SetNodeId(element, node.Id);
         element.Name = IsLegalName(node.Id) ? node.Id : string.Empty;
 
+        var accessibility = node.Accessibility;
+        if (accessibility is not null)
+        {
+            if (accessibility.AccessibleName is not null)
+                AutomationProperties.SetName(element, accessibility.AccessibleName);
+            if (accessibility.Description is not null)
+                AutomationProperties.SetHelpText(element, accessibility.Description);
+            if (accessibility.Role is not null)
+                AutomationProperties.SetLocalizedControlType(element, accessibility.Role);
+            if (accessibility.IsFocusable.HasValue)
+            {
+                element.Focusable = accessibility.IsFocusable.Value;
+                if (element is Control focusableControl)
+                    focusableControl.IsTabStop = accessibility.IsFocusable.Value;
+            }
+            if (accessibility.TabIndex.HasValue)
+                KeyboardNavigation.SetTabIndex(element, accessibility.TabIndex.Value);
+            if (accessibility.IsHidden)
+                element.Visibility = Visibility.Collapsed;
+        }
+
         foreach (var property in node.Properties)
         {
             var key = property.Key;
