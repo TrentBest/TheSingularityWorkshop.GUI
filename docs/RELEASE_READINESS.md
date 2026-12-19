@@ -1,3 +1,7 @@
+## Accessibility implementation slice — candidate validation pending
+
+PR #109 now contains an initial immutable `GuiAccessibilitySemantics` contract, Blazor/WPF/SVG mappings, and cross-adapter tests. This does not close the accessibility release gate: exact-head CI is pending, and relationships, robust focus management, keyboard routing, assistive-technology acceptance, localization/bidi/scaling, and alternate spatial presentation remain open. See [Accessibility and Alternate Presentation](ACCESSIBILITY_AND_ALTERNATE_PRESENTATION.md).
+
 <!-- Exact-head checkpoint 8938e131e31befaaee93c0f5f0b9dc4e0220e83c -->
 ## Current candidate and evidence checkpoint — 2026-12-18 — 8938e13
 
@@ -7,7 +11,7 @@ Previous exact-head Pages run [#838](https://github.com/TrentBest/TheSingularity
 
 The push-triggered Core layout validation #282 passed. Sith Policy #1038 failed closed because the live inventory remains 15 branches (13 feature branches plus `development` and `master`). The exactly-two-branch rule remains intact; no branch was deleted and no PR closed.
 
-**Domain status remains OPEN.** Current implementation includes the immutable renderer-neutral semantic tree, typed text/select/toggle controls with host-dispatched values, initial viewport/observer/world-surface/interaction contracts, deterministic adaptive layout planning, and tested Blazor/WPF plan manifestations and host resize lifecycles. These do not establish full domain coverage. Open gates include intrinsic text measurement/typographic line breaking; localization, Unicode/bidirectional layout and text scaling; accessibility semantics, focus and reachable actions; safe-area/usable viewport inputs; semantic input routing, target resolution and host authorization; general transforms/projection; world-space host interaction; broad adapter conformance; and end-to-end owner-backed adaptive-fidelity and creator micro-bundle specimens.
+**Domain status remains OPEN.** Current implementation includes the immutable renderer-neutral semantic tree, typed text/select/toggle controls with host-dispatched values, initial viewport/observer/world-surface/interaction contracts, deterministic adaptive layout planning, and tested Blazor/WPF plan manifestations and host resize lifecycles. These do not establish full domain coverage. Open gates include intrinsic text measurement/typographic line breaking; localization, Unicode/bidirectional layout and text scaling; advanced accessibility semantics, focus management and reachable actions (initial typed semantics are implemented on the candidate but await exact-head validation); safe-area/usable viewport inputs; semantic input routing, target resolution and host authorization; general transforms/projection; world-space host interaction; broad adapter conformance; and end-to-end owner-backed adaptive-fidelity and creator micro-bundle specimens.
 
 StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) contains the Interface Observatory handoff. No StoryBuilder-authored response or canonical destination/route/place/scene/revision/beat assignments have been observed. GUI does not mint shared narrative IDs.
 
