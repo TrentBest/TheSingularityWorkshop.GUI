@@ -18,7 +18,7 @@ The roadmap follows the Land of Idealism: define the semantic boundary first, pr
 - [ ] Define the broader semantic input vocabulary, routing, target resolution, and host authorization boundary.
 - [ ] Complete coordinate-transform graph semantics, general affine/non-uniform transforms, and adapter mapping.
 - [ ] Complete projection mapping/application and real renderer/host observer lifecycle.
-- [ ] Prove world-space GUI interaction through a real host-owned scene with an FSM_UserIO-backed path and browser/headset evidence.
+- [x] Carry optional world-surface identity independently from semantic target identity in `GuiInteractionIntent`; enforce surface/target/operation stability across a lifecycle with Core tests.\n- [ ] Prove world-space GUI interaction through a real host-owned scene with an FSM_UserIO-backed path and browser/headset evidence.
 - [ ] Complete intrinsic text measurement, typographic line breaking, localization/text scaling, advanced accessibility/focus behavior, and broad cross-adapter layout conformance.
 
 These checkboxes describe the current partial contracts, not completion of the spatial GUI domain. The full evidence boundary is maintained in [Full GUI Domain Coverage](docs/FULL_GUI_DOMAIN_COVERAGE.md) and [Spatial GUI Contracts](docs/GUI_SPATIAL_CONTRACTS.md).
