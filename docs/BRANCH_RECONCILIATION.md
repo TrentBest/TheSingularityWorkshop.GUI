@@ -1,3 +1,33 @@
+<!-- Live governance checkpoint 09d3f4392142b39daaf103094369f208bf9d5ca8 -->
+## Live branch inventory and exact-head evidence — 2026-12-19 — 09d3f43
+
+Active candidate: [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`, head `09d3f4392142b39daaf103094369f208bf9d5ca8`.
+
+The live inventory is 15 branches: `development`, `master`, and these 13 feature branches:
+- `feature/gui-90-deterministic-svg-graph`
+- `feature/gui-92-adp-course-visualization`
+- `feature/gui-adaptive-layout-contract`
+- `feature/gui-blazor-layout-manifestation`
+- `feature/gui-deterministic-layout-planner`
+- `feature/gui-domain-coverage-adp-slices`
+- `feature/gui-interactive-visualization`
+- `feature/gui-layout-node-integration`
+- `feature/gui-layout-wrapping`
+- `feature/gui-pages-visualize-source-pin`
+- `feature/gui-spatial-contract-evidence`
+- `feature/gui-storybuilder-field-guide-accuracy`
+- `feature/gui-typed-adaptive-layout-core`
+
+All eight PR workflows passed on the exact head: Package GUI #2237, Core layout #316, Documentation quality #636, Solution UML #1294, source diagrams #1431, Physics SVG #309, CiAi evidence #785, and Pages #850. Pages artifact [17298429307](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461648072/artifacts/17298429307) was uploaded; deployment was skipped for the PR event. Push Core layout validation passed. Sith Policy failed closed because 15 branches violate the exactly-two-branch rule. No policy was weakened.
+
+Preservation-first disposition remains in force. Four layout implementation branches (#105–#108) are ancestry-contained by PR #109, but branch/PR retirement remains owner-controlled. Distinct SVG (#91/#93), interactive visualization (#95), Pages source pin (#98), spatial evidence (#99), domain map (#101), StoryBuilder tutorial (#102), and adaptive contract (#104) work remains preserved for independent review/adoption. No PR was closed and no branch deleted.
+
+The next domain priority is GUI #110's fully interactive world-space workstation. StoryBuilder #21/#44 and Visualize #30/#52/#62, Renderer #29, and FSM_UserIO #15 have been updated with consumer/ownership handoffs. StoryBuilder has not yet supplied canonical identities or an authored export; GUI will not mint them.
+
+No merge, release, NuGet publication, public Pages deployment, privileged workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
 <!-- Exact-head checkpoint 486fa06ec29b219b6605e67516e54cf65c46b7b1 -->
 ## Live governance checkpoint — 2026-12-18 — 486fa06
 
