@@ -19,7 +19,7 @@ The roadmap follows the Land of Idealism: define the semantic boundary first, pr
 - [ ] Complete coordinate-transform graph semantics, general affine/non-uniform transforms, and adapter mapping.
 - [ ] Complete projection mapping/application and real renderer/host observer lifecycle.
 - [ ] Prove world-space GUI interaction through a real host-owned scene with an FSM_UserIO-backed path and browser/headset evidence.
-- [ ] Complete intrinsic text measurement, typographic line breaking, localization/text scaling, accessibility/focus, and broad cross-adapter layout conformance.
+- [ ] Complete intrinsic text measurement, typographic line breaking, localization/text scaling, advanced accessibility/focus behavior, and broad cross-adapter layout conformance.
 
 These checkboxes describe the current partial contracts, not completion of the spatial GUI domain. The full evidence boundary is maintained in [Full GUI Domain Coverage](docs/FULL_GUI_DOMAIN_COVERAGE.md) and [Spatial GUI Contracts](docs/GUI_SPATIAL_CONTRACTS.md).
 
@@ -66,7 +66,7 @@ These checkboxes describe the current partial contracts, not completion of the s
 - [x] Initial typed text/select/toggle value-control contracts with host-dispatched values
 - [x] Initial ordered semantic badge composition with explicit asset and destination references
 - [ ] Define localization/internationalization contracts
-- [ ] Define accessibility/alternate-presentation contracts
+- [x] Define the initial typed accessibility/alternate-presentation contract (`GuiAccessibilitySemantics`) with Blazor, WPF, and SVG manifestations; exact-head validation and broader platform acceptance remain pending.
 - [ ] Define lifecycle contracts
 
 ## Phase 2 — expressiveness before platform breadth
