@@ -55,6 +55,19 @@ var console = new GuiWorldSurface(
 
 This is a semantic placement description. It does not itself create a mesh, draw a texture, attach a scene node, calculate a transform matrix, or make the surface interactive.
 
+## Semantic target-to-surface binding
+
+Core now provides `GuiWorldSurfaceTargetBinding.TryCreate` as a narrow validation step between a host hit-test result and a semantic interaction request. Given a surface, the exact immutable content-root snapshot manifested on it, and the target identity reported by the host, it:
+
+- rejects a content tree whose root identity differs from `GuiWorldSurface.ContentRootId`;
+- rejects a target identity that is absent from that tree;
+- rejects a target identity that occurs more than once in that tree, because the result would be ambiguous;
+- returns the distinct `SurfaceId`, `ContentRootId`, and `TargetId` tuple only when the semantic membership check succeeds.
+
+This proves membership in one supplied semantic tree snapshot. It does **not** prove that a physical ray/pointer actually hit that surface or target, that the surface is attached to a live scene object, that the actor may interact, or that a command is authorized. Those remain host responsibilities. Hosts should discard and recreate bindings when the manifested tree is replaced; the binding is not a durable tree revision or capability token.
+
+The focused contract tests are in `tests/Core.Tests/GuiWorldSurfaceTargetBindingTests.cs`. They cover matching and mismatching content roots, missing and duplicate target identities, independent surfaces presenting the same tree, and invalid arguments.
+
 ## Interaction path
 
 The intended interaction flow keeps device details outside Core:
