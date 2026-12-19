@@ -72,14 +72,23 @@ The focused contract tests are in `tests/Core.Tests/GuiWorldSurfaceTargetBinding
 
 The intended interaction flow keeps device details outside Core:
 
-1. FSM_UserIO (or another input adapter) observes physical input and publishes a host-level observation.
-2. The host resolves the observation against the active observer, viewport, and world-space surface.
-3. The host performs spatial hit testing and verifies target identity, interaction policy, and authorization.
-4. The host creates a `GuiInteractionIntent` with a stable target ID and an explicitly space-qualified position where required.
-5. The consuming experience validates and applies the requested domain operation.
-6. The host updates the semantic presentation; the renderer manifests the new state.
+1. A source/platform adapter observes a capability-specific event (keyboard, pointer, touch, controller, gaze, accessibility switch, voice, or software source). FSM_UserIO does not poll those devices or own their adapters.
+2. The adapter translates the observation/expression into FSM_UserIO's source-neutral `SemanticInteraction` envelope. In current `development`, that envelope carries an application-owned `SemanticIntent`, `InteractionContext`, and optional `SemanticObservation`, `SemanticExpression`, and opaque `SemanticPayload`. The published NuGet Alpha 1 package remains `SemanticIntent`-only; the expanded envelope is development-source functionality until separately authorized and published.
+3. The consuming host interprets the UserIO value and resolves it against the active observer, viewport, live scene surface, and current semantic GUI tree. GUI does not infer that a source label or target ID is trusted.
+4. The host performs spatial hit testing, validates the exact surface/content-root/target relationship (the Core `GuiWorldSurfaceTargetBinding` helper can verify semantic tree membership after the host hit test), and checks interaction policy and authorization.
+5. The host maps the accepted request into a `GuiInteractionIntent` with stable target identity, operation, lifecycle phase, producer sequence, and an explicitly space-qualified position where required. This is a separate GUI semantic contract; FSM_UserIO's envelope is not a GUI interaction or command dispatcher.
+6. The consuming experience validates and applies the requested domain operation. It returns an application-owned acknowledgement/result and authoritative updated state.
+7. The host rebuilds the semantic GUI presentation from that authoritative state and asks the selected renderer/adapter to manifest it. Focus, capture, cancellation, observer changes, and teardown remain host lifecycle responsibilities.
 
 A `GuiWorldSurface` is not a hit-test result, permission grant, or command. A stable target ID is not trusted merely because it came from a GUI tree. The existing `GuiInteractionSequenceValidator` can reject malformed lifecycle sequences, but it is not authentication or authorization.
+
+## Current FSM_UserIO integration boundary
+
+The current `FSM_UserIO` `development` source defines `SemanticInteraction` as a value envelope, not an event listener, input queue, GUI event, dispatcher, authorization decision, or command. Its `SemanticIntent`, `InteractionContext`, optional observation/expression, and opaque payload provide a source-neutral handoff. The development repository also contains a compile-verified first-person host sample showing keyboard/touch movement and pointer-look mapped to application-owned intents; its navigation payload schema and observer snapshot are sample/host contracts, not GUI Core types.
+
+There is deliberately no direct type equivalence between `SemanticInteraction` and `GuiInteractionIntent`. The host adapter must define and test the mapping, preserve correlation and target provenance, validate any payload schema and bounds, and retain authority over hit testing, focus/capture, policy, authorization, and domain execution. Do not add a GUI dependency on FSM_UserIO merely to make the two vocabularies appear identical. The current published FSM_UserIO Alpha 1 package exposes only `SemanticIntent`; expanded envelope types are development-source functionality.
+
+References: [FSM_UserIO SemanticInteraction source](https://github.com/TrentBest/FSM_UserIO/blob/development/SemanticInteraction.cs), [API contract](https://github.com/TrentBest/FSM_UserIO/blob/development/docs/API_CONTRACTS.md), and [first-person host sample](https://github.com/TrentBest/FSM_UserIO/tree/development/samples/FirstPersonInteractionHostSample).
 
 ## Semantic controls and command identity
 
