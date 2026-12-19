@@ -12,6 +12,8 @@
 
 **Implemented in Core:** `GuiWorldSurface` describes a stable presentation-surface identity, semantic GUI content-root identity, explicitly space-qualified position, normalized orientation, and positive finite width/height. The same semantic content may be manifested on multiple distinct world surfaces. See [World-Space GUI Surfaces](WORLD_SPACE_GUI.md) and `tests/Core.Tests/GuiWorldSurfaceTests.cs`.
 
+**Implemented / tested semantic binding prerequisite:** `GuiWorldSurfaceTargetBinding.TryCreate` verifies that the supplied immutable tree has the exact root declared by the surface and that the reported target ID occurs exactly once in that tree. It rejects mismatched roots, missing targets, and ambiguous duplicate IDs. This proves semantic tree membership only; it does not prove a spatial hit test, live scene attachment, host authorization, or command execution. See `tests/Core.Tests/GuiWorldSurfaceTargetBindingTests.cs` and [World-Space GUI Surfaces](WORLD_SPACE_GUI.md).
+
 **Not yet demonstrated:** scene attachment, mesh/material generation, rendering, spatial hit testing, pointer/gaze/controller targeting, FSM_UserIO integration, focus/capture lifecycle, accessibility fallback, or browser/headset execution. The descriptor is not an interactive panel implementation. The next proof is a host-owned 3D terminal with one FSM_UserIO-backed interaction path and exact browser/device evidence.
 
 ## Governing boundary
