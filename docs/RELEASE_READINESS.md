@@ -1,3 +1,11 @@
+## Exact-head candidate verification — 2026-12-19 — 09d3f43
+
+[PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109) remains open/draft against `development`, exact head [`09d3f4392142b39daaf103094369f208bf9d5ca8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/09d3f4392142b39daaf103369f208bf9d5ca8). All eight PR workflows passed: Package GUI #2237, Core layout #316, Documentation quality #636, Solution UML #1294, source diagrams #1431, Physics SVG #309, CiAi evidence #785, and Pages #850. The Pages artifact was uploaded; deploy was skipped for the PR event. Push Core layout passed; Sith Policy remains fail-closed at 15 branches.
+
+The candidate includes typed initial accessibility semantics and an interaction `SurfaceId` kept separate from `TargetId`, with lifecycle consistency tests. WPF native UI Automation role mapping is explicitly limited to the native element's control type; the platform-neutral role hint is not translated there yet.
+
+**Release remains BLOCKED.** GUI #110's world-space workstation is now the next proving slice, and is not implemented end-to-end. Missing evidence includes a real host-owned scene/display, generic Visualize panel/surface handoff, browser/device input, target hit testing, focus/capture/cancellation, host authorization, domain acknowledgement, refreshed manifestation, and accessible 2D fallback. The exact-two-branch policy is also not satisfied. NuGet publication, master promotion, and public Pages deployment remain unauthorized.
+
 ## Accessibility implementation slice — candidate validation pending
 
 PR #109 now contains an initial immutable `GuiAccessibilitySemantics` contract, Blazor/WPF/SVG mappings, and cross-adapter tests. This does not close the accessibility release gate: exact-head CI is pending, and relationships, robust focus management, keyboard routing, assistive-technology acceptance, localization/bidi/scaling, and alternate spatial presentation remain open. See [Accessibility and Alternate Presentation](ACCESSIBILITY_AND_ALTERNATE_PRESENTATION.md).
