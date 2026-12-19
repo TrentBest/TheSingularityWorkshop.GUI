@@ -1,3 +1,31 @@
+<!-- Exact-head checkpoint 486fa06ec29b219b6605e67516e54cf65c46b7b1 -->
+## Exact-head checkpoint — 2026-12-18 — 486fa06
+
+The active candidate is [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`, branch `feature/gui-blazor-layout-manifestation`.
+
+All eight PR workflows completed successfully on this exact source head:
+- [Package GUI #2219](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421287113)
+- [Core layout validation #283](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421287136)
+- [Documentation quality #623](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421287133)
+- [Solution-derived UML inventory #1282](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421287202)
+- [Source-derived diagrams #1419](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421287186)
+- [Physics Contact Impulse SVG #297](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421287098)
+- [CiAi Commit Evidence #770](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421287172)
+- [Interface Observatory Pages build #838](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421287554)
+
+Pages #838 successfully checked out the pinned Visualize WebGPU experience, generated the GUI.SVG gallery from the adapter, verified the Renderer policy input, assembled the site and runnable browser demonstrations, stamped Jazz Hands across published HTML, wrote the exact-source manifest, validated local resources/fragments and artifact integrity, and uploaded the artifact. Its deploy job was skipped for the PR event. This is a successful Pages artifact build, **not** a public deployment.
+
+The push-triggered [Core layout validation #282](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421280697) passed. [Sith Policy #1038](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50421280670) correctly failed closed: the live branch inventory is 15 — `development`, `master`, and 13 feature branches:
+`feature/gui-90-deterministic-svg-graph`, `feature/gui-92-adp-course-visualization`, `feature/gui-adaptive-layout-contract`, `feature/gui-blazor-layout-manifestation`, `feature/gui-deterministic-layout-planner`, `feature/gui-domain-coverage-adp-slices`, `feature/gui-interactive-visualization`, `feature/gui-layout-node-integration`, `feature/gui-layout-wrapping`, `feature/gui-pages-visualize-source-pin`, `feature/gui-spatial-contract-evidence`, `feature/gui-storybuilder-field-guide-accuracy`, and `feature/gui-typed-adaptive-layout-core`. The required exactly-two-branch policy remains unchanged; no feature branch was deleted or PR closed.
+
+StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) contains the GUI handoff and this exact-head update, but no StoryBuilder-authored response or canonical destination/route/place/scene/revision/beat assignment has been observed. Interface Observatory remains a GUI-local exhibit name; GUI will not mint shared narrative identities.
+
+The candidate remains intentionally incomplete as a full GUI-domain implementation. Open gates include intrinsic text measurement and typographic line breaking; localization, Unicode/bidirectional text and scaling; accessibility, focus and reachable actions; safe-area/usable viewport inputs; semantic input routing and host authorization; general transforms/projection; world-space host interaction; broader adapter conformance; and owner-backed creator micro-bundle/adaptive-fidelity specimens. CPU/SVG proofs are not production GPU/live-world evidence. See the [full domain coverage map](FULL_GUI_DOMAIN_COVERAGE.md), [roadmap](../ROADMAP.md), and [creator micro-bundle inspection contract](integrations/CREATOR_MICROBUNDLE_INSPECTION.md).
+
+No merge, release, NuGet publication, public Pages deployment, privileged workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
 <!-- Exact-head checkpoint 025aaa46805618b27f59712449977bf70f9a598f -->
 ## Exact-head checkpoint — 2026-12-17 — 025aaa4
 
