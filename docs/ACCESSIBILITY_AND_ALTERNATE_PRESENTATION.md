@@ -20,7 +20,7 @@ A hidden node cannot be focusable. A tab index is accepted only when focusabilit
 ## Adapter manifestations
 
 - **Blazor:** emits ARIA name/description/role, `aria-hidden`, the HTML `hidden` attribute, and `tabindex`. Native text/select/toggle controls retain their native element semantics; the typed accessible name overrides the fallback label.
-- **WPF:** maps name and description to `AutomationProperties`, role to localized control type, focusability to `Focusable`/`IsTabStop`, tab order to `KeyboardNavigation`, and hidden state to collapsed visibility.
+- **WPF:** maps name and description to `AutomationProperties`, focusability to `Focusable`/`IsTabStop`, tab order to `KeyboardNavigation`, and hidden state to collapsed visibility. WPF's UI Automation control type is derived from the native element; the platform-neutral `Role` hint is not currently translated because WPF does not expose a supported setter for localized control type in this adapter.
 - **SVG:** serializes role, accessible name/description, focusability and tab order on a semantic group. Hidden nodes are omitted from the serialized drawing.
 
 These are adapter mappings, not a guarantee of identical platform behavior. In particular, SVG output is a static document and does not create an interactive keyboard-operable control. The current SVG adapter omits hidden nodes rather than preserving them as hidden metadata.
