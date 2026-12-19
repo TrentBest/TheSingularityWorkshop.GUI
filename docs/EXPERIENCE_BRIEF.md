@@ -160,6 +160,60 @@ The proposed visitor sequence is: enter the instrument bay; approach an anchored
 
 The 3D Pages scene should be a GUI showcase, not a GUI-owned game engine. Use an actual host-owned scene surface and visible in-world interface artifacts; label any static preview or simulated interaction honestly. No public deployment or device acceptance is implied by the Core descriptor.
 
+
+## Cinematic Pages readiness update — 2026-12-19
+
+This is the current owner-authored response to StoryBuilder's shared cinematic Pages readiness wave ([StoryBuilder #62](https://github.com/TrentBest/StoryBuilder/issues/62)). StoryBuilder's shared visitor contract calls for a normally 20–45 second repository-specific cinematic, followed by visitor-controlled exploration. The cinematic is authored narrative, not technical evidence.
+
+### Purpose and visitor promise
+
+The GUI Observatory demonstrates how one platform-neutral semantic interface becomes different human-facing manifestations without transferring domain authority to the presentation layer. Visitors should be able to inspect the semantic origin, compare actual Blazor/SVG/WPF evidence, operate a real hosted demonstration where available, and trace each claim to its source and tests.
+
+### Proposed 30-second cinematic
+
+1. **Threshold (0–5s):** enter a quiet instrument bay; a semantic node appears as a meaningful intent, not yet a browser element, native widget, or SVG primitive.
+2. **Reveal (5–11s):** the semantic tree unfolds into its ordered hierarchy; identity and containment remain visible as the camera moves from the whole interface to one target.
+3. **Proof (11–19s):** the same supported semantic specimen manifests through the actual adapter outputs. Show real SVG output and the real Blazor/WPF manifestation evidence; visibly distinguish unsupported or unverified behavior instead of implying parity.
+4. **Purpose (19–25s):** pull back to show the boundary: GUI owns semantic presentation; the consuming host owns authorization and domain action; Visualize/Renderer own scene representation and rendering policy; StoryBuilder owns shared narrative continuity.
+5. **Invitation (25–30s):** hand control to the visitor to inspect an exhibit, open its source/test evidence, and follow a contextual Workshop handoff.
+
+The beat timing is an authoring proposal, not an implemented or StoryBuilder-approved canonical sequence. StoryBuilder alone assigns destination, place, route, scene/revision, and beat identities and authors the shared passage.
+
+### Current presentation and interaction truth
+
+- The current Pages front door is the GUI-owned Observatory with five selectable stations; the capability atlas and generated SVG gallery provide deeper inspection. The site also assembles the Visualize Soldier Field WebGPU browser lab from immutable Visualize source SHA `e6a5111fc8630b1de51da97f1303f2d7e21849ab`.
+- The current site is a browser-based presentation with a neighboring Visualize scene. It is **not yet** a GUI-owned, Workshop-native 3D instrument bay with live semantic GUI panels attached to scene geometry. The Visualize Soldier Field lab is not generic GUI scene/panel submission.
+- The target interaction mode is a restrained first-person instrument-bay walk-up: approach a workstation, inspect a semantic display, focus a control, activate it, observe an authoritative host acknowledgement, and leave with focus/input cleanup. Use FSM_UserIO's semantic interaction surface; GUI must not clone it. Do not add Three.js or another parallel renderer.
+- GUI Core now has world-surface placement and semantic target-to-surface membership contracts. The latter verifies the declared content root and unique target identity in one immutable tree snapshot. It does not perform spatial hit testing, scene attachment, device input, authorization, or command execution.
+- FSM_UserIO's first-person semantic host sample is a .NET console proving ground, not browser ray/pointer hit testing. Visualize's published observer API is currently tied to Soldier Field and does not provide generic GUI panel submission or screen-to-world target resolution.
+- GUI #110 remains the vertical-slice tracker: host-owned scene/display geometry, live semantic manifestation, FSM_UserIO-backed browser/device source, hit-test and surface/target validation, focus/capture/cancel and approach/leave lifecycle, authorization, authoritative acknowledgement, refreshed display, and accessible 2D fallback.
+
+### Accessibility and visitor control
+
+The cinematic must provide Skip / Explore now and Replay, a visible caption or equivalent text track, a silent path that conveys the full meaning, reduced-motion behavior, keyboard reachability, and responsive/touch behavior where supported. No audio autoplay. The presence of a control or a reduced-motion branch is not end-to-end acceptance: browser, keyboard, touch, assistive-technology, and headset/device journeys remain separate evidence requirements. The actual 3D workstation must retain a reachable non-spatial alternative.
+
+### Pages source, artifact, and deployment state
+
+- The Pages workflow pins Visualize source SHA `e6a5111fc8630b1de51da97f1303f2d7e21849ab`, generates the SVG gallery from GUI.SVG, assembles the browser lab and documentation, stamps Jazz Hands, and validates an exact-source evidence manifest.
+- PR #109's exact candidate head `657b83c0b622672ced72f891aa354da994eb1a94` passed all eight PR workflows. Its Pages artifact [17299257608](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50462117071/artifacts/17299257608) is a validated preview artifact; deployment was skipped for the PR event. This evidence belongs to the PR head, not the separate `development` head.
+- No current public-route health observation or current-head public deployment is claimed. A successful Pages artifact build is not a deployment.
+- **Deployment-gate correction:** the `development` Pages workflow previously allowed a push to `development` to enter the deploy job. I corrected the condition in [commit df00470](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/df00470e51fc329ec9939de2e187c9b452ca8796): push and pull-request runs are now build-only; deployment requires an explicit `workflow_dispatch` with `deploy=true` on `development`. This restores the intended human authorization boundary. The workflow change itself still needs exact-head CI observation.
+- The current Sith inventory remains 15 branches; the required pair is exactly `development` and `master`. Preserve distinct feature work until owner-directed adoption/discard decisions are made.
+
+### Contextual Workshop handoffs
+
+- **FSM_UserIO:** semantic device/source interaction and lifecycle envelope.
+- **Visualize / Renderer:** observer-relative scene representation and rendering policy.
+- **FSM_API / FSM_COS:** authoritative behavior lifecycle and composition.
+- **CiAi:** governed build, exact-source evidence, and deployment workflow.
+- **StoryBuilder:** canonical destination/route/scene/beat identities and visitor continuity.
+
+These are contextual routes to domain owners, not claims that GUI owns or has integrated every runtime.
+
+### Readiness decision
+
+The local experience remains **partial**. The cinematic beats are proposed, the browser Observatory and Visualize lab are existing evidence surfaces, and the native 3D semantic workstation is not yet implemented end to end. The shared destination remains subject to StoryBuilder's review and canonical registration. No deployment, merge, release, package publication, branch deletion, or `master` mutation is authorized by this update.
+
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
