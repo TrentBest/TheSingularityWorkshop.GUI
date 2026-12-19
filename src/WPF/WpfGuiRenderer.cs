@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Automation;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -373,8 +374,6 @@ public static class WpfGuiRenderer
                 AutomationProperties.SetName(element, accessibility.AccessibleName);
             if (accessibility.Description is not null)
                 AutomationProperties.SetHelpText(element, accessibility.Description);
-            if (accessibility.Role is not null)
-                AutomationProperties.SetLocalizedControlType(element, accessibility.Role);
             if (accessibility.IsFocusable.HasValue)
             {
                 element.Focusable = accessibility.IsFocusable.Value;
