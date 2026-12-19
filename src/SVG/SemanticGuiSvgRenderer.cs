@@ -46,6 +46,21 @@ public sealed class SemanticGuiSvgRenderer
     private static int RenderNode(StringBuilder sb, GuiNode node, int x, int y, int width, int depth)
     {
         if (depth > 64) throw new InvalidOperationException("GUI tree exceeds the SVG renderer's maximum depth (64).");
+        var accessibility = node.Accessibility;
+        if (accessibility?.IsHidden == true) return y;
+        if (accessibility is not null)
+        {
+            sb.Append("<g");
+            if (accessibility.Role is not null) sb.Append(" role=\"").Append(E(accessibility.Role)).Append('\"');
+            if (accessibility.AccessibleName is not null) sb.Append(" aria-label=\"").Append(E(accessibility.AccessibleName)).Append('\"');
+            if (accessibility.Description is not null) sb.Append(" aria-description=\"").Append(E(accessibility.Description)).Append('\"');
+            if (accessibility.IsFocusable.HasValue)
+            {
+                sb.Append(" tabindex=\"").Append(accessibility.IsFocusable.Value ? N(accessibility.TabIndex ?? 0) : "-1").Append('\"');
+                if (accessibility.IsFocusable.Value) sb.Append(" focusable=\"true\"");
+            }
+            sb.Append('>');
+        }
         var label = node.Text ?? node.Id;
         var kind = node.Kind;
         if (kind.Equals("TextBox", StringComparison.OrdinalIgnoreCase) &&
@@ -165,6 +180,7 @@ public sealed class SemanticGuiSvgRenderer
                 nextY = RenderNode(sb, child, x + 12, nextY + 4, Math.Max(48, safeWidth - 12), depth + 1);
         }
 
+        if (accessibility is not null) sb.Append("</g>");
         return nextY;
     }
 
