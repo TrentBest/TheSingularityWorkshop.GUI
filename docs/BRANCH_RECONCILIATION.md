@@ -1,3 +1,33 @@
+<!-- Exact-head checkpoint 486fa06ec29b219b6605e67516e54cf65c46b7b1 -->
+## Live governance checkpoint — 2026-12-18 — 486fa06
+
+Active candidate: [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`, exact head `486fa06ec29b219b6605e67516e54cf65c46b7b1`.
+
+The live inventory is 15 branches: `development`, `master`, and these 13 feature branches:
+- `feature/gui-90-deterministic-svg-graph`
+- `feature/gui-92-adp-course-visualization`
+- `feature/gui-adaptive-layout-contract`
+- `feature/gui-blazor-layout-manifestation`
+- `feature/gui-deterministic-layout-planner`
+- `feature/gui-domain-coverage-adp-slices`
+- `feature/gui-interactive-visualization`
+- `feature/gui-layout-node-integration`
+- `feature/gui-layout-wrapping`
+- `feature/gui-pages-visualize-source-pin`
+- `feature/gui-spatial-contract-evidence`
+- `feature/gui-storybuilder-field-guide-accuracy`
+- `feature/gui-typed-adaptive-layout-core`
+
+All eight exact-head PR workflows passed: Package GUI #2219, Core layout #283, Documentation quality #623, Solution UML #1282, source diagrams #1419, Physics SVG #297, CiAi evidence #770, and Pages #838. Pages #838 uploaded a validated artifact; deploy was skipped for the PR event. Push Core layout #282 passed. Push Sith Policy #1038 failed for the expected reason: 15 branches violate the exactly-`development`-and-`master` policy. The policy was not weakened.
+
+Preservation-first disposition remains in force. Four layout implementation branches (#105–#108) are ancestry-contained by PR #109, but branch/PR retirement remains owner-controlled. Distinct SVG (#91/#93), interactive visualization (#95), Pages source pin (#98), spatial evidence (#99), domain map (#101), StoryBuilder tutorial (#102), and adaptive contract (#104) work remains preserved for independent reconciliation. No PR was closed and no branch deleted.
+
+StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) has the Interface Observatory handoff; no StoryBuilder-authored response or canonical identities have been observed. GUI does not mint shared narrative IDs.
+
+No merge, release, NuGet publication, public Pages deployment, privileged workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
 <!-- Exact-head checkpoint 2e0a788d00ffa8bf4508dc059acdaa5bf19e142f -->
 ## Live branch and Pages verification — 2026-12-17
 
