@@ -324,3 +324,23 @@ This checkpoint supersedes the earlier “Real-browser acceptance harness — va
 - StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) remains the coordination point. **Interface Observatory** remains the GUI-local exhibit name; StoryBuilder owns canonical destination/route/scene/beat identity and shared visitor continuity.
 
 No merge, release, NuGet publication, Pages deployment, branch deletion, or `master` mutation occurred. This checkpoint is tied to source `4a6384596eb424e34994ffbf53285136a22e16a4`; subsequent documentation-only changes require their own exact-head validation.
+
+
+## Exact-head verification refresh — 2026-12-18 — `dfcb16e`
+
+The active candidate remains [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), draft against `development`. The current source head is [`dfcb16e94269a9917904ac2f26c58fcd9733ef4c`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/dfcb16e94269a9917904ac2f26c58fcd9733ef4c). All eight pull-request workflows completed successfully against this exact head:
+
+- [Package GUI #2208](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664955) — passed.
+- [Core layout validation #256](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664802) — passed.
+- [Documentation quality #612](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664855) — passed.
+- [Solution-derived UML inventory #1271](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664759) — passed.
+- [Source-derived diagrams #1408](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664760) — passed.
+- [Physics Contact Impulse SVG #286](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664767) — passed.
+- [CiAi Commit Evidence #759](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222664758) — passed.
+- [Interface Observatory Pages build #827](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50222665250) — passed artifact assembly, source/evidence validation and upload. The deploy job was skipped because this was a pull-request event; no public deployment is claimed.
+
+The candidate also contains the proposed creator micro-bundle inspection contract at [CREATOR_MICROBUNDLE_INSPECTION.md](integrations/CREATOR_MICROBUNDLE_INSPECTION.md). This is a design contract only: micro-bundle installation, authoritative organism/flight derivation, and the integrated Renderer/Visualize near-field runtime are not claimed as implemented.
+
+StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) remains the coordination point. The latest GUI handoff requests canonical destination/route/place/scene/revision/beat assignments and a decision about whether the creator micro-bundle experiment belongs inside Interface Observatory or at a linked station. No StoryBuilder response or canonical assignment was present in the latest observed comments. GUI continues to mint no narrative IDs.
+
+The live branch inventory remains 15: `development`, `master`, and 13 feature branches. Sith Policy therefore remains fail-closed. No branch was deleted, no PR was closed, and no merge, release, NuGet publication, Pages deployment, workflow dispatch, or `master` mutation occurred. This checkpoint records exact-head evidence; it does not authorize publication.
