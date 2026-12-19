@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`bf0f8da0bc14043e3fe74980b3248aa20fe03de6`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/bf0f8da0bc14043e3fe74980b3248aa20fe03de6)
+- Revision: [`220822a85534059af259650af611f2c35aa253ff`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/220822a85534059af259650af611f2c35aa253ff)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiLinkReference.RepositoryLink`
 - Metadata name: `RepositoryLink`
@@ -19,22 +19,22 @@
 
 ## Source declarations
 
-- [`src/Core/BadgeDefinition.cs:61-67`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/bf0f8da0bc14043e3fe74980b3248aa20fe03de6/src/Core/BadgeDefinition.cs#L61-67)
+- [`src/Core/BadgeDefinition.cs:61-67`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/220822a85534059af259650af611f2c35aa253ff/src/Core/BadgeDefinition.cs#L61-67)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiLinkReference.RepositoryLink.Path` | [`src/Core/BadgeDefinition.cs:66-66`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/bf0f8da0bc14043e3fe74980b3248aa20fe03de6/src/Core/BadgeDefinition.cs#L66-66) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiLinkReference.RepositoryLink.Path.get` | [`src/Core/BadgeDefinition.cs:66-66`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/bf0f8da0bc14043e3fe74980b3248aa20fe03de6/src/Core/BadgeDefinition.cs#L66-66) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiLinkReference.RepositoryLink.RepositoryLink(string)` | [`src/Core/BadgeDefinition.cs:64-64`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/bf0f8da0bc14043e3fe74980b3248aa20fe03de6/src/Core/BadgeDefinition.cs#L64-64) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.GuiLinkReference.RepositoryLink.Path` | [`src/Core/BadgeDefinition.cs:66-66`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/220822a85534059af259650af611f2c35aa253ff/src/Core/BadgeDefinition.cs#L66-66) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiLinkReference.RepositoryLink.Path.get` | [`src/Core/BadgeDefinition.cs:66-66`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/220822a85534059af259650af611f2c35aa253ff/src/Core/BadgeDefinition.cs#L66-66) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiLinkReference.RepositoryLink.RepositoryLink(string)` | [`src/Core/BadgeDefinition.cs:64-64`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/220822a85534059af259650af611f2c35aa253ff/src/Core/BadgeDefinition.cs#L64-64) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.GuiLinkReference` | `Resolved` | [`src/Core/BadgeDefinition.cs:61-67`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/bf0f8da0bc14043e3fe74980b3248aa20fe03de6/src/Core/BadgeDefinition.cs#L61-67) |
-| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.GuiLinkReference.RepositoryLink>` | `External` | [`src/Core/BadgeDefinition.cs:61-67`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/bf0f8da0bc14043e3fe74980b3248aa20fe03de6/src/Core/BadgeDefinition.cs#L61-67) |
+| outgoing | `Inheritance` | `TheSingularityWorkshop.Workshop.Gui.GuiLinkReference` | `Resolved` | [`src/Core/BadgeDefinition.cs:61-67`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/220822a85534059af259650af611f2c35aa253ff/src/Core/BadgeDefinition.cs#L61-67) |
+| outgoing | `InterfaceRealization` | `global::System.IEquatable<global::TheSingularityWorkshop.Workshop.Gui.GuiLinkReference.RepositoryLink>` | `External` | [`src/Core/BadgeDefinition.cs:61-67`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/220822a85534059af259650af611f2c35aa253ff/src/Core/BadgeDefinition.cs#L61-67) |
 
 [Back to the generated type index](index.md)
 
