@@ -1,7 +1,7 @@
 <!-- Exact-head checkpoint 09d3f4392142b39daaf103094369f208bf9d5ca8 -->
 ## Exact-head implementation and evidence checkpoint — 2026-12-19 — 09d3f43
 
-Active candidate: [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`, branch `feature/gui-blazor-layout-manifestation`, exact head [`09d3f4392142b39daaf103094369f208bf9d5ca8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/09d3f4392142b39daaf103369f208bf9d5ca8).
+Active candidate: [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`, branch `feature/gui-blazor-layout-manifestation`, exact head [`09d3f4392142b39daaf103094369f208bf9d5ca8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/09d3f4392142b39daaf103094369f208bf9d5ca8).
 
 All eight exact-head PR workflows passed:
 - [Package GUI #2237](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461647737) — Core/Blazor/Markdown/SVG/WPF package and consumer verification; NuGet publication skipped.
