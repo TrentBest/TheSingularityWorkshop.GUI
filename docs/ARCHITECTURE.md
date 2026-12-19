@@ -25,7 +25,7 @@ The current model is a recursive, immutable semantic tree:
 - a node has a kind and stable identity;
 - a node may have text, a source, semantic properties, typed layout intent, and ordered children;
 - builders construct trees recursively and snapshot mutable builder state;
-- separate Core contracts describe semantic interaction requests and their sequence validation, observer/scene snapshots, named coordinate spaces and spatial transforms, viewport metrics/capabilities, and categorical chart definitions;
+- separate Core contracts describe semantic interaction requests and their sequence validation, accessible naming/description/role/focus intent, observer/scene snapshots, named coordinate spaces and spatial transforms, viewport metrics/capabilities, and categorical chart definitions;
 - these contracts describe intent and constraints, not native controls, physical input translation, domain authorization, scene execution, or rendering.
 
 The exact supported surface is documented in the [full domain coverage map](FULL_GUI_DOMAIN_COVERAGE.md); that map distinguishes implemented/tested behavior from partial evidence, specified concepts, proposals, and responsibilities owned elsewhere.
@@ -81,10 +81,11 @@ The following concepts belong in Core only when they have platform-independent s
 - resource/source references;
 - typed layout intent and renderer-neutral layout planning inputs;
 - semantic interaction requests and sequence-validation contracts;
+- accessible name/description/role, hidden-state, focusability, and tab-order intent;
 - observer/scene identity, named coordinate spaces, spatial points/transforms, and viewport metrics/capabilities;
 - typed chart definitions and other explicitly documented semantic extensions.
 
-These are not a claim that every adapter supports every contract. State binding, a complete accessibility-intent model, general GUI lifecycle orchestration, physical-device input translation, hit testing, authorization, and cross-adapter focus synchronization remain separate or open responsibilities. Consult the domain coverage map for the current evidence and limitations.
+These are not a claim that every adapter supports every contract. State binding, advanced accessibility relationships and complete cross-platform focus orchestration, general GUI lifecycle orchestration, physical-device input translation, hit testing, authorization, and cross-adapter focus synchronization remain separate or open responsibilities. Consult the domain coverage map for the current evidence and limitations.
 
 The following do not belong in Core:
 
