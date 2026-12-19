@@ -1,3 +1,30 @@
+<!-- Exact-head checkpoint 09d3f4392142b39daaf103094369f208bf9d5ca8 -->
+## Exact-head implementation and evidence checkpoint — 2026-12-19 — 09d3f43
+
+Active candidate: [PR #109](https://github.com/TrentBest/TheSingularityWorkshop.GUI/pull/109), open/draft against `development`, branch `feature/gui-blazor-layout-manifestation`, exact head [`09d3f4392142b39daaf103094369f208bf9d5ca8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/commit/09d3f4392142b39daaf103369f208bf9d5ca8).
+
+All eight exact-head PR workflows passed:
+- [Package GUI #2237](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461647737) — Core/Blazor/Markdown/SVG/WPF package and consumer verification; NuGet publication skipped.
+- [Core layout validation #316](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461647724)
+- [Documentation quality #636](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461647801)
+- [Solution-derived UML inventory #1294](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461647768)
+- [Source-derived diagrams #1431](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461647721)
+- [Physics Contact Impulse SVG #309](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461647743)
+- [CiAi Commit Evidence #785](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461647714)
+- [Interface Observatory Pages build #850](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461648072)
+
+Pages artifact [17298429307](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461648072/artifacts/17298429307) uploaded successfully (3,713,595 bytes; SHA-256 `89ec93439b36840003abd1889f70442bf3ee73893a8e04470fead73a0b4e398e`). The deploy job was skipped for the PR event; this is artifact-build evidence, **not** a public Pages deployment. CiAi provenance artifact [17299157478](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/50461647714/artifacts/17299157478) uploaded successfully (SHA-256 `c9b8f39f3f501d6e188d7cffd68014155ef4cc64c367546dcf1ad74ff0fdd0b3`).
+
+The candidate adds the initial typed accessibility semantics contract and fixes WPF mapping to supported APIs. WPF native UI Automation control type remains derived from the native element; the platform-neutral role hint is not translated there yet. SVG tests explicitly import xUnit. The candidate also carries optional world-surface identity separately from semantic interaction target identity and rejects surface changes within one interaction lifecycle.
+
+Push Core layout validation passed. Sith Policy failed closed because the live branch inventory is 15: `development`, `master`, and 13 feature branches. The exact-two-branch policy remains unchanged; no branch was deleted or PR closed.
+
+Owner priority is now the [fully interactive world-space workstation vertical slice, GUI #110](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/110). Cross-repository handoffs were updated in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21), [StoryBuilder #44](https://github.com/TrentBest/StoryBuilder/issues/44), [Visualize #30](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/30), [Visualize #52](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52), [Visualize #62](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62), [Renderer #29](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/29), and [FSM_UserIO #15](https://github.com/TrentBest/FSM_UserIO/issues/15). StoryBuilder remains sole owner of shared destination/place/route/scene/revision/beat canon; no canonical identities or authored export have been received.
+
+The GUI domain gate remains OPEN. World-space scene attachment, generic Visualize panel/surface submission, browser/device hit testing, focus/capture/cancellation, host authorization, domain acknowledgement, refreshed manifestation, and browser/headset evidence remain unimplemented/unverified. No merge, release, NuGet publication, public Pages deployment, privileged workflow dispatch, branch deletion, or `master` mutation occurred.
+
+---
+
 <!-- Exact-head checkpoint 486fa06ec29b219b6605e67516e54cf65c46b7b1 -->
 ## Exact-head checkpoint — 2026-12-18 — 486fa06
 
