@@ -68,6 +68,19 @@ The intended interaction flow keeps device details outside Core:
 
 A `GuiWorldSurface` is not a hit-test result, permission grant, or command. A stable target ID is not trusted merely because it came from a GUI tree. The existing `GuiInteractionSequenceValidator` can reject malformed lifecycle sequences, but it is not authentication or authorization.
 
+## Semantic controls and command identity
+
+Core also has a first typed value-control vocabulary:
+
+- `TextInputDefinition` carries the current text value, optional placeholder/validation message, read-only state, multiline intent, and a stable `ChangeCommandId`.
+- `SelectDefinition` carries an ordered set of unique stable option IDs, the selected option ID, optional validation text, read-only state, and a stable `ChangeCommandId`.
+- `ToggleDefinition` carries the current boolean value, optional validation text, read-only state, and a stable `ChangeCommandId`.
+- `GuiBuilder.WithOnClick` declares a stable host-command identity for activation.
+
+These definitions are semantic presentation snapshots and command references. They do not mutate their own values, dispatch commands, establish permission, or imply that a host has bound the command. A consuming host must resolve the node/control identity against its own current domain model, validate the command and submitted value, authorize the actor, apply the operation, and publish a refreshed GUI tree. The stable command ID is a routing key, not a capability token.
+
+For the first world-space workstation, prefer a narrow, explicit control such as an arm/activate action or a specimen-selection control. The host should map the selected GUI node to the Laboratories-owned experiment command, reject stale or unauthorized requests, and rebuild the semantic display from authoritative experiment state. GUI must not own the shrink-ray experiment, specimen identity, outcome probabilities, or incident record.
+
 ## What remains outside this increment
 
 | Capability | Owner / next proof |
