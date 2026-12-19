@@ -109,7 +109,7 @@ For the first world-space workstation, prefer a narrow, explicit control such as
 |---|---|
 | Scene geometry, spatial hierarchy, locomotion | Visualize / consuming experience |
 | Renderer-specific surface material, texture, depth, LOD | Renderer |
-| Keyboard, mouse, controller, gaze and voice observations | FSM_UserIO and host adapter |
+| Keyboard, mouse, controller, gaze, voice, accessibility and software-source observations | Source/platform adapters observe; FSM_UserIO carries source-neutral semantic interaction values; host resolves and applies policy |
 | Ray/volume hit testing and target resolution | Host / spatial adapter |
 | Pointer capture, drag continuity, focus and cancellation | Host / FSM_UserIO integration |
 | Permission checks and domain mutation | Consuming experience |
