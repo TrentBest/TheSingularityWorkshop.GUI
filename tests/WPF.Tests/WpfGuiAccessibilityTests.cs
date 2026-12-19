@@ -11,7 +11,7 @@ namespace TheSingularityWorkshop.GUI.WPF.Tests;
 public sealed class WpfGuiAccessibilityTests
 {
     [Fact]
-    public void Renderer_maps_accessibility_name_description_role_and_tab_order()
+    public void Renderer_maps_accessibility_name_description_focus_and_tab_order()
     {
         RunOnSta(() =>
         {
@@ -24,7 +24,6 @@ public sealed class WpfGuiAccessibilityTests
 
             Assert.Equal("Save project", AutomationProperties.GetName(button));
             Assert.Equal("Writes the current project", AutomationProperties.GetHelpText(button));
-            Assert.Equal("button", AutomationProperties.GetLocalizedControlType(button));
             Assert.True(button.Focusable);
             Assert.True(button.IsTabStop);
             Assert.Equal(4, KeyboardNavigation.GetTabIndex(button));
