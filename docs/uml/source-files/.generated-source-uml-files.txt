@@ -99,6 +99,10 @@ Core/TheSingularityWorkshop-Workshop-Gui-GuiViewportMetrics-61ba40e4b6.md
 Core/TheSingularityWorkshop-Workshop-Gui-GuiViewportMetrics-61ba40e4b6.svg
 Core/TheSingularityWorkshop-Workshop-Gui-GuiWorldSurface-e2cd544873.md
 Core/TheSingularityWorkshop-Workshop-Gui-GuiWorldSurface-e2cd544873.svg
+Core/TheSingularityWorkshop-Workshop-Gui-GuiWorldSurfaceTargetBinding-61d8cf8d99.md
+Core/TheSingularityWorkshop-Workshop-Gui-GuiWorldSurfaceTargetBinding-61d8cf8d99.svg
+Core/TheSingularityWorkshop-Workshop-Gui-GuiWorldSurfaceTargetBindingRejection-7ace331323.md
+Core/TheSingularityWorkshop-Workshop-Gui-GuiWorldSurfaceTargetBindingRejection-7ace331323.svg
 Core/TheSingularityWorkshop-Workshop-Gui-SelectDefinition-6a11bb4313.md
 Core/TheSingularityWorkshop-Workshop-Gui-SelectDefinition-6a11bb4313.svg
 Core/TheSingularityWorkshop-Workshop-Gui-TextInputDefinition-5c4fc9dd0d.md
