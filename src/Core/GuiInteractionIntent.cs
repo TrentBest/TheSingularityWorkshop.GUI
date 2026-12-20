@@ -51,13 +51,15 @@ public sealed record GuiInteractionIntent
     /// <param name="phase">Lifecycle phase of this request.</param>
     /// <param name="sequence">Non-negative producer sequence used for stale-update detection.</param>
     /// <param name="position">Optional point in an explicitly named semantic coordinate space.</param>
+    /// <param name="surfaceId">Optional identity of the world-space GUI surface that produced the interaction.</param>
     public GuiInteractionIntent(
         string interactionId,
         string targetId,
         GuiInteractionKind kind,
         GuiInteractionPhase phase,
         long sequence,
-        GuiSpatialPoint? position = null)
+        GuiSpatialPoint? position = null,
+        string? surfaceId = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(interactionId);
         ArgumentException.ThrowIfNullOrWhiteSpace(targetId);
@@ -68,6 +70,8 @@ public sealed record GuiInteractionIntent
             throw new ArgumentOutOfRangeException(nameof(phase), "Interaction phase is not defined.");
         if (sequence < 0)
             throw new ArgumentOutOfRangeException(nameof(sequence), "Interaction sequence cannot be negative.");
+        if (surfaceId is not null)
+            ArgumentException.ThrowIfNullOrWhiteSpace(surfaceId);
         if (position is GuiSpatialPoint point && !point.IsValid)
             throw new ArgumentException("The supplied spatial point is not valid.", nameof(position));
         if (kind is GuiInteractionKind.Move or GuiInteractionKind.Transform
@@ -81,6 +85,7 @@ public sealed record GuiInteractionIntent
         Phase = phase;
         Sequence = sequence;
         Position = position;
+        SurfaceId = surfaceId;
     }
 
     /// <summary>Gets the stable identity shared by the phases of one interaction.</summary>
@@ -100,4 +105,10 @@ public sealed record GuiInteractionIntent
 
     /// <summary>Gets the optional point in an explicitly identified semantic coordinate space.</summary>
     public GuiSpatialPoint? Position { get; }
+
+    /// <summary>
+    /// Gets the optional world-space presentation surface that produced this interaction.
+    /// This is correlation/provenance, not proof of a spatial hit or permission to mutate state.
+    /// </summary>
+    public string? SurfaceId { get; }
 }
