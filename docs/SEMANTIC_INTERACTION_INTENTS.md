@@ -42,9 +42,10 @@ An immutable request contains:
 - `Kind` — Select, Move, Transform, Place, Remove, or Activate;
 - `Phase` — Begin, Update, Commit, or Cancel;
 - `Sequence` — non-negative producer sequence for stale/out-of-order detection;
-- optional `Position` — a `GuiSpatialPoint` with explicit coordinate-space identity.
+- optional `Position` — a `GuiSpatialPoint` with explicit coordinate-space identity;
+- optional `SurfaceId` — the world-space presentation surface that produced the request, kept distinct from the semantic `TargetId`.
 
-Move and Transform requests require a position except for cancellation. The contract validates identity, enum values, sequence sign, and finite coordinates.
+Move and Transform requests require a position except for cancellation. The contract validates identity, enum values, sequence sign, and finite coordinates; a supplied `SurfaceId` must be nonblank. Surface provenance does not establish that a spatial hit occurred and does not authorize a domain operation.
 
 ## Example: move a stable subject
 
