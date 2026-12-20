@@ -130,6 +130,19 @@ Reuse the existing cross-repository work rather than opening duplicate issues:
 
 The first implementation should trace one existing WebPage-hosted scene and one real user-visible action before selecting the adapter API. WebPage owns scene attachment, hit testing, observer/focus/capture/cancellation, policy, authorization, and lifecycle. GUI owns semantic content and its manifestation contract. Visualize/Renderer own scene execution and representation. The consuming domain owns the authoritative command and resulting state. FSM_UserIO remains a source-neutral input-value boundary, not an authorization or execution service.
 
+
+### WebPage scene audit — 20 December 2026
+
+A source-level trace of the selected host narrows the first integration seam. The current development tree has two relevant but separate browser experiences:
+
+- TheSingularityWorkshop/Pages/Explore.razor is the existing spatial Workshop experience. It owns a SpatialWorkshopScene, SpatialWorkshopArrangement, and WorkshopRouter; it builds semantic GUI through BuildGui().Build(). Its scene/building interactions are currently expressed through GUI button callbacks and normalized/viewport-relative spatial models. This is the closest existing host-owned scene path for a first semantic panel, but the inspected source does not yet show a world-space monitor attachment or a 3D ray-to-GUI target path.
+- TheSingularityWorkshop/Pages/Explore3D.razor (routes /rendering-lab and /explore3d) owns a separate canvas with id voxel-substrate-canvas. It imports wwwroot/Workshop/voxel-substrate-lab.js, starts/stops that module, sends specimen/tool/camera intents, and polls render metrics. Its visible controls are ordinary Blazor buttons and a range input. This is a real interactive 3D browser canvas, but the inspected component does not consume the GUI semantic tree, GuiWorldSurface, or GuiInteractionIntent; it is not yet a GUI monitor host.
+- TheSingularityWorkshop/Gui/SpatialWorldGuiBuilder.cs manifests spatial scene elements as GUI elements with percentage positioning and click callbacks. Its empty-space click target converts the callback into a world-coordinate destination. That is useful 2D scene navigation, not a spatial raycast or a surface-bound semantic interaction.
+
+This audit changes the implementation choice: do not retrofit the voxel lab's scrape controls as the first GUI monitor merely because it is already 3D. First prove the host seam on the Explore scene (or deliberately create a separately scoped Visualize-backed panel in the voxel lab) and preserve the distinction between a browser DOM/Blazor click and a world-space hit. The host must provide an explicit surface attachment and hit result before it calls GuiWorldSurfaceTargetBinding.TryCreate / CreateIntent.
+
+Evidence boundary: the source audit establishes the current component/module ownership and existing callback paths. It does not establish a working 3D monitor, GPU-backed GUI texture, raycast, focus/capture lifecycle, or domain-authorized action. The FSM_UserIO dependency gate in CiAi #21 remains closed until its exact-candidate decision is recorded; no package reference should be added before then.
+
 ## What remains outside this increment
 
 | Capability | Owner / next proof |
