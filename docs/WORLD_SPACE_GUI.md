@@ -105,6 +105,31 @@ These definitions are semantic presentation snapshots and command references. Th
 
 For the first world-space workstation, prefer a narrow, explicit control such as an arm/activate action or a specimen-selection control. The host should map the selected GUI node to the Laboratories-owned experiment command, reject stale or unauthorized requests, and rebuild the semantic display from authoritative experiment state. GUI must not own the shrink-ray experiment, specimen identity, outcome probabilities, or incident record.
 
+## Browser-host candidate: WebPage
+
+The current browser-host candidate for the first consumer integration is [WebPage](https://github.com/TrentBest/WebPage), coordinated through its existing [FSM_UserIO host-boundary issue #125](https://github.com/TrentBest/WebPage/issues/125). This is a consumer selection, not an implementation or browser acceptance claim.
+
+The current WebPage `development` source provides a useful starting seam:
+
+- its .NET 10 Blazor WebAssembly host consumes `TheSingularityWorkshop.GUI.Blazor` (NuGet mode) and can consume the GUI sibling source in repository-source mode;
+- repository-source mode also references the Renderer and Visualize siblings;
+- its host instructions assign browser events, viewport/client sizing, browser presentation, and orchestration to WebPage, while reusable domain/runtime behavior remains in the owning Workshop packages;
+- WebPage #125 already tracks browser-event translation to FSM_UserIO semantic values and host policy, and records the CiAi dependency gate that must pass before adding an FSM_UserIO package reference.
+
+The GUI-side [hosted viewport contract](integrations/VISUALIZE_HOSTED_VIEWPORT.md) delegates a semantic `Viewport` node to a host-supplied Blazor fragment. GUI's [world-surface binding](#semantic-target-to-surface-binding) can then preserve the surface and target identities after the host performs a real hit test against its current scene/tree.
+
+**Still unimplemented:** the inspected WebPage source and its existing work items do not establish a live world-space semantic monitor, surface attachment, pointer/ray hit testing against GUI targets, focus/capture/cancel behavior for that surface, or an authorized domain action that refreshes the display. The current Visualize browser preview remains a separate file-fed frame proof. Do not describe the WebPage candidate as the completed workstation.
+
+Reuse the existing cross-repository work rather than opening duplicate issues:
+
+- [WebPage #125](https://github.com/TrentBest/WebPage/issues/125) — browser input adapter and host policy;
+- [WebPage #137](https://github.com/TrentBest/WebPage/issues/137) — consuming Laboratories and City without moving their domain ownership;
+- [WebPage #128](https://github.com/TrentBest/WebPage/issues/128) — reuse Physics spatial contracts and keep coordinate frames explicit;
+- [Visualize #62](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62) and [#30](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/30) — provider-owned browser scene/frame and panel presentation seams;
+- [GUI #110](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/110) — end-to-end world-space workstation acceptance.
+
+The first implementation should trace one existing WebPage-hosted scene and one real user-visible action before selecting the adapter API. WebPage owns scene attachment, hit testing, observer/focus/capture/cancellation, policy, authorization, and lifecycle. GUI owns semantic content and its manifestation contract. Visualize/Renderer own scene execution and representation. The consuming domain owns the authoritative command and resulting state. FSM_UserIO remains a source-neutral input-value boundary, not an authorization or execution service.
+
 ## What remains outside this increment
 
 | Capability | Owner / next proof |
