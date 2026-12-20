@@ -49,13 +49,14 @@ var content = BlazorGuiRenderer.RenderWithHostedSurface(
 
 ## Pages demonstration
 
-The GUI Pages workflow assembles two distinct Visualize browser previews from a pinned Visualize development commit:
+The GUI Pages workflow assembles two distinct Visualize browser previews from pinned sibling source revisions:
 
-1. it runs the Soldier Field `renderer-policy.test.mjs` contract against the checked-in Renderer/FSM manifest and copies the complete Soldier Field WebGPU runner into `visualization-lab/`;
-2. it runs Visualize's `browser-submission.test.mjs` and `browser-webgpu-backend.test.mjs` contract suites;
-3. it runs the Visualize C# `FrameEnvelopeGenerator`, which creates a deterministic three-command `VisualizerFrame`, logical geometry/material resources, and source provenance through `VisualizerFrameSubmissionExporter`;
-4. it copies the Visualize-owned `visualizer-frame.html`, decoder, and WebGPU backend into `frame-submission-lab/`, alongside the generated JSON and exact source revision;
-5. the GUI Observatory links to the frame-submission lab; visitors download its generated JSON, open the browser host, and submit the frame.
+1. it checks out Visualize at `8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e` and its required FSM_API project dependency at `cee81bdc095edd940334d6e229f01e145a63d905`; the latter is placed at Visualize's expected `FSM_API/FSM_API/FSM_API.csproj` path, rather than relying on an absent sibling checkout;
+2. it runs the Soldier Field `renderer-policy.test.mjs` contract against the checked-in Renderer/FSM manifest and copies the complete Soldier Field WebGPU runner into `visualization-lab/`;
+3. it runs Visualize's `browser-submission.test.mjs` and `browser-webgpu-backend.test.mjs` contract suites;
+4. it runs the Visualize C# `FrameEnvelopeGenerator`, which creates a deterministic three-command `VisualizerFrame`, logical geometry/material resources, and source provenance through `VisualizerFrameSubmissionExporter`;
+5. it copies the Visualize-owned `visualizer-frame.html`, decoder, and WebGPU backend into `frame-submission-lab/`, alongside the generated JSON and exact source revision;
+6. the GUI Observatory links to the frame-submission lab; visitors download its generated JSON, open the browser host, and submit the frame.
 
 The frame-submission preview is stronger than a procedural camera-only sample: the browser decoder validates the versioned `visualize.browser-submission.v1` envelope and the Visualize WebGPU backend submits its ordered non-instanced draws in a shared depth-tested pass. It remains a file-fed, one-shot proof. It does not yet consume a live Renderer frame, provide multi-frame updates, render a GUI semantic tree onto a world-space panel, or prove physical-GPU behavior. The Soldier Field sample remains a separate procedural scene/camera experience.
 
