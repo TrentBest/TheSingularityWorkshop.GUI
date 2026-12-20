@@ -28,6 +28,32 @@ public sealed class GuiWorldSurfaceTargetBindingTests
     }
 
     [Fact]
+    public void Binding_creates_an_intent_with_its_surface_and_target_identities()
+    {
+        var surface = new GuiWorldSurface(
+            "wall-console", "maintenance-panel",
+            new GuiSpatialPoint("workshop-world", 0, 2, 0),
+            GuiOrientation.Identity, 2, 1);
+        var root = GuiBuilder.Create("Panel", "maintenance-panel")
+            .Child("Button", "activate")
+            .Build();
+
+        Assert.True(GuiWorldSurfaceTargetBinding.TryCreate(
+            surface, root, "activate", out var binding, out _));
+
+        var intent = binding!.CreateIntent(
+            "activate-12", GuiInteractionKind.Activate,
+            GuiInteractionPhase.Commit, 7);
+
+        Assert.Equal("wall-console", intent.SurfaceId);
+        Assert.Equal("activate", intent.TargetId);
+        Assert.Equal("activate-12", intent.InteractionId);
+        Assert.Equal(GuiInteractionKind.Activate, intent.Kind);
+        Assert.Equal(GuiInteractionPhase.Commit, intent.Phase);
+        Assert.Equal(7, intent.Sequence);
+    }
+
+    [Fact]
     public void Binding_rejects_a_tree_that_is_not_the_surface_content_root()
     {
         var surface = new GuiWorldSurface(
