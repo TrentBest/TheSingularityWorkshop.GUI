@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VISUALIZE_SOURCE_SHA: 8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e
+  VISUALIZE_SOURCE_SHA: dc13f84b5508e5ebf3664d0c9a53365fd6c2aa88
   FSM_API_SOURCE_SHA: cee81bdc095edd940334d6e229f01e145a63d905
 
 jobs:
