@@ -44,6 +44,35 @@ public sealed record GuiWorldSurfaceTargetBinding
     public string TargetId { get; }
 
     /// <summary>
+    /// Creates a semantic interaction intent carrying this binding's target and surface identities.
+    /// </summary>
+    /// <remarks>
+    /// This convenience method preserves the identities validated by this binding. It does not
+    /// establish that a later spatial hit occurred, that this binding still matches the host's
+    /// current tree revision, or that the requested operation is authorized.
+    /// </remarks>
+    /// <param name="interactionId">Stable identity shared by all phases of one interaction.</param>
+    /// <param name="kind">Semantic operation requested.</param>
+    /// <param name="phase">Lifecycle phase of this request.</param>
+    /// <param name="sequence">Non-negative producer sequence for stale-update detection.</param>
+    /// <param name="position">Optional point in an explicitly named semantic coordinate space.</param>
+    /// <returns>An intent with this binding's target and surface identities.</returns>
+    public GuiInteractionIntent CreateIntent(
+        string interactionId,
+        GuiInteractionKind kind,
+        GuiInteractionPhase phase,
+        long sequence,
+        GuiSpatialPoint? position = null)
+        => new(
+            interactionId,
+            TargetId,
+            kind,
+            phase,
+            sequence,
+            position,
+            SurfaceId);
+
+    /// <summary>
     /// Attempts to bind a target identity to the exact semantic tree declared by a surface.
     /// </summary>
     /// <param name="surface">The world-space surface descriptor.</param>
