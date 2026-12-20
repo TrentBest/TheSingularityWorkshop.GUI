@@ -64,7 +64,9 @@ Core now provides `GuiWorldSurfaceTargetBinding.TryCreate` as a narrow validatio
 - rejects a target identity that occurs more than once in that tree, because the result would be ambiguous;
 - returns the distinct `SurfaceId`, `ContentRootId`, and `TargetId` tuple only when the semantic membership check succeeds.
 
-This proves membership in one supplied semantic tree snapshot. It does **not** prove that a physical ray/pointer actually hit that surface or target, that the surface is attached to a live scene object, that the actor may interact, or that a command is authorized. Those remain host responsibilities. Hosts should discard and recreate bindings when the manifested tree is replaced; the binding is not a durable tree revision or capability token.
+This proves membership in one supplied semantic tree snapshot. The binding's `CreateIntent` helper can then construct a `GuiInteractionIntent` with its validated `TargetId` and corresponding `SurfaceId`, preventing callers from accidentally pairing a target from one binding with a different surface identity. It carries the remaining interaction lifecycle fields supplied by the host, including kind, phase, sequence, and optional qualified position.
+
+This does **not** prove that a physical ray/pointer actually hit that surface or target, that the surface is attached to a live scene object, that the actor may interact, or that a command is authorized. Those remain host responsibilities. Hosts should discard and recreate bindings when the manifested tree is replaced; the binding is not a durable tree revision or capability token, and `CreateIntent` does not extend its lifetime or grant authority.
 
 The focused contract tests are in `tests/Core.Tests/GuiWorldSurfaceTargetBindingTests.cs`. They cover matching and mismatching content roots, missing and duplicate target identities, independent surfaces presenting the same tree, and invalid arguments.
 
