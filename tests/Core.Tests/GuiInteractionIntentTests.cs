@@ -31,6 +31,25 @@ public sealed class GuiInteractionIntentTests
     }
 
     [Fact]
+    public void World_surface_identity_is_preserved_separately_from_semantic_target_identity()
+    {
+        var intent = new GuiInteractionIntent(
+            "activate-9", "start-generator", GuiInteractionKind.Activate,
+            GuiInteractionPhase.Commit, 4, surfaceId: "wall-console-west");
+
+        Assert.Equal("start-generator", intent.TargetId);
+        Assert.Equal("wall-console-west", intent.SurfaceId);
+    }
+
+    [Fact]
+    public void Optional_world_surface_identity_rejects_blank_values()
+    {
+        Assert.Throws<ArgumentException>(() => new GuiInteractionIntent(
+            "activate-10", "start-generator", GuiInteractionKind.Activate,
+            GuiInteractionPhase.Commit, 0, surfaceId: " "));
+    }
+
+    [Fact]
     public void Cancelled_move_may_omit_a_final_position()
     {
         var intent = new GuiInteractionIntent(
