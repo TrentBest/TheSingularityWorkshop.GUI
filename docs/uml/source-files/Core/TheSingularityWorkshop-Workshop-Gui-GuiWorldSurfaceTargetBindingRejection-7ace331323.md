@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`2aadab3f6ad89ad8f7355d77b38715372d42e5dd`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/2aadab3f6ad89ad8f7355d77b38715372d42e5dd)
+- Revision: [`97713c05199b6a424b3127fdf1e7f3472bcf45a4`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/97713c05199b6a424b3127fdf1e7f3472bcf45a4)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBindingRejection`
 - Metadata name: `GuiWorldSurfaceTargetBindingRejection`
@@ -19,22 +19,22 @@
 
 ## Source declarations
 
-- [`src/Core/GuiWorldSurfaceTargetBinding.cs:7-17`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2aadab3f6ad89ad8f7355d77b38715372d42e5dd/src/Core/GuiWorldSurfaceTargetBinding.cs#L7-17)
+- [`src/Core/GuiWorldSurfaceTargetBinding.cs:7-17`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/97713c05199b6a424b3127fdf1e7f3472bcf45a4/src/Core/GuiWorldSurfaceTargetBinding.cs#L7-17)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBindingRejection.AmbiguousTargetIdentity` | [`src/Core/GuiWorldSurfaceTargetBinding.cs:16-16`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2aadab3f6ad89ad8f7355d77b38715372d42e5dd/src/Core/GuiWorldSurfaceTargetBinding.cs#L16-16) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBindingRejection.ContentRootMismatch` | [`src/Core/GuiWorldSurfaceTargetBinding.cs:12-12`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2aadab3f6ad89ad8f7355d77b38715372d42e5dd/src/Core/GuiWorldSurfaceTargetBinding.cs#L12-12) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBindingRejection.None` | [`src/Core/GuiWorldSurfaceTargetBinding.cs:10-10`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2aadab3f6ad89ad8f7355d77b38715372d42e5dd/src/Core/GuiWorldSurfaceTargetBinding.cs#L10-10) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBindingRejection.TargetNotFound` | [`src/Core/GuiWorldSurfaceTargetBinding.cs:14-14`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2aadab3f6ad89ad8f7355d77b38715372d42e5dd/src/Core/GuiWorldSurfaceTargetBinding.cs#L14-14) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBindingRejection.AmbiguousTargetIdentity` | [`src/Core/GuiWorldSurfaceTargetBinding.cs:16-16`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/97713c05199b6a424b3127fdf1e7f3472bcf45a4/src/Core/GuiWorldSurfaceTargetBinding.cs#L16-16) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBindingRejection.ContentRootMismatch` | [`src/Core/GuiWorldSurfaceTargetBinding.cs:12-12`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/97713c05199b6a424b3127fdf1e7f3472bcf45a4/src/Core/GuiWorldSurfaceTargetBinding.cs#L12-12) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBindingRejection.None` | [`src/Core/GuiWorldSurfaceTargetBinding.cs:10-10`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/97713c05199b6a424b3127fdf1e7f3472bcf45a4/src/Core/GuiWorldSurfaceTargetBinding.cs#L10-10) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBindingRejection.TargetNotFound` | [`src/Core/GuiWorldSurfaceTargetBinding.cs:14-14`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/97713c05199b6a424b3127fdf1e7f3472bcf45a4/src/Core/GuiWorldSurfaceTargetBinding.cs#L14-14) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBinding` | `Resolved` | [`src/Core/GuiWorldSurfaceTargetBinding.cs:55-103`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/2aadab3f6ad89ad8f7355d77b38715372d42e5dd/src/Core/GuiWorldSurfaceTargetBinding.cs#L55-103) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceTargetBinding` | `Resolved` | [`src/Core/GuiWorldSurfaceTargetBinding.cs:84-132`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/97713c05199b6a424b3127fdf1e7f3472bcf45a4/src/Core/GuiWorldSurfaceTargetBinding.cs#L84-132) |
 
 [Back to the generated type index](index.md)
 
