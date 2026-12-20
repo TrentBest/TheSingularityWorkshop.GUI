@@ -49,15 +49,17 @@ var content = BlazorGuiRenderer.RenderWithHostedSurface(
 
 ## Pages demonstration
 
-The GUI Pages workflow also assembles a runnable Visualize integration preview:
+The GUI Pages workflow assembles two distinct Visualize browser previews from a pinned Visualize development commit:
 
-1. it checks out the public Visualize `development` branch;
-2. it runs the Visualize `renderer-policy.test.mjs` contract against the checked-in 45-decision Renderer/FSM manifest;
-3. it copies the complete Soldier Field WebGPU runner into `visualization-lab/`;
-4. it records the exact Visualize commit in `visualization-lab/source-revision.txt`;
-5. the GUI landing page embeds that local copy in an iframe.
+1. it runs the Soldier Field `renderer-policy.test.mjs` contract against the checked-in Renderer/FSM manifest and copies the complete Soldier Field WebGPU runner into `visualization-lab/`;
+2. it runs Visualize's `browser-submission.test.mjs` and `browser-webgpu-backend.test.mjs` contract suites;
+3. it runs the Visualize C# `FrameEnvelopeGenerator`, which creates a deterministic three-command `VisualizerFrame`, logical geometry/material resources, and source provenance through `VisualizerFrameSubmissionExporter`;
+4. it copies the Visualize-owned `visualizer-frame.html`, decoder, and WebGPU backend into `frame-submission-lab/`, alongside the generated JSON and exact source revision;
+5. the GUI Observatory links to the frame-submission lab; visitors download its generated JSON, open the browser host, and submit the frame.
 
-This static Pages embedding demonstrates the hosting and provenance boundary. It is distinct from the Blazor `RenderWithHostedSurface` unit tests; it does not claim that the static page executes the Blazor adapter. The WebGPU work runs in the visitor's browser/device, not on GitHub Pages.
+The frame-submission preview is stronger than a procedural camera-only sample: the browser decoder validates the versioned `visualize.browser-submission.v1` envelope and the Visualize WebGPU backend submits its ordered non-instanced draws in a shared depth-tested pass. It remains a file-fed, one-shot proof. It does not yet consume a live Renderer frame, provide multi-frame updates, render a GUI semantic tree onto a world-space panel, or prove physical-GPU behavior. The Soldier Field sample remains a separate procedural scene/camera experience.
+
+Both browser previews run on the visitor's browser/device, not on GitHub Pages. The copied static pages demonstrate source-pinned hosting and provenance; they are distinct from the Blazor `RenderWithHostedSurface` unit tests and do not claim that the static pages execute the Blazor adapter.
 
 ## What this does not claim
 
@@ -76,7 +78,7 @@ The host must still validate commands and authorize all domain changes. A viewpo
 
 The Blazor renderer tests verify nested viewport delegation, stable wrapper identity, accessible region metadata, presentation-property forwarding, null callback rejection, and the requirement that every delegated viewport receive a host fragment.
 
-Core also provides `GuiBuilders.Viewport(id, accessibleLabel)` so callers can create a labelled viewport without repeating the raw kind string. The next vertical slice is a real Blazor host that supplies the current Visualize WebGPU runner as its viewport implementation, with explicit resize, focus, input, capability, and disposal behavior. Browser execution must be tested on an actual supported browser/device; a .NET unit test cannot prove GPU execution.
+Core also provides `GuiBuilders.Viewport(id, accessibleLabel)` so callers can create a labelled viewport without repeating the raw kind string. The next vertical slice is a real Blazor host that supplies a Visualize-owned world-space surface as its viewport implementation, with explicit camera/transform, resize, focus, hit-test/input handoff, capability, and disposal behavior. The host must bridge the semantic GUI target identity to the surface-local hit result and preserve authorization/domain ownership; a static iframe or the current file-fed frame proof is not that integration. Browser execution must be tested on an actual supported browser/device; a .NET unit test cannot prove GPU execution.
 
 ## References
 
