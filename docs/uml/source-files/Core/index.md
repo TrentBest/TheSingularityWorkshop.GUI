@@ -6,7 +6,7 @@
 > Generated output. Do not edit by hand; regenerate from the source model.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`220822a85534059af259650af611f2c35aa253ff`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/220822a85534059af259650af611f2c35aa253ff)
+- Revision: [`2aadab3f6ad89ad8f7355d77b38715372d42e5dd`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/2aadab3f6ad89ad8f7355d77b38715372d42e5dd)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Types: 71
 
@@ -34,7 +34,7 @@
 | `TheSingularityWorkshop.Workshop.Gui.GuiBuilders` | `class` | 9 | 12 | [TheSingularityWorkshop-Workshop-Gui-GuiBuilders-66c84fc863.md](TheSingularityWorkshop-Workshop-Gui-GuiBuilders-66c84fc863.md) | [TheSingularityWorkshop-Workshop-Gui-GuiBuilders-66c84fc863.svg](TheSingularityWorkshop-Workshop-Gui-GuiBuilders-66c84fc863.svg) |
 | `TheSingularityWorkshop.Workshop.Gui.GuiCapabilityStatus` | `enum` | 3 | 1 | [TheSingularityWorkshop-Workshop-Gui-GuiCapabilityStatus-057e4421fd.md](TheSingularityWorkshop-Workshop-Gui-GuiCapabilityStatus-057e4421fd.md) | [TheSingularityWorkshop-Workshop-Gui-GuiCapabilityStatus-057e4421fd.svg](TheSingularityWorkshop-Workshop-Gui-GuiCapabilityStatus-057e4421fd.svg) |
 | `TheSingularityWorkshop.Workshop.Gui.GuiControlDefinition` | `class` | 3 | 7 | [TheSingularityWorkshop-Workshop-Gui-GuiControlDefinition-01664d8a46.md](TheSingularityWorkshop-Workshop-Gui-GuiControlDefinition-01664d8a46.md) | [TheSingularityWorkshop-Workshop-Gui-GuiControlDefinition-01664d8a46.svg](TheSingularityWorkshop-Workshop-Gui-GuiControlDefinition-01664d8a46.svg) |
-| `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent` | `record` | 13 | 8 | [TheSingularityWorkshop-Workshop-Gui-GuiInteractionIntent-9b0f65d0a3.md](TheSingularityWorkshop-Workshop-Gui-GuiInteractionIntent-9b0f65d0a3.md) | [TheSingularityWorkshop-Workshop-Gui-GuiInteractionIntent-9b0f65d0a3.svg](TheSingularityWorkshop-Workshop-Gui-GuiInteractionIntent-9b0f65d0a3.svg) |
+| `TheSingularityWorkshop.Workshop.Gui.GuiInteractionIntent` | `record` | 15 | 8 | [TheSingularityWorkshop-Workshop-Gui-GuiInteractionIntent-9b0f65d0a3.md](TheSingularityWorkshop-Workshop-Gui-GuiInteractionIntent-9b0f65d0a3.md) | [TheSingularityWorkshop-Workshop-Gui-GuiInteractionIntent-9b0f65d0a3.svg](TheSingularityWorkshop-Workshop-Gui-GuiInteractionIntent-9b0f65d0a3.svg) |
 | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionKind` | `enum` | 6 | 4 | [TheSingularityWorkshop-Workshop-Gui-GuiInteractionKind-0a59d9427c.md](TheSingularityWorkshop-Workshop-Gui-GuiInteractionKind-0a59d9427c.md) | [TheSingularityWorkshop-Workshop-Gui-GuiInteractionKind-0a59d9427c.svg](TheSingularityWorkshop-Workshop-Gui-GuiInteractionKind-0a59d9427c.svg) |
 | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionPhase` | `enum` | 4 | 2 | [TheSingularityWorkshop-Workshop-Gui-GuiInteractionPhase-0360793859.md](TheSingularityWorkshop-Workshop-Gui-GuiInteractionPhase-0360793859.md) | [TheSingularityWorkshop-Workshop-Gui-GuiInteractionPhase-0360793859.svg](TheSingularityWorkshop-Workshop-Gui-GuiInteractionPhase-0360793859.svg) |
 | `TheSingularityWorkshop.Workshop.Gui.GuiInteractionSequenceRejection` | `enum` | 7 | 1 | [TheSingularityWorkshop-Workshop-Gui-GuiInteractionSequenceRejection-403ca1f044.md](TheSingularityWorkshop-Workshop-Gui-GuiInteractionSequenceRejection-403ca1f044.md) | [TheSingularityWorkshop-Workshop-Gui-GuiInteractionSequenceRejection-403ca1f044.svg](TheSingularityWorkshop-Workshop-Gui-GuiInteractionSequenceRejection-403ca1f044.svg) |
