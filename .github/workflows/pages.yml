@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VISUALIZE_SOURCE_SHA: e6a5111fc8630b1de51da97f1303f2d7e21849ab
+  VISUALIZE_SOURCE_SHA: 8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e
 
 jobs:
   build:
@@ -57,6 +57,12 @@ jobs:
           test -s _visualize/samples/SoldierField/WebGpuRunner/index.html
           test -s _visualize/samples/SoldierField/WebGpuRunner/renderer-policy.json
 
+      - name: Verify the Visualizer frame submission browser consumer
+        run: |
+          set -euo pipefail
+          node _visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.test.mjs
+          node _visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.test.mjs
+
       - name: Assemble the complete site and runnable browser demonstrations
         run: |
           set -euo pipefail
@@ -67,6 +73,16 @@ jobs:
           mkdir -p _site/visualization-lab
           cp -R _visualize/samples/SoldierField/WebGpuRunner/. _site/visualization-lab/
           git -C _visualize rev-parse HEAD > _site/visualization-lab/source-revision.txt
+          mkdir -p _site/frame-submission-lab
+          cp _visualize/samples/ArrayFirstWorkload/WebGpuRunner/visualizer-frame.html _site/frame-submission-lab/
+          cp _visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs _site/frame-submission-lab/
+          cp _visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.mjs _site/frame-submission-lab/
+          dotnet run --project _visualize/samples/ArrayFirstWorkload/FrameEnvelopeGenerator/FrameEnvelopeGenerator.csproj --configuration Release -- ./_site/frame-submission-lab/sample.json
+          git -C _visualize rev-parse HEAD > _site/frame-submission-lab/source-revision.txt
+          cat > _site/frame-submission-lab/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visualize Frame Submission · GUI Observatory</title><style>body{margin:0;padding:clamp(22px,5vw,64px);background:#070d15;color:#e7f0f5;font:16px/1.6 system-ui,sans-serif}main{max-width:820px;margin:auto}a{color:#91caff}code{color:#8ff0d0}.kicker{font:11px ui-monospace,monospace;letter-spacing:.18em;color:#8ff0d0}li{margin:.7em 0}.warning{border-left:3px solid #d9aa58;padding:10px 16px;background:#17202b}</style></head><body><main><p class="kicker">GUI OBSERVATORY · DEVELOPMENT PREVIEW</p><h1>Visualize frame submission</h1><p>This is the Visualize-owned browser WebGPU consumer, hosted as a GUI Pages preview. The build generates a deterministic three-command frame through Visualize's C# exporter, including logical geometry/material resources and source provenance.</p><ol><li><a href="sample.json" download>Download the generated frame submission</a>.</li><li><a href="visualizer-frame.html">Open the WebGPU frame host</a>.</li><li>Choose the downloaded <code>sample.json</code> file and select <strong>Render all commands</strong>.</li></ol><p class="warning">This is a file-fed, one-shot frame proof—not a live GUI semantic panel, a Blazor-hosted world-space monitor, multi-frame playback, or a GPU hardware certification. The browser acquires its own WebGPU device; actual support depends on browser/device.</p><p>Visualize source revision: <code id="revision">loading</code></p><p><a href="../visualization-lab/index.html">Open the Soldier Field WebGPU experience</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/110">World-space GUI workstation acceptance</a></p></main><script>fetch("source-revision.txt").then(r=>r.text()).then(t=>document.getElementById("revision").textContent=t.trim()).catch(()=>document.getElementById("revision").textContent="unavailable");</script></body></html>
+          HTML
           cp -R docs _site/docs
           mkdir -p _site/samples/demonstrations
           cp -R samples/demonstrations/. _site/samples/demonstrations/
@@ -78,6 +94,13 @@ jobs:
           test -s _site/visualization-lab/index.html
           test -s _site/visualization-lab/renderer-policy.json
           test -s _site/visualization-lab/source-revision.txt
+          test -s _site/frame-submission-lab/index.html
+          test -s _site/frame-submission-lab/visualizer-frame.html
+          test -s _site/frame-submission-lab/browser-submission.mjs
+          test -s _site/frame-submission-lab/browser-webgpu-backend.mjs
+          test -s _site/frame-submission-lab/sample.json
+          test -s _site/frame-submission-lab/source-revision.txt
+          node --input-type=module -e 'import { readFileSync } from "node:fs"; import { parseVisualizerBrowserSubmission } from "./_site/frame-submission-lab/browser-submission.mjs"; const frame = parseVisualizerBrowserSubmission(readFileSync("./_site/frame-submission-lab/sample.json", "utf8")); if (frame.commands.length !== 3 || frame.source.sourceId !== "visualize.browser-frame-proof") throw new Error("Unexpected generated Visualize frame proof."); console.log("Verified generated browser frame: 3 ordered commands with source provenance.");'
           test -s _site/assets/svg-adapter-gallery.svg
           test -s _site/badges.html
           test -s _site/assets/autonomous-design/off.svg
