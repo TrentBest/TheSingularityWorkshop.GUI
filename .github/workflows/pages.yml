@@ -22,6 +22,7 @@ concurrency:
 
 env:
   VISUALIZE_SOURCE_SHA: 8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e
+  FSM_API_SOURCE_SHA: cee81bdc095edd940334d6e229f01e145a63d905
 
 jobs:
   build:
@@ -38,6 +39,17 @@ jobs:
           git -C _visualize fetch --depth 1 origin "$VISUALIZE_SOURCE_SHA"
           git -C _visualize checkout --detach FETCH_HEAD
           test "$(git -C _visualize rev-parse HEAD)" = "$VISUALIZE_SOURCE_SHA"
+
+      - name: Check out the pinned FSM_API source required by Visualize
+        env:
+          FSM_API_SOURCE_SHA: cee81bdc095edd940334d6e229f01e145a63d905
+        run: |
+          set -euo pipefail
+          git init _visualize/FSM_API
+          git -C _visualize/FSM_API remote add origin https://github.com/TrentBest/FSM_API.git
+          git -C _visualize/FSM_API fetch --depth 1 origin "$FSM_API_SOURCE_SHA"
+          git -C _visualize/FSM_API checkout --detach FETCH_HEAD
+          test "$(git -C _visualize/FSM_API rev-parse HEAD)" = "$FSM_API_SOURCE_SHA"
 
       - name: Set up .NET 10
         uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # pinned commit SHA
@@ -224,6 +236,7 @@ jobs:
               },
               "inputs": {
                   "visualizeSourceSha": os.environ["VISUALIZE_SOURCE_SHA"],
+                  "fsmApiSourceSha": os.environ["FSM_API_SOURCE_SHA"],
               },
               "evidenceScope": [
                   "This manifest is included only in an artifact uploaded after the Pages build and resource validation steps succeed.",
