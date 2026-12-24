@@ -85,7 +85,11 @@ For 2D it may include center, zoom, crop, rotation, and focus.
 
 For 3D it may additionally include position, orientation, projection, field of view, and clipping parameters.
 
-Status: Vocabulary specified; contract proposed.
+**Implemented Core slice:** `GuiObserverState` is an immutable semantic observer snapshot. It carries stable observer and scene identities, a coordinate-space-qualified position, normalized orientation, perspective or orthographic projection, and validated near/far clipping parameters. Perspective requires a finite vertical field of view in the open interval (0, 180); orthographic projection requires a positive finite vertical extent. The focused contract tests are in `tests/Core.Tests/GuiObserverStateTests.cs`.
+
+This is observer state, not a camera controller or renderer camera. It does not define camera movement/input, viewport-to-projection mapping, projection matrices, lens distortion, view synchronization, or host lifecycle. The host and rendering pipeline remain responsible for applying the semantic snapshot.
+
+Status: Observer identity, pose, projection choice, and clip-range snapshot implemented/tested; camera control, projection mapping, and lifecycle remain proposed.
 
 ## 7. Projection
 
