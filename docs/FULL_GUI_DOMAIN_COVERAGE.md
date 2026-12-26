@@ -14,7 +14,9 @@
 
 **Implemented / tested semantic binding prerequisite:** `GuiWorldSurfaceTargetBinding.TryCreate` verifies that the supplied immutable tree has the exact root declared by the surface and that the reported target ID occurs exactly once in that tree. It rejects mismatched roots, missing targets, and ambiguous duplicate IDs. This proves semantic tree membership only; it does not prove a spatial hit test, live scene attachment, host authorization, or command execution. See `tests/Core.Tests/GuiWorldSurfaceTargetBindingTests.cs` and [World-Space GUI Surfaces](WORLD_SPACE_GUI.md).
 
-**Not yet demonstrated:** scene attachment, mesh/material generation, rendering, spatial hit testing, pointer/gaze/controller targeting, FSM_UserIO integration, focus/capture lifecycle, accessibility fallback, or browser/headset execution. The descriptor is not an interactive panel implementation. The next proof is a host-owned 3D terminal with one FSM_UserIO-backed interaction path and exact browser/device evidence.
+**Implemented Core action/revision slice:** `GuiWorldSurfaceRevisionBinding` binds a unique actionable target to a host-supplied immutable tree revision and exposes surface, root, target, and command identities. `GuiWorldSurfaceInteractionSession` rejects stale revisions and surface/target mismatches, then enforces Begin → Update → Commit/Cancel ordering through the existing sequence validator. The host owns revision identity and must recreate the binding/session when its manifested tree changes. Tests: `tests/Core.Tests/GuiWorldSurfaceRevisionBindingTests.cs`.
+
+**Not yet demonstrated:** scene attachment, mesh/material generation, GPU rendering of the semantic tree, spatial hit testing, pointer/gaze/controller targeting, FSM_UserIO integration, focus/capture lifecycle in a consuming host, command authorization/dispatch, authoritative acknowledgement and refresh, accessible fallback, or browser/headset execution. These Core contracts are not an interactive panel implementation. The next proof remains a host-owned 3D terminal with one real authorized action and exact browser/device evidence.
 
 ## Governing boundary
 
