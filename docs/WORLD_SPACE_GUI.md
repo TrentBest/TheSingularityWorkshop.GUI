@@ -143,6 +143,18 @@ This audit changes the implementation choice: do not retrofit the voxel lab's sc
 
 Evidence boundary: the source audit establishes the current component/module ownership and existing callback paths. It does not establish a working 3D monitor, GPU-backed GUI texture, raycast, focus/capture lifecycle, or domain-authorized action. The FSM_UserIO dependency gate in CiAi #21 remains closed until its exact-candidate decision is recorded; no package reference should be added before then.
 
+## Revision-bound actionable targets
+
+Core also provides `GuiWorldSurfaceRevisionBinding` and `GuiWorldSurfaceInteractionSession` for a bounded host interaction against one immutable semantic-tree revision.
+
+The host supplies an opaque, nonblank `ContentRevisionId` identifying the exact tree snapshot it manifested and spatially hit-tested. `TryCreate` then requires the surface root to match, the target ID to occur exactly once, and the target to declare a stable action identity. The action identity is taken from a typed control's `ChangeCommandId` or a button's `onClickCommand` property. The binding exposes the surface, content-root, revision, target, and action identities together.
+
+Before creating or accepting an interaction, the host supplies its currently manifested revision. A mismatch fails closed. The interaction session also requires the bound surface and target identities and delegates Begin → Update → Commit/Cancel ordering and sequence checks to `GuiInteractionSequenceValidator`. Commit and Cancel are terminal for that session.
+
+The revision is deliberately host-owned: GUI does not hash or persist trees, prove that a physical hit occurred, perform coordinate mapping, authorize the command, or dispatch domain state changes. The host must create a fresh binding/session when it replaces the manifested tree, validate its own hit result and command allow-list, authorize the actor, and refresh the semantic presentation from authoritative state after acknowledgement.
+
+**Evidence:** `src/Core/GuiWorldSurfaceRevisionBinding.cs` and `tests/Core.Tests/GuiWorldSurfaceRevisionBindingTests.cs` cover action identity extraction, root/target uniqueness, stale revision rejection, surface/target mismatch, and accepted/terminal interaction lifecycles. This is a Core protocol proof, not a browser/headset world-space workstation.
+
 ## What remains outside this increment
 
 | Capability | Owner / next proof |
