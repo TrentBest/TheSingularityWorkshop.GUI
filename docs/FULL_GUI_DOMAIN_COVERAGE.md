@@ -16,6 +16,8 @@
 
 **Implemented Core action/revision slice:** `GuiWorldSurfaceRevisionBinding` binds a unique actionable target to a host-supplied immutable tree revision and exposes surface, root, target, and command identities. `GuiWorldSurfaceInteractionSession` rejects stale revisions and surface/target mismatches, then enforces Begin → Update → Commit/Cancel ordering through the existing sequence validator. The host owns revision identity and must recreate the binding/session when its manifested tree changes. Tests: `tests/Core.Tests/GuiWorldSurfaceRevisionBindingTests.cs`.
 
+**Implemented / partial manifestation evidence:** `SvgGuiRenderer` now renders semantic `Button` nodes with stable SVG node IDs and an actionable/non-actionable marker while keeping host command IDs out of the SVG. This is a static vector manifestation only; it does not supply target geometry in world coordinates or execute input. See `tests/SVG.Tests/SvgGuiRendererTests.cs`.
+
 **Not yet demonstrated:** scene attachment, mesh/material generation, GPU rendering of the semantic tree, spatial hit testing, pointer/gaze/controller targeting, FSM_UserIO integration, focus/capture lifecycle in a consuming host, command authorization/dispatch, authoritative acknowledgement and refresh, accessible fallback, or browser/headset execution. These Core contracts are not an interactive panel implementation. The next proof remains a host-owned 3D terminal with one real authorized action and exact browser/device evidence.
 
 ## Governing boundary
