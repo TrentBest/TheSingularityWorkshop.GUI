@@ -30,6 +30,34 @@ public sealed class SvgGuiRendererTests
     }
 
     [Fact]
+    public void Renders_semantic_buttons_with_stable_target_ids_without_exposing_host_commands()
+    {
+        var scene = GuiBuilder.Create("svg-scene", "lab-console")
+            .Child("Button", "arm-experiment", button => button
+                .Text("Arm experiment")
+                .Property("x", "5").Property("y", "12")
+                .Property("width", "48").Property("height", "9")
+                .WithOnClick("laboratories.experiment.arm"))
+            .Child("Button", "status-only", button => button.Text("Status"))
+            .Build();
+
+        var document = XDocument.Parse(_renderer.Render(scene));
+        XNamespace svg = "http://www.w3.org/2000/svg";
+        var buttons = document.Descendants(svg + "g")
+            .Where(element => (string?)element.Attribute("data-control-kind") == "button")
+            .ToDictionary(element => (string)element.Attribute("id")!);
+
+        Assert.Equal(new[] { "arm-experiment", "status-only" }, buttons.Keys.OrderBy(key => key));
+        Assert.Equal("true", (string?)buttons["arm-experiment"].Attribute("data-actionable"));
+        Assert.Equal("false", (string?)buttons["status-only"].Attribute("data-actionable"));
+        Assert.Equal("Button: Arm experiment", (string?)buttons["arm-experiment"].Attribute("aria-label"));
+        Assert.Equal("48", (string?)buttons["arm-experiment"].Element(svg + "rect")!.Attribute("width"));
+        Assert.Equal("9", (string?)buttons["arm-experiment"].Element(svg + "rect")!.Attribute("height"));
+        Assert.Equal("Arm experiment", buttons["arm-experiment"].Element(svg + "text")!.Value);
+        Assert.DoesNotContain("laboratories.experiment.arm", document.ToString());
+    }
+
+    [Fact]
     public void Renders_embedded_stylesheet_text_for_scene_choreography()
     {
         var scene = GuiBuilder.Create("svg-scene", "scene")
