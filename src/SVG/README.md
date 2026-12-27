@@ -16,7 +16,7 @@ Keep semantic interaction separate from visual manifestation. GUI Core owns the 
 
 ## 🔺 03 How
 
-Build a semantic GUI tree with `GuiBuilder`, then call `new SvgGuiRenderer().Render(scene)`. Use this when the input is a GUI tree and SVG is the chosen GUI manifestation. For Visualizer frames, geometry, materials, and draw commands, use Visualize's independent `SvgVisualizerBackend`; that route does not depend on GUI.Core or GUI.SVG. See the adapter guide for the supported GUI-node vocabulary, coordinate-system rules, animation boundaries, and tests.
+Build a semantic GUI tree with `GuiBuilder`, then call `new SvgGuiRenderer().Render(scene)`. Use this when the input is a GUI tree and SVG is the chosen GUI manifestation. The renderer preserves stable node IDs for semantic Button targets and emits an explicit actionable/non-actionable presentation marker; SVG remains a static manifestation and does not dispatch host commands. For Visualizer frames, geometry, materials, and draw commands, use Visualize's independent `SvgVisualizerBackend`; that route does not depend on GUI.Core or GUI.SVG. See the adapter guide for the supported GUI-node vocabulary, coordinate-system rules, animation boundaries, and tests.
 
 ## 🟢 04 See it in a minute
 
