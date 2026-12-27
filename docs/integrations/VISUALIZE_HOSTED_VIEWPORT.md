@@ -88,3 +88,43 @@ Core also provides `GuiBuilders.Viewport(id, accessibleLabel)` so callers can cr
 - [GUI execution model](../GUI_EXECUTION_MODEL.md)
 - [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development)
 - [Renderer](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/tree/development)
+
+## Workshop browser reference: Learning campus
+
+The Workshop now has a useful first-person browser presentation reference in
+[TheSingularityWorkshop.Learning](https://github.com/TrentBest/TheSingularityWorkshop.Learning/tree/development):
+
+- [Campus GPU backend notes](https://github.com/TrentBest/TheSingularityWorkshop.Learning/blob/development/docs/CAMPUS_GPU_RENDERER.md)
+- [CampusWebGpuBackend.cs](https://github.com/TrentBest/TheSingularityWorkshop.Learning/blob/development/apps/FsmApiShowcase/CampusWebGpuBackend.cs)
+- [CampusExperience.razor](https://github.com/TrentBest/TheSingularityWorkshop.Learning/blob/development/apps/FsmApiShowcase/CampusExperience.razor)
+
+This is a real first-person campus presentation using Visualize's public
+`IVisualizerBackend` and `VisualizerFrame` contracts, with a browser-owned
+WebGPU device, indexed geometry, depth testing, mouse-look, touch controls,
+and host-authored classroom/workbench interactions. Its backend is
+Learning-owned; it is not the generic Visualize browser runtime, and GUI must
+not copy it or claim ownership of its GPU lifecycle.
+
+The campus is a presentation reference, **not yet a GUI integration proof**.
+Its Razor experience uses host-authored markup and does not currently consume
+`BlazorGuiRenderer`, `GuiBuilders`, or `RenderWithHostedSurface`. It therefore
+does not demonstrate a GUI semantic tree manifested in-world, stable GUI target
+hit resolution, or the authorized semantic command/acknowledgement loop.
+The backend's current capability declaration also keeps instancing disabled
+pending a real browser/device validation, despite the implementation and
+focused tests for the instance path.
+
+For new consumers, prefer Visualize's shared
+[`visualize.browser-submission.v1` live-frame runtime](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/docs/BROWSER_LIVE_FRAME_HOST_V1.md)
+over copying the campus-specific backend. The host still supplies the accepted
+observer sample, evaluates that exact source/observer pair through Renderer,
+exports the selected frame and resolved resources, and submits the immutable
+envelope through the shared runtime.
+
+The GUI workstation acceptance gap is unchanged: a host must resolve a real
+pointer/ray against the exact presented scene/frame to a stable scene target,
+preserve scene and GUI content revision provenance, validate the semantic
+target with GUI Core, and then apply host authorization before domain dispatch.
+The domain must acknowledge the transition and publish refreshed state. The
+campus walkabout, static SVG, and offscreen Vulkan proofs are not substitutes
+for that end-to-end interaction evidence.
