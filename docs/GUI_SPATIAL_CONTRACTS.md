@@ -129,7 +129,13 @@ Spatial interaction should follow a semantic path:
 
 The contract must address overlapping targets, ordering, non-interactive regions, pointer capture, drag continuity, keyboard focus, gaze, controller input, and voice equivalents.
 
-Status: Proposed.
+**Implemented / tested Core foundation:** `GuiWorldSurfaceTargetBinding` proves that a reported target ID occurs exactly once in the declared immutable GUI tree and belongs to the surface's declared content root. `GuiWorldSurfaceRevisionBinding` adds the host-owned content revision and declared action identity; `GuiWorldSurfaceInteractionSession` rejects mismatched surface, target, or current content revision and applies the interaction lifecycle sequence validator. These are semantic membership and stale-snapshot guards only. They do not perform the physical input translation, surface-plane intersection, layout hit test, focus/capture policy, authorization, dispatch, or domain acknowledgement.
+
+**Remaining host acceptance path:** the host must resolve pointer/ray input against the exact presented scene/frame, map the surface-local hit through the active GUI layout to one semantic target, preserve both scene/frame and GUI-content provenance, then submit the intent through host policy. The domain must acknowledge the command and publish refreshed GUI content. No competing scene graph or raycaster belongs in GUI Core.
+
+**Evidence:** `src/Core/GuiWorldSurfaceTargetBinding.cs`, `src/Core/GuiWorldSurfaceRevisionBinding.cs`, `src/Core/GuiInteractionSequenceValidator.cs`, and `tests/Core.Tests/GuiWorldSurfaceRevisionBindingTests.cs`.
+
+Status: Semantic target membership and revision/lifecycle guards implemented/tested; physical hit testing and end-to-end host routing remain unimplemented/unverified.
 
 ## 10. Selection and multi-view synchronization
 
