@@ -54,7 +54,12 @@ public sealed class SharedAdapterConformanceTests
             .Where(id => id is not null)
             .Cast<string>()
             .ToArray();
-        var svgText = svgDocument.Descendants(svg + "title")
+        // Semantic Button nodes manifest visible labels as SVG <text>; generic
+        // semantic nodes retain their fallback/accessibility text in SVG <title>.
+        // Compare both representations so this shared test checks user-visible
+        // text without requiring the adapters to use identical markup.
+        var svgText = svgDocument.Descendants()
+            .Where(element => element.Name == svg + "text" || element.Name == svg + "title")
             .Select(element => element.Value)
             .Where(value => value is "Save" or "Ready")
             .ToArray();
