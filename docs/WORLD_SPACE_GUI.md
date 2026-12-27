@@ -143,6 +143,12 @@ This audit changes the implementation choice: do not retrofit the voxel lab's sc
 
 Evidence boundary: the source audit establishes the current component/module ownership and existing callback paths. It does not establish a working 3D monitor, GPU-backed GUI texture, raycast, focus/capture lifecycle, or domain-authorized action. The FSM_UserIO dependency gate in CiAi #21 remains closed until its exact-candidate decision is recorded; no package reference should be added before then.
 
+## SVG manifestation of actionable controls
+
+`SvgGuiRenderer` now gives semantic `Button` nodes a visible SVG control treatment while preserving each node's stable SVG ID. It marks whether a host command is declared without serializing the command identity into the SVG. A button without a declared command is marked non-actionable.
+
+This closes a GUI-owned visual vocabulary gap only. SVG is still a static manifestation: it does not provide a physical ray hit, coordinate-to-target mapping, input capture, authorization, or command dispatch. A consuming host must resolve its hit against the same immutable semantic tree revision and use the Core revision binding before routing an action.
+
 ## Revision-bound actionable targets
 
 Core also provides `GuiWorldSurfaceRevisionBinding` and `GuiWorldSurfaceInteractionSession` for a bounded host interaction against one immutable semantic-tree revision.
