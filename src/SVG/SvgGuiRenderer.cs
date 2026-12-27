@@ -198,6 +198,31 @@ public sealed class SvgGuiRenderer
                     new XAttribute("preserveAspectRatio", Value(node, "preserveAspectRatio", "xMidYMid meet")));
                 if (node.Text is not null) element.SetAttributeValue("aria-label", node.Text);
                 break;
+            case "Button":
+            {
+                var label = node.Text ?? node.Id;
+                var isActionable = node.Properties.TryGetValue("onClickCommand", out var commandId)
+                    && !string.IsNullOrWhiteSpace(commandId);
+                element = new XElement(Svg + "g",
+                    new XAttribute("role", "img"),
+                    new XAttribute("aria-label", "Button: " + label),
+                    new XAttribute("data-control-kind", "button"),
+                    new XAttribute("data-actionable", isActionable ? "true" : "false"),
+                    new XElement(Svg + "rect",
+                        new XAttribute("x", F(Number(node, "x", 2))),
+                        new XAttribute("y", F(Number(node, "y", 2))),
+                        new XAttribute("width", F(NonNegative(node, "width", 42))),
+                        new XAttribute("height", F(NonNegative(node, "height", 7))),
+                        new XAttribute("rx", "1.2"),
+                        new XAttribute("fill", "#2458a6"),
+                        new XAttribute("stroke", "#8eb8ef")),
+                    new XElement(Svg + "text",
+                        new XAttribute("x", F(Number(node, "x", 2) + 2)),
+                        new XAttribute("y", F(Number(node, "y", 6.5))),
+                        new XAttribute("fill", "#ffffff"),
+                        label));
+                break;
+            }
             case "TextInput" when node.Control is TextInputDefinition textInput:
                 element = new XElement(Svg + "g",
                     new XAttribute("role", "group"),
