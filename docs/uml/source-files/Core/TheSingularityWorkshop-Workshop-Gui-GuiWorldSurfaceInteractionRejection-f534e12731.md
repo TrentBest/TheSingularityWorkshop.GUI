@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`6d748c240872c0ee55817eb9418b3cf49b29320e`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/6d748c240872c0ee55817eb9418b3cf49b29320e)
+- Revision: [`c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection`
 - Metadata name: `GuiWorldSurfaceInteractionRejection`
@@ -19,24 +19,24 @@
 
 ## Source declarations
 
-- [`src/Core/GuiWorldSurfaceRevisionBinding.cs:21-33`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/Core/GuiWorldSurfaceRevisionBinding.cs#L21-33)
+- [`src/Core/GuiWorldSurfaceRevisionBinding.cs:21-33`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiWorldSurfaceRevisionBinding.cs#L21-33)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection.ContentRevisionMismatch` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:26-26`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/Core/GuiWorldSurfaceRevisionBinding.cs#L26-26) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection.None` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:24-24`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/Core/GuiWorldSurfaceRevisionBinding.cs#L24-24) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection.SequenceRejected` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:32-32`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/Core/GuiWorldSurfaceRevisionBinding.cs#L32-32) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection.SurfaceMismatch` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:28-28`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/Core/GuiWorldSurfaceRevisionBinding.cs#L28-28) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection.TargetMismatch` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:30-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/Core/GuiWorldSurfaceRevisionBinding.cs#L30-30) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection.ContentRevisionMismatch` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:26-26`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiWorldSurfaceRevisionBinding.cs#L26-26) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection.None` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:24-24`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiWorldSurfaceRevisionBinding.cs#L24-24) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection.SequenceRejected` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:32-32`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiWorldSurfaceRevisionBinding.cs#L32-32) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection.SurfaceMismatch` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:28-28`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiWorldSurfaceRevisionBinding.cs#L28-28) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionRejection.TargetMismatch` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:30-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiWorldSurfaceRevisionBinding.cs#L30-30) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionSession` | `Resolved` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:180-216`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/Core/GuiWorldSurfaceRevisionBinding.cs#L180-216) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceRevisionBinding` | `Resolved` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:128-150`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/Core/GuiWorldSurfaceRevisionBinding.cs#L128-150) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceInteractionSession` | `Resolved` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:180-216`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiWorldSurfaceRevisionBinding.cs#L180-216) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiWorldSurfaceRevisionBinding` | `Resolved` | [`src/Core/GuiWorldSurfaceRevisionBinding.cs:128-150`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiWorldSurfaceRevisionBinding.cs#L128-150) |
 
 [Back to the generated type index](index.md)
 

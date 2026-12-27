@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`6d748c240872c0ee55817eb9418b3cf49b29320e`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/6d748c240872c0ee55817eb9418b3cf49b29320e)
+- Revision: [`c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c)
 - Project: `src/WPF/TheSingularityWorkshop.GUI.WPF.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.WPF, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.GUI.WPF.Layouts.CanvasGuiBuilderWPF`
 - Metadata name: `CanvasGuiBuilderWPF`
@@ -19,22 +19,22 @@
 
 ## Source declarations
 
-- [`src/WPF/CanvasGuiBuilderWPF.cs:9-31`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/WPF/CanvasGuiBuilderWPF.cs#L9-31)
+- [`src/WPF/CanvasGuiBuilderWPF.cs:9-31`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/CanvasGuiBuilderWPF.cs#L9-31)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.CanvasGuiBuilderWPF.CanvasGuiBuilderWPF(TheSingularityWorkshop.GUI.WPF.GuiConfiguration)` | [`src/WPF/CanvasGuiBuilderWPF.cs:13-13`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/WPF/CanvasGuiBuilderWPF.cs#L13-13) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.CanvasGuiBuilderWPF.PlaceAt(System.Windows.UIElement, double, double)` | [`src/WPF/CanvasGuiBuilderWPF.cs:20-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/WPF/CanvasGuiBuilderWPF.cs#L20-30) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.CanvasGuiBuilderWPF.CanvasGuiBuilderWPF(TheSingularityWorkshop.GUI.WPF.GuiConfiguration)` | [`src/WPF/CanvasGuiBuilderWPF.cs:13-13`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/CanvasGuiBuilderWPF.cs#L13-13) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.CanvasGuiBuilderWPF.PlaceAt(System.Windows.UIElement, double, double)` | [`src/WPF/CanvasGuiBuilderWPF.cs:20-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/CanvasGuiBuilderWPF.cs#L20-30) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `Inheritance` | `TheSingularityWorkshop.GUI.WPF.Abstractions.GuiPanelBuilderWPF` | `Resolved` | [`src/WPF/CanvasGuiBuilderWPF.cs:9-31`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/WPF/CanvasGuiBuilderWPF.cs#L9-31) |
-| outgoing | `Dependency` | `TheSingularityWorkshop.GUI.WPF.GuiConfiguration` | `Resolved` | [`src/WPF/CanvasGuiBuilderWPF.cs:13-13`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/WPF/CanvasGuiBuilderWPF.cs#L13-13) |
-| outgoing | `Dependency` | `TheSingularityWorkshop.GUI.WPF.Layouts.CanvasGuiBuilderWPF` | `Resolved` | [`src/WPF/CanvasGuiBuilderWPF.cs:20-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/6d748c240872c0ee55817eb9418b3cf49b29320e/src/WPF/CanvasGuiBuilderWPF.cs#L20-30) |
+| outgoing | `Inheritance` | `TheSingularityWorkshop.GUI.WPF.Abstractions.GuiPanelBuilderWPF` | `Resolved` | [`src/WPF/CanvasGuiBuilderWPF.cs:9-31`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/CanvasGuiBuilderWPF.cs#L9-31) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.GUI.WPF.GuiConfiguration` | `Resolved` | [`src/WPF/CanvasGuiBuilderWPF.cs:13-13`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/CanvasGuiBuilderWPF.cs#L13-13) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.GUI.WPF.Layouts.CanvasGuiBuilderWPF` | `Resolved` | [`src/WPF/CanvasGuiBuilderWPF.cs:20-30`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/CanvasGuiBuilderWPF.cs#L20-30) |
 
 [Back to the generated type index](index.md)
 
