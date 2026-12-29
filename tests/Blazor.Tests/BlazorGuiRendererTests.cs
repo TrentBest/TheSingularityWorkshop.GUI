@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.AspNetCore.Components.RenderTree;
 using Microsoft.AspNetCore.Components.Web;
@@ -150,7 +151,7 @@ public sealed class BlazorGuiRendererTests
 
 
     [Fact]
-    public void Renderer_combines_button_value_and_hosted_viewport_dispatch()
+    public async Task Renderer_combines_button_value_and_hosted_viewport_dispatch()
     {
         var dispatchedButton = (string?)null;
         var dispatchedControl = (string?)null;
@@ -181,15 +182,15 @@ public sealed class BlazorGuiRendererTests
             _ => surfaceBuilder => surfaceBuilder.AddContent(0, "Visualize surface"))(builder);
 
         var frames = builder.GetFrames().Array;
-        var click = Assert.IsType<Action<MouseEventArgs>>(
+        var click = Assert.IsType<EventCallback<MouseEventArgs>>(
             frames.First(frame => frame.FrameType == RenderTreeFrameType.Attribute &&
                                   frame.AttributeName == "onclick").AttributeValue);
-        click(new MouseEventArgs());
+        await click.InvokeAsync(new MouseEventArgs());
 
-        var change = Assert.IsType<Action<ChangeEventArgs>>(
+        var change = Assert.IsType<EventCallback<ChangeEventArgs>>(
             frames.First(frame => frame.FrameType == RenderTreeFrameType.Attribute &&
                                   frame.AttributeName == "onchange").AttributeValue);
-        change(new ChangeEventArgs { Value = "Ranger" });
+        await change.InvokeAsync(new ChangeEventArgs { Value = "Ranger" });
 
         Assert.Equal("storybuilder.scene.create", dispatchedButton);
         Assert.Equal("bot.name.changed", dispatchedControl);
