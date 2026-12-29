@@ -17,7 +17,7 @@ public static class BlazorGuiRenderer
     {
         ArgumentNullException.ThrowIfNull(node);
         ValidateUniqueIds(node);
-        return builder => RenderNode(builder, node, commandDispatcher: null, controlDispatcher: null, controlEventReceiver: null, hostedSurfaceRenderer: null);
+        return builder => RenderNode(builder, node, commandDispatcher: null, commandEventReceiver: null, controlDispatcher: null, controlEventReceiver: null, hostedSurfaceRenderer: null);
     }
 
     /// <summary>
@@ -29,7 +29,7 @@ public static class BlazorGuiRenderer
         ArgumentNullException.ThrowIfNull(node);
         ArgumentNullException.ThrowIfNull(commandDispatcher);
         ValidateUniqueIds(node);
-        return builder => RenderNode(builder, node, commandDispatcher, controlDispatcher: null, controlEventReceiver: null, hostedSurfaceRenderer: null);
+        return builder => RenderNode(builder, node, commandDispatcher, commandEventReceiver: commandDispatcher, controlDispatcher: null, controlEventReceiver: null, hostedSurfaceRenderer: null);
     }
 
     /// <summary>
@@ -42,7 +42,7 @@ public static class BlazorGuiRenderer
         ArgumentNullException.ThrowIfNull(node);
         ArgumentNullException.ThrowIfNull(controlDispatcher);
         ValidateUniqueIds(node);
-        return builder => RenderNode(builder, node, commandDispatcher: null, controlDispatcher: controlDispatcher, controlEventReceiver: controlDispatcher, hostedSurfaceRenderer: null);
+        return builder => RenderNode(builder, node, commandDispatcher: null, commandEventReceiver: null, controlDispatcher: controlDispatcher, controlEventReceiver: controlDispatcher, hostedSurfaceRenderer: null);
     }
 
     /// <summary>
@@ -58,7 +58,7 @@ public static class BlazorGuiRenderer
         ArgumentNullException.ThrowIfNull(eventReceiver);
         ArgumentNullException.ThrowIfNull(controlDispatcher);
         ValidateUniqueIds(node);
-        return builder => RenderNode(builder, node, commandDispatcher: null, controlDispatcher: controlDispatcher, controlEventReceiver: eventReceiver, hostedSurfaceRenderer: null);
+        return builder => RenderNode(builder, node, commandDispatcher: null, commandEventReceiver: null, controlDispatcher: controlDispatcher, controlEventReceiver: eventReceiver, hostedSurfaceRenderer: null);
     }
 
     /// <summary>
@@ -74,8 +74,32 @@ public static class BlazorGuiRenderer
         ArgumentNullException.ThrowIfNull(hostedSurfaceRenderer);
         ValidateUniqueIds(node);
         return builder => RenderNode(
-            builder, node, commandDispatcher: null, controlDispatcher: null,
-            controlEventReceiver: null, hostedSurfaceRenderer: hostedSurfaceRenderer);
+            builder, node, commandDispatcher: null, commandEventReceiver: null,
+            controlDispatcher: null, controlEventReceiver: null, hostedSurfaceRenderer: hostedSurfaceRenderer);
+    }
+
+    /// <summary>
+    /// Creates a render fragment that combines host-owned button and typed-control dispatch
+    /// with a host-owned Viewport surface. The supplied event receiver participates in
+    /// Blazor's event lifecycle so the host component can re-render after either command.
+    /// The host remains responsible for allow-listing, validation, authorization, and state.
+    /// </summary>
+    public static RenderFragment RenderWithHostDispatch(
+        GuiNode node,
+        object eventReceiver,
+        Action<string> commandDispatcher,
+        Action<string, string?> controlDispatcher,
+        Func<GuiNode, RenderFragment?> hostedSurfaceRenderer)
+    {
+        ArgumentNullException.ThrowIfNull(node);
+        ArgumentNullException.ThrowIfNull(eventReceiver);
+        ArgumentNullException.ThrowIfNull(commandDispatcher);
+        ArgumentNullException.ThrowIfNull(controlDispatcher);
+        ArgumentNullException.ThrowIfNull(hostedSurfaceRenderer);
+        ValidateUniqueIds(node);
+        return builder => RenderNode(
+            builder, node, commandDispatcher, eventReceiver, controlDispatcher,
+            eventReceiver, hostedSurfaceRenderer);
     }
 
     private static void ValidateUniqueIds(GuiNode root)
@@ -105,6 +129,7 @@ public static class BlazorGuiRenderer
         RenderTreeBuilder builder,
         GuiNode node,
         Action<string>? commandDispatcher,
+        object? commandEventReceiver,
         Action<string, string?>? controlDispatcher,
         object? controlEventReceiver,
         Func<GuiNode, RenderFragment?>? hostedSurfaceRenderer)
@@ -166,7 +191,7 @@ public static class BlazorGuiRenderer
         {
             builder.AddAttribute(5, "onclick",
                 EventCallback.Factory.Create<MouseEventArgs>(
-                    commandDispatcher,
+                    commandEventReceiver ?? commandDispatcher,
                     _ => commandDispatcher(commandId)));
         }
 
@@ -174,7 +199,7 @@ public static class BlazorGuiRenderer
             builder.AddContent(4, node.Text);
 
         foreach (var child in node.Children)
-            RenderNode(builder, child, commandDispatcher, controlDispatcher, controlEventReceiver, hostedSurfaceRenderer);
+            RenderNode(builder, child, commandDispatcher, commandEventReceiver, controlDispatcher, controlEventReceiver, hostedSurfaceRenderer);
         builder.CloseElement();
     }
 
