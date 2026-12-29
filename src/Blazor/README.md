@@ -16,6 +16,7 @@ A Blazor manifestation adapter for the renderer-neutral GUI model.
 - `RenderWithValueDispatcher(GuiNode, Action<string, string?>)` dispatches typed TextInput, Select, and Toggle changes as stable command ID plus string value.
 - The event-receiver overload of `RenderWithValueDispatcher` lets a host component participate in Blazor's event lifecycle and re-render after handling a change.
 - `RenderWithHostedSurface` delegates a semantic `Viewport` node to a host-supplied render fragment. The host may provide Visualize, canvas, or another presentation surface without transferring scene ownership to GUI.
+- `RenderWithHostDispatch` combines button commands, typed value changes, and hosted Viewport composition while using the host component as Blazor's event receiver for both command channels.
 
 ## Known node mapping
 
@@ -66,6 +67,19 @@ var fragment = BlazorGuiRenderer.RenderWithValueDispatcher(
     });
 ```
 
+### Combined host dispatch and viewport
+
+```csharp
+var fragment = BlazorGuiRenderer.RenderWithHostDispatch(
+    tree,
+    this, // Blazor component event receiver
+    commandId => DispatchButton(commandId),
+    (commandId, value) => DispatchValue(commandId, value),
+    viewport => RenderVisualizeSurface(viewport));
+```
+
+The host must still enforce command allow-lists, validation, authorization, and state transitions. The event receiver only connects callbacks to Blazor's component lifecycle.
+
 ### Host-owned viewport
 
 ```csharp
@@ -84,7 +98,7 @@ var fragment = BlazorGuiRenderer.RenderWithHostedSurface(
 - Duplicate IDs within a rendered tree and trees deeper than 256 edges are rejected.
 - A `Viewport` requires a host-supplied renderer; returning null is an error. GUI does not implement the scene or GPU backend.
 - Typed-control command IDs are declarations, not permissions. Hosts must explicitly allow-list commands, validate values, authorize callers, and apply domain changes.
-- Full lifecycle/resource management, a combined command/value dispatch overload, and broad cross-adapter parity remain unresolved.
+- Full application-host lifecycle/resource management and broad cross-adapter parity remain unresolved. `RenderWithHostDispatch` only composes the GUI adapter callbacks and host-provided viewport; it does not implement the host or Visualize runtime.
 
 ## Documentation
 
