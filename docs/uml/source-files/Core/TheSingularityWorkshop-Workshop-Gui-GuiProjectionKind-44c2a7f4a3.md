@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c)
+- Revision: [`8b973f2336b2bc6eed5b243f1ce0a205edc2ff02`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiProjectionKind`
 - Metadata name: `GuiProjectionKind`
@@ -19,21 +19,21 @@
 
 ## Source declarations
 
-- [`src/Core/GuiObserverState.cs:6-12`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiObserverState.cs#L6-12)
+- [`src/Core/GuiObserverState.cs:6-12`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/Core/GuiObserverState.cs#L6-12)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiProjectionKind.Orthographic` | [`src/Core/GuiObserverState.cs:11-11`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiObserverState.cs#L11-11) |
-| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiProjectionKind.Perspective` | [`src/Core/GuiObserverState.cs:9-9`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiObserverState.cs#L9-9) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiProjectionKind.Orthographic` | [`src/Core/GuiObserverState.cs:11-11`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/Core/GuiObserverState.cs#L11-11) |
+| `Field` | `TheSingularityWorkshop.Workshop.Gui.GuiProjectionKind.Perspective` | [`src/Core/GuiObserverState.cs:9-9`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/Core/GuiObserverState.cs#L9-9) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiObserverState` | `Resolved` | [`src/Core/GuiObserverState.cs:94-94`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiObserverState.cs#L94-94) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiObserverState` | `Resolved` | [`src/Core/GuiObserverState.cs:26-79`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/Core/GuiObserverState.cs#L26-79) |
+| incoming | `Association` | `TheSingularityWorkshop.Workshop.Gui.GuiObserverState` | `Resolved` | [`src/Core/GuiObserverState.cs:94-94`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/Core/GuiObserverState.cs#L94-94) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.GuiObserverState` | `Resolved` | [`src/Core/GuiObserverState.cs:26-79`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/Core/GuiObserverState.cs#L26-79) |
 
 [Back to the generated type index](index.md)
 

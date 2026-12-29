@@ -6,7 +6,7 @@
 > Generated output. Do not edit by hand; regenerate from the source model.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c)
+- Revision: [`8b973f2336b2bc6eed5b243f1ce0a205edc2ff02`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02)
 - Project: `src/Blazor/TheSingularityWorkshop.GUI.Blazor.csproj`
 - Types: 6
 
@@ -17,7 +17,7 @@
 | `TheSingularityWorkshop.Gui.MultiPanelGuiBuilder` | `class` | 4 | 7 | [TheSingularityWorkshop-Gui-MultiPanelGuiBuilder-a852af6bb1.md](TheSingularityWorkshop-Gui-MultiPanelGuiBuilder-a852af6bb1.md) | [TheSingularityWorkshop-Gui-MultiPanelGuiBuilder-a852af6bb1.svg](TheSingularityWorkshop-Gui-MultiPanelGuiBuilder-a852af6bb1.svg) |
 | `TheSingularityWorkshop.Gui.PanelGuiBuilder` | `class` | 7 | 10 | [TheSingularityWorkshop-Gui-PanelGuiBuilder-0787ce0795.md](TheSingularityWorkshop-Gui-PanelGuiBuilder-0787ce0795.md) | [TheSingularityWorkshop-Gui-PanelGuiBuilder-0787ce0795.svg](TheSingularityWorkshop-Gui-PanelGuiBuilder-0787ce0795.svg) |
 | `TheSingularityWorkshop.Gui.WorkshopGui` | `class` | 5 | 5 | [TheSingularityWorkshop-Gui-WorkshopGui-85b7f742aa.md](TheSingularityWorkshop-Gui-WorkshopGui-85b7f742aa.md) | [TheSingularityWorkshop-Gui-WorkshopGui-85b7f742aa.svg](TheSingularityWorkshop-Gui-WorkshopGui-85b7f742aa.svg) |
-| `TheSingularityWorkshop.Workshop.Gui.BlazorGuiRenderer` | `class` | 11 | 20 | [TheSingularityWorkshop-Workshop-Gui-BlazorGuiRenderer-43313af0a7.md](TheSingularityWorkshop-Workshop-Gui-BlazorGuiRenderer-43313af0a7.md) | [TheSingularityWorkshop-Workshop-Gui-BlazorGuiRenderer-43313af0a7.svg](TheSingularityWorkshop-Workshop-Gui-BlazorGuiRenderer-43313af0a7.svg) |
+| `TheSingularityWorkshop.Workshop.Gui.BlazorGuiRenderer` | `class` | 12 | 24 | [TheSingularityWorkshop-Workshop-Gui-BlazorGuiRenderer-43313af0a7.md](TheSingularityWorkshop-Workshop-Gui-BlazorGuiRenderer-43313af0a7.md) | [TheSingularityWorkshop-Workshop-Gui-BlazorGuiRenderer-43313af0a7.svg](TheSingularityWorkshop-Workshop-Gui-BlazorGuiRenderer-43313af0a7.svg) |
 
 ---
 

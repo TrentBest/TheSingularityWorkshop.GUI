@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c)
+- Revision: [`8b973f2336b2bc6eed5b243f1ce0a205edc2ff02`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02)
 - Project: `src/WPF/TheSingularityWorkshop.GUI.WPF.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.WPF, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition`
 - Metadata name: `GridDimensionDefinition`
@@ -19,29 +19,29 @@
 
 ## Source declarations
 
-- [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L328-328)
+- [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L328-328)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Property` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.IsResizable` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.IsResizable.get` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.IsResizable.set` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
-| `Property` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.UnitType` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.UnitType.get` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.UnitType.set` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
-| `Property` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.Value` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.Value.get` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.Value.set` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
+| `Property` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.IsResizable` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.IsResizable.get` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.IsResizable.set` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
+| `Property` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.UnitType` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.UnitType.get` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.UnitType.set` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
+| `Property` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.Value` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.Value.get` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF.GridDimensionDefinition.Value.set` | [`src/WPF/GridGuiBuilderWPF.cs:328-328`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L328-328) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| incoming | `Association` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF` | `Resolved` | [`src/WPF/GridGuiBuilderWPF.cs:19-19`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L19-19) |
-| incoming | `Association` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF` | `Resolved` | [`src/WPF/GridGuiBuilderWPF.cs:20-20`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L20-20) |
-| incoming | `Dependency` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF` | `Resolved` | [`src/WPF/GridGuiBuilderWPF.cs:312-321`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/c5a90f3af9377fd3fd2f59d8dbdce9393fcd626c/src/WPF/GridGuiBuilderWPF.cs#L312-321) |
+| incoming | `Association` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF` | `Resolved` | [`src/WPF/GridGuiBuilderWPF.cs:19-19`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L19-19) |
+| incoming | `Association` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF` | `Resolved` | [`src/WPF/GridGuiBuilderWPF.cs:20-20`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L20-20) |
+| incoming | `Dependency` | `TheSingularityWorkshop.GUI.WPF.Layouts.GridGuiBuilderWPF` | `Resolved` | [`src/WPF/GridGuiBuilderWPF.cs:312-321`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/WPF/GridGuiBuilderWPF.cs#L312-321) |
 
 [Back to the generated type index](index.md)
 
