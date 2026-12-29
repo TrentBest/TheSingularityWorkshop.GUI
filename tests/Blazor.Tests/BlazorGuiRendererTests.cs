@@ -148,6 +148,56 @@ public sealed class BlazorGuiRendererTests
             BlazorGuiRenderer.RenderWithHostedSurface(node, null!));
     }
 
+
+    [Fact]
+    public void Renderer_combines_button_value_and_hosted_viewport_dispatch()
+    {
+        var dispatchedButton = (string?)null;
+        var dispatchedControl = (string?)null;
+        var dispatchedValue = (string?)null;
+        var eventReceiver = new object();
+        var button = GuiBuilders.Button("create-scene", "Create Scene")
+            .WithOnClick("storybuilder.scene.create").Build();
+        var input = GuiBuilders.TextInput(
+            "pilot-name",
+            new TextInputDefinition("Pilot", "bot.name.changed", "Enter a name")).Build();
+        var viewport = new GuiNode("Viewport", "scene", text: "Live scene");
+        var node = GuiBuilder.Create("Panel", "root")
+            .Child(button)
+            .Child(input)
+            .Child(viewport)
+            .Build();
+        var builder = new RenderTreeBuilder();
+
+        BlazorGuiRenderer.RenderWithHostDispatch(
+            node,
+            eventReceiver,
+            commandId => dispatchedButton = commandId,
+            (commandId, value) =>
+            {
+                dispatchedControl = commandId;
+                dispatchedValue = value;
+            },
+            _ => surfaceBuilder => surfaceBuilder.AddContent(0, "Visualize surface"))(builder);
+
+        var frames = builder.GetFrames().Array;
+        var click = Assert.IsType<Action<MouseEventArgs>>(
+            frames.First(frame => frame.FrameType == RenderTreeFrameType.Attribute &&
+                                  frame.AttributeName == "onclick").AttributeValue);
+        click(new MouseEventArgs());
+
+        var change = Assert.IsType<Action<ChangeEventArgs>>(
+            frames.First(frame => frame.FrameType == RenderTreeFrameType.Attribute &&
+                                  frame.AttributeName == "onchange").AttributeValue);
+        change(new ChangeEventArgs { Value = "Ranger" });
+
+        Assert.Equal("storybuilder.scene.create", dispatchedButton);
+        Assert.Equal("bot.name.changed", dispatchedControl);
+        Assert.Equal("Ranger", dispatchedValue);
+        Assert.Contains(frames, frame => frame.FrameType == RenderTreeFrameType.Text &&
+                                         frame.TextContent == "Visualize surface");
+    }
+
     private static string? FindAttribute(
         RenderTreeFrame[] frames,
         string name,
