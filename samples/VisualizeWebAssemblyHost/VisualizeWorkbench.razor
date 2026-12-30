@@ -1,0 +1,119 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JavaScript
+
+<PageTitle>GUI · Visualize browser host</PageTitle>
+<main class="workbench">
+    <header>
+        <p class="eyebrow">THE SINGULARITY WORKSHOP · GUI / VISUALIZE</p>
+        <h1>Semantic controls. Live scene surface.</h1>
+        <p>The GUI adapter owns semantic controls and dispatch. Visualize owns the WebGPU runtime and ordered frame submission. This static WebAssembly host joins those existing contracts without introducing another renderer.</p>
+    </header>
+    <section class="workspace" aria-label="GUI and Visualize host">
+        @BlazorGuiRenderer.RenderWithHostDispatch(
+            BuildWorkbench(),
+            this,
+            HandleCommand,
+            HandleControl,
+            RenderViewport)
+        <p class="status" role="status" aria-live="polite">@_status</p>
+    </section>
+    <footer>DEVELOPMENT PROOF · WebAssembly host · Visualize browser runtime · GUI semantic viewport</footer>
+</main>
+
+@code {
+    private IJSObjectReference? _module;
+    private ElementReference _canvas;
+    private bool _initialized;
+    private string _status = "Initializing the host…";
+
+    private static GuiNode BuildWorkbench() =>
+        new(
+            "Panel",
+            "workbench-root",
+            children:
+            [
+                new GuiNode("Text", "workbench-title", text: "WORKSHOP OBSERVATORY"),
+                new GuiNode(
+                    "Button",
+                    "render-frame",
+                    text: "Submit Visualize frame",
+                    properties: new Dictionary<string, string>
+                    {
+                        ["onClickCommand"] = "visualize.frame.submit"
+                    }),
+                new GuiNode("Viewport", "visualize-viewport", text: "Live Visualize viewport")
+            ]);
+
+    private void HandleCommand(string commandId)
+    {
+        if (commandId == "visualize.frame.submit")
+            _ = SubmitFrameAsync();
+    }
+
+    private void HandleControl(string commandId, string? value)
+    {
+        _status = $"Host received {commandId}: {value ?? "(empty)"}";
+    }
+
+    private RenderFragment? RenderViewport(GuiNode viewport) => builder =>
+    {
+        builder.OpenElement(0, "canvas");
+        builder.AddAttribute(1, "id", viewport.Id);
+        builder.AddAttribute(2, "class", "visualize-surface");
+        builder.AddAttribute(3, "role", "img");
+        builder.AddAttribute(4, "aria-label", "Visualize WebGPU scene output");
+        builder.AddElementReferenceCapture(5, element => _canvas = element);
+        builder.CloseElement();
+    };
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_initialized)
+            return;
+
+        try
+        {
+            _module = await JavaScript.InvokeAsync<IJSObjectReference>(
+                "import", "./visualize-host.js");
+            _status = await _module.InvokeAsync<string>("initialize", _canvas, "./visualize/sample.json");
+        }
+        catch (Exception exception)
+        {
+            _status = $"Visualize host unavailable: {exception.Message}";
+        }
+
+        _initialized = true;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task SubmitFrameAsync()
+    {
+        if (_module is null)
+        {
+            _status = "Visualize runtime is not initialized.";
+            await InvokeAsync(StateHasChanged);
+            return;
+        }
+
+        try
+        {
+            _status = await _module.InvokeAsync<string>("submitFrame");
+        }
+        catch (Exception exception)
+        {
+            _status = $"Frame submission failed: {exception.Message}";
+        }
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is null)
+            return;
+
+        try { await _module.InvokeVoidAsync("dispose"); }
+        catch (JSDisconnectedException) { }
+        await _module.DisposeAsync();
+    }
+}
