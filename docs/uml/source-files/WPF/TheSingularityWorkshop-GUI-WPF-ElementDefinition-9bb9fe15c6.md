@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`05215934466d8a769517ef2cd456657d041f19cb`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/05215934466d8a769517ef2cd456657d041f19cb)
+- Revision: [`11f5bef639a967f9cb7026df3503a8cacf34136d`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/11f5bef639a967f9cb7026df3503a8cacf34136d)
 - Project: `src/WPF/TheSingularityWorkshop.GUI.WPF.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.WPF, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.GUI.WPF.ElementDefinition`
 - Metadata name: `ElementDefinition`
@@ -19,27 +19,27 @@
 
 ## Source declarations
 
-- [`src/WPF/ElementDefinition.cs:3-8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/ElementDefinition.cs#L3-8)
+- [`src/WPF/ElementDefinition.cs:3-8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/ElementDefinition.cs#L3-8)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Property` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Label` | [`src/WPF/ElementDefinition.cs:6-6`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/ElementDefinition.cs#L6-6) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Label.get` | [`src/WPF/ElementDefinition.cs:6-6`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/ElementDefinition.cs#L6-6) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Label.set` | [`src/WPF/ElementDefinition.cs:6-6`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/ElementDefinition.cs#L6-6) |
-| `Property` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Properties` | [`src/WPF/ElementDefinition.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/ElementDefinition.cs#L7-7) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Properties.get` | [`src/WPF/ElementDefinition.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/ElementDefinition.cs#L7-7) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Properties.set` | [`src/WPF/ElementDefinition.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/ElementDefinition.cs#L7-7) |
-| `Property` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.TypeName` | [`src/WPF/ElementDefinition.cs:5-5`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/ElementDefinition.cs#L5-5) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.TypeName.get` | [`src/WPF/ElementDefinition.cs:5-5`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/ElementDefinition.cs#L5-5) |
-| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.TypeName.set` | [`src/WPF/ElementDefinition.cs:5-5`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/ElementDefinition.cs#L5-5) |
+| `Property` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Label` | [`src/WPF/ElementDefinition.cs:6-6`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/ElementDefinition.cs#L6-6) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Label.get` | [`src/WPF/ElementDefinition.cs:6-6`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/ElementDefinition.cs#L6-6) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Label.set` | [`src/WPF/ElementDefinition.cs:6-6`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/ElementDefinition.cs#L6-6) |
+| `Property` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Properties` | [`src/WPF/ElementDefinition.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/ElementDefinition.cs#L7-7) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Properties.get` | [`src/WPF/ElementDefinition.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/ElementDefinition.cs#L7-7) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.Properties.set` | [`src/WPF/ElementDefinition.cs:7-7`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/ElementDefinition.cs#L7-7) |
+| `Property` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.TypeName` | [`src/WPF/ElementDefinition.cs:5-5`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/ElementDefinition.cs#L5-5) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.TypeName.get` | [`src/WPF/ElementDefinition.cs:5-5`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/ElementDefinition.cs#L5-5) |
+| `Method` | `TheSingularityWorkshop.GUI.WPF.ElementDefinition.TypeName.set` | [`src/WPF/ElementDefinition.cs:5-5`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/ElementDefinition.cs#L5-5) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| incoming | `Association` | `TheSingularityWorkshop.GUI.WPF.GuiConfiguration` | `Resolved` | [`src/WPF/GuiConfiguration.cs:8-8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/WPF/GuiConfiguration.cs#L8-8) |
+| incoming | `Association` | `TheSingularityWorkshop.GUI.WPF.GuiConfiguration` | `Resolved` | [`src/WPF/GuiConfiguration.cs:8-8`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/11f5bef639a967f9cb7026df3503a8cacf34136d/src/WPF/GuiConfiguration.cs#L8-8) |
 
 [Back to the generated type index](index.md)
 
