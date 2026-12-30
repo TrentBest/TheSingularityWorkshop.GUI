@@ -22,14 +22,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Evaluate every repository branch and prepare read-only evidence
+        id: evaluate
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          evidence_dir="$RUNNER_TEMP/sith-policy-evidence"
-          mkdir -p "$evidence_dir"
+          evidence_dir="$(mktemp -d "$RUNNER_TEMP/sith-policy-evidence.XXXXXX")"
+          echo "evidence_dir=$evidence_dir" >> "$GITHUB_OUTPUT"
           branch_file="$(mktemp)"
           trap 'rm -f "$branch_file"' EXIT
           status="UNVERIFIED"
@@ -173,6 +174,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: sith-policy-evidence
-          path: ${{ runner.temp }}/sith-policy-evidence/
+          path: ${{ steps.evaluate.outputs.evidence_dir }}/
           if-no-files-found: warn
           retention-days: 30
