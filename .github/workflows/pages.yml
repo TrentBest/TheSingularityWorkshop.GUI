@@ -133,10 +133,9 @@ jobs:
           html = page.read_text(encoding="utf-8")
           source = "../../../docs/BROWSER_LIVE_FRAME_HOST_V1.md"
           target = "../docs/BROWSER_LIVE_FRAME_HOST_V1.md"
-          if source not in html:
-              raise SystemExit("Expected Visualize live-frame documentation link was not found.")
-          page.write_text(html.replace(source, target), encoding="utf-8")
-          if source in page.read_text(encoding="utf-8"):
+          if target not in html:
+              raise SystemExit("Visualize live-frame documentation link was not rewritten to the Pages-local docs path.")
+          if source in html:
               raise SystemExit("Visualize documentation link still escapes the Pages root.")
           PY
           mkdir -p _site/samples/demonstrations
