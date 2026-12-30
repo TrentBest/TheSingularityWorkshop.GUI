@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`edeae90fd3fabd4cf738379a2c28f39a0abcccbf`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/edeae90fd3fabd4cf738379a2c28f39a0abcccbf)
+- Revision: [`05215934466d8a769517ef2cd456657d041f19cb`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/05215934466d8a769517ef2cd456657d041f19cb)
 - Project: `src/Markdown/TheSingularityWorkshop.GUI.Markdown.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Markdown, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult`
 - Metadata name: `MarkdownBadgeRenderResult`
@@ -19,25 +19,25 @@
 
 ## Source declarations
 
-- [`src/Markdown/MarkdownBadgeRenderer.cs:28-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Markdown/MarkdownBadgeRenderer.cs#L28-39)
+- [`src/Markdown/MarkdownBadgeRenderer.cs:28-39`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/Markdown/MarkdownBadgeRenderer.cs#L28-39)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult.Diagnostics` | [`src/Markdown/MarkdownBadgeRenderer.cs:38-38`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Markdown/MarkdownBadgeRenderer.cs#L38-38) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult.Diagnostics.get` | [`src/Markdown/MarkdownBadgeRenderer.cs:38-38`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Markdown/MarkdownBadgeRenderer.cs#L38-38) |
-| `Property` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult.Markdown` | [`src/Markdown/MarkdownBadgeRenderer.cs:37-37`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Markdown/MarkdownBadgeRenderer.cs#L37-37) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult.Markdown.get` | [`src/Markdown/MarkdownBadgeRenderer.cs:37-37`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Markdown/MarkdownBadgeRenderer.cs#L37-37) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult.MarkdownBadgeRenderResult(string, System.Collections.Generic.IEnumerable<TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeDiagnostic>)` | [`src/Markdown/MarkdownBadgeRenderer.cs:31-35`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Markdown/MarkdownBadgeRenderer.cs#L31-35) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult.Diagnostics` | [`src/Markdown/MarkdownBadgeRenderer.cs:38-38`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/Markdown/MarkdownBadgeRenderer.cs#L38-38) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult.Diagnostics.get` | [`src/Markdown/MarkdownBadgeRenderer.cs:38-38`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/Markdown/MarkdownBadgeRenderer.cs#L38-38) |
+| `Property` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult.Markdown` | [`src/Markdown/MarkdownBadgeRenderer.cs:37-37`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/Markdown/MarkdownBadgeRenderer.cs#L37-37) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult.Markdown.get` | [`src/Markdown/MarkdownBadgeRenderer.cs:37-37`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/Markdown/MarkdownBadgeRenderer.cs#L37-37) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderResult.MarkdownBadgeRenderResult(string, System.Collections.Generic.IEnumerable<TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeDiagnostic>)` | [`src/Markdown/MarkdownBadgeRenderer.cs:31-35`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/Markdown/MarkdownBadgeRenderer.cs#L31-35) |
 
 ## Relationships
 
 | Direction | Kind | Related type | Resolution | Evidence |
 |---|---|---|---|---|
-| outgoing | `Association` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeDiagnostic` | `Resolved` | [`src/Markdown/MarkdownBadgeRenderer.cs:38-38`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Markdown/MarkdownBadgeRenderer.cs#L38-38) |
-| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeDiagnostic` | `Resolved` | [`src/Markdown/MarkdownBadgeRenderer.cs:31-35`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Markdown/MarkdownBadgeRenderer.cs#L31-35) |
-| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderer` | `Resolved` | [`src/Markdown/MarkdownBadgeRenderer.cs:53-99`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Markdown/MarkdownBadgeRenderer.cs#L53-99) |
+| outgoing | `Association` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeDiagnostic` | `Resolved` | [`src/Markdown/MarkdownBadgeRenderer.cs:38-38`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/Markdown/MarkdownBadgeRenderer.cs#L38-38) |
+| outgoing | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeDiagnostic` | `Resolved` | [`src/Markdown/MarkdownBadgeRenderer.cs:31-35`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/Markdown/MarkdownBadgeRenderer.cs#L31-35) |
+| incoming | `Dependency` | `TheSingularityWorkshop.Workshop.Gui.Markdown.MarkdownBadgeRenderer` | `Resolved` | [`src/Markdown/MarkdownBadgeRenderer.cs:53-99`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/05215934466d8a769517ef2cd456657d041f19cb/src/Markdown/MarkdownBadgeRenderer.cs#L53-99) |
 
 [Back to the generated type index](index.md)
 
