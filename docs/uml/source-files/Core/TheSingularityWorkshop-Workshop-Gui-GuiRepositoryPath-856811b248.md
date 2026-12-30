@@ -6,7 +6,7 @@
 > Generated from compiler-backed source analysis. Do not edit by hand.
 
 - Repository: `TrentBest/TheSingularityWorkshop.GUI`
-- Revision: [`8b973f2336b2bc6eed5b243f1ce0a205edc2ff02`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02)
+- Revision: [`edeae90fd3fabd4cf738379a2c28f39a0abcccbf`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/tree/edeae90fd3fabd4cf738379a2c28f39a0abcccbf)
 - Project: `src/Core/TheSingularityWorkshop.GUI.Core.csproj`
 - Type ID: `type:TheSingularityWorkshop.GUI.Core, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null:global::TheSingularityWorkshop.Workshop.Gui.GuiRepositoryPath`
 - Metadata name: `GuiRepositoryPath`
@@ -19,14 +19,14 @@
 
 ## Source declarations
 
-- [`src/Core/BadgeDefinition.cs:163-191`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/Core/BadgeDefinition.cs#L163-191)
+- [`src/Core/BadgeDefinition.cs:163-191`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Core/BadgeDefinition.cs#L163-191)
 
 ## Members
 
 | Kind | Signature | Source |
 |---|---|---|
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiRepositoryPath.Validate(string)` | [`src/Core/BadgeDefinition.cs:165-182`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/Core/BadgeDefinition.cs#L165-182) |
-| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiRepositoryPath.ValidateHttps(System.Uri, string)` | [`src/Core/BadgeDefinition.cs:184-190`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/8b973f2336b2bc6eed5b243f1ce0a205edc2ff02/src/Core/BadgeDefinition.cs#L184-190) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiRepositoryPath.Validate(string)` | [`src/Core/BadgeDefinition.cs:165-182`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Core/BadgeDefinition.cs#L165-182) |
+| `Method` | `TheSingularityWorkshop.Workshop.Gui.GuiRepositoryPath.ValidateHttps(System.Uri, string)` | [`src/Core/BadgeDefinition.cs:184-190`](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/edeae90fd3fabd4cf738379a2c28f39a0abcccbf/src/Core/BadgeDefinition.cs#L184-190) |
 
 ## Relationships
 
