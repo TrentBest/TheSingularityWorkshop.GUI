@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sith-policy-${{ github.repository }}
@@ -21,21 +21,14 @@ jobs:
     name: Evaluate permanent branch policy
     runs-on: ubuntu-24.04
     steps:
-      - name: Check out the default branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: ${{ github.event_name == 'delete' && github.event.repository.default_branch || github.ref }}
-          fetch-depth: 0
-
-      - name: Evaluate every repository branch and update the living badge
+      - name: Evaluate every repository branch and prepare read-only evidence
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
-          mkdir -p assets
+          mkdir -p sith-policy-evidence
           branch_file="$(mktemp)"
           trap 'rm -f "$branch_file"' EXIT
           status="UNVERIFIED"
@@ -122,9 +115,9 @@ jobs:
               evaluated_at: $evaluated_at,
               workflow_run: $workflow_run,
               triggering_commit: $commit
-            }' > assets/sith-policy.json
+            }' > sith-policy-evidence/sith-policy.json
 
-          cat > assets/sith-policy.svg <<SVG
+          cat > sith-policy-evidence/sith-policy.svg <<SVG
           <svg xmlns="http://www.w3.org/2000/svg" width="440" height="104" viewBox="0 0 440 104" role="img" aria-labelledby="title desc">
             <title id="title">Sith Policy: $status</title>
             <desc id="desc">$headline. $detail. When compliant, the Sith Lord and apprentice duel endlessly in the training ground; when in violation, the ground is empty.</desc>
@@ -154,19 +147,6 @@ jobs:
           </svg>
           SVG
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          event_deleted="$(jq -r '.deleted // false' "$GITHUB_EVENT_PATH")"
-          if [[ "$GITHUB_REF" == "refs/heads/$DEFAULT_BRANCH" || "$GITHUB_EVENT_NAME" == "delete" || "$event_deleted" == "true" ]]; then
-            git add assets/sith-policy.svg assets/sith-policy.json
-            if ! git diff --cached --quiet; then
-              git commit -m "chore: refresh Sith policy evidence"
-              git push origin "HEAD:$DEFAULT_BRANCH"
-            fi
-          else
-            echo "Badge publication is reserved for default-branch evaluations."
-          fi
-
           {
             echo "## Sith Policy: $status"
             echo
@@ -179,9 +159,19 @@ jobs:
               for item in "${branches[@]}"; do printf '  - `%s`\n' "$item"; done
             fi
             echo "- Evaluated: $evaluated_at"
+            echo "- Evidence files: `sith-policy-evidence/sith-policy.json`, `sith-policy-evidence/sith-policy.svg`"
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [[ "$status" != "COMPLIANT" ]]; then
             echo "::error::Sith Policy requires exactly master and development; status is $status."
             exit 1
           fi
+
+      - name: Upload read-only Sith policy evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sith-policy-evidence
+          path: sith-policy-evidence/
+          if-no-files-found: warn
+          retention-days: 30
