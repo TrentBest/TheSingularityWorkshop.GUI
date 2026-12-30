@@ -160,7 +160,7 @@ jobs:
               for item in "${branches[@]}"; do printf '  - `%s`\n' "$item"; done
             fi
             echo "- Evaluated: $evaluated_at"
-            echo "- Evidence files: `${RUNNER_TEMP}/sith-policy-evidence/sith-policy.json`, `${RUNNER_TEMP}/sith-policy-evidence/sith-policy.svg`"
+            echo "- Evidence files: $evidence_dir/sith-policy.json, $evidence_dir/sith-policy.svg"
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [[ "$status" != "COMPLIANT" ]]; then
