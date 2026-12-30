@@ -127,6 +127,18 @@ jobs:
           cp -R docs _site/docs
           cp _visualize/docs/BROWSER_LIVE_FRAME_HOST_V1.md _site/docs/BROWSER_LIVE_FRAME_HOST_V1.md
           sed -i 's#../../../docs/BROWSER_LIVE_FRAME_HOST_V1.md#../docs/BROWSER_LIVE_FRAME_HOST_V1.md#g' _site/frame-submission-lab/visualizer-frame.html
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("_site/frame-submission-lab/visualizer-frame.html")
+          html = page.read_text(encoding="utf-8")
+          source = "../../../docs/BROWSER_LIVE_FRAME_HOST_V1.md"
+          target = "../docs/BROWSER_LIVE_FRAME_HOST_V1.md"
+          if source not in html:
+              raise SystemExit("Expected Visualize live-frame documentation link was not found.")
+          page.write_text(html.replace(source, target), encoding="utf-8")
+          if source in page.read_text(encoding="utf-8"):
+              raise SystemExit("Visualize documentation link still escapes the Pages root.")
+          PY
           mkdir -p _site/samples/demonstrations
           cp -R samples/demonstrations/. _site/samples/demonstrations/
           cp docs/assets/fox-sheepdog-10x10.svg _site/assets/fox-sheepdog-10x10.svg
