@@ -28,7 +28,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          mkdir -p sith-policy-evidence
+          evidence_dir="$RUNNER_TEMP/sith-policy-evidence"
+          mkdir -p "$evidence_dir"
           branch_file="$(mktemp)"
           trap 'rm -f "$branch_file"' EXIT
           status="UNVERIFIED"
@@ -115,9 +116,9 @@ jobs:
               evaluated_at: $evaluated_at,
               workflow_run: $workflow_run,
               triggering_commit: $commit
-            }' > sith-policy-evidence/sith-policy.json
+            }' > "$evidence_dir/sith-policy.json"
 
-          cat > sith-policy-evidence/sith-policy.svg <<SVG
+          cat > "$evidence_dir/sith-policy.svg" <<SVG
           <svg xmlns="http://www.w3.org/2000/svg" width="440" height="104" viewBox="0 0 440 104" role="img" aria-labelledby="title desc">
             <title id="title">Sith Policy: $status</title>
             <desc id="desc">$headline. $detail. When compliant, the Sith Lord and apprentice duel endlessly in the training ground; when in violation, the ground is empty.</desc>
@@ -159,7 +160,7 @@ jobs:
               for item in "${branches[@]}"; do printf '  - `%s`\n' "$item"; done
             fi
             echo "- Evaluated: $evaluated_at"
-            echo "- Evidence files: `sith-policy-evidence/sith-policy.json`, `sith-policy-evidence/sith-policy.svg`"
+            echo "- Evidence files: `${RUNNER_TEMP}/sith-policy-evidence/sith-policy.json`, `${RUNNER_TEMP}/sith-policy-evidence/sith-policy.svg`"
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [[ "$status" != "COMPLIANT" ]]; then
@@ -172,6 +173,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: sith-policy-evidence
-          path: sith-policy-evidence/
+          path: ${{ runner.temp }}/sith-policy-evidence/
           if-no-files-found: warn
           retention-days: 30
