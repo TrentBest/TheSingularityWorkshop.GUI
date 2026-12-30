@@ -739,3 +739,70 @@ This checkpoint records the owner’s renewed direction to make GUI conform to O
 - The Pages workflow remains manual-dispatch-only for deployment. No dispatch or deployment was initiated.
 
 **Disposition:** continue implementation and evidence preservation on `development`; leave `master` untouched. The next cleanup phase requires explicit PR dispositions for the remaining open drafts. Once each PR is closed or otherwise dispositioned and its useful content is confirmed preserved or rejected, re-enumerate branches and present one exact **READY FOR OWNER DELETION** batch. The owner performs branch deletion. No PR state, branch ref, protection setting, package publication, or deployment was changed in this checkpoint.
+
+---
+
+# Live branch reconciliation refresh — 2026-12-29
+
+**Audit scope:** live GitHub branch refs, all open PRs returned for this repository, exact head refs, and branch-to-development comparisons. This is a point-in-time owner disposition report, not authorization to mutate refs.
+
+**Development snapshot before this ledger commit:** `5f7e8a94661175656c68aa622a8ffb173464faa9`.  
+**Master snapshot:** `121f5a6b1bc4bfae6d5be9f1c2cb9e83df7834d9`.  
+**Live inventory:** 15 branches total — canonical `master` and `development`, plus 13 noncanonical branches.  
+**Open PRs:** 13, one mapped to each noncanonical branch. All 13 are unmerged and open; 11 are drafts and 2 are ready-for-review (PRs #91 and #102).  
+**Owner-deletion candidates:** **0**. Every extra branch is still attached to an open PR and contains a nonzero branch-specific commit/diff set. No branch is certified READY FOR OWNER DELETION.
+
+## Exact branch / PR disposition
+
+Ahead/behind values below compare each feature branch to the development snapshot above. They are ancestry indicators, not a substitute for reviewing patch semantics. All listed branches are diverged from development.
+
+| Branch | PR | Ahead / behind | Unique patch footprint | Disposition |
+|---|---:|---:|---|---|
+| `feature/gui-90-deterministic-svg-graph` | #91 | 32 / 276 | 8 files; directed-graph renderer, tests, docs, gallery | Preserve. Distinct SVG renderer and test work; old head CI is historical only. |
+| `feature/gui-92-adp-course-visualization` | #93 | 8 / 274 | 5 files; machine-course model/renderer, tests, docs | Preserve. Distinct course visualization work; old head CI is historical only. |
+| `feature/gui-adaptive-layout-contract` | #104 | 1 / 78 | 1 file; spatial/adaptive layout contract documentation | Preserve for contract review; do not delete while PR remains open. |
+| `feature/gui-blazor-layout-manifestation` | #109 | 250 / 78 | 69 files; Blazor/WPF manifestation, workflow, documentation and integration work | Preserve as a large integration branch. Review selectively; do not merge wholesale or rebase blindly. |
+| `feature/gui-deterministic-layout-planner` | #107 | 26 / 78 | 11 files; typed layout intent, deterministic planner, tests/docs | Preserve as planner foundation; overlaps the later layout-node and wrapping slices. |
+| `feature/gui-domain-coverage-adp-slices` | #101 | 1 / 78 | 1 file; ADP/domain coverage documentation | Preserve for documentation reconciliation. |
+| `feature/gui-interactive-visualization` | #95 | 144 / 258 | 41 files; semantic interaction, observer/pointer contracts, Blazor bridge and Soldier Field host | Preserve. Large integration slice; browser/device acceptance is not established by historical CI. |
+| `feature/gui-layout-node-integration` | #106 | 12 / 78 | 6 files; immutable GUI node/layout intent integration and tests | Preserve. Review against planner foundation before selecting patches. |
+| `feature/gui-layout-wrapping` | #108 | 17 / 0 relative to #107 | 7 files beyond planner base; wrapping planner, tests, workflow/docs | Preserve as a stacked PR. It targets #107's feature branch, not development; its 17 commits are not 17 commits ahead of development independently. |
+| `feature/gui-pages-visualize-source-pin` | #98 | 5 / 241 | 3 files; pinned Visualize source, Pages deployment protocol, site link | Preserve pending comparison with current Pages workflow; previous integration evidence is not enough to certify deletion. |
+| `feature/gui-spatial-contract-evidence` | #99 | 2 / 178 | 2 files; spatial contract and roadmap evidence | Preserve for contract review; branch is not current-head aligned. |
+| `feature/gui-storybuilder-field-guide-accuracy` | #102 | 1 / 78 | 1 file; StoryBuilder field-guide claims | Preserve for documentation review. |
+| `feature/gui-typed-adaptive-layout-core` | #105 | 8 / 78 | 3 files; typed layout intent and tests | Preserve. Overlaps #106/#107; reconcile as a dependency-ordered sequence, not independent blind merges. |
+
+### Layout work dependency map
+
+The adaptive-layout branches are related, not 5 unrelated merge candidates:
+
+1. #104 records layout/viewport-fit semantics.
+2. #105 introduces typed layout intent and its tests.
+3. #106 attaches that intent to immutable GUI nodes.
+4. #107 adds deterministic nested planning.
+5. #108 layers deterministic wrapping on top of #107 and is explicitly stacked on that branch.
+6. #109 is the broad Blazor/WPF manifestation/integration branch and should be reviewed after the lower-level contract/planner slices are reconciled.
+
+The current development comparison shows the exact branches are stale by 78 commits for this cluster. A mergeability flag from GitHub is not approval to merge and does not establish semantic compatibility or current-head CI.
+
+### Master immutability and workflow control
+
+The master ref currently points to `121f5a6b1bc4bfae6d5be9f1c2cb9e83df7834d9`, the Sith evidence refresh commit produced by workflow run #1155. The run log confirms it pushed from `08fd6d0c6802e828e733c2f597b1a2b1b5a6267e` to that master SHA. This violated the immutable-master policy.
+
+The current development Sith workflow still grants `contents: write` and contains a commit/push path to `$DEFAULT_BRANCH`; it is therefore not yet safe for an immutable master. Make the workflow read-only: remove write permission and all commit/push operations, while preserving fail-closed branch inventory evaluation and emitting evidence as an Actions artifact/job summary. Do not repair this by writing evidence to master.
+
+The GitHub branch API reports both `master` and `development` as **unprotected** at this audit. No branch protection/ruleset changes were made. The repository owner should protect master against pushes and deletion and require the intended review/CI policy; workflow-level intent alone is not an enforcement boundary.
+
+### Master/development relationship
+
+Comparing current `master` to `development`: development is **1,528 commits ahead and 222 commits behind**; the histories are diverged. This is not a promotion candidate. Preserve both refs exactly as they are; do not merge, reset, force-push, or promote either ref as part of this branch audit.
+
+### Decision and next safe work
+
+- Keep all 13 feature branches and their open PRs intact. No branch is READY FOR OWNER DELETION.
+- Reconcile the adaptive-layout chain in dependency order, starting with contracts and typed intent, then node integration, planner, wrapping, and adapters. Selectively port only reviewed changes to development; do not merge the large #109/#95 branches wholesale.
+- Review the two older SVG branches (#91/#93), the StoryBuilder/domain/spatial documentation slices (#99/#101/#102/#104), and the Pages source-pin branch (#98) against current development before proposing any owner disposition.
+- Make Sith Policy read-only before any further automated policy run can write to a default branch.
+- Keep NuGet publication frozen. The 15-branch inventory fails the exact-two-branch publication gate.
+- Do not delete branches, close PRs, merge, rebase, force-push, change master, publish packages, or deploy Pages under this audit.
+
