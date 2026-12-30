@@ -18,6 +18,14 @@ A platform adapter consumes the neutral GUI model and materializes it for a targ
 
 Treat these as distinct evidence levels. A project build establishes that the project compiles under that workflow; it does not establish semantic parity with another adapter or prove an end-to-end application integration.
 
+## Adaptive layout intent and current adapter status
+
+Core now carries typed `GuiLayoutIntent` on immutable `GuiNode` snapshots and can produce a deterministic `GuiLayoutPlan` from host-measured logical viewport metrics plus optional adapter-supplied intrinsic sizes. The plan describes logical rectangles, nested vertical/horizontal stack allocation, sibling growth/shrinkage, alignment, and overflow extents. It does not measure text, wrap lines, observe resize events, or enact native overflow behavior.
+
+**The current platform renderers do not yet consume `GuiLayoutPlan` or manifest `GuiLayoutIntent`.** Blazor's compatibility property forwarding is not responsive layout support. WPF's existing mappings for selected legacy width/height/margin/padding/orientation properties are not proof that it honors the new typed intent. SVG remains a static output path and does not provide interactive scrolling or adaptive widget behavior. Therefore no adapter is currently claimed to provide end-to-end responsive manifestation of the new Core layout contract.
+
+The host remains responsible for reporting the usable logical viewport after safe-area/system-chrome deductions and for owning resize observation. The next adapter acceptance slice must state support, approximation, or rejection per capability and test narrow/wide/short-height/nested viewports, text scaling, localization expansion, and intentional overflow. A shared Core plan or successful project build alone is not adapter conformance.
+
 ## Typed value-control manifestation
 
 `TextInputDefinition`, `SelectDefinition`, and `ToggleDefinition` are shared Core contracts. Blazor and WPF translate them into native text, selection, and boolean controls. Each change reports the stable command ID plus the new value (text, option ID, or boolean string) to a host-supplied dispatcher. This is a transport boundary only: the consuming host owns command allow-listing, validation, authorization, and domain-state updates. No renderer executes arbitrary code or binds reflection-based handlers.
