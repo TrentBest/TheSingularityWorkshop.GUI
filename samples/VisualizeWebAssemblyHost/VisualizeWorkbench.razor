@@ -5,8 +5,8 @@
 <main class="workbench">
     <header>
         <p class="eyebrow">THE SINGULARITY WORKSHOP · GUI / VISUALIZE</p>
-        <h1>Semantic controls. Live scene surface.</h1>
-        <p>The GUI adapter owns semantic controls and dispatch. Visualize owns the WebGPU runtime and ordered frame submission. This static WebAssembly host joins those existing contracts without introducing another renderer.</p>
+        <h1>Semantic controls. Fixture-backed scene surface.</h1>
+        <p>The GUI adapter owns semantic controls and dispatch. Visualize owns the WebGPU runtime and ordered frame submission. This static WebAssembly sample currently submits a deterministic frame fixture; it is not yet a live Renderer-to-browser scene loop.</p>
     </header>
     <section class="workspace" aria-label="GUI and Visualize host">
         @BlazorGuiRenderer.RenderWithHostDispatch(
@@ -17,7 +17,7 @@
             RenderViewport)
         <p class="status" role="status" aria-live="polite">@_status</p>
     </section>
-    <footer>DEVELOPMENT PROOF · WebAssembly host · Visualize browser runtime · GUI semantic viewport</footer>
+    <footer>DEVELOPMENT PROOF · WebAssembly host · deterministic Visualize fixture · GUI semantic viewport</footer>
 </main>
 
 @code {
@@ -50,7 +50,7 @@
                     {
                         ["onClickCommand"] = "visualize.frame.submit"
                     }),
-                new GuiNode("Viewport", "visualize-viewport", text: "Live Visualize viewport")
+                new GuiNode("Viewport", "visualize-viewport", text: "Fixture-backed Visualize viewport")
             ]);
 
     private void HandleCommand(string commandId)
@@ -87,7 +87,7 @@
         builder.AddAttribute(1, "id", viewport.Id);
         builder.AddAttribute(2, "class", "visualize-surface");
         builder.AddAttribute(3, "role", "img");
-        builder.AddAttribute(4, "aria-label", "Visualize WebGPU scene output");
+        builder.AddAttribute(4, "aria-label", "Visualize WebGPU fixture output");
         builder.AddElementReferenceCapture(5, element => _canvas = element);
         builder.CloseElement();
     };
