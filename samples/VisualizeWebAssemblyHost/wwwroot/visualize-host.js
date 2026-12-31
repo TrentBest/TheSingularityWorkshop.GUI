@@ -3,6 +3,7 @@ import { parseVisualizerBrowserSubmission } from "./visualize/browser-submission
 
 let runtime;
 let submission;
+let stateReceiver;
 
 async function loadSubmission(url) {
   const response = await fetch(url, { cache: "no-store" });
@@ -10,11 +11,15 @@ async function loadSubmission(url) {
   return parseVisualizerBrowserSubmission(await response.text());
 }
 
-export async function initialize(canvas, submissionUrl) {
+export async function initialize(canvas, submissionUrl, dotnetReceiver) {
+  stateReceiver = dotnetReceiver;
   runtime = createVisualizerBrowserRuntime({
     canvas,
     onStateChange: ({ state, detail }) => {
-      if (state === "unavailable") console.error("Visualize runtime unavailable:", detail);
+      if (!stateReceiver || state === "disposing" || state === "disposed") return;
+      const message = detail instanceof Error ? detail.message : detail?.message ?? null;
+      stateReceiver.invokeMethodAsync("OnVisualizeRuntimeStateChanged", state, message)
+        .catch(error => console.error("Could not report Visualize runtime state:", error));
     }
   });
   runtime.observeSize();
@@ -41,4 +46,5 @@ export async function dispose() {
   if (runtime) await runtime.dispose();
   runtime = undefined;
   submission = undefined;
+  stateReceiver = undefined;
 }
