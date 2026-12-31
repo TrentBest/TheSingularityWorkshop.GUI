@@ -189,3 +189,24 @@ Only after that proof should GUI Pages consume the live Renderer producer.
 Spatial hit testing and the authorized GUI action/acknowledgement loop remain
 separate acceptance gates; a successful frame handoff does not complete issue
 #110 or #112.
+
+
+### New upstream producer evidence: Capsule Clinic (2026-12-30)
+
+The Experiences repository has since added a materially stronger candidate:
+[CapsuleClinicRenderSceneSnapshotFactory.cs](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/integrations/CapsuleClinic.VisualizeIntegration/CapsuleClinicRenderSceneSnapshotFactory.cs)
+and its focused
+[factory test](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/tests/CapsuleClinic.VisualizeIntegration.Tests/CapsuleClinicRenderSceneSnapshotFactoryTests.cs).
+
+This advances the earlier audit: it is no longer accurate to say that the Workshop has no source-owned RenderSceneSnapshot production path. The factory projects a session-issued CapsuleClinicPresentationSnapshot into a Renderer RenderSceneSnapshot, builds a fresh VisualizerResourceCatalog from that same presentation capture, and exports with the caller-supplied observer identity/revision. Its test exercises two distinct accepted source revisions, stable board-cell entity IDs, resource lookup for both snapshots, and source/observer/coordinate-frame/spatial-unit provenance in both exported JSON envelopes. Rejected intents are also checked not to advance the source revision.
+
+The current proof still stops short of GUI's browser-runtime acceptance gate:
+
+- The factory is a domain projection helper, not an implementation of IRenderSceneSnapshotSource; CapsuleClinicLocalSession owns and captures the authoritative presentation snapshot, while the factory converts it.
+- The resource catalog is newly built per capture, which is a useful isolation property, but it remains a mutable VisualizerResourceCatalog. The RenderSceneResource.SourceRevision declarations are not attached to or enforced by the catalog's geometry/material payload lookup. The focused test proves that the IDs resolve in the paired catalog, not that a provider rejects cross-revision payload substitution or mutation.
+- The test inspects the two exported envelopes, but does not submit them through the shared browser runtime or verify browser-side ordered replacement, stale-frame rejection, and recovery.
+- It remains a Capsule Clinic scene proof, not GUI semantic controls, spatial hit testing, or the authorized GUI command/acknowledgement loop.
+
+The Experiences development head at this audit is dc601b9223cc2ae5ef2a48ded3ec15e9a67eb857. Its latest push runs include a successful Capsule Clinic browser-slice workflow ([#52880329291](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/52880329291)), while the broader Observatory verification, build, and Sith Policy runs reported failures. Do not treat the focused workflow success as proof that the entire repository is green.
+
+**Updated next gate:** reuse this existing factory and its paired catalog in a focused browser-host proof; do not create a parallel renderer adapter in GUI. Before promoting it as a revision-coherent provider, add a testable immutable or revision-bound provider contract that rejects wrong-kind, missing, and cross-revision resource resolution. Then submit two successive exports through the shared Visualize runtime and capture browser evidence. GUI Pages remains fixture-backed until those checks pass.
