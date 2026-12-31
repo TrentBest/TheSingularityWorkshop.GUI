@@ -27,4 +27,4 @@ The local static development server is for host development; the published Pages
 
 ## Evidence boundary
 
-A successful build proves compilation and artifact assembly. A successful frame submission in a WebGPU-capable browser proves this host can deliver the fixture through Visualize's runtime. Neither result alone proves a live Renderer producer, camera/observer acquisition, VR input, or GPU compatibility on every device. Browser pixel and device acceptance remain separate checks.
+A successful build proves compilation and artifact assembly. A successful frame submission in a WebGPU-capable browser proves this host can deliver the fixture through Visualize's runtime. Repeated submissions currently reuse the same immutable fixture; they do not represent successive Renderer evaluations. Neither result alone proves a live Renderer producer, camera/observer acquisition, VR input, or GPU compatibility on every device. Browser pixel and device acceptance remain separate checks.
