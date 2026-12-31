@@ -34,6 +34,14 @@
             [
                 new GuiNode("Text", "workbench-title", text: "WORKSHOP OBSERVATORY"),
                 new GuiNode(
+                    "TextInput",
+                    "workbench-note",
+                    text: "Experiment note",
+                    control: new TextInputDefinition(
+                        "Specimen A",
+                        "workbench.note.changed",
+                        "Enter an experiment note")),
+                new GuiNode(
                     "Button",
                     "render-frame",
                     text: "Submit Visualize frame",
@@ -52,7 +60,19 @@
 
     private void HandleControl(string commandId, string? value)
     {
-        _status = $"Host received {commandId}: {value ?? "(empty)"}";
+        if (commandId != "workbench.note.changed")
+        {
+            _status = $"Rejected unrecognized control command: {commandId}";
+            return;
+        }
+
+        if (value is null || value.Length > 120)
+        {
+            _status = "Rejected experiment note: value is missing or exceeds 120 characters.";
+            return;
+        }
+
+        _status = $"Experiment note accepted by host: {value}";
     }
 
     private RenderFragment? RenderViewport(GuiNode viewport) => builder =>
