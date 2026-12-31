@@ -55,7 +55,12 @@
     private void HandleCommand(string commandId)
     {
         if (commandId == "visualize.frame.submit")
+        {
             _ = SubmitFrameAsync();
+            return;
+        }
+
+        _status = $"Rejected unrecognized button command: {commandId}";
     }
 
     private void HandleControl(string commandId, string? value)
