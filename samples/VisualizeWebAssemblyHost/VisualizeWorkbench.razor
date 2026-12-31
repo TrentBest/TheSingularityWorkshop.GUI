@@ -22,6 +22,7 @@
 
 @code {
     private IJSObjectReference? _module;
+    private DotNetObjectReference<VisualizeWorkbench>? _selfReference;
     private ElementReference _canvas;
     private bool _initialized;
     private string _status = "Initializing the host…";
@@ -98,9 +99,11 @@
 
         try
         {
+            _selfReference = DotNetObjectReference.Create(this);
             _module = await JavaScript.InvokeAsync<IJSObjectReference>(
                 "import", "./visualize-host.js");
-            _status = await _module.InvokeAsync<string>("initialize", _canvas, "./visualize/sample.json");
+            _status = await _module.InvokeAsync<string>(
+                "initialize", _canvas, "./visualize/sample.json", _selfReference);
         }
         catch (Exception exception)
         {
@@ -109,6 +112,22 @@
 
         _initialized = true;
         await InvokeAsync(StateHasChanged);
+    }
+
+    [JSInvokable]
+    public Task OnVisualizeRuntimeStateChanged(string state, string? detail)
+    {
+        _status = state switch
+        {
+            "initializing" => "Visualize WebGPU runtime initializing…",
+            "ready" => "Visualize WebGPU runtime ready.",
+            "recovering" => "Visualize WebGPU device lost; recovering the rendering device…",
+            "lost" => $"Visualize WebGPU device lost: {detail ?? "device unavailable"}",
+            "unavailable" => $"Visualize WebGPU runtime unavailable: {detail ?? "no additional details"}",
+            _ => _status
+        };
+
+        return InvokeAsync(StateHasChanged);
     }
 
     private async Task SubmitFrameAsync()
@@ -134,11 +153,13 @@
 
     public async ValueTask DisposeAsync()
     {
-        if (_module is null)
-            return;
+        if (_module is not null)
+        {
+            try { await _module.InvokeVoidAsync("dispose"); }
+            catch (JSDisconnectedException) { }
+            await _module.DisposeAsync();
+        }
 
-        try { await _module.InvokeVoidAsync("dispose"); }
-        catch (JSDisconnectedException) { }
-        await _module.DisposeAsync();
+        _selfReference?.Dispose();
     }
 }
