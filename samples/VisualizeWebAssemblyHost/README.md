@@ -11,6 +11,10 @@ This sample is a static .NET 10 Blazor WebAssembly host intended for GitHub Page
 
 The Pages workflow copies the existing Visualize browser modules into `wwwroot/visualize`, generates the fixture from the pinned Visualize source, publishes this project, and places the resulting static app at `/gui-host/`.
 
+## Semantic control dispatch
+
+The sample renders an `Experiment note` text input (`workbench-note`) beside the frame-submit button. Its `workbench.note.changed` command is handled separately from `visualize.frame.submit`: the host allow-lists the command, rejects missing values and values longer than 120 characters, and updates the displayed status only for accepted input. Unknown command IDs are rejected. This is a typed-control dispatch proof, not a general authorization service or a live domain-state round trip.
+
 ## Run locally
 
 From the repository root, first provide the Visualize browser modules and a generated fixture in `wwwroot/visualize` (the Pages workflow shows the reproducible assembly steps), then run:
