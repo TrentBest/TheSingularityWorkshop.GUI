@@ -128,3 +128,64 @@ target with GUI Core, and then apply host authorization before domain dispatch.
 The domain must acknowledge the transition and publish refreshed state. The
 campus walkabout, static SVG, and offscreen Vulkan proofs are not substitutes
 for that end-to-end interaction evidence.
+
+
+## Renderer snapshot-to-browser handoff: current boundary
+
+Visualize now exposes a concrete adapter seam for hosts that already own an
+immutable Renderer scene snapshot:
+
+- `IRenderSceneSnapshotSource.CaptureSnapshot()` is the Renderer-side source
+  capability. The source owns its identity, monotonic revision, stable entity
+  identities, and detached immutable snapshot.
+- `RenderSceneSnapshot` carries source identity/revision, coordinate frame,
+  spatial unit, entity transforms, geometry/material/optional instance resource
+  IDs, and resource-kind/revision declarations. It rejects invalid references
+  and resources from a future source revision.
+- `RendererFrameAdapter.AdaptSnapshot(snapshot, view, observerId,
+  observerRevision)` stamps the exact source snapshot and host-supplied
+  observer sample onto the adapted frame. It does not choose the observer,
+  evaluate representation policy, or resolve resource content.
+- `RendererFrameSubmissionExporter.ExportSnapshot(..., resources)` adapts
+  and exports the provenance-preserving `visualize.browser-submission.v1`
+  envelope. The caller must supply an `IVisualizerResourceProvider` that
+  resolves the exact mapped geometry, material, and optional instance IDs.
+
+The last point is a real ownership boundary, not a minor plumbing detail.
+`RenderSceneSnapshot.Resources` declares resource identity, kind, and source
+revision; it does not contain the geometry buffers, material descriptions, or
+instance payloads. `IVisualizerResourceProvider` resolves those backend-neutral
+descriptions separately. The adapter's default numeric identity mapper only
+preserves ID values; it does not prove that a Visualize resource with that ID
+exists or contains the matching source-revision content. A production host
+therefore needs an explicit ID mapping and a revision-coherent resource
+provider, or an immutable provider snapshot bound to the exact Renderer source
+revision. Replacing entries in a mutable catalog between frame export and
+browser consumption would not establish that guarantee.
+
+**GUI status:** this snapshot-to-browser route is an identified integration
+contract, not an implemented GUI workstation producer. The GUI Pages sample
+still uses its deterministic Visualize fixture path. No current GUI evidence
+shows a source implementing `IRenderSceneSnapshotSource` feeding successive
+`RenderSceneSnapshot` revisions through `ExportSnapshot` with matching
+resource payloads into the shared browser runtime.
+
+Before adding Renderer and its transitive source checkouts to the GUI Pages
+workflow, a focused integration proof must demonstrate all of the following:
+
+1. Capture two distinct immutable snapshots from one authoritative source,
+   with strictly increasing source revisions and stable semantic entity IDs.
+2. Resolve every referenced geometry/material/instance resource from a
+   provider bound to that snapshot's source revision; reject missing, wrong-kind,
+   or mismatched-revision resources rather than falling back to fixture content.
+3. Export each snapshot for an explicit host-owned observer identity/revision
+   and verify both browser-v1 envelopes retain source, observer, coordinate-frame,
+   and spatial-unit provenance.
+4. Submit both envelopes through the existing shared Visualize browser runtime
+   and verify ordered frame replacement, stale-frame rejection, and recovery
+   behavior without relabeling a single fixture as a live frame.
+
+Only after that proof should GUI Pages consume the live Renderer producer.
+Spatial hit testing and the authorized GUI action/acknowledgement loop remain
+separate acceptance gates; a successful frame handoff does not complete issue
+#110 or #112.
